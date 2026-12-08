@@ -3430,6 +3430,176 @@ input.search:is([placeholder^="Buscar"],[placeholder^="Filtrar"]){height:34px}
 .qf-x.on{color:var(--ok);border-color:var(--ok);background:var(--ok-bg);font-weight:700}
 .qf-x.on:hover{background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
 .qf-x .qf-n{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--ok);color:var(--surface);font-size:11px;line-height:18px;text-align:center}
+/* ===================== v158 · Boletim de Caixa ===================== */
+.bol .bol-sub{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.bol-sub-b{appearance:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:9px 12px 10px;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bol-sub-b:hover{color:var(--text)}
+.bol-sub-b.on{color:var(--brand);border-bottom-color:var(--brand)}
+.bol-sub-b:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px;border-radius:6px}
+.bol-badge{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.bol-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.bol-cab>div:first-child{min-width:min(100%,280px)}
+.bol-cab .meta{margin:4px 0 0;max-width:78ch}
+.bol-acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.bol-st{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.bol-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.bol-chip svg{width:13px;height:13px}
+.bol-chip.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.bol-chip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.bol-f{align-items:flex-end}
+.bol-per{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pn-filt label.bol-dt,.bol-dt{display:inline-flex;flex-direction:row;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:0 6px 0 10px;min-height:38px;font-size:13px;font-weight:600;color:var(--muted)}
+.bol-dt svg{width:15px;height:15px;color:var(--brand)}
+.pn-filt .bol-dt input,.bol-dt input{border:0;background:none;min-height:34px;font:inherit;font-size:14px;font-weight:700;color:var(--text);padding:6px 2px;min-height:34px}
+.bol-dt input:focus-visible{outline:2px solid var(--brand-2);border-radius:6px}
+.bol-dt:focus-within{border-color:var(--brand-2)}
+.bol-grade{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
+.bol-grade.so{grid-template-columns:minmax(0,1fr) 260px}
+@media (max-width:1180px){.bol-grade,.bol-grade.so{grid-template-columns:minmax(0,1fr)}.bol-lado{order:-1;position:static!important}}
+/* a folha (sempre clara, como a planilha impressa) */
+.bol-papel{background:#fff;color:#1d2433;border:1px solid #d8dde6;border-radius:4px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 14px 32px -18px rgba(15,23,42,.28);padding:26px 30px 30px;width:100%;max-width:920px;justify-self:center;font-size:12.5px;line-height:1.35}
+.bp-topo{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:center;gap:10px;margin-bottom:14px}
+.bp-logo{width:140px;height:auto;display:block}
+.bp-tit{text-align:center}
+.bp-tit h3{margin:0;color:#1f4e78;font-size:19px;font-weight:800;letter-spacing:.06em}
+.bp-tit p{margin:4px 0 0;color:#1f4e78;font-size:12px;font-weight:700}
+.bp-id{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin:0 0 6px}
+.bp-id>div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:8px}
+.bp-id dt{text-align:right;font-weight:700}
+.bp-id dd{margin:0;background:#ffffcc;border:1px solid #b7b7b7;padding:3px 8px;font-variant-numeric:tabular-nums;min-height:22px}
+.bp-sec{margin-top:16px}
+.bp-sec h4{margin:0;background:#1f4e78;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.01em;padding:6px 10px}
+.bp-t{width:100%;border-collapse:collapse;table-layout:auto}
+.bp-t th,.bp-t td{border:1px solid #b7b7b7;padding:3px 8px;height:25px;vertical-align:middle}
+.bp-t thead th{background:#d9e1f2;font-weight:700;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:#1d2433}
+.bp-t tbody th{font-weight:400;text-align:left}
+.bp-t .b{font-weight:700}.bp-t .c{text-align:center}.bp-t .r{text-align:right}
+.bp-t .num,.bp-papel .num{font-variant-numeric:tabular-nums}
+.bp-t td.num,.bp-t td.r{white-space:nowrap}
+.bp-y{background:#ffffcc;padding:0!important;position:relative}
+.bp-in{display:block;width:100%;min-width:0;box-sizing:border-box;border:0;background:transparent;font:inherit;color:#1a3fd6;padding:3px 8px;height:25px}
+.bp-in.bp-num{text-align:right;font-variant-numeric:tabular-nums}
+.bp-in.bp-txt{text-align:center}
+.bp-in.bp-dat{text-align:center;font-variant-numeric:tabular-nums;padding:2px 4px}
+.bp-in::placeholder{color:#8a93a6;opacity:1}
+.bp-in:focus{outline:2px solid #1d5fa8;outline-offset:-2px;background:#fff}
+.bp-ro{display:block;padding:3px 8px;color:#1d2433}.bp-ro.num{text-align:right}
+.bp-zero{color:#8a93a6}
+.bp-tot th,.bp-tot td{background:#f2f2f2;font-weight:700!important}
+.bp-ent th input,.bp-ent td.c input{text-align:left}
+.bp-x{position:absolute;right:-26px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:1px solid #d8dde6;background:#fff;color:#a12f2f;font-size:15px;line-height:1;cursor:pointer}
+.bp-x:hover{background:#fdeceb}
+.bp-mais{appearance:none;margin-top:6px;border:1px dashed #9aa6bb;background:#fff;color:#1f4e78;font:inherit;font-weight:700;font-size:12px;padding:5px 12px;border-radius:6px;cursor:pointer}
+.bp-mais:hover{border-style:solid;background:#f4f7fc}
+.bp-sai th{width:46%}
+.bp-cat{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;text-align:left}
+.bp-cat svg{width:12px;height:12px;color:#1f4e78;transition:transform .15s;flex:none}
+.bp-cat[aria-expanded="true"] svg{transform:rotate(90deg)}
+.bp-cat:hover span{text-decoration:underline;text-underline-offset:2px}
+.bp-cat:focus-visible{outline:2px solid #1d5fa8;outline-offset:2px;border-radius:3px}
+.bp-cat0{padding-left:17px;display:inline-block}
+.bp-vz td,.bp-vz th{color:#5b6476}
+.bp-yc{background:#ffffcc}
+.bp-pc{white-space:nowrap;text-align:right;position:relative;min-width:110px}
+.bp-bar{display:none}
+.bp-sem th,.bp-sem td{background:#fce4d6!important;color:#9a1c1c}
+.bp-cls{margin-left:8px;padding:2px 10px;min-height:0;font-size:11.5px}
+.bp-sub>td{padding:6px 8px 10px!important;background:#f6f8fc}
+.bp-tt{width:100%;border-collapse:collapse;font-size:11.5px}
+.bp-tt th,.bp-tt td{border:0;border-bottom:1px solid #e3e7ef;padding:3px 6px;height:auto;text-align:left}
+.bp-tt thead th{background:none;text-transform:none;font-size:10.5px;color:#5b6476;font-weight:700;letter-spacing:0}
+.bp-tt .r{text-align:right}
+.bp-nota{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:12px;color:#5b6476}
+.bp-nota svg{width:14px;height:14px;flex:none;margin-top:1px;color:#b45309}
+.bp-nota.sm{font-size:11.5px}
+.bp-ps{white-space:nowrap}
+.bp-lk{appearance:none;border:0;background:none;padding:0 0 0 8px;font:inherit;font-size:11.5px;font-weight:700;color:#1d5fa8;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.bp-lk.b{font-size:13px;padding:0}
+.bol .bp-lk{color:var(--brand-2)}
+.bp-s7 td{text-align:center}
+.bp-s7 .neg,.bol-papel .neg{color:#c00000}
+.bp-obs{display:block;width:100%;box-sizing:border-box;min-height:74px;border:1px solid #b7b7b7;border-top:0;background:#ffffcc;color:#1a3fd6;font:inherit;padding:8px 10px;resize:vertical;white-space:pre-wrap}
+.bp-obs:focus{outline:2px solid #1d5fa8;outline-offset:-2px;background:#fff}
+/* o quadro ao lado */
+.bol-lado{position:sticky;top:12px;display:grid;gap:14px}
+.bol-res,.bol-chk,.bol-num,.bol-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bol-res-k{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bol-res-v{margin:2px 0 10px;font-size:27px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.bol-res .neg,.bol-lado .neg{color:var(--bad)}
+.bol-res-l{margin:0;display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px}
+.bol-res-l>div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.bol-res-l dt{color:var(--muted)}.bol-res-l dd{margin:0;font-weight:700}
+.bol-res-7{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:2px}
+.bol-res-7 p{margin:0;font-size:12.5px;color:var(--muted);font-weight:600}
+.bol-res-7 b{font-size:18px}
+.bol-res-7 small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.bol-chk h3,.bol-card h3{margin:0 0 10px;font-size:14px}
+.bol-chk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bol-chk li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start}
+.bol-chk-i svg{width:18px;height:18px;display:block}
+.bol-chk li.ok .bol-chk-i{color:var(--ok)}.bol-chk li.pend .bol-chk-i{color:var(--muted)}.bol-chk li.grave .bol-chk-i{color:var(--warn)}
+.bol-chk-t{display:grid;gap:1px}.bol-chk-t b{font-size:13px}.bol-chk-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.bol-chk li.ok .bol-chk-t b{color:var(--muted);font-weight:600}
+.bol-ir{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--brand);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.bol-ir svg{width:14px;height:14px}.bol-ir:hover{border-color:var(--brand-2)}
+.bol-num label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.bol-num-i{display:inline-flex;align-items:center;gap:4px}
+.bol-num-i input{width:84px;font:inherit;font-size:16px;font-weight:800;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-align:right}
+.bol-num-i b{font-size:16px}
+.bol-num .meta{margin:6px 0 0;font-size:12px;line-height:1.4}
+/* projeção, naturezas, emitidos */
+.bol-meta{margin:-6px 0 14px;font-size:12.5px;color:var(--muted)}
+.bol-drop{border:2px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;color:var(--muted);background:var(--surface);cursor:pointer;display:grid;justify-items:center;gap:8px;transition:border-color .15s,background .15s}
+.bol-drop.sm{padding:12px;margin:14px 0;grid-auto-flow:column;justify-content:center;align-items:center}
+.bol-drop.sm p{margin:0}
+.bol-drop:hover,.bol-drop.on{border-color:var(--brand-2);background:var(--brand-soft);color:var(--text)}
+.bol-drop-i svg{width:28px;height:28px;color:var(--brand)}
+.bol-drop.sm .bol-drop-i svg{width:18px;height:18px}
+.bol-tw{color:var(--warn)}
+.bol-tw .bp-lk{display:block;padding:4px 0 0}
+.bol-h3{font-size:15px;margin:22px 0 10px}
+.bol-pc .bol-bc{width:38%}
+.bol .bol-pc tbody th{text-transform:none;font-size:13px;font-weight:600;letter-spacing:0;color:var(--text)}
+.bol-pt .pn-forn small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.bol-bar{display:block;height:8px;width:var(--w);background:var(--brand);border-radius:4px;min-width:2px}
+.bol-semr th,.bol-semt{color:var(--warn);font-weight:700}
+.bol-lh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin:22px 0 10px}
+.bol-lh .bol-h3,.bol-lh h3{margin:0}
+.bol-pf{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.bol-tag{display:inline-block;padding:0 6px;border-radius:4px;background:#e8eff8;color:#1f4e78;font-size:10.5px;font-weight:700;vertical-align:1px}
+.bol-card{margin-bottom:16px}
+.bol-card .meta{margin:-4px 0 12px;font-size:12.5px;max-width:90ch}
+.bol-novas{border-color:var(--warn-line);background:color-mix(in srgb,var(--warn-bg) 60%,var(--surface))}
+.bol-novas h3{display:flex;align-items:center;gap:8px;color:var(--warn)}
+.bol-novas h3 svg{width:17px;height:17px}
+.bol-duas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){.bol-duas{grid-template-columns:minmax(0,1fr)}}
+.bol-rg input,.bol-rg select,.bol-nt select,.bol-novas select,.bol-cat-n input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0;width:100%}
+.bol-nt select{max-width:260px;min-width:205px}
+.bol-nt td,.bol-nt th{white-space:normal}
+.bol-nt td:nth-child(2){min-width:160px}
+.bol-nt td.bol-nac{white-space:nowrap}
+.bol-nac{white-space:nowrap;text-align:right}
+.bol-nac .btn{margin-left:4px}
+.bol-cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 12px}
+.bol-cats li{display:flex;align-items:center;gap:8px;min-height:30px;position:relative}
+.bol-cats label{display:flex;align-items:center;gap:8px;font-size:13px;flex:1;cursor:pointer}
+.bol-cats small{color:var(--muted);font-size:11.5px}
+.bol-cats .bp-x{position:static;transform:none}
+.bol-cat-n{display:flex;gap:8px;margin-top:12px}
+.bol-fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;min-width:min(560px,80vw)}
+.bol-fm-l{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bol-fm-l input,.bol-fm-l select{font:inherit;font-size:14px;font-weight:500;color:var(--text);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.bol-fm-cod{grid-column:1/-1;margin:0;font-size:14px}
+.bol-dl{margin:0 0 10px;font-size:14px}
+.bol-dl-l{margin:0 0 12px;display:grid;gap:4px}
+.bol-dl-l>div{display:flex;justify-content:space-between;gap:16px;font-size:13.5px;border-bottom:1px solid var(--line);padding:4px 0}
+.bol-dl-l dt{color:var(--muted)}.bol-dl-l dd{margin:0;font-weight:700}
+.bol-dl-a{display:flex;gap:8px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--text);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13px;line-height:1.4}
+.bol-dl-a svg{width:16px;height:16px;flex:none;color:var(--warn);margin-top:1px}
+.bol-et td,.bol-et th{white-space:nowrap}
+@media (max-width:720px){.bol-papel{padding:16px 12px}.bp-topo{grid-template-columns:90px minmax(0,1fr)}.bp-topo::after{display:none}.bp-logo{width:86px}.bp-id{grid-template-columns:minmax(0,1fr)}.bp-x{right:2px}}
+@media print{.bol-lado,.bol-sub,.bol-acoes,.bol-f{display:none!important}}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -3780,7 +3950,7 @@ const NUVEM = (() => {
     [/^csd_conf_/, 'Conferência Banco × ERP'], [/^csd_base_banco_v1$/, 'Base do banco'], [/^csd_pa_/, 'PA em Aberto'],
     [/^csd_conc_/, 'Conciliação Bancária'], [/^csd_agenda_v1$/, 'Calendário de atividades'], [/^csd_emails_v1$/, 'Modelos de e-mail'],
     [/^csd_email_v1$/, 'Assinatura e contatos do e-mail'], [/^csd_dados_banc_v1$/, 'Dados Bancários'], [/^csd_obs_itens_v1$/, 'Lista da Observação'],
-    [/^csd_meucc_v1$/, 'Meu centro de custo']];
+    [/^csd_meucc_v1$/, 'Meu centro de custo'], [/^csd_boletim_/, 'Boletim de Caixa']];      // v158
   const BCO = { beop: 'SANTANDER BEOP', fres: 'SANTANDER F. RESERVA' };
   function rotulo(lk) {
     const emp = empDe(lk);
@@ -4604,7 +4774,7 @@ const MENU = (() => {
     ['leitor', 'Só vê', 'consulta a Programação e o Painel, sem alterar'], ['gerencial', 'Painel gerencial', 'só o Painel da empresa, sem a parte operacional e sem o menu'],
     ['reidi', 'Calculadora REIDI', 'só a Calculadora REIDI de Suprimentos: nenhum dado da empresa e sem o menu']];      // v130
   const papelNome = p => (PAPEIS.find(x => x[0] === p) || [, p || '—'])[1];
-  const ABAS_PN = [['analise', 'Análise de Pagamentos', 'Análise'], ['lancamentos', 'Lançamentos em Banco', 'Lançamentos'], ['historico', 'Histórico de Pagamentos', 'Histórico']];
+  const ABAS_PN = [['analise', 'Análise de Pagamentos', 'Análise'], ['lancamentos', 'Lançamentos em Banco', 'Lançamentos'], ['historico', 'Histórico de Pagamentos', 'Histórico'], ['boletim', 'Boletim de Caixa (emitidos)', 'Boletim']];      // v158
   const iniciais = s => String(s || '?').trim().split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('');
   const dmy = s => (s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '');
   const trabalhaEm = id => ['admin', 'editor', 'leitor'].includes(papelEm(id));      // quem vê a equipe
@@ -14646,7 +14816,7 @@ function emmSair() {
   fecharMenus(); mlSalvar(); EMM.aberto = false; document.title = EMM.titulo || document.title;
   const pd = $('#pageDrop'); if (pd && EMM.pdTxt) pd.textContent = EMM.pdTxt;
   const fim = () => { const el = $('#emMod'); if (el) el.hidden = true; document.body.classList.remove('emm-on'); const app = $('#app'); if (app) app.inert = false; const b = $('#emmBtn'); if (b) b.focus({ preventScroll: true }); };
-  emmHash(); emmBadge(); agTransicao($('#emMod'), false, $('#emmBtn'), fim);
+  emmHash(); emmBadge(); agTransicao($('#emMod'), false, $('#emmBtn'), () => { fim(); if (typeof bolVoltaEmail === 'function') bolVoltaEmail(); });      // v158
 }
 function emmHash() { try { history.replaceState(null, '', location.pathname + location.search + (EMM.aberto ? '#emails' : typeof PN !== 'undefined' && PN.aberto && typeof pnHashAba === 'function' ? pnHashAba() : '#programacao')); } catch (e) { /* file:// sem histórico */ } }
 
@@ -15517,7 +15687,7 @@ function pnCalc(b) {
 }
 
 /* ---------------- estado e navegação ---------------- */
-const PN_ABAS = [['analise', 'Análise de Pagamentos'], ['lancamentos', 'Lançamentos em Banco'], ['historico', 'Histórico de Pagamentos']];      // v116: sem Visão Geral · v117: Histórico
+const PN_ABAS = [['analise', 'Análise de Pagamentos'], ['lancamentos', 'Lançamentos em Banco'], ['historico', 'Histórico de Pagamentos'], ['boletim', 'Boletim de Caixa']];      // v158: Boletim de Caixa      // v116: sem Visão Geral · v117: Histórico
 const PN_POR = 'pn_lanc_por_v1', PN_PORES = [50, 100, 200, 500, 0];      // 0 = todos
 const pnPorIni = () => { try { const v = +localStorage.getItem(PN_POR); return PN_PORES.includes(v) && localStorage.getItem(PN_POR) !== null ? v : 200; } catch (e) { return 200; } };
 const PN = { aberto: false, aba: pnSS.get(PN_ABA) || 'analise', lf: { de: '', ate: '', banco: '', forma: '', q: '', campo: 'data', ordem: 'asc', pag: 1, por: pnPorIni() },
@@ -15597,7 +15767,7 @@ function pnIrProgramacao() {
 /* ---------------- pintura ---------------- */
 function pnPintar() {
   const m = $('#pnMod'); if (!m) return;
-  if (PN.aba === 'historico' && Date.now() - (PN.phT || 0) > 5000) { PN.phT = Date.now(); try { phSync(); } catch (er) { console.warn('Histórico de pagamentos:', er); } }      // v117: o histórico fica em dia ao abrir
+  if ((PN.aba === 'historico' || PN.aba === 'boletim') && Date.now() - (PN.phT || 0) > 5000) { PN.phT = Date.now(); try { phSync(); } catch (er) { console.warn('Histórico de pagamentos:', er); } }      // v117: o histórico fica em dia ao abrir
   const e = pnEmp(), semMenu = pnSemMenu(), minhas = semMenu ? pnMinhas() : [], soP = pnSoPainel(), nb = document.getElementById('nuvBox');
   const sw = !semMenu ? `<button type="button" class="emp-sw mn-volta" data-emp-menu title="Voltar ao menu principal (empresas)" aria-label="Menu: voltar ao menu principal (empresa aberta: ${esc(e.nome)})"><span class="emp-sw-m mn-volta-i" aria-hidden="true">${PN_SVG.menu}</span><span class="emp-sw-t">MENU</span></button>`
     : minhas.length > 1 ? pnTrocaHtml(e, minhas) : '';      // v127
@@ -15607,7 +15777,7 @@ function pnPintar() {
       <nav class="pn-nav" aria-label="Painel">${pnAbasOk().map(([k, t]) => `<button type="button" class="pn-tab${PN.aba === k ? ' on' : ''}" data-pn-aba="${k}"${PN.aba === k ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
       ${soP ? `<div class="pn-nuv" id="pnNuv">${pnTemCalc() ? '<button type="button" class="btn pn-rc" data-pn-rc>Calculadora REIDI</button>' : ''}</div>` : `<button type="button" class="btn imp pn-prog" data-pn-prog>${PN_SVG.prog}<span class="pn-prog-l">Acessar Programação Operacional de Pagamentos</span><span class="pn-prog-c">Programação</span></button>`}
     </header>
-    <main class="pn-mesa${PN.aba === 'lancamentos' || PN.aba === 'historico' ? ' larga' : ''}" id="pnMesa">${PN.aba === 'lancamentos' ? pnLancHtml() : PN.aba === 'historico' ? pnHistHtml() : pnAnaliseHtml()}</main>`;
+    <main class="pn-mesa${PN.aba === 'lancamentos' || PN.aba === 'historico' || PN.aba === 'boletim' ? ' larga' : ''}" id="pnMesa">${PN.aba === 'lancamentos' ? pnLancHtml() : PN.aba === 'historico' ? pnHistHtml() : PN.aba === 'boletim' ? pnBolHtml() : pnAnaliseHtml()}</main>`;
   pnNuvLugar(nb);      // v127
 }
 function pnSeloAcesso() {                 // v125: quem só consulta vê o próprio nível (e até quando vale)
@@ -16294,7 +16464,9 @@ document.addEventListener('keydown', e => {      // setas entre as abas do paine
   e.preventDefault(); T[(i + (e.key === 'ArrowRight' ? 1 : T.length - 1)) % T.length].focus();
 });
 ['dragenter', 'dragover', 'drop'].forEach(t => window.addEventListener(t, e => {     // no painel não se solta arquivo
-  if (!PN.aberto) return; e.stopImmediatePropagation(); e.preventDefault(); if (t === 'drop') toast('Para importar, abra a Programação de Pagamentos.');
+  if (!PN.aberto) return; e.stopImmediatePropagation(); e.preventDefault();
+  if (typeof bolSolta === 'function' && bolSolta(t, e)) return;      // v158: a Projeção do Boletim de Caixa recebe o relatório
+  if (t === 'drop') toast('Para importar, abra a Programação de Pagamentos.');
 }, true));
 let pnFocoT = 0;
 addEventListener('focus', () => {          // voltou para a página: lê de novo (outra aba ou a nuvem podem ter mudado)
@@ -16322,6 +16494,1057 @@ function pnBotaoTopo() {                  // na Programação, o botão "Painel"
   sw.insertAdjacentElement('afterend', b);
 }
 (function () { const f = () => setTimeout(() => { if (PN.aberto) pnNuvLugar(); }, 0); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();      // v127
+/* =====================================================================================================
+   v158 · BOLETIM DE CAIXA (aba do Painel, ao lado do Histórico de Pagamentos)
+   O boletim semanal no modelo da planilha "0010-2026_Boletim_Cx.": 1. Saldo inicial · 2. Entradas · 3. Saídas
+   por categoria · 4. Notas de débito · 5. Aportes das consorciadas · 6. Resumo · 7. Obrigações da semana seguinte
+   · 8. Observações.
+   · As SAÍDAS vêm do Histórico de pagamentos (o que foi pago no período escolhido no calendário), agrupadas por
+     categoria: a natureza de cada título diz a categoria (aba Naturezas, com cadastro de novas) e as regras por
+     fornecedor/histórico vêm antes (ex.: transferência REIDI para a Belov e transferência do Fundo de Reserva).
+   · A PROJEÇÃO da semana seguinte é o relatório do Contas a Pagar do Protheus (o mesmo da Programação): o total
+     vira PREV. SAÍDAS da seção 7.
+   · Saldo inicial, entradas, notas de débito, aportes, CONTAMAX, previsão de entradas e observações são
+     digitados (campos amarelos, como na planilha).
+   · Emitir: dá o número (por emissão, 001/aaaa...), a data de emissão (o dia), guarda o retrato do boletim e
+     baixa o Excel no modelo da planilha (boletim, PREVISAO SAIDA, SAIDAS_PROTHEUS e NATUREZA_CATEGORIA).
+   Tudo vai para a nuvem (chaves csd_boletim_*), por empresa. Painel gerencial: só os boletins emitidos.
+   ===================================================================================================== */
+const BOL_K = { cfg: 'csd_boletim_cfg_v1', rasc: 'csd_boletim_rasc_v1', proj: 'csd_boletim_proj_v1', em: 'csd_boletim_em_v1_' };
+const BOL_CATS0 = ['Alimentação', 'Combustível e Lubrificantes', 'Contas de Consumo', 'Equipamentos/Informática', 'Folha e Benefícios', 'Impostos/Tributos e Taxas',
+  'Locação de Equipamentos/Veículos', 'Locação de Imóveis', 'Materiais/Peças/Ferramentas', 'Reembolso/Prestação de Contas', 'Seguros', 'Serviços de Terceiros',
+  'Transferência Belov Obras (REIDI)', 'Transferência Fundo de Reserva (1%)', 'Transporte/Logística', 'Viagens/Deslocamento'];
+const BOL_CATS_FORA0 = ['CDB', 'COMPROMISSADA', 'CONTAMAX', 'Distribuição Antecipada', 'Entrada', 'Outras Receitas', 'Transferência de Entrada', 'Transferência de Saída'];
+const BOL_REGRAS0 = [{ id: 'reidi', forn: 'BELOV OBRAS', hist: 'REIDI', cat: 'Transferência Belov Obras (REIDI)' },
+  { id: 'fres', forn: 'SANTA DULCE', hist: 'FUNDO DE RESERVA', cat: 'Transferência Fundo de Reserva (1%)' }];
+const BOL_ENT0 = [['Medição Cliente', 'Cliente'], ['Aporte Belov', 'Belov'], ['Aporte Carioca', 'Carioca'], ['Aporte CTC', 'CTC'], ['Outros Créditos', 'Diversos'], ['Rendimentos Aplicação', 'Santander']];
+const BOL_CONS = [['belov', 'Belov', /\bBELOV\b/], ['carioca', 'Carioca', /\bCARIOCA\b/], ['ctc', 'CTC', /\bCTC\b/]];
+const BOL_SEM = 'Sem categoria';
+// as naturezas da aba NATUREZA_CATEGORIA da planilha: código, descrição, setor, tipo, comportamento caixa, categoria, categoria fluxo de caixa
+const BOL_NAT0 = [
+  ["2.9008", "DISTRIBUIÇÃO ANTECIPADA", "DIRETORIA", "SAIDA", "NAO OPERACIONAL", "Distribuição Antecipada", "Saídas"],
+  ["9.01013", "APLICACAO CDB", "FINANCEIRO", "SAIDA", "NAO OPERACIONAL", "CDB", "Investimentos"],
+  ["2.10010", "ESTORNO DE TARIFA", "FINANCEIRO", "ENTRADA", "FINANCEIRO", "Outras Receitas", "Entrada"],
+  ["2.0123", "AGUA POTAVEL", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Alimentação", "Saídas"],
+  ["2.0605", "SEGURO GARANTIA", "JURÍDICO", "SAIDA", "OPERACIONAL", "Seguros", "Saídas"],
+  ["2.0210", "EXAMES OCUPACIONAIS / PCMSO", "RH", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.0905", "MATERIAL GRAFICO / COPIAS / FOTOGRAFIAS", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.1008", "ADIANTAMENTOS DIVERSOS", "FINANCEIRO", "SAIDA", "OPERACIONAL", "Reembolso/Prestação de Contas", "Saídas"],
+  ["2.0617", "SERVICOS HIDROGRAFICOS/GEOFISICOS", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.0207", "VALE-TRANSPORTE", "RH", "SAIDA", "OPERACIONAL", "Folha e Benefícios", "Saídas"],
+  ["2.1015", "CAUÇÃO IMÓVEL", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Locação de Imóveis", "Saídas"],
+  ["2.0907", "CONDUCOES / TRANSPORTES", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Transporte/Logística", "Saídas"],
+  ["2.0920", "ORGAOS DE CLASSE EMPRESA / SOCIOS", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.0135", "AGUA BRUTA", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Alimentação", "Saídas"],
+  ["2.1304", "HOSPEDAGEM", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Viagens/Deslocamento", "Saídas"],
+  ["9.01012", "APLICACAO COMPROMISSADA", "FINANCEIRO", "SAIDA", "NAO OPERACIONAL", "COMPROMISSADA", "Investimentos"],
+  ["2.0407", "LOCACAO DE VEICULOS TERCEIROS", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Locação de Equipamentos/Veículos", "Saídas"],
+  ["2.1305", "REEMBOLSO ALIMENTACAO", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Reembolso/Prestação de Contas", "Saídas"],
+  ["2.0201", "FOLHA DE PAGAMENTO", "RH", "SAIDA", "OPERACIONAL", "Folha e Benefícios", "Saídas"],
+  ["2.9904", "ISS DE TERCEIROS", "FISCAL", "SAIDA", "IMPOSTOS", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.0401", "LOCACAO MAQUINAS EQUIPAMENTOS TERCEIROS", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Locação de Equipamentos/Veículos", "Saídas"],
+  ["2.0615", "SERVICOS DE CORRETAGEM", "FINANCEIRO", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.0211", "FARDAMENTO / EPI", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0614", "SERVICOS DE APOIO OPERACIONAL", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.1301", "PASSAGENS AEREAS", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Viagens/Deslocamento", "Saídas"],
+  ["2.0114", "MATERIAIS / ACESSORIOS NAUTICOS", "SUPRIMENTOS", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0707", "SUPRIMENTOS / PERIFERICOS INFORMATICA", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Equipamentos/Informática", "Saídas"],
+  ["2.0904", "MATERIAL DE ESCRITORIO", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0110", "CABOS DE ACO / CORRENTES / ACESSORIOS", "ENGENHARIA", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0118", "MATERIAIS SINTETICOS", "SUPRIMENTOS", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0119", "QSMS", "QSMS", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0120", "MATERIAIS PARA CONTRUCAO CIVIL", "SUPRIMENTOS", "SAIDA", "OPERACIONAL", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0203", "ENCARGOS SOCIAIS", "RH", "SAIDA", "ENCARGOS SOCIAIS", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.9903", "IRRF DE TERCEIROS", "FISCAL", "SAIDA", "IMPOSTOS", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.9901", "CSRF – RETENÇÕES TRIBUTÁRIAS", "FISCAL", "SAIDA", "IMPOSTOS", "Impostos/Tributos e Taxas", "Saídas"],
+  ["9.01011", "APLICACAO CONTAMAX", "FINANCEIRO", "SAIDA", "NAO OPERACIONAL", "CONTAMAX", "Investimentos"],
+  ["1.0201", "ADIANTAMENTO DE CLIENTE", "FINANCEIRO", "ENTRADA", "OPERACIONAL", "Entrada", "Entrada"],
+  ["1.0301", "REND RECEB DE APLIC FINANCEIRA", "FINANCEIRO", "ENTRADA", "FINANCEIRO", "Entrada", "Entrada"],
+  ["2.1001", "DESPESAS BANCARIAS", "FINANCEIRO", "SAIDA", "FINANCEIRO", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.9905", "IR SOBRE RESGATE DE APLICAÇÕES", "FISCAL", "SAIDA", "IMPOSTOS", "Impostos/Tributos e Taxas", "Investimentos"],
+  ["9.01022", "RESGATE COMPROMISSADA", "FINANCEIRO", "ENTRADA", "NAO OPERACIONAL", "COMPROMISSADA", "Investimentos"],
+  ["9.0101", "TRANSFERÊNCIA ENTRE CONTAS", "FINANCEIRO", "SAIDA", "NAO OPERACIONAL", "Transferência de Saída", "Transferências"],
+  ["9.01021", "RESGATE CONTAMAX AUTOMATICO", "FINANCEIRO", "ENTRADA", "NAO OPERACIONAL", "CONTAMAX", "Investimentos"],
+  ["9.01023", "VENCIMENTO COMPROMISSADA", "FINANCEIRO", "ENTRADA", "NAO OPERACIONAL", "COMPROMISSADA", "Investimentos"],
+  ["9.0102", "TRANSFERÊNCIA ENTRE CONTAS", "FINANCEIRO", "ENTRADA", "NAO OPERACIONAL", "Transferência de Entrada", "Transferências"],
+  ["2.0701", "MOVEIS / UTENSILIOS / ELETRODOMESTICOS", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0206", "REFEICAO / ALIMENTACAO", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"],
+  ["2.0115", "MATERIAIS ELETRICOS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0802", "GASOLINA / ETANOL", "", "SAIDA", "", "Transporte/Logística", "Saídas"],
+  ["2.0122", "ACESSORIOS DE MOVIMENTACAO DE CARGA", "", "SAIDA", "", "Transporte/Logística", "Saídas"],
+  ["2.0922", "MATERIAL DE LIMPEZA", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0607", "SERVICOS DE LIMPEZA / LAVANDERIA", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0911", "CARTORIO / TAXAS DIVERSAS", "", "SAIDA", "", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.9902", "INSS - SERV TERCEIROS", "", "SAIDA", "", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.0405", "LOCACAO DE IMOVEIS TERCEIROS", "", "SAIDA", "", "Locação de Imóveis", "Saídas"],
+  ["2.0117", "MATERIAIS DE JATO / PINTURA", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.1411", "MOVEIS / ELETROS", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0706", "EQUIPAMENTOS DIVERSOS", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.1404", "EQUIPAMENTOS DE CARGA", "", "SAIDA", "", "Transporte/Logística", "Saídas"],
+  ["2.9906", "IRRF - ALUGUEIS", "", "SAIDA", "", "Impostos/Tributos e Taxas", "Saídas"],
+  ["2.1407", "EQUIPAMENTOS DE INFORMATICA", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0104", "REVESTIMENTOS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0101", "CIMENTOS / GROUTES / ARGAMASSAS PREFABRICADAS / ADITIVOS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0622", "SERVICOS DE ENGENHARIA ESPECIAIS", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0105", "GRANEIS - BRITAS / PEDRAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0136", "PREMOLDADOS DE CONCRETO", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0502", "MANUTENCAO MAQUINAS / EQUIPAMENTOS", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0111", "MADEIRAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["9.0101.1", "TRANSFERÊNCIA BELOV OBRAS (REIDI)", "", "SAIDA", "", "Transferência Belov Obras (REIDI)", "Saídas"],
+  ["2.0902", "ENERGIA ELETRICA", "", "SAIDA", "", "Contas de Consumo", "Saídas"],
+  ["2.0801", "DIESEL", "", "SAIDA", "", "Combustível e Lubrificantes", "Saídas"],
+  ["2.0112", "PARAFUSOS / PORCAS / ARRUELAS / PREGOS / CONECTORES", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0604", "CONSULTORIAS", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0610", "CURSOS / TREINAMENTOS", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.1412", "SOFTWARE", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0903", "TELEFONIA / INTERNET", "", "SAIDA", "", "Contas de Consumo", "Saídas"],
+  ["2.0603", "ADVOCACIA", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0703", "EQUIPAMENTOS DE MEDICAO / QSMS", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0103", "ALVENARIAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0131", "ESTRUTURA METALICA - TELAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.100801", "ADIANTAMENTOS SALARIOS", "FINANCEIRO", "SAIDA", "OPERACIONAL", "Folha e Benefícios", "Saídas"],
+  ["2.0503", "MANUTENCAO VEICULOS", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0611", "SERVICOS INFORMATICA", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0803", "GASES", "", "SAIDA", "", "Contas de Consumo", "Saídas"],
+  ["2.0209", "SEGURO DE VIDA", "", "SAIDA", "", "Seguros", "Saídas"],
+  ["2.1415", "TOLDOS / COBERTURAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0601", "TRANSPORTADOR / FRETE", "", "SAIDA", "", "Transporte/Logística", "Saídas"],
+  ["2.1302", "PASSAGENS RODOVIARIAS", "", "SAIDA", "", "Transporte/Logística", "Saídas"],
+  ["2.1408", "MAQUINAS / EQUIPAMENTOS", "", "SAIDA", "", "Equipamentos/Informática", "Saídas"],
+  ["2.0704", "EQUIPAMENTOS DE CALDEIRARIA", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0218", "RECURSOS / DEPOSITO JUDICIAIS TRABALHISTAS", "", "SAIDA", "OPERACIONAL", "Folha e Benefícios", "Saídas"],
+  ["9.0101.2", "TRANSFERÊNCIA FUNDO DE RESERVA (1%)", "", "SAIDA", "", "Transferência Fundo de Reserva (1%)", "Saídas"],
+  ["2.0150", "OUTROS MATERIAIS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0113", "MATERIAIS DE CALDEIRARIA / SOLDA", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0127", "MATERIAIS HIDRAULICOS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0613", "CERTIFICACOES DE QUALIDADE", "", "SAIDA", "", "Serviços de Terceiros", "Saídas"],
+  ["2.0214", "BOLSA / AJUDA DE CUSTO", "", "SAIDA", "OPERACIONAL", "Folha e Benefícios", "Saídas"],
+  ["2.0411", "LOCACAO CONTAINERS", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Locação de Equipamentos/Veículos", "Saídas"],
+  ["2.0616", "OUTROS SERVICOS", "", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.0606", "SERVICOS DE VIGILANCIA / SEGURANCA", "ADMINISTRATIVO", "SAIDA", "OPERACIONAL", "Serviços de Terceiros", "Saídas"],
+  ["2.0116", "MATERIAIS ENCANAMENTOS / ESGOTO", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0130", "ESTRUTURA METALICA - TUBOS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0108", "SUCATAS METALICAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0132", "ESTRUTURA METALICA - CHAPAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
+  ["2.0910", "EVENTOS", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"],
+  ["2.0909", "PROPAGANDA / PUBLICIDADE / BRINDES / RECREACAO", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"]];
+const BOL = { sub: 'boletim', ver: '', abertas: new Set(), nq: '', ncat: '', pq: '', pord: 'valor', voltarEmail: false, ultimoAviso: '' };
+const BOL_SUBS = [['boletim', 'Boletim'], ['projecao', 'Projeção da semana seguinte'], ['naturezas', 'Naturezas'], ['emitidos', 'Boletins emitidos']];
+
+/* ---------- guardar e ler (mesma compressão do histórico de pagamentos) ---------- */
+function bolLer(k, def) {
+  let raw = null; try { raw = localStorage.getItem(k); } catch (e) { return def; }
+  if (!raw) return def;
+  try { return JSON.parse(raw.startsWith(PH_Z) ? phUnzip(raw.slice(PH_Z.length)) : raw); } catch (e) { console.warn('Boletim de Caixa: não li ' + k, e); return def; }
+}
+function bolGravar(k, v, zip) {
+  try { const t = JSON.stringify(v); localStorage.setItem(k, zip ? PH_Z + phZip(t) : t); return true; }
+  catch (e) { toast('O navegador ficou sem espaço: o Boletim de Caixa não foi salvo.'); return false; }
+}
+const bolPode = () => { try { return typeof EMPRESA !== 'undefined' && EMPRESA.modo === 'empresa' && !phLeitor(); } catch (e) { return false; } };
+const bolSoEmitidos = () => pnSoPainel();          // Painel gerencial: só os boletins emitidos
+const bolEu = () => { try { const u = (typeof NUVEM !== 'undefined' && NUVEM.eu && NUVEM.eu()) || {}; return u.nome || u.email || ''; } catch (e) { return ''; } };
+const bolN = v => { if (typeof v === 'number') return isFinite(v) ? v : 0; const x = phNum(v); return isFinite(x) ? x : 0; };
+const bolTem = v => String(v ?? '').trim() !== '';
+const bolSoma = L => cent(L.reduce((s, x) => s + (+x || 0), 0));
+const bolCol = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+
+/* ---------- configuração: naturezas, categorias, regras e numeração ---------- */
+function bolCfg() {
+  const c = bolLer(BOL_K.cfg, null) || {};
+  if (!Array.isArray(c.cats)) c.cats = BOL_CATS0.map(n => ({ n, s3: true })).concat(BOL_CATS_FORA0.map(n => ({ n, s3: false })));
+  if (!c.nat || typeof c.nat !== 'object') { c.nat = {}; for (const [cod, d, setor, tipo, comp, cat, fc] of BOL_NAT0) if (!c.nat[cod]) c.nat[cod] = { d, setor, tipo, comp, cat, fc }; }
+  if (!Array.isArray(c.regras)) c.regras = BOL_REGRAS0.map(r => ({ ...r }));
+  const ano = +hojeISO().slice(0, 4);
+  if (!c.num || typeof c.num !== 'object' || !(+c.num.prox >= 1)) c.num = { ano, prox: 10 };
+  if (+c.num.ano < ano) c.num = { ano, prox: 1 };      // virou o ano: recomeça em 001
+  return c;
+}
+const bolCfgSalvar = c => bolGravar(BOL_K.cfg, c);
+const bolNk = c => String(c ?? '').trim();
+function bolNat(cfg, cod) {
+  const k = bolNk(cod); if (!k) return null;
+  if (cfg.nat[k]) return cfg.nat[k];
+  const s = k.replace(/\D/g, ''); if (!s) return null;
+  for (const x in cfg.nat) if (x.replace(/\D/g, '') === s) return cfg.nat[x];
+  return null;
+}
+const bolCatS3 = cfg => cfg.cats.filter(c => c.s3).map(c => c.n).sort(bolCol.compare);
+const bolNumTxt = (seq, ano) => `${String(seq).padStart(3, '0')}/${ano}`;
+const bolNumArq = (seq, ano) => `${String(seq).padStart(4, '0')}-${ano}`;
+
+/* ---------- títulos: o histórico de pagamentos e a projeção viram a mesma linha (as 30 colunas do Contas a Pagar) ---------- */
+const BI = PH_I;      // índices das colunas (FORNECEDOR, ..., NUM BORDERO)
+function bolLinhaHist(r) {
+  if (r._r && Array.isArray(r._r.v)) return r._r.v.slice(0, PH_COLS.length);
+  const o = phLinhaXls(r); return PH_COLS.map(c => { const x = o[c]; return x instanceof Date ? (isNaN(x) ? '' : phYmd(x)) : x ?? ''; });
+}
+const bolCampos = v => ({ cod: String(v[BI['FORNECEDOR']] ?? ''), loja: String(v[BI['LOJA']] ?? ''), razao: String(v[BI['RAZAO SOCIAL']] ?? ''), tit: String(v[BI['NO. TITULO']] ?? ''),
+  parc: String(v[BI['PARCELA']] ?? ''), tp: String(v[BI['TIPO']] ?? '').trim().toUpperCase(), venc: String(v[BI['VENCTO ORIGINAL']] || v[BI['VENCIMENTO']] || '').slice(0, 10),
+  valor: +v[BI['VALOR A PAGAR']] || 0, hist: String(v[BI['HISTORICO']] ?? ''), natCod: bolNk(v[BI['NATUREZA']]), nat: String(v[BI['DESC NATUREZA']] ?? '').trim(),
+  forma: String(v[BI['TIPO PGTO']] ?? ''), doc: String(v[BI['CNPJ/CPF']] ?? '') });
+function bolClassifica(x, cfg) {      // → { cat, nd, via }
+  const R = phNz(x.razao), H = phNz(x.hist);
+  if (x.tp === 'ND') { const c = BOL_CONS.find(c => c[2].test(R)); if (c) return { cat: '', nd: c[0], via: 'nd' }; }
+  for (const r of cfg.regras) { const f = phNz(r.forn), h = phNz(r.hist); if ((f || h) && (!f || R.includes(f)) && (!h || H.includes(h)) && r.cat) return { cat: r.cat, nd: '', via: 'regra', regra: r.id }; }
+  const n = bolNat(cfg, x.natCod); if (n && n.cat) return { cat: n.cat, nd: '', via: 'nat' };
+  return { cat: '', nd: '', via: '' };
+}
+function bolSaidas(R, cfg) {          // o que foi pago no período, nas contas escolhidas
+  const B = new Set(R.bancos || []);
+  return phTodos().filter(r => r.pag && r.pag >= R.de && r.pag <= R.ate && (!B.size || B.has(r.b)))
+    .map(r => { const v = bolLinhaHist(r), f = bolCampos(v); return { v, b: r.b, pag: r.pag, ...f, ...bolClassifica(f, cfg) }; })
+    .sort((a, b) => a.pag.localeCompare(b.pag) || b.valor - a.valor);
+}
+
+/* ---------- semana (segunda a sexta) e período padrão ---------- */
+function bolSemana(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}/.test(iso || '')) return '';
+  const d = new Date(iso.slice(0, 10) + 'T12:00:00'), w = (d.getDay() + 6) % 7, seg = new Date(d); seg.setDate(d.getDate() - w);
+  const sex = new Date(seg); sex.setDate(seg.getDate() + 4); return `${fd(phYmd(seg))} até ${fd(phYmd(sex))}`;
+}
+function bolPer(n = 0) {              // n = 0: a semana anterior (segunda a sexta, só dias úteis); -1 a de antes; +1 a seguinte
+  try { if (typeof emmPerAjustado === 'function') { const p = emmPerAjustado({ per: 'semana', util: true }, n); if (p && p.de) return { de: p.de, ate: p.ate }; } } catch (e) {}
+  const d = new Date(hojeISO() + 'T12:00:00'), w = (d.getDay() + 6) % 7, seg = new Date(d); seg.setDate(d.getDate() - w - 7 + 7 * n);
+  const sex = new Date(seg); sex.setDate(seg.getDate() + 4); return { de: phYmd(seg), ate: phYmd(sex) };
+}
+const bolPerTxt = (de, ate) => (!de || !ate ? '' : de === ate ? fd(de) : `${fd(de)} a ${fd(ate)}`);
+const bolCurto = iso => (iso ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(2, 4)}` : '');
+
+/* ---------- boletim em preparo (rascunho) ---------- */
+function bolEmitidos() {               // [{ k, ano, seq, ... }] do mais novo ao mais antigo (só o cabeçalho; o retrato é lido quando abre)
+  const pf = phPfx(), out = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const raw = localStorage.key(i); if (!raw || !raw.startsWith(pf)) continue;
+    const k = raw.slice(pf.length); if (!k.startsWith(BOL_K.em)) continue; const m = /_(\d{4})_(\d{3,4})$/.exec(k); if (!m) continue; out.push({ k, ano: +m[1], seq: +m[2] }); } } catch (e) {}
+  return out.sort((a, b) => b.ano - a.ano || b.seq - a.seq);
+}
+const bolEmLer = k => bolLer(k, null);
+function bolRascNovo(base) {
+  const p = bolPer(0), B = cbmBancos(), ult = bolEmitidos()[0], u = ult ? bolEmLer(ult.k) : null;
+  return { v: 1, de: p.de, ate: p.ate, bancos: B.length ? [B[0].id] : [], saldo: { banco: '', aplic: '' },
+    ent: BOL_ENT0.map(([h, o], i) => ({ id: 'e' + i, hist: h, orig: o, data: '', doc: '', valor: '', fixo: true })),
+    nd: {}, ap: (base && base.ap) || (u && u.R && u.R.ap) || {}, contamax: '', prevEnt: '', obs: '', num: '', emitido: null, criado: new Date().toISOString() };
+}
+function bolRasc() {
+  let R = bolLer(BOL_K.rasc, null);
+  if (!R || !R.de || !Array.isArray(R.ent)) R = bolRascNovo();
+  R.saldo = R.saldo || { banco: '', aplic: '' }; R.nd = R.nd || {}; R.ap = R.ap || {}; if (!Array.isArray(R.bancos)) R.bancos = [];
+  return R;
+}
+let bolTimer = 0;
+function bolRascSalvar(R) {          // grava na hora (é pequeno); a nuvem junta as alterações sozinha
+  R.alt = new Date().toISOString(); R.altPor = bolEu();
+  if (R.emitido && !R.emitido.mudou) R.emitido.mudou = true;     // mexeu depois de emitir
+  return bolGravar(BOL_K.rasc, R);
+}
+
+/* ---------- projeção da semana seguinte (relatório do Contas a Pagar do Protheus) ---------- */
+function bolProj() {
+  const P = bolLer(BOL_K.proj, null); if (!P || !Array.isArray(P.rows)) return null;
+  return P;
+}
+function bolProjItens(P, cfg) {
+  if (!P) return [];
+  return P.rows.map(v => { const f = bolCampos(v); return { v, pag: f.venc, ...f, ...bolClassifica(f, cfg) }; });
+}
+const bolProjTotal = P => (P ? bolSoma(P.rows.map(v => +v[BI['VALOR A PAGAR']] || 0)) : 0);
+function bolModaSemana(L) {
+  const c = new Map(); for (const x of L) { const s = bolSemana(x.pag || x.venc); if (s) c.set(s, (c.get(s) || 0) + 1); }
+  return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+}
+
+/* ---------- o cálculo das seções (o mesmo para o boletim em preparo e para o retrato emitido) ---------- */
+// E = { R, S (saídas classificadas), P (projeção: { total, semana, itens }), cats ([{ n, s3 }]) }
+function bolCalc(E) {
+  const R = E.R, n = bolN;
+  const ini = { banco: n(R.saldo.banco), aplic: n(R.saldo.aplic) }; ini.tot = cent(ini.banco + ini.aplic);
+  const ent = R.ent.map(e => ({ ...e, v: n(e.valor) })), totEnt = bolSoma(ent.map(e => e.v));
+  const s3 = E.cats.filter(c => c.s3).map(c => c.n).sort(bolCol.compare), por = new Map(s3.map(c => [c, []]));
+  const sem = [], fora = new Map(), nd = Object.fromEntries(BOL_CONS.map(c => [c[0], []]));
+  for (const s of E.S) {
+    if (s.nd) nd[s.nd].push(s);
+    else if (!s.cat) sem.push(s);
+    else if (por.has(s.cat)) por.get(s.cat).push(s);
+    else { if (!fora.has(s.cat)) fora.set(s.cat, []); fora.get(s.cat).push(s); }
+  }
+  const cats = [...por].map(([c, l]) => ({ c, l, q: l.length, v: bolSoma(l.map(x => x.valor)) }));
+  if (sem.length) cats.push({ c: BOL_SEM, sem: true, l: sem, q: sem.length, v: bolSoma(sem.map(x => x.valor)) });
+  const totSai = bolSoma(cats.map(c => c.v)), qSai = cats.reduce((s, c) => s + c.q, 0);
+  cats.forEach(c => { c.p = totSai ? c.v / totSai : 0; });
+  const foraL = [...fora].map(([c, l]) => ({ c, l, q: l.length, v: bolSoma(l.map(x => x.valor)) })).sort((a, b) => b.v - a.v);
+  const nds = BOL_CONS.map(([k, nome]) => { const m = R.nd[k] || {}, auto = bolSoma(nd[k].map(x => x.valor)), man = bolTem(m.valor);
+    return { k, nome, data: m.data || (nd[k][0] ? nd[k][0].pag : ''), v: man ? n(m.valor) : auto, auto, man, l: nd[k] }; });
+  const totND = bolSoma(nds.map(x => x.v));
+  const aps = BOL_CONS.map(([k, nome]) => { const a = R.ap[k] || {}, p = n(a.prev), r = n(a.real); return { k, nome, prev: p, real: r, saldo: cent(p - r) }; });
+  const ap = { prev: bolSoma(aps.map(a => a.prev)), real: bolSoma(aps.map(a => a.real)), saldo: bolSoma(aps.map(a => a.saldo)) };
+  const disp = cent(ini.tot + totEnt - totSai - totND);
+  const prevSai = E.P ? E.P.total : 0;
+  const s7 = { atual: disp, contamax: n(R.contamax), prevEnt: n(R.prevEnt), prevSai, saldo: cent(disp + n(R.contamax) + n(R.prevEnt) - prevSai) };
+  return { ini, ent, totEnt, cats, totSai, qSai, fora: foraL, nds, totND, aps, ap, disp, s7, sem: sem.length, semV: bolSoma(sem.map(x => x.valor)) };
+}
+function bolEstado() {                 // o boletim em preparo, com tudo calculado
+  const cfg = bolCfg(), R = bolRasc(), S = bolSaidas(R, cfg), P0 = bolProj();
+  const PI = bolProjItens(P0, cfg), P = P0 ? { total: bolProjTotal(P0), semana: P0.semana || bolModaSemana(PI), itens: PI, arquivo: P0.arquivo, em: P0.em, por: P0.por } : null;
+  return { cfg, R, S, P, C: bolCalc({ R, S, P, cats: cfg.cats }) };
+}
+function bolEstadoEmitido(k) {         // um boletim emitido (o retrato guardado)
+  const X = bolEmLer(k); if (!X) return null;
+  const P = X.proj ? { total: X.proj.total, semana: X.proj.semana, itens: (X.proj.rows || []).map((v, i) => ({ v, pag: bolCampos(v).venc, ...bolCampos(v), cat: (X.proj.cats || [])[i] || '', nd: '' })), arquivo: X.proj.arquivo, em: X.proj.em } : null;
+  const S = (X.sai || []).map(s => ({ v: s.v, b: s.b, pag: s.pag, ...bolCampos(s.v), cat: s.cat || '', nd: s.nd || '', via: s.via || '' }));
+  const cfg = { cats: X.cats || bolCfg().cats, nat: X.nat || {}, regras: X.regras || [] };
+  return { X, cfg, R: X.R, S, P, C: bolCalc({ R: X.R, S, P, cats: cfg.cats }) };
+}
+function bolPendencias(st) {           // o que falta antes de emitir (aparece no quadro ao lado e na confirmação)
+  const { R, C, P } = st, L = [];
+  L.push({ ok: !!(R.de && R.ate), t: 'Período', d: R.de && R.ate ? `${bolPerTxt(R.de, R.ate)} · ${plural(C.qSai, 'pagamento')}` : 'Escolha o início e o fim', ir: 'per' });
+  L.push({ ok: bolTem(R.saldo.banco), t: 'Saldo inicial', d: bolTem(R.saldo.banco) ? fmt(C.ini.tot) : 'Digite o saldo bancário (olhe no banco)', ir: 'saldo' });
+  L.push({ ok: !C.sem, t: 'Naturezas classificadas', d: C.sem ? `${plural(C.sem, 'título')} sem categoria · ${fmt(C.semV)}` : 'Todos os títulos têm categoria', ir: 'nat', grave: !!C.sem });
+  L.push({ ok: !!P, t: 'Projeção da semana seguinte', d: P ? `${fmt(P.total)} · ${P.semana || ''}` : 'Carregue o relatório do Contas a Pagar', ir: 'proj' });
+  L.push({ ok: bolTem(R.contamax), t: 'CONTAMAX', d: bolTem(R.contamax) ? fmt(bolN(R.contamax)) : 'Digite o saldo do CONTAMAX', ir: 'contamax' });
+  return L;
+}
+
+
+/* ---------- telas ---------- */
+const BOL_IC = {
+  cal: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pend: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  alerta: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.6 13.6H1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.4M8 11.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  seta: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const bolIn = v => { if (!bolTem(v)) return ''; const n = bolN(v); return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+const bolV = v => (Math.abs(v) < 0.005 ? '<span class="bp-zero">–</span>' : esc(fmt(v)));
+const bolPct = p => (p ? (p * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '<span class="bp-zero">–</span>');
+const bolLogo = () => { let b64 = XB_LOGO; try { const L = xbLogoEmp(); if (L && L.b64) b64 = L.b64; } catch (e) {} return 'data:image/png;base64,' + b64; };
+function bolSubTitulo(cfg) {
+  if (cfg.subTit) return cfg.subTit;
+  try { if (typeof EMPRESA !== 'undefined' && EMPRESA.id && EMPRESA.id !== 'csd') return pnEmp().nome || ''; } catch (e) {}
+  return 'Expansão do Terminal de Contêineres de Salvador – TECON';
+}
+
+function pnBolHtml() {
+  const so = bolSoEmitidos(), subs = so ? [['emitidos', 'Boletins emitidos']] : BOL_SUBS;
+  if (!subs.some(s => s[0] === BOL.sub)) BOL.sub = subs[0][0];
+  const nav = subs.length > 1 ? `<nav class="bol-sub" aria-label="Partes do Boletim de Caixa">${subs.map(([k, t]) => `<button type="button" class="bol-sub-b${BOL.sub === k ? ' on' : ''}" data-bol-sub="${k}"${BOL.sub === k ? ' aria-current="page"' : ''}>${t}${k === 'naturezas' ? bolNovasBadge() : ''}</button>`).join('')}</nav>` : '';
+  let corpo = '';
+  try {
+    if (BOL.sub === 'emitidos') corpo = BOL.ver ? bolEmitidoHtml(BOL.ver) : bolEmitidosHtml();
+    else if (BOL.sub === 'projecao') corpo = bolProjHtml();
+    else if (BOL.sub === 'naturezas') corpo = bolNatHtml();
+    else corpo = bolBoletimHtml();
+  } catch (e) { console.error('Boletim de Caixa:', e); corpo = `<div class="pn-vazio-g"><p>Não consegui montar esta parte do Boletim de Caixa (${esc(e.message || 'erro')}).</p></div>`; }
+  return `<div class="pn-an bol">${nav}${corpo}</div>`;
+}
+function bolNovasBadge() { try { const n = bolNovas(bolCfg()).length; return n ? ` <span class="bol-badge" title="${plural(n, 'natureza nova', 'naturezas novas')} sem categoria">${n}</span>` : ''; } catch (e) { return ''; } }
+
+/* ---------- 1. o boletim em preparo ---------- */
+function bolBoletimHtml() {
+  const st = bolEstado(), { R, C, cfg } = st, ed = bolPode(), em = R.emitido;
+  const num = em ? bolNumTxt(em.seq, em.ano) : bolNumTxt(cfg.num.prox, cfg.num.ano);
+  const status = em ? `<span class="bol-chip ok">${BOL_IC.ok}Emitido · nº ${esc(num)} em ${esc(fd(em.data))}</span>${em.mudou ? '<span class="bol-chip warn">alterado depois da emissão</span>' : ''}`
+    : `<span class="bol-chip">Em preparo · será o nº ${esc(num)}</span>`;
+  const B = cbmBancos(), cont = B.length > 1 ? `<div class="pn-fb"><span id="bolCRot">Contas</span><div class="pn-seg" role="group" aria-labelledby="bolCRot">${B.map(b => { const on = R.bancos.includes(b.id);
+    return `<button type="button" class="pn-chip${on ? ' on' : ''}" data-bol-banco="${esc(b.id)}" aria-pressed="${on}"${ed ? '' : ' disabled'}>${esc(pnSigla(b))}</button>`; }).join('')}</div></div>` : '';
+  const acoes = `<div class="bol-acoes">
+      ${pnExporta() ? `<button type="button" class="btn sm" data-bol-xls title="Baixa o Excel no modelo da planilha (boletim, PREVISAO SAIDA, SAIDAS_PROTHEUS e NATUREZA_CATEGORIA), sem emitir">${typeof XB_ICO === 'string' ? XB_ICO : ''}Baixar Excel</button>` : ''}
+      <button type="button" class="btn sm" data-bol-imprimir title="Abre o boletim pronto para imprimir ou salvar em PDF">Imprimir / PDF</button>
+      ${ed ? `<button type="button" class="btn sm" data-bol-email title="Abre o e-mail do Boletim de Caixa (E-mails) com o Excel já anexado">Enviar por e-mail</button>
+      ${em ? '<button type="button" class="btn sm ghost" data-bol-novo title="Começa o boletim da próxima semana">Novo boletim</button>' : ''}
+      <button type="button" class="btn sm imp" data-bol-emitir>${em ? (em.mudou ? `Reemitir nº ${esc(num)}` : `Emitido nº ${esc(num)}`) : 'Emitir boletim'}</button>` : ''}
+    </div>`;
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Boletim de Caixa</h2><p class="bol-st">${status}</p></div>${acoes}</div>`;
+  const filt = `<div class="pn-filt bol-f" role="group" aria-label="Período e contas do boletim">
+      <div class="pn-fb"><span id="bolPRot">Período (pagamentos do Histórico)</span><div class="bol-per" role="group" aria-labelledby="bolPRot">
+        <label class="bol-dt">${BOL_IC.cal}<span>Início</span><input type="date" data-bol-per="de" value="${esc(R.de)}"${ed ? '' : ' disabled'}></label>
+        <label class="bol-dt">${BOL_IC.cal}<span>Fim</span><input type="date" data-bol-per="ate" value="${esc(R.ate)}"${ed ? '' : ' disabled'}></label>
+        ${ed ? `<div class="pn-seg bol-sem"><button type="button" class="pn-chip" data-bol-sem="-1" aria-label="Semana anterior a esta">‹</button><button type="button" class="pn-chip${R.de === bolPer(0).de && R.ate === bolPer(0).ate ? ' on' : ''}" data-bol-sem="0" title="Segunda a sexta da semana passada (só dias úteis)">Semana passada</button><button type="button" class="pn-chip" data-bol-sem="1" aria-label="Semana seguinte">›</button></div>` : ''}
+      </div></div>${cont}</div>`;
+  const doc = bolDocHtml(st, ed, { num, emissao: em ? em.data : '' });
+  return `${cab}${filt}<div class="bol-grade">${doc}${bolLadoHtml(st, ed)}</div>`;
+}
+function bolLadoHtml(st, ed) {
+  const { C, R } = st, P = bolPendencias(st), falta = P.filter(p => !p.ok).length, cor = v => (v < -0.005 ? ' neg' : '');
+  const lin = (t, v, s) => `<div><dt>${t}</dt><dd class="num${v < -0.005 ? ' neg' : ''}">${s}${esc(fmt(Math.abs(v)))}</dd></div>`;
+  return `<aside class="bol-lado" aria-label="Resumo do boletim">
+    <section class="bol-res"><p class="bol-res-k">Disponibilidade total</p><p class="bol-res-v num${cor(C.disp)}">${esc(fmt(C.disp))}</p>
+      <dl class="bol-res-l">${lin('Saldo inicial', C.ini.tot, '+ ')}${lin('Entradas', C.totEnt, '+ ')}${lin(`Saídas · ${plural(C.qSai, 'título')}`, -C.totSai, '− ')}${lin('Notas de débito', -C.totND, '− ')}</dl>
+      <div class="bol-res-7"><p>Saldo depois da semana seguinte</p><b class="num${cor(C.s7.saldo)}">${esc(fmt(C.s7.saldo))}</b><small>com CONTAMAX ${esc(fmt(C.s7.contamax))} e previsão de saídas ${esc(fmt(C.s7.prevSai))}</small></div>
+    </section>
+    <section class="bol-chk" aria-labelledby="bolChkT"><h3 id="bolChkT">${falta ? `Antes de emitir · falta${falta > 1 ? 'm' : ''} ${falta}` : 'Pronto para emitir'}</h3>
+      <ul>${P.map(p => `<li class="${p.ok ? 'ok' : p.grave ? 'grave' : 'pend'}"><span class="bol-chk-i">${p.ok ? BOL_IC.ok : p.grave ? BOL_IC.alerta : BOL_IC.pend}</span><span class="bol-chk-t"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span>${!p.ok && ed ? `<button type="button" class="bol-ir" data-bol-ir="${p.ir}" aria-label="Ir para: ${esc(p.t)}">${BOL_IC.seta}</button>` : ''}</li>`).join('')}</ul>
+    </section>
+    ${ed && !R.emitido ? `<section class="bol-num"><label>Número deste boletim<span class="bol-num-i"><input type="number" min="1" max="999" step="1" data-bol-num value="${bolCfg().num.prox}" aria-describedby="bolNumD"><b>/${bolCfg().num.ano}</b></span></label><p id="bolNumD" class="meta">Vai um por emissão (o próximo sobe sozinho). A data de emissão é o dia em que você emitir.</p></section>` : ''}
+  </aside>`;
+}
+
+/* a folha do boletim, no modelo da planilha (campos amarelos = digitados) */
+function bolDocHtml(st, ed, o) {
+  const { R, C, P, cfg } = st, ro = !ed;
+  const inp = (path, v, rot, cls = 'bp-num', extra = '') => ro ? `<span class="bp-ro${cls === 'bp-num' ? ' num' : ''}">${cls === 'bp-num' ? (bolTem(v) ? esc(fmt(bolN(v))) : '<span class="bp-zero">–</span>') : esc(v || '')}</span>`
+    : `<input class="bp-in ${cls}" ${cls === 'bp-num' ? 'inputmode="decimal" autocomplete="off" placeholder="0,00"' : ''} data-bol-f="${path}" value="${esc(cls === 'bp-num' ? (BOL.foco === path ? String(v ?? '') : bolIn(v)) : v || '')}" aria-label="${esc(rot)}"${extra}>`;
+  const dat = (path, v, rot) => ro ? `<span class="bp-ro">${v ? esc(fd(v)) : ''}</span>` : `<input type="date" class="bp-in bp-dat" data-bol-f="${path}" value="${esc(v || '')}" aria-label="${esc(rot)}">`;
+  const sec = (n, t, id, corpo) => `<section class="bp-sec" id="${id}" aria-labelledby="${id}T"><h4 id="${id}T">${n}. ${t}</h4>${corpo}</section>`;
+  const tot = (rot, cols, v, extra = '') => `<tr class="bp-tot"><th scope="row" colspan="${cols}">${rot}</th>${extra}<td class="num">${bolV(v)}</td></tr>`;
+  // 1
+  const s1 = `<table class="bp-t"><thead><tr><th scope="col">Descrição</th><th scope="col" class="r">Valor (R$)</th></tr></thead><tbody>
+      <tr><th scope="row">Saldo Bancário Inicial</th><td class="bp-y">${inp('saldo.banco', R.saldo.banco, 'Saldo bancário inicial')}</td></tr>
+      <tr><th scope="row">Aplicações Financeiras</th><td class="bp-y">${inp('saldo.aplic', R.saldo.aplic, 'Aplicações financeiras')}</td></tr>
+      ${tot('TOTAL INICIAL', 1, C.ini.tot)}</tbody></table>`;
+  // 2
+  const s2 = `<table class="bp-t bp-ent"><thead><tr><th scope="col">Data</th><th scope="col">Documento</th><th scope="col">Histórico</th><th scope="col">Origem</th><th scope="col" class="r">Valor (R$)</th></tr></thead><tbody>
+      ${C.ent.map((e, i) => `<tr><td class="bp-y">${dat(`ent.${i}.data`, e.data, `Data · ${e.hist}`)}</td><td class="bp-y">${inp(`ent.${i}.doc`, e.doc, `Documento · ${e.hist}`, 'bp-txt')}</td>
+        <th scope="row">${e.fixo ? esc(e.hist) : inp(`ent.${i}.hist`, e.hist, 'Histórico da entrada', 'bp-txt')}</th><td class="c">${e.fixo ? esc(e.orig) : inp(`ent.${i}.orig`, e.orig, 'Origem da entrada', 'bp-txt')}</td>
+        <td class="bp-y">${inp(`ent.${i}.valor`, e.valor, `Valor · ${e.hist}`)}${!e.fixo && ed ? `<button type="button" class="bp-x" data-bol-ent-rm="${i}" aria-label="Tirar a entrada ${esc(e.hist || '')}">×</button>` : ''}</td></tr>`).join('')}
+      ${tot('TOTAL ENTRADAS', 4, C.totEnt)}</tbody></table>${ed ? '<button type="button" class="bp-mais" data-bol-ent-add>+ Adicionar entrada</button>' : ''}`;
+  // 3
+  const linhaCat = (c, i) => {
+    const aberta = BOL.abertas.has(c.c), id = `bolCat${i}`, w = Math.max(c.p ? 2 : 0, Math.round(c.p * 100));
+    const tit = c.q ? `<button type="button" class="bp-cat" data-bol-cat="${esc(c.c)}" aria-expanded="${aberta}" aria-controls="${id}">${BOL_IC.seta}<span>${esc(c.c)}</span></button>` : `<span class="bp-cat0">${esc(c.c)}</span>`;
+    const sub = aberta && c.q ? `<tr class="bp-sub" id="${id}"><td colspan="4"><table class="bp-tt"><thead><tr><th scope="col">Pagamento</th><th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col">Natureza</th><th scope="col" class="r">Valor</th></tr></thead><tbody>
+        ${c.l.slice().sort((a, b) => b.valor - a.valor).map(x => `<tr><td class="num">${esc(fd(x.pag))}</td><td>${esc(x.razao)}</td><td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}</td><td>${x.natCod ? `<span class="num">${esc(x.natCod)}</span> ` : ''}${esc(x.nat || '—')}${x.via === 'regra' ? ' <span class="bol-tag" title="Categoria dada por uma regra (fornecedor/histórico), aba Naturezas">regra</span>' : ''}</td><td class="r num">${esc(fmt(x.valor))}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
+    return `<tr class="${c.sem ? 'bp-sem' : ''}${c.q ? '' : ' bp-vz'}"><th scope="row">${tit}${c.sem && ed ? ' <button type="button" class="btn sm bp-cls" data-bol-ir="nat">Classificar</button>' : ''}</th><td class="c num">${c.q || '<span class="bp-zero">–</span>'}</td>
+      <td class="r num bp-yc">${bolV(c.v)}</td><td class="bp-pc"><span class="bp-bar" style="--w:${w}%" aria-hidden="true"></span><span class="num">${bolPct(c.p)}</span></td></tr>${sub}`;
+  };
+  const s3 = `<table class="bp-t bp-sai"><thead><tr><th scope="col">Categoria</th><th scope="col" class="c">Qtd títulos</th><th scope="col" class="r">Valor (R$)</th><th scope="col" class="r">Percentual</th></tr></thead><tbody>
+      ${C.cats.map(linhaCat).join('')}
+      <tr class="bp-tot"><th scope="row">TOTAL SAÍDAS</th><td class="c num">${C.qSai}</td><td class="r num">${bolV(C.totSai)}</td><td class="r num">${C.totSai ? '100%' : '<span class="bp-zero">–</span>'}</td></tr></tbody></table>
+    ${C.fora.length ? `<p class="bp-nota">${BOL_IC.alerta}<span>Fora das saídas do boletim (categoria que não entra na seção 3): ${C.fora.map(f => `${esc(f.c)} · ${plural(f.q, 'título')} · ${esc(fmt(f.v))}`).join('; ')}.</span></p>` : ''}
+    ${!C.qSai && !C.sem ? `<p class="bp-nota">${BOL_IC.pend}<span>Nenhum pagamento no Histórico neste período${R.bancos.length ? ' e nas contas escolhidas' : ''}.</span></p>` : ''}`;
+  // 4
+  const s4 = `<table class="bp-t"><thead><tr><th scope="col">Data</th><th scope="col">Documento</th><th scope="col" class="r">Valor (R$)</th></tr></thead><tbody>
+      ${C.nds.map(x => `<tr><td class="bp-y">${dat(`nd.${x.k}.data`, (R.nd[x.k] || {}).data || '', `Data · Notas de Débito ${x.nome}`)}</td><th scope="row" class="c">Notas de Débito ${esc(x.nome)}${x.auto && !x.man ? ` <span class="bol-tag" title="${plural(x.l.length, 'título')} tipo ND pagos à ${esc(x.nome)} no período">do Histórico</span>` : ''}</th>
+        <td class="bp-y">${ro ? `<span class="bp-ro num">${bolV(x.v)}</span>` : `<input class="bp-in bp-num" inputmode="decimal" autocomplete="off" data-bol-f="nd.${x.k}.valor" value="${esc(BOL.foco === `nd.${x.k}.valor` ? String((R.nd[x.k] || {}).valor ?? '') : bolIn((R.nd[x.k] || {}).valor))}" placeholder="${x.auto ? esc(bolIn(x.auto)) : '0,00'}" aria-label="Valor · Notas de Débito ${esc(x.nome)}">`}</td></tr>`).join('')}
+      ${tot('TOTAL NOTAS DE DÉBITO', 2, C.totND)}</tbody></table>`;
+  // 5
+  const s5 = `<table class="bp-t"><thead><tr><th scope="col">Consorciada</th><th scope="col" class="r">Aporte previsto</th><th scope="col" class="r">Aporte realizado</th><th scope="col" class="r">Saldo (R$)</th></tr></thead><tbody>
+      ${C.aps.map(a => `<tr><th scope="row" class="b">${esc(a.nome.toUpperCase())}</th><td class="bp-y">${inp(`ap.${a.k}.prev`, (R.ap[a.k] || {}).prev, `Aporte previsto · ${a.nome}`)}</td><td class="bp-y">${inp(`ap.${a.k}.real`, (R.ap[a.k] || {}).real, `Aporte realizado · ${a.nome}`)}</td><td class="r num">${bolV(a.saldo)}</td></tr>`).join('')}
+      <tr class="bp-tot"><th scope="row">TOTAL APORTES</th><td class="r num">${bolV(C.ap.prev)}</td><td class="r num">${bolV(C.ap.real)}</td><td class="r num">${bolV(C.ap.saldo)}</td></tr></tbody></table>`;
+  // 6
+  const s6 = `<table class="bp-t"><thead><tr><th scope="col">Descrição</th><th scope="col" class="r">Valor (R$)</th></tr></thead><tbody>
+      <tr><th scope="row" class="b">1. Total Saldo Inicial (+)</th><td class="r num b">${bolV(C.ini.tot)}</td></tr><tr><th scope="row" class="b">2. Total Entradas de Recursos (+)</th><td class="r num b">${bolV(C.totEnt)}</td></tr>
+      <tr><th scope="row" class="b">3. Total Saídas de Recursos (-)</th><td class="r num b">${bolV(C.totSai)}</td></tr><tr><th scope="row" class="b">4. Total Pagamento de Notas de Débito (-)</th><td class="r num b">${bolV(C.totND)}</td></tr>
+      ${tot('DISPONIBILIDADE TOTAL', 1, C.disp)}</tbody></table>`;
+  // 7
+  const ps = P ? `<span class="num">${esc(fmt(P.total))}</span>${ed && BOL.sub === 'boletim' ? '<button type="button" class="bp-lk" data-bol-sub="projecao">ver projeção</button>' : ''}` : (ed ? '<button type="button" class="btn sm bp-cls" data-bol-sub="projecao">Carregar projeção</button>' : '<span class="bp-zero">–</span>');
+  const s7 = `<table class="bp-t bp-s7"><thead><tr><th scope="col">Saldo atual</th><th scope="col">CONTAMAX</th><th scope="col">Prev. entradas</th><th scope="col">Prev. saídas</th><th scope="col" class="r">Saldo (R$)</th></tr></thead><tbody>
+      <tr><td class="r num" title="Disponibilidade total (seção 6)">${bolV(C.s7.atual)}</td><td class="bp-y" id="bolContamax">${inp('contamax', R.contamax, 'CONTAMAX')}</td><td class="bp-y">${inp('prevEnt', R.prevEnt, 'Previsão de entradas da semana seguinte')}</td>
+      <td class="r bp-ps">${ps}</td><td class="r num b${C.s7.saldo < -0.005 ? ' neg' : ''}">${esc(fmt(C.s7.saldo))}</td></tr></tbody></table>
+    ${P && P.semana ? `<p class="bp-nota sm">Previsão de saídas: relatório ${esc(P.arquivo || '')}, semana ${esc(P.semana)}.</p>` : ''}`;
+  // 8
+  const s8 = ro ? `<div class="bp-obs bp-ro">${esc(R.obs || '') || '<span class="bp-zero">Sem observações.</span>'}</div>` : `<textarea class="bp-obs bp-in" data-bol-f="obs" rows="4" aria-label="Observações" placeholder="Observações do boletim (vão no Excel e no PDF)">${esc(R.obs || '')}</textarea>`;
+  return `<article class="bol-papel" aria-label="Boletim de Caixa nº ${esc(o.num)}">
+    <header class="bp-topo"><img class="bp-logo" src="${bolLogo()}" alt="${esc(pnEmp().sigla || 'CSD')}"><div class="bp-tit"><h3>BOLETIM DE CAIXA</h3><p>${esc(bolSubTitulo(cfg))}</p></div></header>
+    <dl class="bp-id"><div><dt>Período (início):</dt><dd id="bolPerDe">${R.de ? esc(fd(R.de)) : '—'}</dd></div><div><dt>Período (fim):</dt><dd>${R.ate ? esc(fd(R.ate)) : '—'}</dd></div>
+      <div><dt>Boletim nº:</dt><dd>${esc(o.num)}</dd></div><div><dt>Data de Emissão:</dt><dd>${o.emissao ? esc(fd(o.emissao)) : '<span class="bp-zero">na emissão</span>'}</dd></div></dl>
+    ${sec(1, 'SALDO INICIAL', 'bolS1', s1)}${sec(2, 'ENTRADAS DE RECURSOS', 'bolS2', s2)}${sec(3, 'SAÍDAS DE RECURSOS', 'bolS3', s3)}${sec(4, 'PAGAMENTO DE NOTAS DE DÉBITO', 'bolS4', s4)}
+    ${sec(5, 'POSIÇÃO DOS APORTES DAS CONSORCIADAS', 'bolS5', s5)}${sec(6, 'RESUMO FINANCEIRO', 'bolS6', s6)}${sec(7, 'OBRIGAÇÕES PREVISTAS PARA A SEMANA SEGUINTE', 'bolS7', s7)}${sec(8, 'OBSERVAÇÕES', 'bolS8', s8)}
+  </article>`;
+}
+
+/* ---------- 2. projeção da semana seguinte ---------- */
+function bolProjHtml() {
+  const cfg = bolCfg(), P0 = bolProj(), ed = bolPode();
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Projeção da semana seguinte</h2><p class="meta">O relatório do Contas a Pagar do Protheus (o mesmo que você importa para programar os pagamentos). O total vira <b>PREV. SAÍDAS</b> na seção 7 do boletim.</p></div>
+    <div class="bol-acoes">${ed ? `<button type="button" class="btn sm${P0 ? '' : ' imp'}" data-bol-proj-imp>${P0 ? 'Trocar o relatório' : 'Carregar relatório'}</button>${P0 ? '<button type="button" class="btn sm ghost" data-bol-proj-rm>Remover</button>' : ''}` : ''}</div></div>`;
+  if (!P0) return `${cab}<div class="bol-drop" data-bol-drop><span class="bol-drop-i">${BOL_IC.up}</span><p><b>Solte aqui o relatório do Contas a Pagar da semana seguinte</b><br>ou clique em “Carregar relatório” (.xlsx do Protheus, o mesmo padrão da Programação).</p></div>`;
+  const L = bolProjItens(P0, cfg), total = bolProjTotal(P0), semana = P0.semana || bolModaSemana(L), forn = new Set(L.map(x => x.cod + '|' + x.loja)).size;
+  const sem = L.filter(x => !x.cat && !x.nd), g = new Map();
+  for (const x of L) { const k = x.cat || (x.nd ? 'Notas de Débito' : BOL_SEM); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
+  const G = [...g].map(([c, l]) => ({ c, q: l.length, v: bolSoma(l.map(x => x.valor)) })).sort((a, b) => b.v - a.v), mx = G[0] ? G[0].v : 0;
+  const meta = `<p class="bol-meta">${esc(P0.arquivo || 'relatório')} · carregado ${esc(phQuando(P0.em))}${P0.por ? ' por ' + esc(P0.por) : ''}${semana ? ` · semana ${esc(semana)}` : ''}</p>`;
+  const tots = `<section class="pn-tots" aria-label="Totais da projeção"><div><span>Previsão de saídas</span><b class="num">${esc(fmt(total))}</b></div><div><span>Títulos</span><b class="num">${L.length}</b></div><div><span>Fornecedores</span><b class="num">${forn}</b></div>
+    <div class="${sem.length ? 'bol-tw' : ''}"><span>Sem categoria</span><b class="num">${sem.length ? `${sem.length} · ${esc(fmt(bolSoma(sem.map(x => x.valor))))}` : '0'}</b>${sem.length && ed ? '<button type="button" class="bp-lk" data-bol-ir="nat">classificar naturezas</button>' : ''}</div></section>`;
+  const cats = `<h3 class="bol-h3">Por categoria</h3><div class="pn-tw"><table class="pn-lt bol-pc"><thead><tr><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Proporção</span></th><th scope="col" class="r">Valor</th><th scope="col" class="r">% do total</th><th scope="col" class="r">Títulos</th></tr></thead><tbody>
+      ${G.map(x => `<tr class="${x.c === BOL_SEM ? 'bol-semr' : ''}"><th scope="row">${esc(x.c)}</th><td class="bol-bc"><span class="bol-bar" style="--w:${mx ? Math.max(1, Math.round(x.v / mx * 100)) : 0}%"></span></td><td class="r num">${esc(fmt(x.v))}</td><td class="r num">${total ? (x.v / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%' : '–'}</td><td class="r num">${x.q}</td></tr>`).join('')}</tbody></table></div>`;
+  const q = phNz(BOL.pq), F = L.filter(x => !q || phNz([x.razao, x.tit, x.nat, x.natCod, x.hist, x.cat, String(x.valor).replace('.', ',')].join(' ')).includes(q));
+  const ord = { valor: (a, b) => b.valor - a.valor, venc: (a, b) => (a.pag || '').localeCompare(b.pag || '') || b.valor - a.valor, forn: (a, b) => bolCol.compare(a.razao, b.razao) || b.valor - a.valor }[BOL.pord] || ((a, b) => b.valor - a.valor);
+  const tab = `<div class="bol-lh"><h3 class="bol-h3">Títulos</h3><div class="pn-filt bol-pf"><label class="pn-fq">Buscar<input type="search" data-bol-pq value="${esc(BOL.pq)}" placeholder="Fornecedor, título, natureza, categoria…" autocomplete="off"></label>
+      <label>Ordem<select data-bol-pord>${[['valor', 'Maior valor'], ['venc', 'Vencimento'], ['forn', 'Fornecedor A → Z']].map(([k, t]) => `<option value="${k}"${BOL.pord === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div></div>
+    <div class="pn-tw pn-lt-w"><table class="pn-lt bol-pt"><caption class="pn-sr">Títulos da projeção</caption><thead><tr><th scope="col">Vencimento</th><th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col">Natureza</th><th scope="col">Categoria</th><th scope="col" class="r">Valor</th></tr></thead><tbody>
+      ${F.slice().sort(ord).slice(0, 600).map(x => `<tr><td class="num">${x.pag ? esc(fd(x.pag)) : '—'}</td><td class="pn-forn" title="${esc(x.razao)}">${esc(x.razao)}<small class="num">${esc(x.cod)}${x.loja ? '-' + esc(x.loja) : ''}</small></td><td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}</td>
+        <td class="pn-nat" title="${esc(x.nat)}"><span class="num">${esc(x.natCod)}</span> ${esc(x.nat || '—')}</td><td>${x.cat ? esc(x.cat) + (x.via === 'regra' ? ' <span class="bol-tag">regra</span>' : '') : x.nd ? 'Notas de Débito' : '<span class="bol-semt">Sem categoria</span>'}</td><td class="r num pn-val">${esc(fmt(x.valor))}</td></tr>`).join('') || '<tr><td colspan="6" class="pn-vazio">Nenhum título nesta busca.</td></tr>'}</tbody></table></div>
+    ${F.length > 600 ? `<p class="ph-cap">Mostrando 600 de ${F.length}. Use a busca para achar o resto.</p>` : ''}`;
+  return `${cab}${meta}${tots}<div class="bol-drop sm" data-bol-drop${ed ? '' : ' hidden'}><span class="bol-drop-i">${BOL_IC.up}</span><p>Solte aqui outro relatório para trocar a projeção.</p></div>${cats}${tab}`;
+}
+
+/* ---------- 3. naturezas, categorias e regras ---------- */
+function bolNovas(cfg) {            // naturezas que aparecem no Histórico ou na projeção e não estão cadastradas
+  const m = new Map(), add = (cod, d, v, onde) => { const k = bolNk(cod); if (!k || bolNat(cfg, k)) return; const x = m.get(k) || { cod: k, d: '', q: 0, v: 0, onde: new Set() }; if (!x.d && d) x.d = d; x.q++; x.v += v; x.onde.add(onde); m.set(k, x); };
+  for (const r of phTodos()) add(r.natCod, r.nat, r.valor, 'Histórico');
+  const P = bolProj(); if (P) for (const v of P.rows) { const f = bolCampos(v); add(f.natCod, f.nat, f.valor, 'Projeção'); }
+  return [...m.values()].sort((a, b) => b.v - a.v);
+}
+function bolNatHtml() {
+  const cfg = bolCfg(), ed = bolPode(), N = bolNovas(cfg), cats = cfg.cats.map(c => c.n).sort(bolCol.compare);
+  const optCat = (sel, vazio = 'Escolha a categoria…') => `<option value="">${vazio}</option>${cats.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('')}`;
+  const uso = {}; for (const k in cfg.nat) { const c = cfg.nat[k].cat || ''; uso[c] = (uso[c] || 0) + 1; }
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Naturezas</h2><p class="meta">A natureza de cada título diz em que categoria ele entra no boletim (seção 3). As regras por fornecedor e histórico vêm antes da natureza.</p></div>
+    <div class="bol-acoes">${ed ? '<button type="button" class="btn sm imp" data-bol-nat-novo>+ Nova natureza</button>' : ''}</div></div>`;
+  const novas = N.length ? `<section class="bol-card bol-novas" aria-labelledby="bolNovT"><h3 id="bolNovT">${BOL_IC.alerta}${plural(N.length, 'natureza nova', 'naturezas novas')} sem categoria</h3><p class="meta">Apareceram no Histórico de pagamentos ou na projeção e ainda não estão cadastradas. Escolha a categoria e cadastre: o boletim já recalcula.</p>
+      <div class="pn-tw"><table class="pn-lt"><thead><tr><th scope="col">Natureza</th><th scope="col">Descrição</th><th scope="col">Onde</th><th scope="col" class="r">Títulos</th><th scope="col" class="r">Valor</th><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
+      ${N.map(x => `<tr><td class="num"><b>${esc(x.cod)}</b></td><td>${esc(x.d || '—')}</td><td>${esc([...x.onde].join(' e '))}</td><td class="r num">${x.q}</td><td class="r num">${esc(fmt(cent(x.v)))}</td>
+        <td>${ed ? `<select data-bol-nova-cat="${esc(x.cod)}" aria-label="Categoria da natureza ${esc(x.cod)}">${optCat('')}</select>` : '—'}</td><td>${ed ? `<button type="button" class="btn sm" data-bol-nova="${esc(x.cod)}" data-d="${esc(x.d || '')}">Cadastrar</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : '';
+  const regras = `<section class="bol-card" aria-labelledby="bolRegT"><h3 id="bolRegT">Regras por fornecedor e histórico</h3><p class="meta">Para o que a natureza não separa: ex. a transferência para a conta BEOP (REIDI) e a do Fundo de Reserva vêm com a natureza 2.1008 (adiantamentos).</p>
+      <div class="pn-tw"><table class="pn-lt bol-rg"><thead><tr><th scope="col">Fornecedor contém</th><th scope="col">Histórico contém</th><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
+      ${cfg.regras.map((r, i) => `<tr><td>${esc(r.forn || '(qualquer)')}</td><td>${esc(r.hist || '(qualquer)')}</td><td>${esc(r.cat)}</td><td>${ed ? `<button type="button" class="btn sm ghost" data-bol-regra-rm="${i}" aria-label="Excluir a regra ${esc(r.cat)}">Excluir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="pn-vazio">Nenhuma regra.</td></tr>'}
+      ${ed ? `<tr class="bol-rg-n"><td><input data-bol-rg="forn" placeholder="ex.: BELOV OBRAS" aria-label="Fornecedor contém"></td><td><input data-bol-rg="hist" placeholder="ex.: REIDI" aria-label="Histórico contém"></td><td><select data-bol-rg="cat" aria-label="Categoria da regra">${optCat('')}</select></td><td><button type="button" class="btn sm" data-bol-regra-add>Adicionar regra</button></td></tr>` : ''}</tbody></table></div></section>`;
+  const catsH = `<section class="bol-card" aria-labelledby="bolCatT"><h3 id="bolCatT">Categorias</h3><p class="meta">Marcadas: aparecem na seção 3 (Saídas de recursos). Desmarcadas (aplicações, transferências entre contas, entradas) ficam fora do total de saídas.</p>
+      <ul class="bol-cats">${cfg.cats.slice().sort((a, b) => bolCol.compare(a.n, b.n)).map(c => `<li><label><input type="checkbox" data-bol-cat-s3="${esc(c.n)}"${c.s3 ? ' checked' : ''}${ed ? '' : ' disabled'}><span>${esc(c.n)}</span></label><small class="num">${uso[c.n] || 0}</small>${ed && !uso[c.n] ? `<button type="button" class="bp-x" data-bol-cat-rm="${esc(c.n)}" aria-label="Excluir a categoria ${esc(c.n)}">×</button>` : ''}</li>`).join('')}</ul>
+      ${ed ? '<div class="bol-cat-n"><input data-bol-cat-nova placeholder="Nova categoria" aria-label="Nome da nova categoria"><button type="button" class="btn sm" data-bol-cat-add>Adicionar categoria</button></div>' : ''}</section>`;
+  const q = phNz(BOL.nq), L = Object.entries(cfg.nat).map(([cod, n]) => ({ cod, ...n })).filter(n => (!BOL.ncat || (BOL.ncat === '-' ? !n.cat : n.cat === BOL.ncat)) && (!q || phNz([n.cod, n.d, n.cat, n.setor].join(' ')).includes(q)))
+    .sort((a, b) => bolCol.compare(a.cod, b.cod));
+  const tab = `<section class="bol-card" aria-labelledby="bolNatT"><div class="bol-lh"><h3 id="bolNatT">Naturezas cadastradas · ${Object.keys(cfg.nat).length}</h3>
+      <div class="pn-filt bol-pf"><label class="pn-fq">Buscar<input type="search" data-bol-nq value="${esc(BOL.nq)}" placeholder="Código, descrição, categoria…" autocomplete="off"></label>
+      <label>Categoria<select data-bol-ncat><option value="">Todas</option><option value="-"${BOL.ncat === '-' ? ' selected' : ''}>Sem categoria</option>${cats.map(c => `<option${BOL.ncat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label></div></div>
+    <div class="pn-tw pn-lt-w"><table class="pn-lt bol-nt"><thead><tr><th scope="col">Natureza</th><th scope="col">Descrição</th><th scope="col">Categoria</th><th scope="col">Tipo</th><th scope="col">Setor</th><th scope="col">Comportamento caixa</th><th scope="col">Categoria fluxo de caixa</th><th scope="col"><span class="pn-sr">Ações</span></th></tr></thead><tbody>
+      ${L.map(n => `<tr><td class="num"><b>${esc(n.cod)}</b></td><td>${esc(n.d || '—')}</td><td>${ed ? `<select data-bol-nat-cat="${esc(n.cod)}" aria-label="Categoria da natureza ${esc(n.cod)}">${optCat(n.cat, 'Sem categoria')}</select>` : esc(n.cat || '—')}</td>
+        <td>${esc(n.tipo || '—')}</td><td>${esc(n.setor || '—')}</td><td>${esc(n.comp || '—')}</td><td>${esc(n.fc || '—')}</td>
+        <td class="bol-nac">${ed ? `<button type="button" class="btn sm ghost" data-bol-nat-ed="${esc(n.cod)}">Editar</button><button type="button" class="btn sm ghost" data-bol-nat-rm="${esc(n.cod)}" aria-label="Excluir a natureza ${esc(n.cod)}">Excluir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="pn-vazio">Nenhuma natureza nesta busca.</td></tr>'}</tbody></table></div></section>`;
+  return `${cab}${novas}${tab}<div class="bol-duas">${regras}${catsH}</div>`;
+}
+
+/* ---------- 4. boletins emitidos ---------- */
+function bolEmitidosHtml() {
+  const L = bolEmitidos(), ed = bolPode();
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Boletins emitidos</h2><p class="meta">Cada emissão guarda o boletim como saiu (valores, títulos e projeção) e o número.</p></div></div>`;
+  if (!L.length) return `${cab}<div class="pn-vazio-g"><p>${bolSoEmitidos() ? 'Nenhum boletim emitido ainda.' : 'Nenhum boletim emitido ainda. Prepare o boletim na parte “Boletim” e clique em “Emitir boletim”.'}</p></div>`;
+  const rows = L.map(e => { const X = bolEmLer(e.k); if (!X) return ''; const c = X.calc || {};
+    return `<tr><th scope="row" class="num"><button type="button" class="bp-lk b" data-bol-ver="${esc(e.k)}">${esc(X.num)}</button></th><td class="num">${esc(bolPerTxt(X.de, X.ate))}</td><td class="num">${esc(fd(X.emissao))}</td>
+      <td class="r num">${esc(fmt(c.totSai || 0))}</td><td class="r num">${esc(fmt(c.disp || 0))}</td><td class="r num${(c.s7 || 0) < -0.005 ? ' neg' : ''}">${esc(fmt(c.s7 || 0))}</td><td>${esc(X.por || '—')}</td>
+      <td class="bol-nac"><button type="button" class="btn sm" data-bol-ver="${esc(e.k)}">Abrir</button>${pnExporta() ? `<button type="button" class="btn sm ghost" data-bol-xls-em="${esc(e.k)}">Excel</button>` : ''}${ed ? `<button type="button" class="btn sm ghost" data-bol-email-em="${esc(e.k)}">E-mail</button><button type="button" class="btn sm ghost" data-bol-em-rm="${esc(e.k)}" aria-label="Excluir o boletim ${esc(X.num)}">Excluir</button>` : ''}</td></tr>`; }).join('');
+  return `${cab}<div class="pn-tw pn-lt-w"><table class="pn-lt bol-et"><caption class="pn-sr">Boletins de caixa emitidos</caption><thead><tr><th scope="col">Nº</th><th scope="col">Período</th><th scope="col">Emissão</th><th scope="col" class="r">Saídas</th><th scope="col" class="r">Disponibilidade</th><th scope="col" class="r">Saldo semana seguinte</th><th scope="col">Emitido por</th><th scope="col"><span class="pn-sr">Ações</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function bolEmitidoHtml(k) {
+  const st = bolEstadoEmitido(k); if (!st) { BOL.ver = ''; return bolEmitidosHtml(); }
+  const X = st.X;
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Boletim nº ${esc(X.num)}</h2><p class="bol-st"><span class="bol-chip ok">${BOL_IC.ok}Emitido em ${esc(fd(X.emissao))}${X.por ? ' por ' + esc(X.por) : ''}</span>${X.re ? `<span class="bol-chip">reemitido ${X.re}×</span>` : ''}</p></div>
+    <div class="bol-acoes"><button type="button" class="btn sm ghost" data-bol-ver="">‹ Boletins emitidos</button>${pnExporta() ? `<button type="button" class="btn sm" data-bol-xls-em="${esc(k)}">Baixar Excel</button>` : ''}${pnExporta() ? `<button type="button" class="btn sm" data-bol-imprimir="${esc(k)}">Imprimir / PDF</button>` : ''}${bolPode() ? `<button type="button" class="btn sm" data-bol-email-em="${esc(k)}">Enviar por e-mail</button>` : ''}</div></div>`;
+  return `${cab}<div class="bol-grade so">${bolDocHtml(st, false, { num: X.num, emissao: X.emissao })}${bolLadoEmHtml(st)}</div>`;
+}
+function bolLadoEmHtml(st) {
+  const { C } = st, lin = (t, v, s) => `<div><dt>${t}</dt><dd class="num${v < -0.005 ? ' neg' : ''}">${s}${esc(fmt(Math.abs(v)))}</dd></div>`;
+  return `<aside class="bol-lado" aria-label="Resumo do boletim"><section class="bol-res"><p class="bol-res-k">Disponibilidade total</p><p class="bol-res-v num${C.disp < -0.005 ? ' neg' : ''}">${esc(fmt(C.disp))}</p>
+    <dl class="bol-res-l">${lin('Saldo inicial', C.ini.tot, '+ ')}${lin('Entradas', C.totEnt, '+ ')}${lin(`Saídas · ${plural(C.qSai, 'título')}`, -C.totSai, '− ')}${lin('Notas de débito', -C.totND, '− ')}</dl>
+    <div class="bol-res-7"><p>Saldo depois da semana seguinte</p><b class="num${C.s7.saldo < -0.005 ? ' neg' : ''}">${esc(fmt(C.s7.saldo))}</b></div></section></aside>`;
+}
+
+
+/* ---------- ações ---------- */
+function bolSetPath(o, path, v) {
+  const p = path.split('.'); let x = o;
+  for (let i = 0; i < p.length - 1; i++) { const k = /^\d+$/.test(p[i]) ? +p[i] : p[i]; if (x[k] == null || typeof x[k] !== 'object') x[k] = {}; x = x[k]; }
+  x[/^\d+$/.test(p[p.length - 1]) ? +p[p.length - 1] : p[p.length - 1]] = v;
+}
+function bolGetPath(o, path) { let x = o; for (const k of path.split('.')) { if (x == null) return ''; x = x[/^\d+$/.test(k) ? +k : k]; } return x ?? ''; }
+function bolRepintar(focoSel) {
+  if (!PN.aberto || PN.aba !== 'boletim') return;
+  const a = document.activeElement, ds = (a && a.dataset) || {};
+  const k = focoSel || (ds.bolF ? `[data-bol-f="${ds.bolF}"]` : 'bolPq' in ds ? '[data-bol-pq]' : 'bolNq' in ds ? '[data-bol-nq]' : '');
+  let s0 = null, s1 = null; try { if (a && typeof a.selectionStart === 'number') { s0 = a.selectionStart; s1 = a.selectionEnd; } } catch (e) {}
+  pnRepintar();
+  if (!k) return; const n = document.querySelector('#pnMod ' + k); if (!n) return;
+  n.focus({ preventScroll: true }); try { if (s0 != null && !focoSel && n.setSelectionRange) n.setSelectionRange(s0, s1); } catch (e) {}
+}
+let bolRT = 0; const bolRepintarJa = () => { clearTimeout(bolRT); bolRT = setTimeout(() => bolRepintar(), 260); };
+const bolFoco = sel => { const n = document.querySelector('#pnMod ' + sel); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+function bolIr(qual) {
+  if (qual === 'nat') { BOL.sub = 'naturezas'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('.bol-novas select, [data-bol-nq]'); return; }
+  if (qual === 'proj') { BOL.sub = 'projecao'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-proj-imp]'); return; }
+  bolFoco({ per: '[data-bol-per="de"]', saldo: '[data-bol-f="saldo.banco"]', contamax: '[data-bol-f="contamax"]' }[qual] || '[data-bol-per="de"]');
+}
+function bolSemanaMove(n) {
+  const R = bolRasc();
+  if (n === 0) { const p = bolPer(0); R.de = p.de; R.ate = p.ate; }
+  else { const d = new Date((R.de || bolPer(0).de) + 'T12:00:00'), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w + 7 * n);
+    const seg = phYmd(d), sx = new Date(d); sx.setDate(d.getDate() + 4); let a = seg, z = phYmd(sx);
+    try { if (typeof agUtil === 'function') { while (a < z && !agUtil(a)) a = agSoma(a, 1); while (z > a && !agUtil(z)) z = agSoma(z, -1); } } catch (e) {}
+    R.de = a; R.ate = z; }
+  bolRascSalvar(R, true); pnRepintar();
+}
+async function bolNovo() {
+  const R = bolRasc();
+  const v = await pnDialogo('Novo boletim', `<p>Começa o boletim da semana passada (${esc(bolPerTxt(bolPer(0).de, bolPer(0).ate))}) com os campos em branco. ${R.emitido ? `O nº ${esc(bolNumTxt(R.emitido.seq, R.emitido.ano))} continua em “Boletins emitidos”.` : '<b>O boletim em preparo ainda não foi emitido</b>: o que foi digitado nele se perde.'}</p><p class="meta">A posição dos aportes (seção 5) continua a mesma.</p>`,
+    [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Começar o novo', cls: 'imp' }]);
+  if (v !== 'sim') return;
+  const N = bolRascNovo(R); if (R.bancos && R.bancos.length) N.bancos = R.bancos.slice();
+  bolGravar(BOL_K.rasc, N); BOL.abertas.clear(); pnRepintar(); toast('Novo boletim em preparo: ' + bolPerTxt(N.de, N.ate) + '.');
+}
+function bolRetrato(st, o) {      // o que fica guardado ao emitir: o suficiente para abrir de novo e refazer o Excel
+  const { R, S, P, C, cfg } = st, Rc = JSON.parse(JSON.stringify(R)); delete Rc.emitido; delete Rc.alt; delete Rc.altPor;
+  const corta = v => { const a = v.slice(); while (a.length && (a[a.length - 1] === '' || a[a.length - 1] == null)) a.pop(); return a; };
+  return { v: 1, ano: o.ano, seq: o.seq, num: o.num, emissao: hojeISO(), em: new Date().toISOString(), por: bolEu(), re: o.re || 0, de: R.de, ate: R.ate, bancos: (R.bancos || []).slice(), R: Rc,
+    calc: { ini: C.ini.tot, totEnt: C.totEnt, totSai: C.totSai, qSai: C.qSai, totND: C.totND, disp: C.disp, prevSai: C.s7.prevSai, s7: C.s7.saldo },
+    sai: S.map(s => ({ v: corta(s.v), b: s.b, pag: s.pag, cat: s.cat, nd: s.nd, via: s.via })),
+    proj: P ? { arquivo: P.arquivo, em: P.em, semana: P.semana, total: P.total, rows: P.itens.map(x => corta(x.v)), cats: P.itens.map(x => x.cat || '') } : null,
+    cats: cfg.cats, nat: cfg.nat, regras: cfg.regras, subTit: bolSubTitulo(cfg) };
+}
+async function bolEmitir() {
+  if (!bolPode()) return;
+  const st = bolEstado(), { R, C, cfg } = st, em = R.emitido, re = !!em;
+  if (re && !em.mudou) {
+    const v = await pnDialogo(`Boletim nº ${bolNumTxt(em.seq, em.ano)}`, `<p>Este boletim já foi emitido em ${esc(fd(em.data))} e não mudou desde então.</p>`, [{ id: 'nao', txt: 'Fechar' }, ...(pnExporta() ? [{ id: 'xls', txt: 'Baixar o Excel de novo' }] : []), { id: 'novo', txt: 'Começar um novo boletim', cls: 'imp' }]);
+    if (v === 'xls') bolBaixar(em.k); else if (v === 'novo') bolNovo(); return;
+  }
+  const seq = re ? em.seq : Math.max(1, Math.floor(+cfg.num.prox) || 1), ano = re ? em.ano : cfg.num.ano, num = bolNumTxt(seq, ano), k = BOL_K.em + ano + '_' + String(seq).padStart(3, '0');
+  const antes = bolLer(k, null);
+  const P = bolPendencias(st).filter(p => !p.ok);
+  const html = `<p class="bol-dl"><b>Boletim nº ${esc(num)}</b> · período ${esc(bolPerTxt(R.de, R.ate))} · emissão ${esc(fd(hojeISO()))}</p>
+    <dl class="bol-dl-l"><div><dt>Saídas</dt><dd class="num">${esc(fmt(C.totSai))} · ${plural(C.qSai, 'título')}</dd></div><div><dt>Disponibilidade total</dt><dd class="num">${esc(fmt(C.disp))}</dd></div><div><dt>Saldo depois da semana seguinte</dt><dd class="num">${esc(fmt(C.s7.saldo))}</dd></div></dl>
+    ${P.length ? `<div class="bol-dl-a">${BOL_IC.alerta}<span><b>Ainda falta:</b> ${P.map(p => `${esc(p.t)} (${esc(p.d)})`).join('; ')}. Dá para emitir assim mesmo.</span></div>` : ''}
+    ${!re && antes ? `<div class="bol-dl-a">${BOL_IC.alerta}<span>Já existe um boletim nº ${esc(num)} (emitido em ${esc(fd(antes.emissao))}): ele será substituído. Para não substituir, cancele e mude o número.</span></div>` : ''}
+    <p class="meta">${re ? 'O boletim emitido é atualizado com o mesmo número e a data de hoje. ' : 'O próximo número passa a ser ' + esc(bolNumTxt(seq + 1, ano)) + '. '}O Excel no modelo da planilha é baixado na hora.</p>`;
+  const v = await pnDialogo(re ? `Reemitir o boletim nº ${num}` : 'Emitir o boletim', html, [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: re ? 'Reemitir e baixar o Excel' : 'Emitir e baixar o Excel', cls: 'imp' }]);
+  if (v !== 'sim') return;
+  const X = bolRetrato(st, { ano, seq, num, re: re ? ((antes && antes.re) || 0) + 1 : 0 });
+  if (!bolGravar(k, X, true)) return;
+  if (!re) { const c2 = bolCfg(); c2.num = { ano, prox: seq + 1 }; bolCfgSalvar(c2); }
+  R.emitido = { ano, seq, k, data: X.emissao, em: X.em, mudou: false }; clearTimeout(bolTimer); bolGravar(BOL_K.rasc, R);
+  pnRepintar();
+  const r = pnExporta() ? await bolSalvarXls(st, X) : null;
+  toast(`Boletim nº ${num} ${re ? 'reemitido' : 'emitido'}${r ? ' · ' + r : ''}.`);
+}
+async function bolEmExcluir(k) {
+  const X = bolEmLer(k); if (!X) return;
+  const v = await pnDialogo(`Excluir o boletim nº ${X.num}`, `<p>O boletim nº ${esc(X.num)} (${esc(bolPerTxt(X.de, X.ate))}, emitido em ${esc(fd(X.emissao))}) sai de “Boletins emitidos”. A numeração não volta: o próximo continua sendo o mesmo.</p>`,
+    [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Excluir', cls: 'imp' }]);
+  if (v !== 'sim') return;
+  try { localStorage.removeItem(k); } catch (e) {}
+  const R = bolLer(BOL_K.rasc, null); if (R && R.emitido && R.emitido.k === k) { R.emitido = null; bolGravar(BOL_K.rasc, R); }
+  if (BOL.ver === k) BOL.ver = ''; pnRepintar(); toast(`Boletim nº ${X.num} excluído.`);
+}
+
+/* ---------- projeção: ler o relatório do Contas a Pagar (mesmo padrão da Programação) ---------- */
+const BOL_ALIAS = { 'FORNECEDOR': ['FORNECEDOR', 'COD FORNECEDOR'], 'NO. TITULO': ['NO TITULO', 'N TITULO', 'TITULO'], 'TIPO': ['TIPO', 'TP'], 'VENCIMENTO': ['VENCIMENTO', 'VENCTO REAL'],
+  'VALOR A PAGAR': ['VALOR A PAGAR', 'VALOR PAGAR', 'SALDO'], 'PORTADOR': ['PORTADOR', 'PORTA DOR'], 'NUM BORDERO': ['NUM BORDERO', 'NO BORDERO', 'N BORDERO', 'BORDERO'], 'C.CUSTO DEB.': ['C CUSTO DEB', 'CCUSTO DEB'],
+  'DT LIBER': ['DT LIBER', 'DT LIBERACAO'] };
+async function bolProjLer(f) {
+  const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
+  for (const aba of wb.SheetNames) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[aba], { header: 1, raw: true, defval: null });
+    if (Core.tipoPlanilha(rows) !== 'protheus') continue;
+    let ts; try { ts = Core.parseProtheusRows(rows); } catch (e) { continue; }
+    if (!ts.length) continue;
+    const hi = rows.findIndex(r => (r || []).some(v => phNz(v) === 'RAZAO SOCIAL') && (r || []).some(v => /VALOR (A )?PAGAR|^SALDO$/.test(phNz(v))));
+    if (hi < 0) continue;
+    const H = (rows[hi] || []).map(v => phNz(v)), ix = {};
+    for (const c of PH_COLS) { const nomes = (BOL_ALIAS[c] || [c]).map(phNz); ix[c] = H.findIndex(h => nomes.includes(h)); }
+    const out = [];
+    for (let r = hi + 1; r < rows.length; r++) {      // os mesmos filtros da leitura da Programação: só linha de título
+      const x = rows[r] || [], razao = x[ix['RAZAO SOCIAL']], cod = ix['FORNECEDOR'] >= 0 ? String(x[ix['FORNECEDOR']] ?? '').trim() : 'x';
+      if (!razao || !String(razao).trim() || /^TOTAL/i.test(cod) || !cod) continue;
+      const val = Core.money(x[ix['VALOR A PAGAR']]); if (!isFinite(val)) continue;
+      out.push(PH_COLS.map(c => { const i = ix[c]; if (i < 0) return ''; const v = x[i]; if (v == null) return '';
+        if (PH_DATAS.has(c)) return Core.isoData(v) || '';
+        if (c === 'VALOR A PAGAR' || c === 'VALOR ORIGINAL') { const m = Core.money(v); return isFinite(m) ? cent(m) : ''; }
+        return String(v).trim(); }));
+    }
+    if (!out.length) continue;
+    return { nome: f.name, aba, rows: out, lidos: ts.length };
+  }
+  return { nome: f.name, erro: 'não é o relatório do Contas a Pagar do Protheus' };
+}
+function bolArq() {
+  let i = document.getElementById('bolArq'); if (i) return i;
+  i = document.createElement('input'); Object.assign(i, { type: 'file', id: 'bolArq', accept: '.xlsx,.xlsm,.xls', hidden: true });
+  i.setAttribute('aria-hidden', 'true'); i.tabIndex = -1;
+  i.addEventListener('change', () => { const fs = [...i.files]; i.value = ''; if (fs.length) bolProjImportar(fs); });
+  document.body.appendChild(i); return i;
+}
+async function bolProjImportar(files) {
+  if (!bolPode() || !files || !files.length) return;
+  if (typeof XLSX === 'undefined' || !XLSX.read) return toast('A biblioteca do Excel não carregou: confira a internet.');
+  let L; try { L = await bolProjLer(files[0]); } catch (e) { L = { nome: files[0].name, erro: e.message || 'o arquivo não abriu' }; }
+  if (L.erro) { toast(`${L.nome}: ${L.erro}.`); return; }
+  const cfg = bolCfg(), itens = L.rows.map(v => ({ pag: bolCampos(v).venc })), semana = bolModaSemana(itens);
+  const P = { v: 1, arquivo: L.nome, aba: L.aba, em: new Date().toISOString(), por: bolEu(), semana, rows: L.rows };
+  if (!bolGravar(BOL_K.proj, P, true)) return;
+  const R = bolLer(BOL_K.rasc, null); if (R && R.emitido) { R.emitido.mudou = true; bolGravar(BOL_K.rasc, R); }
+  BOL.sub = 'projecao'; pnRepintar();
+  const tot = bolProjTotal(P), sem = bolProjItens(P, cfg).filter(x => !x.cat && !x.nd).length;
+  toast(`Projeção carregada: ${plural(L.rows.length, 'título')} · ${fmt(tot)}${semana ? ' · semana ' + semana : ''}${sem ? ` · ${plural(sem, 'título')} sem categoria` : ''}.`);
+}
+function bolSolta(t, e) {            // chamado pelo Painel ao arrastar arquivo: só a Projeção aceita
+  if (!(PN.aba === 'boletim' && BOL.sub === 'projecao' && bolPode())) return false;
+  const z = document.querySelectorAll('#pnMod [data-bol-drop]');
+  if (t === 'drop') { z.forEach(x => x.classList.remove('on')); const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) bolProjImportar([...fs]); }
+  else z.forEach(x => { x.hidden = false; x.classList.add('on'); });
+  return true;
+}
+
+/* ---------- naturezas ---------- */
+async function bolNatEditar(cod) {
+  const cfg = bolCfg(), n = cod ? cfg.nat[cod] : null, cats = cfg.cats.map(c => c.n).sort(bolCol.compare);
+  const campo = (k, rot, v, ph = '') => `<label class="bol-fm-l">${rot}<input data-nf="${k}" value="${esc(v || '')}" placeholder="${esc(ph)}"></label>`;
+  const html = `<div class="bol-fm">${cod ? `<p class="bol-fm-cod">Natureza <b class="num">${esc(cod)}</b></p>` : campo('cod', 'Código da natureza', '', 'ex.: 2.0123')}
+    ${campo('d', 'Descrição', n && n.d, 'ex.: AGUA POTAVEL')}
+    <label class="bol-fm-l">Categoria (boletim)<select data-nf="cat"><option value="">Sem categoria</option>${cats.map(c => `<option${n && n.cat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+    <label class="bol-fm-l">Tipo<select data-nf="tipo">${['SAIDA', 'ENTRADA'].map(t => `<option${(n ? n.tipo : 'SAIDA') === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    ${campo('setor', 'Setor', n && n.setor, 'ex.: ADMINISTRATIVO')}${campo('comp', 'Comportamento caixa', n && n.comp, 'ex.: OPERACIONAL')}${campo('fc', 'Categoria fluxo de caixa', n ? n.fc : 'Saídas', 'ex.: Saídas')}</div>`;
+  let lido = null;      // os campos são lidos no clique do botão, antes do diálogo fechar
+  const pega = ev => { if (!ev.target.closest || !ev.target.closest('.pn-dlg [data-md="ok"]')) return; lido = {}; document.querySelectorAll('.pn-dlg [data-nf]').forEach(x => { lido[x.dataset.nf] = x.value.trim(); }); };
+  document.addEventListener('click', pega, true);
+  const v = await pnDialogo(cod ? 'Editar natureza' : 'Nova natureza', html, [{ id: 'nao', txt: 'Cancelar' }, { id: 'ok', txt: cod ? 'Salvar' : 'Cadastrar', cls: 'imp' }]);
+  document.removeEventListener('click', pega, true);
+  if (v !== 'ok' || !lido) return;
+  const k = cod || bolNk(lido.cod);
+  if (!k) { toast('Informe o código da natureza.'); return bolNatEditar(null); }
+  const c2 = bolCfg(); if (!cod && c2.nat[k]) { toast(`A natureza ${k} já está cadastrada: use Editar.`); return; }
+  c2.nat[k] = { d: lido.d || '', setor: lido.setor || '', tipo: lido.tipo || 'SAIDA', comp: lido.comp || '', cat: lido.cat || '', fc: lido.fc || '' };
+  bolCfgSalvar(c2); bolMarcaMudou(); pnRepintar(); toast(`Natureza ${k} ${cod ? 'salva' : 'cadastrada'}${lido.cat ? ' · ' + lido.cat : ''}.`);
+}
+function bolMarcaMudou() { const R = bolLer(BOL_K.rasc, null); if (R && R.emitido && !R.emitido.mudou) { R.emitido.mudou = true; bolGravar(BOL_K.rasc, R); } }
+
+/* ---------- eventos ---------- */
+document.addEventListener('focusin', e => { const t = e.target; if (t && t.dataset && t.dataset.bolF && t.classList.contains('bp-num')) BOL.foco = t.dataset.bolF; });
+document.addEventListener('focusout', e => {
+  const t = e.target; if (!t || !t.dataset || !t.dataset.bolF || !t.classList.contains('bp-num')) return;
+  BOL.foco = ''; if (!PN.aberto || PN.aba !== 'boletim') return;
+  const n = bolIn(t.value); if (n !== t.value) t.value = n;      // formata ao sair (1234,5 → 1.234,50)
+  bolRepintarJa();
+});
+document.addEventListener('click', e => {
+  if (!PN.aberto || PN.aba !== 'boletim' || !e.target.closest) return;
+  const g = s => e.target.closest(s); let b;
+  if ((b = g('[data-bol-sub]'))) { BOL.sub = b.dataset.bolSub; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; const f = document.querySelector('#pnMod .bol-sub-b.on'); if (f) f.focus({ preventScroll: true }); return; }
+  if ((b = g('[data-bol-ver]'))) { BOL.ver = b.dataset.bolVer; BOL.sub = 'emitidos'; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; return; }
+  if ((b = g('[data-bol-xls-em]'))) { bolBaixar(b.dataset.bolXlsEm); return; }
+  if ((b = g('[data-bol-imprimir]'))) { bolImprimir(b.dataset.bolImprimir || ''); return; }
+  if (g('[data-bol-xls]')) { bolBaixar(''); return; }
+  if (!bolPode()) return;
+  if ((b = g('[data-bol-banco]'))) { const R = bolRasc(), id = b.dataset.bolBanco, on = R.bancos.includes(id);
+    if (on && R.bancos.length === 1) { toast('Deixe ao menos uma conta.'); return; }
+    R.bancos = on ? R.bancos.filter(x => x !== id) : R.bancos.concat(id); bolRascSalvar(R, true); bolRepintar(`[data-bol-banco="${id}"]`); return; }
+  if ((b = g('[data-bol-sem]'))) { bolSemanaMove(+b.dataset.bolSem); bolFoco(`[data-bol-sem="${b.dataset.bolSem}"]`); return; }
+  if ((b = g('[data-bol-cat]'))) { const c = b.dataset.bolCat; BOL.abertas.has(c) ? BOL.abertas.delete(c) : BOL.abertas.add(c); bolRepintar(`[data-bol-cat="${CSS.escape(c)}"]`); return; }
+  if (g('[data-bol-ent-add]')) { const R = bolRasc(); R.ent.push({ id: 'e' + Date.now().toString(36), hist: '', orig: '', data: '', doc: '', valor: '', fixo: false }); bolRascSalvar(R, true); bolRepintar(`[data-bol-f="ent.${R.ent.length - 1}.hist"]`); return; }
+  if ((b = g('[data-bol-ent-rm]'))) { const R = bolRasc(); R.ent.splice(+b.dataset.bolEntRm, 1); bolRascSalvar(R, true); bolRepintar('[data-bol-ent-add]'); return; }
+  if ((b = g('[data-bol-ir]'))) { bolIr(b.dataset.bolIr); return; }
+  if (g('[data-bol-emitir]')) { bolEmitir(); return; }
+  if (g('[data-bol-novo]')) { bolNovo(); return; }
+  if (g('[data-bol-email]')) { bolEmail(''); return; }
+  if ((b = g('[data-bol-email-em]'))) { bolEmail(b.dataset.bolEmailEm); return; }
+  if ((b = g('[data-bol-em-rm]'))) { bolEmExcluir(b.dataset.bolEmRm); return; }
+  if (g('[data-bol-proj-imp]') || g('[data-bol-drop]')) { bolArq().click(); return; }
+  if (g('[data-bol-proj-rm]')) { pnDialogo('Remover a projeção', '<p>A previsão de saídas da semana seguinte fica vazia até você carregar outro relatório. Os boletins já emitidos não mudam.</p>', [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Remover', cls: 'imp' }])
+    .then(v => { if (v !== 'sim') return; try { localStorage.removeItem(BOL_K.proj); } catch (er) {} bolMarcaMudou(); pnRepintar(); toast('Projeção removida.'); }); return; }
+  if ((b = g('[data-bol-nova]'))) { const cod = b.dataset.bolNova, s = document.querySelector(`#pnMod [data-bol-nova-cat="${CSS.escape(cod)}"]`), cat = s ? s.value : '';
+    if (!cat) { toast('Escolha a categoria antes de cadastrar.'); if (s) s.focus(); return; }
+    const c = bolCfg(); c.nat[cod] = { d: b.dataset.d || '', setor: '', tipo: 'SAIDA', comp: '', cat, fc: 'Saídas' }; bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Natureza ${cod} cadastrada em ${cat}.`); bolFoco('.bol-novas select, [data-bol-nq]'); return; }
+  if (g('[data-bol-nat-novo]')) { bolNatEditar(null); return; }
+  if ((b = g('[data-bol-nat-ed]'))) { bolNatEditar(b.dataset.bolNatEd); return; }
+  if ((b = g('[data-bol-nat-rm]'))) { const cod = b.dataset.bolNatRm;
+    pnDialogo('Excluir natureza', `<p>A natureza <b>${esc(cod)}</b> sai do cadastro. Os títulos com ela passam a aparecer como “Sem categoria”.</p>`, [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Excluir', cls: 'imp' }])
+      .then(v => { if (v !== 'sim') return; const c = bolCfg(); delete c.nat[cod]; bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Natureza ${cod} excluída.`); }); return; }
+  if (g('[data-bol-regra-add]')) { const v = k => (document.querySelector(`#pnMod [data-bol-rg="${k}"]`) || {}).value || '';
+    const forn = v('forn').trim().toUpperCase(), hist = v('hist').trim().toUpperCase(), cat = v('cat');
+    if (!forn && !hist) { toast('Preencha o fornecedor ou o histórico da regra.'); return; } if (!cat) { toast('Escolha a categoria da regra.'); return; }
+    const c = bolCfg(); c.regras.push({ id: 'r' + Date.now().toString(36), forn, hist, cat }); bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast('Regra adicionada.'); return; }
+  if ((b = g('[data-bol-regra-rm]'))) { const c = bolCfg(); c.regras.splice(+b.dataset.bolRegraRm, 1); bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast('Regra excluída.'); return; }
+  if (g('[data-bol-cat-add]')) { const i = document.querySelector('#pnMod [data-bol-cat-nova]'), n = (i && i.value || '').trim(); if (!n) { toast('Digite o nome da categoria.'); if (i) i.focus(); return; }
+    const c = bolCfg(); if (c.cats.some(x => bolCol.compare(x.n, n) === 0)) { toast('Essa categoria já existe.'); return; }
+    c.cats.push({ n, s3: true }); bolCfgSalvar(c); pnRepintar(); toast(`Categoria “${n}” adicionada (entra na seção 3).`); return; }
+  if ((b = g('[data-bol-cat-rm]'))) { const n = b.dataset.bolCatRm, c = bolCfg(); c.cats = c.cats.filter(x => x.n !== n); c.regras = c.regras.filter(r => r.cat !== n); bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Categoria “${n}” excluída.`); return; }
+});
+document.addEventListener('input', e => {
+  if (!PN.aberto || PN.aba !== 'boletim') return;
+  const t = e.target, ds = t.dataset || {};
+  if ('bolPq' in ds) { BOL.pq = t.value; bolRepintarJa(); return; }
+  if ('bolNq' in ds) { BOL.nq = t.value; bolRepintarJa(); return; }
+  if (!ds.bolF || !bolPode() || t.type === 'date') return;
+  const R = bolRasc(); bolSetPath(R, ds.bolF, t.value); bolRascSalvar(R);
+  if (ds.bolF !== 'obs' && !/\.(doc|hist|orig)$/.test(ds.bolF)) bolRepintarJa();
+});
+document.addEventListener('change', e => {
+  if (!PN.aberto || PN.aba !== 'boletim') return;
+  const t = e.target, ds = t.dataset || {};
+  if ('bolPord' in ds) { BOL.pord = t.value; bolRepintar('[data-bol-pord]'); return; }
+  if ('bolNcat' in ds) { BOL.ncat = t.value; bolRepintar('[data-bol-ncat]'); return; }
+  if (!bolPode()) return;
+  if (ds.bolPer) { const R = bolRasc(); if (!t.value) { pnRepintar(); return; } R[ds.bolPer] = t.value; if (R.de && R.ate && R.de > R.ate) [R.de, R.ate] = [R.ate, R.de]; bolRascSalvar(R, true); bolRepintar(`[data-bol-per="${ds.bolPer}"]`); return; }
+  if (ds.bolF && t.type === 'date') { const R = bolRasc(); bolSetPath(R, ds.bolF, t.value); bolRascSalvar(R, true); bolRepintar(`[data-bol-f="${ds.bolF}"]`); return; }
+  if ('bolNum' in ds) { const c = bolCfg(), n = Math.max(1, Math.min(999, Math.floor(+t.value) || 1)); c.num.prox = n; bolCfgSalvar(c); bolRepintar('[data-bol-num]'); toast(`Este boletim será o nº ${bolNumTxt(n, c.num.ano)}.`); return; }
+  if ((ds.bolNatCat || '') !== '') { const c = bolCfg(), n = c.nat[ds.bolNatCat]; if (!n) return; n.cat = t.value; bolCfgSalvar(c); bolMarcaMudou(); bolRepintar(`[data-bol-nat-cat="${CSS.escape(ds.bolNatCat)}"]`); toast(`Natureza ${ds.bolNatCat}: ${t.value || 'sem categoria'}.`); return; }
+  if ((ds.bolCatS3 || '') !== '') { const c = bolCfg(), x = c.cats.find(y => y.n === ds.bolCatS3); if (!x) return; x.s3 = t.checked; bolCfgSalvar(c); bolMarcaMudou(); bolRepintar(`[data-bol-cat-s3="${CSS.escape(ds.bolCatS3)}"]`); return; }
+});
+
+
+/* ---------- Excel no modelo da planilha (aba do boletim + PREVISAO SAIDA + SAIDAS_PROTHEUS + NATUREZA_CATEGORIA) ----------
+   Mesmas cores, bordas, larguras, formatos e logo da planilha "0010-2026_Boletim_Cx.". As contas são fórmulas
+   (COUNTIFS/SUMIFS na SAIDAS_PROTHEUS, SUM, PREVISAO SAIDA!F4) já com o valor calculado: abre certo e recalcula
+   se alguém mexer. */
+const BOL_XF = (() => {
+  const nf = [[164, '"R$ "#,##0.00;[Red]"-R$ "#,##0.00;\\-'], [165, '_-"R$"\\ * #,##0.00_-;\\-"R$"\\ * #,##0.00_-;_-"R$"\\ * "-"??_-;_-@_-'], [166, '0.0%'], [167, '#,##0.00'], [168, 'dd/mm/yyyy']];
+  const fonts = ['<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>',
+    '<font><b/><sz val="14"/><color rgb="FF1F4E78"/><name val="Arial"/><family val="2"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FF1F4E78"/><name val="Arial"/><family val="2"/></font>',
+    '<font><b/><sz val="10"/><name val="Arial"/><family val="2"/></font>',
+    '<font><sz val="10"/><name val="Arial"/><family val="2"/></font>',
+    '<font><sz val="10"/><color rgb="FF0000FF"/><name val="Arial"/><family val="2"/></font>',
+    '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font>',
+    '<font><b/><sz val="9"/><name val="Arial"/><family val="2"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FFC00000"/><name val="Arial"/><family val="2"/></font>'];
+  const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>', fill('FFFFFFCC'), fill('FF1F4E78'), fill('FFD9E1F2'), fill('FFF2F2F2'), fill('FFFCE4D6')];
+  const bd = '<left style="thin"><color rgb="FFB7B7B7"/></left><right style="thin"><color rgb="FFB7B7B7"/></right><top style="thin"><color rgb="FFB7B7B7"/></top><bottom style="thin"><color rgb="FFB7B7B7"/></bottom><diagonal/>';
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', `<border>${bd}</border>`];
+  // [fonte, preenchimento, borda, formato, horizontal, vertical, quebra]
+  const X = { tit: [1, 0, 0, 0, 'center', 'center'], sub: [2, 0, 0, 0, 'center', 'center', 1], lab: [3, 0, 0, 0, 'right', 'center', 1], inData: [4, 2, 1, 168, 'center', 'center'], inTxtR: [4, 2, 1, 49, 'right', 'center'],
+    barra: [6, 3, 0, 0, 'left', 'center'], cab: [3, 4, 1, 0, 'center', 'center', 1], desc: [4, 0, 1, 0, 'left', 'center', 1], inMoe: [5, 2, 1, 164, 'right', 'center', 0, 1], totL: [3, 5, 1, 0, 'left', 'center', 1],
+    totM: [3, 5, 1, 164, 'right', 'center'], inTxt: [5, 2, 1, 0, 'center', 'center'], inDat: [5, 2, 1, 168, 'center', 'center'], cen: [4, 0, 1, 0, 'center', 'center'], s3v: [5, 2, 1, 165, 'right', 'center'],
+    s3p: [5, 2, 1, 166, 'right', 'center'], totA: [3, 5, 1, 165, 'right', 'center'], totP: [3, 5, 1, 9, 'right', 'center'], moeB: [3, 0, 1, 164, 'right', 'center'], moe: [4, 0, 1, 164, 'right', 'center'],
+    labB: [3, 0, 1, 0, 'left', 'center', 1], obs: [5, 2, 1, 0, 'left', 'top', 1], cab9: [7, 4, 1, 0, 'center', 'center', 1], dCab: [3, 4, 1, 0, 'center', 'center', 1], dTxt: [4, 0, 0, 0], dDat: [4, 0, 0, 168, 'center'],
+    dMoe: [4, 0, 0, 167], tit2: [1, 0, 0, 0, 'left', 'center', 1], totN: [3, 5, 1, 0, 'center', 'center'], sem: [8, 6, 1, 0, 'left', 'center', 1], semV: [8, 6, 1, 165, 'right', 'center'], semP: [8, 6, 1, 166, 'right', 'center'], semN: [8, 6, 1, 0, 'center', 'center'],
+    lab2: [3, 5, 1, 0, 'right', 'center'] };
+  const nomes = Object.keys(X), S = Object.fromEntries(nomes.map((k, i) => [k, i + 1]));
+  const xf = ([f, fl, b, n, h, v, w, sh]) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0"${n ? ' applyNumberFormat="1"' : ''} applyFont="1"${fl ? ' applyFill="1"' : ''}${b ? ' applyBorder="1"' : ''}${h || v || w || sh ? ` applyAlignment="1"><alignment${h ? ` horizontal="${h}"` : ''}${v ? ` vertical="${v}"` : ''}${w ? ' wrapText="1"' : ''}${sh ? ' shrinkToFit="1"' : ''}/></xf>` : '/>'}`;
+  const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+    + `<numFmts count="${nf.length}">${nf.map(([i, c]) => `<numFmt numFmtId="${i}" formatCode="${c.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"/>`).join('')}</numFmts>`
+    + `<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders>`
+    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    + `<cellXfs count="${nomes.length + 1}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${nomes.map(k => xf(X[k])).join('')}</cellXfs>`
+    + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
+  return { S, xml };
+})();
+const bolColL = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const bolSerial = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 864e5 : null; };
+const bolXe = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+function bolFolha() {                 // uma planilha: células, linhas altas, mesclas
+  const L = new Map(), M = [], H = new Map(), S = BOL_XF.S;
+  const put = (ref, xml) => { const r = +/\d+/.exec(ref)[0]; if (!L.has(r)) L.set(r, new Map()); L.get(r).set(ref.replace(/\d+/, ''), xml); };
+  const st = k => (typeof k === 'number' ? k : S[k] || 0);
+  const o = {
+    t(ref, k, v) { if (v == null || v === '') return o.e(ref, k); put(ref, `<c r="${ref}" s="${st(k)}" t="inlineStr"><is><t xml:space="preserve">${bolXe(v)}</t></is></c>`); },
+    n(ref, k, v) { if (v == null || v === '' || !isFinite(+v)) return o.e(ref, k); put(ref, `<c r="${ref}" s="${st(k)}"><v>${+(+v).toFixed(10)}</v></c>`); },
+    d(ref, k, iso) { const n = bolSerial(iso); if (n == null) return o.e(ref, k); put(ref, `<c r="${ref}" s="${st(k)}"><v>${n}</v></c>`); },
+    f(ref, k, fx, v) { put(ref, `<c r="${ref}" s="${st(k)}"><f>${bolXe(fx)}</f><v>${+(+v || 0).toFixed(10)}</v></c>`); },
+    e(ref, k) { put(ref, `<c r="${ref}" s="${st(k)}"/>`); },
+    m(a, b, k) { M.push(`${a}:${b}`); const [c1, r1] = [/[A-Z]+/.exec(a)[0], +/\d+/.exec(a)[0]], [c2, r2] = [/[A-Z]+/.exec(b)[0], +/\d+/.exec(b)[0]];      // borda em toda a mescla
+      const ci = c => c.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+      for (let r = r1; r <= r2; r++) for (let c = ci(c1); c <= ci(c2); c++) { const ref = bolColL(c) + r; if (!(L.get(r) && L.get(r).has(bolColL(c)))) o.e(ref, k); } },
+    alto(r, h) { H.set(r, h); },
+    xml(colsXml, extra = {}) {
+      const ord = c => c.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+      const rows = [...new Set([...L.keys(), ...H.keys()])].sort((a, b) => a - b).map(r => { const C = L.get(r) || new Map(), h = H.get(r);
+        return `<row r="${r}"${h != null ? ` ht="${h}" customHeight="1"` : ''}${extra.ocultas && extra.ocultas.has(r) ? ' hidden="1"' : ''}>${[...C.keys()].sort((a, b) => ord(a) - ord(b)).map(k => C.get(k)).join('')}</row>`; }).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+        + `${extra.fit ? '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' : ''}<dimension ref="A1:${extra.dim || 'F1'}"/>`
+        + `<sheetViews><sheetView ${extra.ativa ? 'tabSelected="1" ' : ''}showGridLines="0" workbookViewId="0">${extra.congela ? `<pane ySplit="${extra.congela - 1}" topLeftCell="A${extra.congela}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${extra.congela}" sqref="A${extra.congela}"/>` : '<selection activeCell="A1" sqref="A1"/>'}</sheetView></sheetViews>`
+        + `<sheetFormatPr defaultRowHeight="14.4"/>${colsXml}<sheetData>${rows}</sheetData>`
+        + `${extra.filtro ? `<autoFilter ref="${extra.filtro}"/>` : ''}${M.length ? `<mergeCells count="${M.length}">${M.map(x => `<mergeCell ref="${x}"/>`).join('')}</mergeCells>` : ''}`
+        + `${extra.fit ? '<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="1"/>' : '<pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape"/>'}`
+        + '<drawing r:id="rId1"/></worksheet>';
+    }
+  };
+  return o;
+}
+const bolCols = W => `<cols>${W.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`;
+
+// st: { R, S, P, C, cfg } · meta: { num, seq, ano, emissao, subTit, aba }
+function bolXlsx(st, meta) { return XB.zip(bolXlsxArqs(st, meta)); }      // sem compressão (síncrono)
+async function bolXlsxZ(st, meta) { return bolZipar(bolXlsxArqs(st, meta)); }     // comprimido: ~10x menor (anexo de e-mail leve)
+/* zip com deflate do próprio navegador (CompressionStream); se não houver, cai no zip sem compressão */
+const BOL_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const bolCrc = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = BOL_CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function bolDeflate(u8) { const cs = new CompressionStream('deflate-raw'), w = cs.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); }
+async function bolZipar(files) {
+  if (typeof CompressionStream !== 'function') return XB.zip(files);
+  try {
+    const enc = new TextEncoder(), d = new Date(), dd = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    const partes = [], central = []; let off = 0;
+    for (const f of files) {
+      const nome = enc.encode(f.name), cru = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = bolCrc(cru);
+      let dados = await bolDeflate(cru), met = 8; if (dados.length >= cru.length) { dados = cru; met = 0; }
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, met, true); h.setUint16(10, tm, true); h.setUint16(12, dd, true);
+      h.setUint32(14, crc, true); h.setUint32(18, dados.length, true); h.setUint32(22, cru.length, true); h.setUint16(26, nome.length, true); h.setUint16(28, 0, true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, met, true); c.setUint16(12, tm, true); c.setUint16(14, dd, true);
+      c.setUint32(16, crc, true); c.setUint32(20, dados.length, true); c.setUint32(24, cru.length, true); c.setUint16(28, nome.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), nome);
+      off += 30 + nome.length + dados.length;
+    }
+    const tamC = central.reduce((n, u) => n + u.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, tamC, true); e.setUint32(16, off, true);
+    const tudo = partes.concat(central, [new Uint8Array(e.buffer)]), out = new Uint8Array(tudo.reduce((n, u) => n + u.length, 0));
+    let p = 0; for (const u of tudo) { out.set(u, p); p += u.length; }
+    return out;
+  } catch (e) { console.warn('boletim: zip sem compressão', e); return XB.zip(files); }
+}
+function bolXlsxArqs(st, meta) {
+  const { R, S, P, C, cfg } = st, A = meta.aba, sh = A.replace(/'/g, "''");
+  // --- SAIDAS_PROTHEUS e PREVISAO SAIDA (as 30 colunas do Contas a Pagar + CATEGORIA + SEMANA)
+  const COLS = PH_COLS.concat(['CATEGORIA', 'SEMANA']), LARG = [15.8, 7.9, 48, 10, 13.8, 17.4].concat(PH_LARG.slice(6), [34, 26]), UC = bolColL(COLS.length - 1);      // A:F como na planilha (logo + total cabem)
+  const catDe = x => x.cat || (x.nd ? 'Notas de Débito ' + (BOL_CONS.find(c => c[0] === x.nd) || ['', ''])[1] : BOL_SEM);
+  function dados(titulo, rotTot, itens, semanaDe) {
+    const F = bolFolha(), n = itens.length, ult = 5 + Math.max(n, 1);
+    F.t('C1', 'tit2', titulo); F.m('C1', 'J3', 'tit2'); F.alto(1, 18); F.alto(2, 18); F.alto(3, 18);
+    F.t('D4', 'lab2', rotTot); F.m('D4', 'E4', 'lab2'); F.f('F4', 'totM', `SUM(N6:N${ult})`, bolSoma(itens.map(x => x.valor)));
+    COLS.forEach((c, i) => F.t(bolColL(i) + '5', 'dCab', c)); F.alto(5, 28);
+    itens.forEach((x, j) => { const r = 6 + j;
+      PH_COLS.forEach((c, i) => { const ref = bolColL(i) + r, v = x.v[i];
+        if (PH_DATAS.has(c)) F.d(ref, 'dDat', String(v || '').slice(0, 10));
+        else if (c === 'VALOR A PAGAR' || c === 'VALOR ORIGINAL') F.n(ref, 'dMoe', v === '' ? null : +v);
+        else F.t(ref, 'dTxt', v == null ? '' : String(v)); });
+      F.t(bolColL(PH_COLS.length) + r, 'dTxt', catDe(x)); F.t(bolColL(PH_COLS.length + 1) + r, 'dTxt', semanaDe(x)); });
+    return { xml: F.xml(bolCols(LARG), { dim: UC + ult, filtro: `A5:${UC}${ult}`, congela: 6 }), ult };
+  }
+  const sai = dados(`PAGAMENTOS DA SEMANA ANTERIOR: ${bolPerTxt(R.de, R.ate).replace(' a ', ' até ')}`, 'TOTAL PAGO', S, x => bolSemana(x.pag));
+  const PI = P ? P.itens : [];
+  const prev = dados(`PREVISÃO DE PAGAMENTOS DA SEMANA SEGUINTE: ${P && P.semana ? P.semana : ''}`, 'SAÍDAS PREVISTAS', PI, x => bolSemana(x.pag));
+  // --- NATUREZA_CATEGORIA
+  const N = bolFolha(), NC = ['NATUREZA', 'DESCRIÇÃO', 'SETOR', 'TIPO', 'COMPORTAMENTO CAIXA', 'CATEGORIA', 'CATEGORIA FLUXO DE CAIXA'];
+  NC.forEach((c, i) => N.t(bolColL(i) + '1', 'dCab', c));
+  const NL = Object.entries(cfg.nat || {}).sort((a, b) => bolCol.compare(a[0], b[0]));
+  NL.forEach(([cod, x], j) => { const r = 2 + j; [cod, x.d, x.setor, x.tipo, x.comp, x.cat, x.fc].forEach((v, i) => N.t(bolColL(i) + r, 'dTxt', v || '')); });
+  const natXml = N.xml(bolCols([12, 44, 16, 10, 22, 34, 26]), { dim: 'G' + (1 + Math.max(NL.length, 1)), filtro: `A1:G${1 + Math.max(NL.length, 1)}`, congela: 2 });
+
+  // --- a aba do boletim
+  const F = bolFolha(); let r = 1;
+  F.t('B1', 'tit', 'BOLETIM DE CAIXA'); F.m('B1', 'F1', 'tit'); F.alto(1, 21.75);
+  F.t('B2', 'sub', meta.subTit || ''); F.m('B2', 'F3', 'sub');
+  F.t('B5', 'lab', 'Período (início):'); F.d('C5', 'inData', R.de); F.t('D5', 'lab', 'Período (fim):'); F.d('E5', 'inData', R.ate);
+  F.t('B6', 'lab', 'Boletim nº:'); F.t('C6', 'inTxtR', meta.num); F.t('D6', 'lab', 'Data de Emissão:'); F.d('E6', 'inData', meta.emissao || '');
+  const barra = (lin, txt) => { F.t('B' + lin, 'barra', txt); F.m('B' + lin, 'F' + lin, 'barra'); F.alto(lin, 19.5); };
+  // 1. saldo inicial
+  r = 8; barra(r, '1. SALDO INICIAL'); r++;
+  F.t('B' + r, 'cab', 'DESCRIÇÃO'); F.m('B' + r, 'E' + r, 'cab'); F.t('F' + r, 'cab', 'VALOR (R$)'); r++;
+  const r1a = r; [['Saldo Bancário Inicial', C.ini.banco], ['Aplicações Financeiras', C.ini.aplic]].forEach(([t, v]) => { F.t('B' + r, 'desc', t); F.m('B' + r, 'E' + r, 'desc'); F.n('F' + r, 'inMoe', v || null); r++; });
+  const rIni = r; F.t('B' + r, 'totL', 'TOTAL INICIAL'); F.m('B' + r, 'E' + r, 'totL'); F.f('F' + r, 'totM', `SUM(F${r1a}:F${r - 1})`, C.ini.tot); r += 2;
+  // 2. entradas
+  barra(r, '2. ENTRADAS DE RECURSOS'); r++;
+  ['DATA', 'DOCUMENTO', 'HISTÓRICO', 'ORIGEM', 'VALOR (R$)'].forEach((c, i) => F.t('BCDEF'[i] + r, 'cab', c)); r++;
+  const r2a = r; for (const e of C.ent) { F.d('B' + r, 'inDat', e.data); F.t('C' + r, 'inTxt', e.doc || ''); F.t('D' + r, 'desc', e.hist || ''); F.t('E' + r, 'cen', e.orig || ''); F.n('F' + r, 'inMoe', bolTem(e.valor) ? e.v : null); r++; }
+  const rEnt = r; F.t('B' + r, 'totL', 'TOTAL ENTRADAS'); F.m('B' + r, 'E' + r, 'totL'); F.f('F' + r, 'totM', `SUM(F${r2a}:F${r - 1})`, C.totEnt); r += 2;
+  // 3. saídas (fórmulas na SAIDAS_PROTHEUS: CATEGORIA na coluna AE, VALOR A PAGAR na N)
+  barra(r, '3. SAÍDAS DE RECURSOS'); r++;
+  F.t('B' + r, 'cab', 'DATA'); F.t('C' + r, 'cab9', 'QTD TITULOS'); F.t('D' + r, 'cab', 'CATEGORIA'); F.t('E' + r, 'cab', 'VALOR (R$)'); F.t('F' + r, 'cab', 'Percentual'); r++;
+  const r3a = r, r3z = r + C.cats.length - 1, rSai = r3z + 1, uS = sai.ult, catCol = bolColL(PH_COLS.length);
+  for (const c of C.cats) { const k = c.sem ? 'sem' : 'desc';
+    F.e('B' + r, c.sem ? 'sem' : 'inTxt'); F.f('C' + r, c.sem ? 'semN' : 'cen', `COUNTIFS(SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.q); F.t('D' + r, k, c.c);
+    F.f('E' + r, c.sem ? 'semV' : 's3v', `SUMIFS(SAIDAS_PROTHEUS!$N$6:$N$${uS},SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.v);
+    F.f('F' + r, c.sem ? 'semP' : 's3p', `IFERROR(E${r}/$E$${rSai},0)`, c.p); F.alto(r, 14.4); r++; }
+  F.t('B' + r, 'totL', 'TOTAL SAÍDAS'); F.f('C' + r, 'totN', `SUM(C${r3a}:C${r3z})`, C.qSai); F.e('D' + r, 'totL'); F.f('E' + r, 'totA', `SUM(E${r3a}:E${r3z})`, C.totSai); F.f('F' + r, 'totP', `SUM(F${r3a}:F${r3z})`, C.totSai ? 1 : 0); r += 2;
+  // 4. notas de débito
+  barra(r, '4. PAGAMENTO DE NOTAS DE DÉBITO'); r++;
+  F.t('B' + r, 'cab', 'DATA'); F.t('C' + r, 'cab', 'DOCUMENTO'); F.m('C' + r, 'E' + r, 'cab'); F.t('F' + r, 'cab', 'VALOR (R$)'); r++;
+  const r4a = r; for (const x of C.nds) { F.d('B' + r, 'inDat', x.data); F.t('C' + r, 'cen', 'Notas de Débito ' + x.nome); F.m('C' + r, 'E' + r, 'cen'); F.n('F' + r, 'inMoe', x.v || 0); r++; }
+  const rND = r; F.t('B' + r, 'totL', 'TOTAL NOTAS DE DÉBITO'); F.m('B' + r, 'E' + r, 'totL'); F.f('F' + r, 'totM', `SUM(F${r4a}:F${r - 1})`, C.totND); r += 2;
+  // 5. aportes
+  barra(r, '5. POSIÇÃO DOS APORTES DAS CONSORCIADAS'); r++;
+  F.t('B' + r, 'cab', 'CONSORCIADA'); F.m('B' + r, 'C' + r, 'cab'); F.t('D' + r, 'cab', 'APORTE PREVISTO'); F.t('E' + r, 'cab', 'APORTE REALIZADO'); F.t('F' + r, 'cab', 'SALDO (R$)'); r++;
+  const r5a = r; for (const a of C.aps) { F.t('B' + r, 'labB', a.nome.toUpperCase()); F.m('B' + r, 'C' + r, 'labB'); F.n('D' + r, 'inMoe', a.prev); F.n('E' + r, 'inMoe', a.real); F.f('F' + r, 'moe', `D${r}-E${r}`, a.saldo); r++; }
+  F.t('B' + r, 'totL', 'TOTAL APORTES'); F.m('B' + r, 'C' + r, 'totL'); F.f('D' + r, 'totM', `SUM(D${r5a}:D${r - 1})`, C.ap.prev); F.f('E' + r, 'totM', `SUM(E${r5a}:E${r - 1})`, C.ap.real); F.f('F' + r, 'totM', `SUM(F${r5a}:F${r - 1})`, C.ap.saldo); r += 2;
+  // 6. resumo
+  barra(r, '6. RESUMO FINANCEIRO'); r++;
+  F.t('B' + r, 'cab', 'DESCRIÇÃO'); F.m('B' + r, 'E' + r, 'cab'); F.t('F' + r, 'cab', 'VALOR (R$)'); r++;
+  const r6a = r; [['1. Total Saldo Inicial (+)', `F${rIni}`, C.ini.tot], ['2. Total Entradas de Recursos (+)', `F${rEnt}`, C.totEnt], ['3. Total Saídas de Recursos (-)', `E${rSai}`, C.totSai], ['4. Total Pagamento de Notas de Débito (-)', `F${rND}`, C.totND]]
+    .forEach(([t, fx, v]) => { F.t('B' + r, 'labB', t); F.m('B' + r, 'E' + r, 'labB'); F.f('F' + r, 'moeB', fx, v); r++; });
+  const rDisp = r; F.t('B' + r, 'totL', 'DISPONIBILIDADE TOTAL'); F.m('B' + r, 'E' + r, 'totL'); F.f('F' + r, 'totM', `F${r6a}+F${r6a + 1}-F${r6a + 2}-F${r6a + 3}`, C.disp); r += 2;
+  // 7. semana seguinte
+  barra(r, '7. OBRIGAÇÕES PREVISTAS PARA A SEMANA SEGUINTE'); r++;
+  ['SALDO ATUAL', 'CONTAMAX', 'PREV. ENTRADAS', 'PREV. SAÍDAS', 'SALDO (R$)'].forEach((c, i) => F.t('BCDEF'[i] + r, 'cab', c)); r++;
+  F.f('B' + r, 'inMoe', `F${rDisp}`, C.s7.atual); F.n('C' + r, 'inMoe', C.s7.contamax || null); F.n('D' + r, 'inMoe', C.s7.prevEnt || null);
+  F.f('E' + r, 'inMoe', "'PREVISAO SAIDA'!F4", C.s7.prevSai); F.f('F' + r, 'moeB', `B${r}+C${r}+D${r}-E${r}`, C.s7.saldo); r += 2;
+  // 8. observações
+  barra(r, '8. OBSERVAÇÕES'); r++;
+  F.t('B' + r, 'obs', R.obs || ''); F.m('B' + r, 'F' + (r + 2), 'obs'); const ultB = r + 2;
+  const bolXml = F.xml(bolCols([2.8, 22, 15.6, 32.2, 19.7, 18]), { dim: 'F' + ultB, fit: true, ativa: true });
+
+  // --- pacote
+  const XH = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const rel = (id, tipo, alvo) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${tipo}" Target="${alvo}"/>`;
+  const rels = r => `${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${r.join('')}</Relationships>`;
+  const ct = (p, t) => `<Override PartName="${p}" ContentType="application/vnd.openxmlformats-${t}"/>`;
+  const draw = (col, off, cx, cy) => `${XH}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">`
+    + `<xdr:oneCellAnchor><xdr:from><xdr:col>${col}</xdr:col><xdr:colOff>${off}</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>55456</xdr:rowOff></xdr:from><xdr:ext cx="${cx}" cy="${cy}"/>`
+    + `<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>`
+    + `<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+  let LG = null; try { LG = xbLogoEmp(); } catch (e) {}
+  const lgB64 = LG && LG.b64 ? LG.b64 : XB_LOGO, lgH = 643044, lgW = LG && LG.w && LG.h && !LG.csd ? Math.round(lgH * LG.w / LG.h) : 1421323;
+  const logo = Uint8Array.from(atob(lgB64), ch => ch.charCodeAt(0));
+  const abas = [[A, bolXml, draw(1, 54609, lgW, lgH)], ['PREVISAO SAIDA', prev.xml, draw(0, 30000, Math.round(lgW * 0.8), Math.round(lgH * 0.8))], ['SAIDAS_PROTHEUS', sai.xml, draw(0, 30000, Math.round(lgW * 0.8), Math.round(lgH * 0.8))], ['NATUREZA_CATEGORIA', natXml, null]];
+  const agora = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const files = [
+    { name: '[Content_Types].xml', data: `${XH}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>`
+      + ct('/xl/workbook.xml', 'officedocument.spreadsheetml.sheet.main+xml') + abas.map((a, i) => ct(`/xl/worksheets/sheet${i + 1}.xml`, 'officedocument.spreadsheetml.worksheet+xml')).join('')
+      + abas.map((a, i) => (a[2] ? ct(`/xl/drawings/drawing${i + 1}.xml`, 'officedocument.drawing+xml') : '')).join('') + ct('/xl/styles.xml', 'officedocument.spreadsheetml.styles+xml')
+      + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>' },
+    { name: '_rels/.rels', data: rels([rel('rId1', 'officeDocument', 'xl/workbook.xml'), '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>', rel('rId3', 'extended-properties', 'docProps/app.xml')]) },
+    { name: 'docProps/core.xml', data: `${XH}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Boletim de Caixa ${bolXe(meta.num)}</dc:title><dc:creator>${bolXe(bolEu() || 'Programação de Pagamentos')}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${agora}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${agora}</dcterms:modified></cp:coreProperties>` },
+    { name: 'docProps/app.xml', data: `${XH}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Excel</Application></Properties>` },
+    { name: 'xl/workbook.xml', data: `${XH}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><workbookPr/><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="23040" windowHeight="11000" activeTab="0"/></bookViews><sheets>`
+      + abas.map((a, i) => `<sheet name="${bolXe(a[0])}" sheetId="${i + 1}"${a[0] === 'NATUREZA_CATEGORIA' ? ' state="hidden"' : ''} r:id="rId${i + 1}"/>`).join('')
+      + `</sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">'PREVISAO SAIDA'!$A$5:$${UC}$${prev.ult}</definedName><definedName name="_xlnm._FilterDatabase" localSheetId="2" hidden="1">SAIDAS_PROTHEUS!$A$5:$${UC}$${sai.ult}</definedName><definedName name="_xlnm._FilterDatabase" localSheetId="3" hidden="1">NATUREZA_CATEGORIA!$A$1:$G$${1 + Math.max(NL.length, 1)}</definedName><definedName name="_xlnm.Print_Area" localSheetId="0">'${bolXe(sh)}'!$B$1:$F$${ultB}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: rels(abas.map((a, i) => rel('rId' + (i + 1), 'worksheet', `worksheets/sheet${i + 1}.xml`)).concat([rel('rId' + (abas.length + 1), 'styles', 'styles.xml')])) },
+    { name: 'xl/styles.xml', data: BOL_XF.xml },
+    { name: 'xl/media/image1.png', data: logo }];
+  abas.forEach((a, i) => {
+    files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: a[2] ? a[1] : a[1].replace('<drawing r:id="rId1"/>', '') });
+    if (a[2]) { files.push({ name: `xl/worksheets/_rels/sheet${i + 1}.xml.rels`, data: rels([rel('rId1', 'drawing', `../drawings/drawing${i + 1}.xml`)]) });
+      files.push({ name: `xl/drawings/drawing${i + 1}.xml`, data: a[2] }, { name: `xl/drawings/_rels/drawing${i + 1}.xml.rels`, data: rels([rel('rId1', 'image', '../media/image1.png')]) }); }
+  });
+  return files;
+}
+function bolMetaXls(st, k) {
+  if (k) { const X = st.X; return { num: X.num, seq: X.seq, ano: X.ano, emissao: X.emissao, subTit: X.subTit || bolSubTitulo(st.cfg), aba: bolNumArq(X.seq, X.ano), previa: false }; }
+  const em = st.R.emitido, cfg = st.cfg;
+  if (em && !em.mudou) return { num: bolNumTxt(em.seq, em.ano), seq: em.seq, ano: em.ano, emissao: em.data, subTit: bolSubTitulo(cfg), aba: bolNumArq(em.seq, em.ano), previa: false };
+  const seq = em ? em.seq : cfg.num.prox, ano = em ? em.ano : cfg.num.ano;
+  return { num: bolNumTxt(seq, ano), seq, ano, emissao: '', subTit: bolSubTitulo(cfg), aba: bolNumArq(seq, ano), previa: true };
+}
+const bolNomeXls = (meta, R) => `${meta.aba}_Boletim_Cx._${bolCurto(R.de)}_a_${bolCurto(R.ate)}${meta.previa ? '_PREVIA' : ''}.xlsx`;
+function bolPegaEstado(k) { return k ? bolEstadoEmitido(k) : bolEstado(); }
+async function bolSalvarXls(st, X) {      // depois de emitir: o retrato X já tem número e data
+  const meta = X ? { num: X.num, seq: X.seq, ano: X.ano, emissao: X.emissao, subTit: X.subTit, aba: bolNumArq(X.seq, X.ano), previa: false } : bolMetaXls(st, '');
+  const nome = bolNomeXls(meta, st.R), blob = new Blob([await bolXlsxZ(st, meta)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const r = await salvarArquivo(blob, nome); if (!r) return '';
+  return r.pasta ? `Excel salvo na pasta (${r.nome})` : `Excel baixado (${r.nome})`;
+}
+async function bolBaixar(k) {
+  if (!pnExporta()) { toast('Seu acesso não inclui baixar Excel.'); return; }
+  const st = bolPegaEstado(k); if (!st) { toast('Não achei esse boletim.'); return; }
+  const meta = bolMetaXls(st, k), nome = bolNomeXls(meta, st.R);
+  let dados; try { dados = await bolXlsxZ(st, meta); } catch (e) { console.error(e); toast('Não consegui gerar o Excel do boletim.'); return; }
+  const r = await salvarArquivo(new Blob([dados], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nome);
+  if (r) toast(`${r.pasta ? 'Excel salvo na pasta' : 'Excel baixado'}: ${r.nome}${meta.previa ? ' (prévia: o boletim ainda não foi emitido)' : ''}.`);
+}
+
+/* ---------- imprimir / PDF: a mesma folha, numa janela própria ---------- */
+function bolImprimir(k) {
+  if (!pnExporta()) { toast('Seu acesso não inclui imprimir.'); return; }
+  const st = bolPegaEstado(k); if (!st) return;
+  const meta = bolMetaXls(st, k), css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
+    .filter(r => r.selectorText && /\.bp-|\.bol-papel/.test(r.selectorText)).map(r => r.cssText).join('\n');
+  const w = window.open('', '_blank'); if (!w) { toast('O navegador bloqueou a janela de impressão: libere as janelas deste site.'); return; }
+  const doc = bolDocHtml(st, false, { num: meta.num, emissao: meta.emissao });
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Boletim de Caixa ${esc(meta.num)} · ${esc(bolPerTxt(st.R.de, st.R.ate))}</title>
+    <style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    ${css}.bol-papel{box-shadow:none;border:0;max-width:none;padding:0}.bp-cat svg,.bp-mais,.bp-cls,.bp-lk,.bp-x{display:none!important}.bp-sec{break-inside:avoid}</style></head><body>${doc}
+    <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---------- enviar por e-mail: o modelo "Boletim de Caixa" (E-mails) com o Excel anexado ---------- */
+function bolB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+async function bolEmail(k) {
+  if (!bolPode()) return;
+  if (typeof emmAbrir !== 'function' || typeof ML === 'undefined') { toast('O módulo de E-mails não está disponível aqui.'); return; }
+  const st = bolPegaEstado(k); if (!st) return;
+  const meta = bolMetaXls(st, k), nome = bolNomeXls(meta, st.R); let u8;
+  try { u8 = await bolXlsxZ(st, meta); } catch (e) { console.error(e); toast('Não consegui gerar o Excel do boletim.'); return; }
+  if (!ML.modelos.some(m => m.id === 'boletim')) ML.modelos.unshift(emmNovoBoletim());
+  EMM.anexos.boletim = [{ nome, tipo: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', tam: u8.length, b64: bolB64(u8), per: { de: st.R.de, ate: st.R.ate } }];
+  emmSel('boletim', true); EMM.desloc = 0; EMM.de = st.R.de; EMM.ate = st.R.ate; EMM.fonte = 'anexo';
+  BOL.voltarEmail = true;
+  if (pnSoPainel()) return;
+  pnIrProgramacao(); emmAbrir(null);
+  toast(`E-mail do Boletim de Caixa com o ${meta.previa ? 'Excel (prévia, ainda não emitido)' : 'Excel'} anexado: ${nome}.`);
+}
+function bolVoltaEmail() { if (!BOL.voltarEmail) return; BOL.voltarEmail = false; try { pnAbrir('boletim'); } catch (e) {} }
+
 (function pnIniciar() {
   if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa') return;
   pnBotaoTopo(); phArqEl();
