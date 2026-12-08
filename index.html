@@ -3509,6 +3509,11 @@ input.search:is([placeholder^="Buscar"],[placeholder^="Filtrar"]){height:34px}
 .bp-tt th,.bp-tt td{border:0;border-bottom:1px solid #e3e7ef;padding:3px 6px;height:auto;text-align:left}
 .bp-tt thead th{background:none;text-transform:none;font-size:10.5px;color:#5b6476;font-weight:700;letter-spacing:0}
 .bp-tt .r{text-align:right}
+.bol-papel .bp-tt{table-layout:fixed}
+.bol-papel .bp-tt thead th:nth-child(1){width:11%}.bol-papel .bp-tt thead th:nth-child(2){width:31%}.bol-papel .bp-tt thead th:nth-child(3){width:13%}
+.bol-papel .bp-tt thead th:nth-child(4){width:32%}.bol-papel .bp-tt thead th:nth-child(5){width:13%}
+.bol-papel .bp-tt td{overflow-wrap:anywhere}
+.bp-tt .bol-tnb svg{margin-left:4px}.bp-tt .bol-tag{margin-left:2px;white-space:nowrap}
 .bp-nota{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:12px;color:#5b6476}
 .bp-nota svg{width:14px;height:14px;flex:none;margin-top:1px;color:#b45309}
 .bp-nota.sm{font-size:11.5px}
@@ -3589,6 +3594,59 @@ input.search:is([placeholder^="Buscar"],[placeholder^="Filtrar"]){height:34px}
 .bol-cat-n{display:flex;gap:8px;margin-top:12px}
 .bol-fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;min-width:min(560px,80vw)}
 .bol-fm-l{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+/* v158b: trocar a natureza de um título */
+.bol-tnb{all:unset;cursor:pointer;display:inline;border-radius:4px;box-shadow:inset 0 -1px 0 rgba(31,78,120,.45);padding:0 1px}
+.bol-tnb svg{width:12px;height:12px;margin-left:5px;vertical-align:-1px;opacity:.45;color:#1f4e78}
+.bol-tnb:hover{background:rgba(31,78,120,.08);box-shadow:inset 0 -1px 0 #1f4e78}.bol-tnb:hover svg{opacity:1}
+.bol-tnb:focus-visible{outline:2px solid #1f4e78;outline-offset:2px}
+.pn-lt .bol-tnb{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--brand-2) 45%,transparent)}.pn-lt .bol-tnb svg{color:var(--brand-2)}
+.bol-tag.alt{background:#fde7d2;color:#8a4310}
+.bol-tn{display:grid;gap:10px;min-width:min(560px,80vw)}
+.bol-tn p{margin:0}
+.bol-tn-f b{display:block;font-size:15px}.bol-tn-f span{color:var(--muted);font-size:13px}
+.bol-tn-o{font-size:13px;color:var(--muted)}.bol-tn-o b{color:var(--text)}
+.bol-tn select[size]{padding:4px;font-size:13.5px;height:auto}
+.bol-tn select[size] optgroup{font-weight:700;color:var(--muted);font-style:normal}
+.bol-tn select[size] option{color:var(--text);padding:3px 6px;border-radius:4px}
+.bol-tn-c{font-size:13.5px}.bol-tn-c b{color:var(--brand-2)}
+.bol-trc{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.bol-trt td{white-space:normal}
+/* v158c: Títulos do período */
+.bol-tlh{align-items:flex-end;flex-wrap:wrap;gap:10px}
+.bol-tcnt{margin:0 0 6px auto;font-size:13px;font-weight:700;color:var(--muted)}
+.bol-tl td{white-space:normal;vertical-align:top}
+.bol-tl td.num,.bol-tl td.pn-val{white-space:nowrap}
+.bol-tl .pn-forn{min-width:150px;max-width:210px}
+.bol-tl .pn-forn small,.bol-tl td small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.bol-thist{min-width:190px;max-width:300px;font-size:12.5px;line-height:1.35;color:var(--text);overflow-wrap:anywhere}
+.bol-tnat{min-width:170px;max-width:250px;font-size:12.5px;line-height:1.35}.bol-tl .bol-tnb{white-space:normal}.bol-tnat .bol-tag{display:table;margin-top:3px}
+.bol-tl td.bol-tcat{min-width:120px;max-width:170px;font-size:12.5px}
+.bol-tck{width:34px;text-align:center}.bol-tck input{width:16px;height:16px;cursor:pointer;accent-color:var(--brand-2)}
+.bol-tl tr.sel td{background:color-mix(in srgb,var(--brand-2) 9%,var(--surface))}
+.bol-tl tr.bol-tsem td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.bol-tbar{position:sticky;bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px auto 0;width:max-content;max-width:100%;
+  padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,30,60,.18)}
+.bol-tbar b{font-size:13.5px;margin-right:6px}
+/* v158d: lista por categoria, créditos do extrato, entradas do extrato, notas de débito */
+.bol-tops{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin-bottom:12px}
+.bol-tcnt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0 0 6px auto}.bol-tcnt p{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.bol-tl.grp tbody.bol-tgrp+tbody.bol-tgrp tr.bol-tg th{border-top:10px solid var(--surface)}
+.bol-tl tr.bol-tg th{background:var(--surface-2);text-transform:none;letter-spacing:0;padding:8px 10px;font-size:13px;color:var(--text);text-align:left}
+.bol-tgh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bol-tgh>.num{color:var(--muted);font-weight:600;font-size:12.5px}
+.bol-tgb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:2px 4px}.bol-tgb:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.bol-tgb svg{width:14px;height:14px;transition:transform .15s;transform:rotate(90deg)}.bol-tg.fech .bol-tgb svg{transform:none}
+.bol-tgb b{font-size:13.5px}.bol-tgck{width:16px;height:16px;accent-color:var(--brand-2);cursor:pointer;margin:0 2px}
+.bol-tag.w{background:var(--warn-bg);color:var(--warn)}.bol-tag.ext{background:#dff3e6;color:#17663a}
+.bp-in.bp-auto::placeholder{color:#1a3fd6;opacity:1}
+.bp-ent .bp-in.bp-txt::placeholder{color:#1a3fd6;opacity:1}
+.bol-cent{font:inherit;font-size:12.5px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);max-width:220px}
+.bol-ctl tr.bol-cin td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.bol-er{margin-top:16px}
+.bol-cat-nd{opacity:.95}.bol-cat-s4{display:inline-flex;align-items:center;gap:6px}
+.bp-nota .bp-lk{margin-left:6px;white-space:nowrap}
+.bol-tn-h{border-left:3px solid var(--brand-2);background:var(--surface-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.bol-tn-h span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.bol-tn-h p{margin:0;font-size:13.5px;line-height:1.4}.bol-tn-h small{display:block;margin-top:4px;color:var(--muted)}
 .bol-fm-l input,.bol-fm-l select{font:inherit;font-size:14px;font-weight:500;color:var(--text);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .bol-fm-cod{grid-column:1/-1;margin:0;font-size:14px}
 .bol-dl{margin:0 0 10px;font-size:14px}
@@ -16520,6 +16578,12 @@ const BOL_REGRAS0 = [{ id: 'reidi', forn: 'BELOV OBRAS', hist: 'REIDI', cat: 'Tr
 const BOL_ENT0 = [['Medição Cliente', 'Cliente'], ['Aporte Belov', 'Belov'], ['Aporte Carioca', 'Carioca'], ['Aporte CTC', 'CTC'], ['Outros Créditos', 'Diversos'], ['Rendimentos Aplicação', 'Santander']];
 const BOL_CONS = [['belov', 'Belov', /\bBELOV\b/], ['carioca', 'Carioca', /\bCARIOCA\b/], ['ctc', 'CTC', /\bCTC\b/]];
 const BOL_SEM = 'Sem categoria';
+// v158d: notas de débito das consorciadas pela natureza (categoria "Notas de Débito Belov" etc. ou natureza com esse nome) → seção 4
+const BOL_NDCAT = k => 'Notas de Débito ' + ((BOL_CONS.find(c => c[0] === k) || ['', k])[1]);
+const bolNdDeCat = cat => { if (!cat) return ''; const c = BOL_CONS.find(c => phNz('Notas de Débito ' + c[1]) === phNz(cat) || phNz('Nota de Débito ' + c[1]) === phNz(cat)); return c ? c[0] : ''; };
+const bolNdDeTxt = t => { const n = phNz(t); if (!/\bNOTAS? DE DEBITO\b/.test(n)) return ''; const c = BOL_CONS.find(c => c[2].test(n)); return c ? c[0] : ''; };
+// v158d: entradas puxadas do extrato (Conciliação Bancária): texto do lançamento → linha da seção 2
+const BOL_ENTR0 = [{ id: 'tecon', texto: 'TECON', ent: 'e0' }];
 // as naturezas da aba NATUREZA_CATEGORIA da planilha: código, descrição, setor, tipo, comportamento caixa, categoria, categoria fluxo de caixa
 const BOL_NAT0 = [
   ["2.9008", "DISTRIBUIÇÃO ANTECIPADA", "DIRETORIA", "SAIDA", "NAO OPERACIONAL", "Distribuição Antecipada", "Saídas"],
@@ -16628,8 +16692,9 @@ const BOL_NAT0 = [
   ["2.0132", "ESTRUTURA METALICA - CHAPAS", "", "SAIDA", "", "Materiais/Peças/Ferramentas", "Saídas"],
   ["2.0910", "EVENTOS", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"],
   ["2.0909", "PROPAGANDA / PUBLICIDADE / BRINDES / RECREACAO", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"]];
-const BOL = { sub: 'boletim', ver: '', abertas: new Set(), nq: '', ncat: '', pq: '', pord: 'valor', voltarEmail: false, ultimoAviso: '' };
-const BOL_SUBS = [['boletim', 'Boletim'], ['projecao', 'Projeção da semana seguinte'], ['naturezas', 'Naturezas'], ['emitidos', 'Boletins emitidos']];
+const BOL = { sub: 'boletim', ver: '', abertas: new Set(), nq: '', ncat: '', pq: '', pord: 'valor', voltarEmail: false, ultimoAviso: '',
+  tor: 'pag', tq: '', tcat: '', tord: 'pag', tsel: new Set(), tver: 'lista', tfech: new Set() };      // tver: lista ou por categoria · tfech: categorias fechadas      // Títulos do período: origem (pagos/projeção), busca, filtro, ordem, seleção
+const BOL_SUBS = [['boletim', 'Boletim'], ['titulos', 'Títulos do período'], ['projecao', 'Projeção da semana seguinte'], ['naturezas', 'Naturezas'], ['emitidos', 'Boletins emitidos']];
 
 /* ---------- guardar e ler (mesma compressão do histórico de pagamentos) ---------- */
 function bolLer(k, def) {
@@ -16655,6 +16720,10 @@ function bolCfg() {
   if (!Array.isArray(c.cats)) c.cats = BOL_CATS0.map(n => ({ n, s3: true })).concat(BOL_CATS_FORA0.map(n => ({ n, s3: false })));
   if (!c.nat || typeof c.nat !== 'object') { c.nat = {}; for (const [cod, d, setor, tipo, comp, cat, fc] of BOL_NAT0) if (!c.nat[cod]) c.nat[cod] = { d, setor, tipo, comp, cat, fc }; }
   if (!Array.isArray(c.regras)) c.regras = BOL_REGRAS0.map(r => ({ ...r }));
+  if (!c.natTit || typeof c.natTit !== 'object' || Array.isArray(c.natTit)) c.natTit = {};
+  for (const [k, nome] of BOL_CONS) { const x = c.cats.find(y => bolNdDeCat(y.n) === k); if (x) { x.nd = k; x.s3 = false; } else c.cats.push({ n: 'Notas de Débito ' + nome, s3: false, nd: k }); }      // seção 4
+  if (!Array.isArray(c.entRegras)) c.entRegras = BOL_ENTR0.map(r => ({ ...r }));
+  if (!c.entLin || typeof c.entLin !== 'object' || Array.isArray(c.entLin)) c.entLin = {};      // escolha feita num crédito: { chave: id da entrada | '-' }      // natureza trocada em um título só: { chave do título: { cod, ... } }
   const ano = +hojeISO().slice(0, 4);
   if (!c.num || typeof c.num !== 'object' || !(+c.num.prox >= 1)) c.num = { ano, prox: 10 };
   if (+c.num.ano < ano) c.num = { ano, prox: 1 };      // virou o ano: recomeça em 001
@@ -16679,12 +16748,22 @@ function bolLinhaHist(r) {
   if (r._r && Array.isArray(r._r.v)) return r._r.v.slice(0, PH_COLS.length);
   const o = phLinhaXls(r); return PH_COLS.map(c => { const x = o[c]; return x instanceof Date ? (isNaN(x) ? '' : phYmd(x)) : x ?? ''; });
 }
-const bolCampos = v => ({ cod: String(v[BI['FORNECEDOR']] ?? ''), loja: String(v[BI['LOJA']] ?? ''), razao: String(v[BI['RAZAO SOCIAL']] ?? ''), tit: String(v[BI['NO. TITULO']] ?? ''),
-  parc: String(v[BI['PARCELA']] ?? ''), tp: String(v[BI['TIPO']] ?? '').trim().toUpperCase(), venc: String(v[BI['VENCTO ORIGINAL']] || v[BI['VENCIMENTO']] || '').slice(0, 10),
+const bolCampos = v => { const o = { cod: String(v[BI['FORNECEDOR']] ?? ''), loja: String(v[BI['LOJA']] ?? ''), razao: String(v[BI['RAZAO SOCIAL']] ?? ''), tit: String(v[BI['NO. TITULO']] ?? ''),
+  parc: String(v[BI['PARCELA']] ?? ''), tp: String(v[BI['TIPO']] ?? '').trim().toUpperCase(), fil: String(v[BI['FILIAL']] ?? ''), venc: String(v[BI['VENCTO ORIGINAL']] || v[BI['VENCIMENTO']] || '').slice(0, 10),
   valor: +v[BI['VALOR A PAGAR']] || 0, hist: String(v[BI['HISTORICO']] ?? ''), natCod: bolNk(v[BI['NATUREZA']]), nat: String(v[BI['DESC NATUREZA']] ?? '').trim(),
-  forma: String(v[BI['TIPO PGTO']] ?? ''), doc: String(v[BI['CNPJ/CPF']] ?? '') });
+  forma: String(v[BI['TIPO PGTO']] ?? ''), doc: String(v[BI['CNPJ/CPF']] ?? ''), cc: String(v[BI['C. DE CUSTO']] || v[BI['C.CUSTO DEB.']] || '').trim(), obs: String(v[BI['OBSERVAÇÃO']] ?? '').trim() }; o.tk = bolTitK(o); return o; };
+// a chave do título (fornecedor, loja, número, parcela, tipo, filial): a mesma na projeção e depois no Histórico, quando for pago
+const bolTitK = f => [f.cod, f.loja, f.tit, f.parc, f.tp, f.fil].map(s => String(s ?? '').trim().toUpperCase().replace(/^0+(?=\d)/, '')).join('|');
+function bolNatTroca(f, cfg) {        // aplica a natureza trocada pelo usuário neste título (o Protheus e o Histórico não mudam)
+  const o = cfg && cfg.natTit && cfg.natTit[f.tk]; if (!o || !o.cod || bolNk(o.cod) === f.natCod) return f;
+  const n = bolNat(cfg, o.cod);
+  f.natOrig = f.natCod; f.natOrigD = f.nat; f.natCod = bolNk(o.cod); f.nat = (n && n.d) || o.d || ''; f.natAlt = true; return f;
+}
+const bolNdNat = (cfg, cod, txt) => { const n = bolNat(cfg, cod); return n && n.cat ? bolNdDeCat(n.cat) : bolNdDeTxt((n && n.d) || txt); };      // a natureza é de nota de débito? → belov/carioca/ctc
 function bolClassifica(x, cfg) {      // → { cat, nd, via }
+  if (x.natAlt) { const nd = bolNdNat(cfg, x.natCod, x.nat); if (nd) return { cat: '', nd, via: 'tit' }; const n = bolNat(cfg, x.natCod); return { cat: (n && n.cat) || '', nd: '', via: 'tit' }; }      // natureza escolhida para o título: vale mais que regra e nota de débito
   const R = phNz(x.razao), H = phNz(x.hist);
+  { const nd = bolNdNat(cfg, x.natCod, x.nat); if (nd) return { cat: '', nd, via: 'nat' }; }      // natureza "Nota de Débito BELOV/CARIOCA/CTC"
   if (x.tp === 'ND') { const c = BOL_CONS.find(c => c[2].test(R)); if (c) return { cat: '', nd: c[0], via: 'nd' }; }
   for (const r of cfg.regras) { const f = phNz(r.forn), h = phNz(r.hist); if ((f || h) && (!f || R.includes(f)) && (!h || H.includes(h)) && r.cat) return { cat: r.cat, nd: '', via: 'regra', regra: r.id }; }
   const n = bolNat(cfg, x.natCod); if (n && n.cat) return { cat: n.cat, nd: '', via: 'nat' };
@@ -16693,8 +16772,32 @@ function bolClassifica(x, cfg) {      // → { cat, nd, via }
 function bolSaidas(R, cfg) {          // o que foi pago no período, nas contas escolhidas
   const B = new Set(R.bancos || []);
   return phTodos().filter(r => r.pag && r.pag >= R.de && r.pag <= R.ate && (!B.size || B.has(r.b)))
-    .map(r => { const v = bolLinhaHist(r), f = bolCampos(v); return { v, b: r.b, pag: r.pag, ...f, ...bolClassifica(f, cfg) }; })
+    .map(r => { const v = bolLinhaHist(r), f = bolNatTroca(bolCampos(v), cfg); return { v, b: r.b, pag: r.pag, ...f, ...bolClassifica(f, cfg) }; })
     .sort((a, b) => a.pag.localeCompare(b.pag) || b.valor - a.valor);
+}
+
+/* ---------- créditos do extrato (Conciliação Bancária) no período: vão para as linhas da seção 2 ---------- */
+function bolCreditos(R, cfg) {
+  const B = R.bancos && R.bancos.length ? R.bancos : cbmBancos().map(b => b.id), out = [], regC = (() => { try { return CB.regras || []; } catch (e) { return []; } })();
+  if (!R.de || !R.ate) return out;
+  for (const id of B) {
+    let d = {}; try { d = store.getDe(id, CBK, {}) || {}; } catch (e) {}
+    for (const l of Array.isArray(d.linhas) ? d.linhas : []) {
+      if (!(+l.valor > 0) || !l.data || l.data < R.de || l.data > R.ate) continue;
+      const k = id + '|' + (l.key || [l.data, l.hist, l.doc, l.valor].join('|')), hn = phNz(l.hist), man = cfg.entLin[k];
+      const rg = cfg.entRegras.find(r => r.texto && phNz(r.texto) && hn.includes(phNz(r.texto)));
+      let cat = ''; try { cat = l.catManual || Core.categoriaExtrato(l.hist, +l.valor, regC).cat; } catch (e) {}
+      out.push({ k, b: id, data: l.data, hist: String(l.hist || ''), doc: String(l.doc || ''), valor: cent(+l.valor), cat,
+        ent: man !== undefined ? (man === '-' ? '' : man) : rg ? rg.ent : '', via: man !== undefined ? 'man' : rg ? 'regra' : '', regra: rg ? rg.texto : '' });
+    }
+  }
+  return out.sort((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor);
+}
+function bolEntExtrato(CR) {         // { id da entrada: { v, data, doc, l } }
+  const m = {};
+  for (const c of CR) { if (!c.ent) continue; const x = m[c.ent] || (m[c.ent] = { v: 0, data: '', docs: [], l: [] }); x.v = cent(x.v + c.valor); if (c.data > x.data) x.data = c.data; if (c.doc && !x.docs.includes(c.doc)) x.docs.push(c.doc); x.l.push(c); }
+  for (const k in m) { const x = m[k]; x.doc = x.docs.length > 2 ? `${x.docs[0]} e mais ${x.docs.length - 1}` : x.docs.join(', '); delete x.docs; }
+  return m;
 }
 
 /* ---------- semana (segunda a sexta) e período padrão ---------- */
@@ -16745,7 +16848,7 @@ function bolProj() {
 }
 function bolProjItens(P, cfg) {
   if (!P) return [];
-  return P.rows.map(v => { const f = bolCampos(v); return { v, pag: f.venc, ...f, ...bolClassifica(f, cfg) }; });
+  return P.rows.map(v => { const f = bolNatTroca(bolCampos(v), cfg); return { v, pag: f.venc, ...f, ...bolClassifica(f, cfg) }; });
 }
 const bolProjTotal = P => (P ? bolSoma(P.rows.map(v => +v[BI['VALOR A PAGAR']] || 0)) : 0);
 function bolModaSemana(L) {
@@ -16758,7 +16861,8 @@ function bolModaSemana(L) {
 function bolCalc(E) {
   const R = E.R, n = bolN;
   const ini = { banco: n(R.saldo.banco), aplic: n(R.saldo.aplic) }; ini.tot = cent(ini.banco + ini.aplic);
-  const ent = R.ent.map(e => ({ ...e, v: n(e.valor) })), totEnt = bolSoma(ent.map(e => e.v));
+  const EA = E.EA || {}, ent = R.ent.map(e => { const a = EA[e.id], man = bolTem(e.valor);      // digitado vale mais; vazio = o que veio do extrato
+    return { ...e, v: man ? n(e.valor) : a ? a.v : 0, man, auto: a ? a.v : 0, aData: a ? a.data : '', aDoc: a ? a.doc : '', aL: a ? a.l : [] }; }), totEnt = bolSoma(ent.map(e => e.v));
   const s3 = E.cats.filter(c => c.s3).map(c => c.n).sort(bolCol.compare), por = new Map(s3.map(c => [c, []]));
   const sem = [], fora = new Map(), nd = Object.fromEntries(BOL_CONS.map(c => [c[0], []]));
   for (const s of E.S) {
@@ -16785,20 +16889,22 @@ function bolCalc(E) {
 function bolEstado() {                 // o boletim em preparo, com tudo calculado
   const cfg = bolCfg(), R = bolRasc(), S = bolSaidas(R, cfg), P0 = bolProj();
   const PI = bolProjItens(P0, cfg), P = P0 ? { total: bolProjTotal(P0), semana: P0.semana || bolModaSemana(PI), itens: PI, arquivo: P0.arquivo, em: P0.em, por: P0.por } : null;
-  return { cfg, R, S, P, C: bolCalc({ R, S, P, cats: cfg.cats }) };
+  const CR = bolCreditos(R, cfg);
+  return { cfg, R, S, P, CR, C: bolCalc({ R, S, P, cats: cfg.cats, EA: bolEntExtrato(CR) }) };
 }
 function bolEstadoEmitido(k) {         // um boletim emitido (o retrato guardado)
   const X = bolEmLer(k); if (!X) return null;
-  const P = X.proj ? { total: X.proj.total, semana: X.proj.semana, itens: (X.proj.rows || []).map((v, i) => ({ v, pag: bolCampos(v).venc, ...bolCampos(v), cat: (X.proj.cats || [])[i] || '', nd: '' })), arquivo: X.proj.arquivo, em: X.proj.em } : null;
-  const S = (X.sai || []).map(s => ({ v: s.v, b: s.b, pag: s.pag, ...bolCampos(s.v), cat: s.cat || '', nd: s.nd || '', via: s.via || '' }));
+  const nt = (f, t) => { if (t && t.cod) { f.natOrig = f.natCod; f.natOrigD = f.nat; f.natCod = t.cod; f.nat = t.d || ''; f.natAlt = true; } return f; };
+  const P = X.proj ? { total: X.proj.total, semana: X.proj.semana, itens: (X.proj.rows || []).map((v, i) => { const f = nt(bolCampos(v), (X.proj.nts || [])[i]); return { v, pag: f.venc, ...f, cat: (X.proj.cats || [])[i] || '', nd: '', via: f.natAlt ? 'tit' : '' }; }), arquivo: X.proj.arquivo, em: X.proj.em } : null;
+  const S = (X.sai || []).map(s => ({ v: s.v, b: s.b, pag: s.pag, ...nt(bolCampos(s.v), s.nt), cat: s.cat || '', nd: s.nd || '', via: s.via || '' }));
   const cfg = { cats: X.cats || bolCfg().cats, nat: X.nat || {}, regras: X.regras || [] };
-  return { X, cfg, R: X.R, S, P, C: bolCalc({ R: X.R, S, P, cats: cfg.cats }) };
+  return { X, cfg, R: X.R, S, P, CR: [], C: bolCalc({ R: X.R, S, P, cats: cfg.cats, EA: X.ea || {} }) };
 }
 function bolPendencias(st) {           // o que falta antes de emitir (aparece no quadro ao lado e na confirmação)
   const { R, C, P } = st, L = [];
   L.push({ ok: !!(R.de && R.ate), t: 'Período', d: R.de && R.ate ? `${bolPerTxt(R.de, R.ate)} · ${plural(C.qSai, 'pagamento')}` : 'Escolha o início e o fim', ir: 'per' });
   L.push({ ok: bolTem(R.saldo.banco), t: 'Saldo inicial', d: bolTem(R.saldo.banco) ? fmt(C.ini.tot) : 'Digite o saldo bancário (olhe no banco)', ir: 'saldo' });
-  L.push({ ok: !C.sem, t: 'Naturezas classificadas', d: C.sem ? `${plural(C.sem, 'título')} sem categoria · ${fmt(C.semV)}` : 'Todos os títulos têm categoria', ir: 'nat', grave: !!C.sem });
+  L.push({ ok: !C.sem, t: 'Naturezas classificadas', d: C.sem ? `${plural(C.sem, 'título')} sem categoria · ${fmt(C.semV)}` : 'Todos os títulos têm categoria', ir: 'tit', grave: !!C.sem });
   L.push({ ok: !!P, t: 'Projeção da semana seguinte', d: P ? `${fmt(P.total)} · ${P.semana || ''}` : 'Carregue o relatório do Contas a Pagar', ir: 'proj' });
   L.push({ ok: bolTem(R.contamax), t: 'CONTAMAX', d: bolTem(R.contamax) ? fmt(bolN(R.contamax)) : 'Digite o saldo do CONTAMAX', ir: 'contamax' });
   return L;
@@ -16812,9 +16918,18 @@ const BOL_IC = {
   pend: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
   alerta: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.6 13.6H1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.4M8 11.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   seta: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lapis: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6 13.4 5.4 5.6 13.2 2.4 13.6 2.8 10.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 4 12 6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
   up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const bolIn = v => { if (!bolTem(v)) return ''; const n = bolN(v); return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+// a natureza do título: botão para trocar (só neste título) e a marca "trocada" com a do Protheus
+function bolNatCel(x, ed, regra = true) {
+  const txt = `${x.natCod ? `<span class="num">${esc(x.natCod)}</span> ` : ''}${esc(x.nat || (x.natCod ? '' : '—'))}`;
+  const tag = x.natAlt ? ` <span class="bol-tag alt" title="Natureza no Protheus: ${esc([x.natOrig, x.natOrigD].filter(Boolean).join(' ') || '—')}">trocada</span>`
+    : regra && x.via === 'regra' ? ' <span class="bol-tag" title="Categoria dada por uma regra (fornecedor/histórico), aba Naturezas">regra</span>' : '';
+  if (!ed || !x.tk) return txt + tag;
+  return `<button type="button" class="bol-tnb" data-bol-tnat="${esc(x.tk)}" title="Mudar a natureza deste título" aria-label="Mudar a natureza do título ${esc(x.tit)} de ${esc(x.razao)}, hoje ${esc(x.natCod)} ${esc(x.nat)}">${txt}${BOL_IC.lapis}</button>${tag}`;
+}
 const bolV = v => (Math.abs(v) < 0.005 ? '<span class="bp-zero">–</span>' : esc(fmt(v)));
 const bolPct = p => (p ? (p * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '<span class="bp-zero">–</span>');
 const bolLogo = () => { let b64 = XB_LOGO; try { const L = xbLogoEmp(); if (L && L.b64) b64 = L.b64; } catch (e) {} return 'data:image/png;base64,' + b64; };
@@ -16827,16 +16942,18 @@ function bolSubTitulo(cfg) {
 function pnBolHtml() {
   const so = bolSoEmitidos(), subs = so ? [['emitidos', 'Boletins emitidos']] : BOL_SUBS;
   if (!subs.some(s => s[0] === BOL.sub)) BOL.sub = subs[0][0];
-  const nav = subs.length > 1 ? `<nav class="bol-sub" aria-label="Partes do Boletim de Caixa">${subs.map(([k, t]) => `<button type="button" class="bol-sub-b${BOL.sub === k ? ' on' : ''}" data-bol-sub="${k}"${BOL.sub === k ? ' aria-current="page"' : ''}>${t}${k === 'naturezas' ? bolNovasBadge() : ''}</button>`).join('')}</nav>` : '';
+  const nav = subs.length > 1 ? `<nav class="bol-sub" aria-label="Partes do Boletim de Caixa">${subs.map(([k, t]) => `<button type="button" class="bol-sub-b${BOL.sub === k ? ' on' : ''}" data-bol-sub="${k}"${BOL.sub === k ? ' aria-current="page"' : ''}>${t}${k === 'naturezas' ? bolNovasBadge() : k === 'titulos' ? bolSemBadge() : ''}</button>`).join('')}</nav>` : '';
   let corpo = '';
   try {
     if (BOL.sub === 'emitidos') corpo = BOL.ver ? bolEmitidoHtml(BOL.ver) : bolEmitidosHtml();
     else if (BOL.sub === 'projecao') corpo = bolProjHtml();
     else if (BOL.sub === 'naturezas') corpo = bolNatHtml();
+    else if (BOL.sub === 'titulos') corpo = bolTitHtml();
     else corpo = bolBoletimHtml();
   } catch (e) { console.error('Boletim de Caixa:', e); corpo = `<div class="pn-vazio-g"><p>Não consegui montar esta parte do Boletim de Caixa (${esc(e.message || 'erro')}).</p></div>`; }
   return `<div class="pn-an bol">${nav}${corpo}</div>`;
 }
+function bolSemBadge() { try { const n = bolEstado().C.sem; return n ? ` <span class="bol-badge" title="${plural(n, 'título', 'títulos')} do período sem categoria">${n}</span>` : ''; } catch (e) { return ''; } }
 function bolNovasBadge() { try { const n = bolNovas(bolCfg()).length; return n ? ` <span class="bol-badge" title="${plural(n, 'natureza nova', 'naturezas novas')} sem categoria">${n}</span>` : ''; } catch (e) { return ''; } }
 
 /* ---------- 1. o boletim em preparo ---------- */
@@ -16893,18 +17010,24 @@ function bolDocHtml(st, ed, o) {
       <tr><th scope="row">Aplicações Financeiras</th><td class="bp-y">${inp('saldo.aplic', R.saldo.aplic, 'Aplicações financeiras')}</td></tr>
       ${tot('TOTAL INICIAL', 1, C.ini.tot)}</tbody></table>`;
   // 2
+  const vEnt = (e, i) => ro ? `<span class="bp-ro num">${bolV(e.v)}</span>`
+    : `<input class="bp-in bp-num${e.auto && !e.man ? ' bp-auto' : ''}" inputmode="decimal" autocomplete="off" data-bol-f="ent.${i}.valor" value="${esc(BOL.foco === `ent.${i}.valor` ? String(e.valor ?? '') : bolIn(e.valor))}" placeholder="${e.auto ? esc(bolIn(e.auto)) : '0,00'}" aria-label="Valor · ${esc(e.hist)}${e.auto ? ` (do extrato: ${esc(fmt(e.auto))})` : ''}">`;
+  const tagExt = e => (e.auto ? ` <span class="bol-tag ext" title="${esc(`Do extrato (Conciliação Bancária)${e.man ? ', mas vale o valor digitado' : ''}:\n` + e.aL.map(l => `${fd(l.data)} · ${l.hist} · ${fmt(l.valor)}`).join('\n'))}">do extrato${e.aL.length > 1 ? ' · ' + e.aL.length : ''}</span>` : '');
+  const CR = st.CR || [], crE = CR.filter(c => c.ent);
+  const nota2 = !ed ? '' : CR.length ? `<p class="bp-nota sm">${BOL_IC.ok}<span>Extrato do período (Conciliação Bancária): ${plural(CR.length, 'crédito')} · ${esc(fmt(bolSoma(CR.map(c => c.valor))))}; ${crE.length ? `${crE.length} ${crE.length > 1 ? 'vão' : 'vai'} para as entradas (${esc(fmt(bolSoma(crE.map(c => c.valor))))})` : 'nenhum vai para as entradas'}. Valor digitado vale mais que o do extrato.</span><button type="button" class="bp-lk" data-bol-ir="cred">ver os créditos</button></p>`
+    : `<p class="bp-nota sm">${BOL_IC.pend}<span>Nenhum crédito do extrato neste período e nestas contas: digite as entradas, ou importe o extrato no módulo Conciliação Bancária para a medição do cliente (TECON) e as outras entradas virem sozinhas.</span></p>`;
   const s2 = `<table class="bp-t bp-ent"><thead><tr><th scope="col">Data</th><th scope="col">Documento</th><th scope="col">Histórico</th><th scope="col">Origem</th><th scope="col" class="r">Valor (R$)</th></tr></thead><tbody>
-      ${C.ent.map((e, i) => `<tr><td class="bp-y">${dat(`ent.${i}.data`, e.data, `Data · ${e.hist}`)}</td><td class="bp-y">${inp(`ent.${i}.doc`, e.doc, `Documento · ${e.hist}`, 'bp-txt')}</td>
-        <th scope="row">${e.fixo ? esc(e.hist) : inp(`ent.${i}.hist`, e.hist, 'Histórico da entrada', 'bp-txt')}</th><td class="c">${e.fixo ? esc(e.orig) : inp(`ent.${i}.orig`, e.orig, 'Origem da entrada', 'bp-txt')}</td>
-        <td class="bp-y">${inp(`ent.${i}.valor`, e.valor, `Valor · ${e.hist}`)}${!e.fixo && ed ? `<button type="button" class="bp-x" data-bol-ent-rm="${i}" aria-label="Tirar a entrada ${esc(e.hist || '')}">×</button>` : ''}</td></tr>`).join('')}
-      ${tot('TOTAL ENTRADAS', 4, C.totEnt)}</tbody></table>${ed ? '<button type="button" class="bp-mais" data-bol-ent-add>+ Adicionar entrada</button>' : ''}`;
+      ${C.ent.map((e, i) => `<tr><td class="bp-y">${dat(`ent.${i}.data`, e.data || e.aData, `Data · ${e.hist}`)}</td><td class="bp-y">${ro ? `<span class="bp-ro">${esc(e.doc || e.aDoc || '')}</span>` : inp(`ent.${i}.doc`, e.doc, `Documento · ${e.hist}`, 'bp-txt', e.aDoc ? ` placeholder="${esc(e.aDoc)}"` : '')}</td>
+        <th scope="row">${e.fixo ? esc(e.hist) : inp(`ent.${i}.hist`, e.hist, 'Histórico da entrada', 'bp-txt')}${tagExt(e)}</th><td class="c">${e.fixo ? esc(e.orig) : inp(`ent.${i}.orig`, e.orig, 'Origem da entrada', 'bp-txt')}</td>
+        <td class="bp-y">${vEnt(e, i)}${!e.fixo && ed ? `<button type="button" class="bp-x" data-bol-ent-rm="${i}" aria-label="Tirar a entrada ${esc(e.hist || '')}">×</button>` : ''}</td></tr>`).join('')}
+      ${tot('TOTAL ENTRADAS', 4, C.totEnt)}</tbody></table>${ed ? '<button type="button" class="bp-mais" data-bol-ent-add>+ Adicionar entrada</button>' : ''}${nota2}`;
   // 3
   const linhaCat = (c, i) => {
     const aberta = BOL.abertas.has(c.c), id = `bolCat${i}`, w = Math.max(c.p ? 2 : 0, Math.round(c.p * 100));
     const tit = c.q ? `<button type="button" class="bp-cat" data-bol-cat="${esc(c.c)}" aria-expanded="${aberta}" aria-controls="${id}">${BOL_IC.seta}<span>${esc(c.c)}</span></button>` : `<span class="bp-cat0">${esc(c.c)}</span>`;
     const sub = aberta && c.q ? `<tr class="bp-sub" id="${id}"><td colspan="4"><table class="bp-tt"><thead><tr><th scope="col">Pagamento</th><th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col">Natureza</th><th scope="col" class="r">Valor</th></tr></thead><tbody>
-        ${c.l.slice().sort((a, b) => b.valor - a.valor).map(x => `<tr><td class="num">${esc(fd(x.pag))}</td><td>${esc(x.razao)}</td><td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}</td><td>${x.natCod ? `<span class="num">${esc(x.natCod)}</span> ` : ''}${esc(x.nat || '—')}${x.via === 'regra' ? ' <span class="bol-tag" title="Categoria dada por uma regra (fornecedor/histórico), aba Naturezas">regra</span>' : ''}</td><td class="r num">${esc(fmt(x.valor))}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
-    return `<tr class="${c.sem ? 'bp-sem' : ''}${c.q ? '' : ' bp-vz'}"><th scope="row">${tit}${c.sem && ed ? ' <button type="button" class="btn sm bp-cls" data-bol-ir="nat">Classificar</button>' : ''}</th><td class="c num">${c.q || '<span class="bp-zero">–</span>'}</td>
+        ${c.l.slice().sort((a, b) => b.valor - a.valor).map(x => `<tr><td class="num">${esc(fd(x.pag))}</td><td>${esc(x.razao)}</td><td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}</td><td>${bolNatCel(x, ed)}</td><td class="r num">${esc(fmt(x.valor))}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
+    return `<tr class="${c.sem ? 'bp-sem' : ''}${c.q ? '' : ' bp-vz'}"><th scope="row">${tit}${c.sem && ed ? ' <button type="button" class="btn sm bp-cls" data-bol-ir="tit">Classificar</button>' : ''}</th><td class="c num">${c.q || '<span class="bp-zero">–</span>'}</td>
       <td class="r num bp-yc">${bolV(c.v)}</td><td class="bp-pc"><span class="bp-bar" style="--w:${w}%" aria-hidden="true"></span><span class="num">${bolPct(c.p)}</span></td></tr>${sub}`;
   };
   const s3 = `<table class="bp-t bp-sai"><thead><tr><th scope="col">Categoria</th><th scope="col" class="c">Qtd títulos</th><th scope="col" class="r">Valor (R$)</th><th scope="col" class="r">Percentual</th></tr></thead><tbody>
@@ -16943,6 +17066,106 @@ function bolDocHtml(st, ed, o) {
   </article>`;
 }
 
+/* ---------- títulos do período: ver o histórico de cada título e trocar a natureza (um ou vários) ---------- */
+const BOL_TFIL = [['', 'Todos'], ['sem', 'Sem categoria'], ['alt', 'Natureza trocada'], ['nd', 'Notas de débito'], ['fora', 'Fora da seção 3']];
+const bolTgKey = x => (x.nd ? BOL_NDCAT(x.nd) : x.cat || BOL_SEM);      // o grupo do título na lista por categoria
+function bolTitLista(st) {
+  const { S, P, cfg } = st, orig = BOL.tor === 'proj' && P ? 'proj' : BOL.tor === 'cred' ? 'cred' : 'pag', L0 = orig === 'proj' ? P.itens : orig === 'cred' ? [] : S, s3 = new Set(bolCatS3(cfg));
+  const sit = x => (x.nd ? 'nd' : !x.cat ? 'sem' : s3.has(x.cat) ? 'cat' : 'fora');
+  const f = BOL.tcat || '', q = phNz(BOL.tq);
+  const F = L0.filter(x => (f === 'sem' ? sit(x) === 'sem' : f === 'alt' ? x.natAlt : f === 'nd' ? !!x.nd : f === 'fora' ? sit(x) === 'fora' : f.startsWith('c:') ? bolTgKey(x) === f.slice(2) : true)
+    && (!q || phNz([x.razao, x.cod, x.tit, x.hist, x.obs, x.cc, x.nat, x.natCod, x.natOrig, x.natOrigD, bolTgKey(x), String(x.valor).replace('.', ',')].join(' ')).includes(q)));
+  const ord = { pag: (a, b) => (a.pag || '').localeCompare(b.pag || '') || b.valor - a.valor, valor: (a, b) => b.valor - a.valor,
+    forn: (a, b) => bolCol.compare(a.razao, b.razao) || b.valor - a.valor, nat: (a, b) => bolCol.compare(a.natCod, b.natCod) || b.valor - a.valor }[BOL.tord] || ((a, b) => b.valor - a.valor);
+  return { orig, L0, F: F.slice().sort(ord), sit };
+}
+// grupos (lista por categoria): [{ k, l, v }] na ordem: sem categoria, depois do maior para o menor valor
+function bolGrupos(F, key, primeiro) {
+  const m = new Map(); for (const x of F) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+  return [...m].map(([k, l]) => ({ k, l, v: bolSoma(l.map(x => x.valor)) })).sort((a, b) => (b.k === primeiro) - (a.k === primeiro) || b.v - a.v || bolCol.compare(a.k, b.k));
+}
+const bolTgCab = (g, ncol, tot, extra, sel) => { const fech = BOL.tfech.has(g.k);
+  return `<tr class="bol-tg${fech ? ' fech' : ''}"><th colspan="${ncol}" scope="rowgroup"><div class="bol-tgh">${sel}<button type="button" class="bol-tgb" data-bol-tg="${esc(g.k)}" aria-expanded="${!fech}">${BOL_IC.seta}<b>${esc(g.k)}</b></button>
+    <span class="num">${plural(g.l.length, 'título')} · ${esc(fmt(g.v))}${tot ? ` · ${(g.v / tot * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : ''}</span>${extra}</div></th></tr>`; };
+const bolTverHtml = () => `<div class="pn-fb"><span id="bolTvRot">Ver</span><div class="pn-seg" role="group" aria-labelledby="bolTvRot">${[['lista', 'Lista'], ['cat', 'Por categoria']].map(([k, t]) => `<button type="button" class="pn-chip${BOL.tver === k ? ' on' : ''}" data-bol-tver="${k}" aria-pressed="${BOL.tver === k}">${t}</button>`).join('')}</div></div>`;
+function bolTitHtml() {
+  const st = bolEstado(), { R, P, cfg } = st, ed = bolPode(), { orig, L0, F, sit } = bolTitLista(st), proj = orig === 'proj';
+  const B = cbmBancos(), conta = id => { const b = B.find(x => x.id === id); return b ? pnSigla(b) : id || ''; };
+  const per = `${esc(bolPerTxt(R.de, R.ate) || '—')}${R.bancos.length ? ' · ' + esc(R.bancos.map(conta).join(', ')) : ''}`;
+  const ori = `<div class="bol-tops"><div class="pn-fb"><span id="bolTorRot">Títulos</span><div class="pn-seg" role="group" aria-labelledby="bolTorRot">
+      <button type="button" class="pn-chip${orig === 'pag' ? ' on' : ''}" data-bol-tor="pag" aria-pressed="${orig === 'pag'}">Pagos no período · ${st.S.length}</button>
+      <button type="button" class="pn-chip${proj ? ' on' : ''}" data-bol-tor="proj" aria-pressed="${proj}"${P ? '' : ' disabled title="Carregue a projeção da semana seguinte"'}>Projeção da semana seguinte · ${P ? P.itens.length : 0}</button>
+      <button type="button" class="pn-chip${orig === 'cred' ? ' on' : ''}" data-bol-tor="cred" aria-pressed="${orig === 'cred'}">Créditos do extrato · ${(st.CR || []).length}</button></div></div>${bolTverHtml()}</div>`;
+  if (orig === 'cred') return bolCredHtml(st, ed, ori, per, conta);
+  for (const k of [...BOL.tsel]) if (!L0.some(x => x.tk === k)) BOL.tsel.delete(k);      // a seleção vale para a lista aberta
+  const sem = L0.filter(x => sit(x) === 'sem'), alt = L0.filter(x => x.natAlt);
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Títulos do período</h2><p class="meta">${proj ? `A projeção da semana seguinte${P && P.semana ? ` (${esc(P.semana)})` : ''}` : `Os pagamentos do Histórico de Pagamentos no período do boletim (${per})`}, com o histórico de cada título para conferir a natureza.${ed ? ' Clique na natureza para trocar, ou marque vários e troque de uma vez.' : ''}</p></div></div>`;
+  const tile = (rot, val, f, cls = '') => `<div class="${cls}"><span>${rot}</span><b class="num">${val}</b>${f ? `<button type="button" class="bp-lk" data-bol-tf="${f}">${BOL.tcat === f ? 'mostrar todos' : 'só estes'}</button>` : ''}</div>`;
+  const tots = `<section class="pn-tots" aria-label="Totais dos títulos">${tile('Títulos', L0.length)}${tile(proj ? 'Previsão de saídas' : 'Total pago', esc(fmt(bolSoma(L0.map(x => x.valor)))))}
+    ${tile('Sem categoria', sem.length ? `${sem.length} · ${esc(fmt(bolSoma(sem.map(x => x.valor))))}` : '0', sem.length ? 'sem' : '', sem.length ? 'bol-tw' : '')}${tile('Natureza trocada', alt.length, alt.length ? 'alt' : '')}</section>`;
+  const cats = [...new Set(L0.map(bolTgKey))].filter(c => c !== BOL_SEM).sort(bolCol.compare);
+  const grp = BOL.tver === 'cat';
+  const filt = `<div class="bol-lh bol-tlh"><div class="pn-filt bol-pf"><label class="pn-fq">Buscar<input type="search" data-bol-tq value="${esc(BOL.tq)}" placeholder="Fornecedor, histórico, título, natureza…" autocomplete="off"></label>
+      <label>Mostrar<select data-bol-tcat>${BOL_TFIL.map(([k, t]) => `<option value="${k}"${BOL.tcat === k ? ' selected' : ''}>${t}</option>`).join('')}<optgroup label="Categoria">${cats.map(c => `<option value="c:${esc(c)}"${BOL.tcat === 'c:' + c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</optgroup></select></label>
+      <label>Ordem${grp ? ' (dentro da categoria)' : ''}<select data-bol-tord>${[['pag', proj ? 'Vencimento' : 'Pagamento'], ['valor', 'Maior valor'], ['forn', 'Fornecedor A → Z'], ['nat', 'Natureza']].map(([k, t]) => `<option value="${k}"${BOL.tord === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <div class="bol-tcnt"><p class="num">${F.length === L0.length ? plural(F.length, 'título') : `${F.length} de ${L0.length} títulos`} · ${esc(fmt(bolSoma(F.map(x => x.valor))))}</p>${grp && F.length ? `<button type="button" class="bp-lk" data-bol-tg-todas="${BOL.tfech.size ? 'abrir' : 'fechar'}">${BOL.tfech.size ? 'Abrir todas' : 'Fechar todas'}</button>` : ''}</div></div>`;
+  const novasSem = BOL.tcat === 'sem' && sem.some(x => x.natCod && !bolNat(cfg, x.natCod)) ? `<p class="bp-nota">${BOL_IC.alerta}<span>Natureza nova (não cadastrada)? ${ed ? '<button type="button" class="bp-lk" data-bol-ir="nat">Cadastre a categoria dela em Naturezas</button>' : 'A categoria dela é cadastrada em Naturezas'}: vale para todos os títulos com essa natureza. Para um título só, troque a natureza dele aqui.</span></p>` : '';
+  const vis = F.slice(0, 800), todos = ed && vis.length && vis.every(x => BOL.tsel.has(x.tk)), alguns = ed && vis.some(x => BOL.tsel.has(x.tk));
+  const catCel = x => (x.nd ? `${esc(BOL_NDCAT(x.nd))} <span class="bol-tag" title="Vai para a seção 4 do boletim">seção 4</span>` : !x.cat ? '<span class="bol-semt">Sem categoria</span>'
+    : esc(x.cat) + (sit(x) === 'fora' ? ' <span class="bol-tag" title="Categoria que não entra na seção 3">fora</span>' : '') + (x.via === 'regra' ? ' <span class="bol-tag" title="Categoria dada por uma regra (fornecedor/histórico)">regra</span>' : ''));
+  const linha = x => { const on = BOL.tsel.has(x.tk);
+    return `<tr class="${on ? 'sel' : ''}${sit(x) === 'sem' ? ' bol-tsem' : ''}">${ed ? `<td class="bol-tck"><input type="checkbox" data-bol-tsel="${esc(x.tk)}"${on ? ' checked' : ''} aria-label="Selecionar o título ${esc(x.tit)} de ${esc(x.razao)}"></td>` : ''}
+      <td class="num">${x.pag ? esc(fd(x.pag)) : '—'}</td>${proj ? '' : `<td>${esc(conta(x.b))}</td>`}<td class="pn-forn" title="${esc(x.razao)}">${esc(x.razao)}<small class="num">${esc(x.cod)}${x.loja ? '-' + esc(x.loja) : ''}</small></td>
+      <td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}${x.tp ? `<small>${esc(x.tp)}</small>` : ''}</td><td class="bol-thist">${esc(x.hist || '—')}${x.obs ? `<small>${esc(x.obs)}</small>` : ''}</td>
+      <td class="num">${esc(x.cc || '—')}</td><td class="bol-tnat">${bolNatCel(x, ed, false)}</td><td class="bol-tcat">${catCel(x)}</td><td class="r num pn-val">${esc(fmt(x.valor))}</td></tr>`; };
+  const ncol = (ed ? 1 : 0) + (proj ? 8 : 9), totF = bolSoma(vis.map(x => x.valor));
+  const corpo = !vis.length ? `<tbody><tr><td colspan="${ncol}" class="pn-vazio">${L0.length ? 'Nenhum título neste filtro.' : proj ? 'A projeção está vazia.' : 'Nenhum pagamento no Histórico neste período e nestas contas.'}</td></tr></tbody>`
+    : !grp ? `<tbody>${vis.map(linha).join('')}</tbody>`
+    : bolGrupos(vis, bolTgKey, BOL_SEM).map(g => { const x0 = g.l[0], todosG = ed && g.l.every(x => BOL.tsel.has(x.tk));
+        const extra = g.k === BOL_SEM ? ' <span class="bol-tag w">classificar</span>' : x0.nd ? ' <span class="bol-tag">seção 4</span>' : sit(x0) === 'fora' ? ' <span class="bol-tag">fora da seção 3</span>' : '';
+        const sel = ed ? `<input type="checkbox" class="bol-tgck" data-bol-tgsel="${esc(g.k)}"${todosG ? ' checked' : ''} aria-label="Selecionar os ${g.l.length} títulos de ${esc(g.k)}">` : '';
+        return `<tbody class="bol-tgrp">${bolTgCab(g, ncol, totF, extra, sel)}${BOL.tfech.has(g.k) ? '' : g.l.map(linha).join('')}</tbody>`; }).join('');
+  const tab = `<div class="pn-tw pn-lt-w"><table class="pn-lt bol-tl${grp ? ' grp' : ''}"><caption class="pn-sr">Títulos ${proj ? 'da projeção' : 'pagos no período'}${grp ? ', por categoria' : ''}</caption><thead><tr>
+      ${ed ? `<th scope="col" class="bol-tck"><input type="checkbox" data-bol-tsel-all${todos ? ' checked' : ''}${alguns && !todos ? ' aria-checked="mixed"' : ''} aria-label="Selecionar todos os títulos da lista"></th>` : ''}<th scope="col">${proj ? 'Vencimento' : 'Pagamento'}</th>${proj ? '' : '<th scope="col">Conta</th>'}<th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col">Histórico</th><th scope="col">C. custo</th><th scope="col">Natureza</th><th scope="col">Categoria</th><th scope="col" class="r">Valor</th></tr></thead>
+    ${corpo}</table></div>
+    ${F.length > vis.length ? `<p class="ph-cap">Mostrando ${vis.length} de ${F.length}. Use a busca para achar o resto.</p>` : ''}`;
+  const nSel = BOL.tsel.size, vSel = bolSoma(L0.filter(x => BOL.tsel.has(x.tk)).map(x => x.valor));
+  const barra = ed && nSel ? `<div class="bol-tbar" role="region" aria-label="Títulos selecionados"><b class="num">${plural(nSel, 'título selecionado', 'títulos selecionados')} · ${esc(fmt(vSel))}</b>
+      <button type="button" class="btn sm imp" data-bol-tnat-sel>Mudar a natureza ${nSel > 1 ? `dos ${nSel}` : 'do selecionado'}</button><button type="button" class="btn sm ghost" data-bol-tsel-x>Limpar seleção</button></div>` : '';
+  return `${cab}${ori}${tots}${filt}${novasSem}${tab}${barra}`;
+}
+
+/* ---------- créditos do extrato: para que entrada da seção 2 cada um vai (regras por texto + escolha no crédito) ---------- */
+function bolCredHtml(st, ed, ori, per, conta) {
+  const { R, cfg } = st, CR = st.CR || [], fixas = R.ent.filter(e => e.fixo), nomeE = id => { const e = R.ent.find(x => x.id === id); return e ? e.hist : ''; };
+  const dest = c => (c.ent ? nomeE(c.ent) || 'Entrada' : 'Fora das entradas');
+  const q = phNz(BOL.tq), f = BOL.tcat || '';
+  const F = CR.filter(c => (f === 'ent' ? !!c.ent : f === 'fora' ? !c.ent : f.startsWith('e:') ? c.ent === f.slice(2) : true) && (!q || phNz([c.hist, c.doc, c.cat, dest(c), String(c.valor).replace('.', ',')].join(' ')).includes(q)))
+    .sort({ valor: (a, b) => b.valor - a.valor }[BOL.tord] || ((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor));
+  const nE = CR.filter(c => c.ent), nF = CR.filter(c => !c.ent);
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Títulos do período · créditos do extrato</h2><p class="meta">Os créditos do extrato (módulo Conciliação Bancária) no período do boletim (${per}). Cada um pode ir para uma linha da seção 2 (Entradas de recursos): as regras fazem isso sozinhas (ex.: o que tem TECON no histórico vai para Medição Cliente) e você pode escolher em cada crédito.</p></div></div>`;
+  const tile = (rot, val, fl) => `<div><span>${rot}</span><b class="num">${val}</b>${fl ? `<button type="button" class="bp-lk" data-bol-tf="${fl}">${BOL.tcat === fl ? 'mostrar todos' : 'só estes'}</button>` : ''}</div>`;
+  const tots = `<section class="pn-tots" aria-label="Totais dos créditos">${tile('Créditos no extrato', `${CR.length} · ${esc(fmt(bolSoma(CR.map(c => c.valor))))}`)}${tile('Vão para as entradas', `${nE.length} · ${esc(fmt(bolSoma(nE.map(c => c.valor))))}`, nE.length ? 'ent' : '')}${tile('Fora das entradas', `${nF.length} · ${esc(fmt(bolSoma(nF.map(c => c.valor))))}`, nF.length ? 'fora' : '')}</section>`;
+  const regras = `<section class="bol-card bol-er" aria-labelledby="bolErT"><h3 id="bolErT">Regras das entradas</h3><p class="meta">O histórico do crédito no extrato contém o texto → vai para a linha da seção 2. A primeira regra que servir vale. Escolher a linha direto no crédito vale mais que a regra.</p>
+      <div class="pn-tw"><table class="pn-lt bol-rg"><thead><tr><th scope="col">O histórico do extrato contém</th><th scope="col">Vai para</th><th scope="col" class="r">Créditos no período</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
+      ${cfg.entRegras.map((r, i) => { const L = CR.filter(c => c.via === 'regra' && c.regra === r.texto); return `<tr><td><b>${esc(r.texto)}</b></td><td>${esc(nomeE(r.ent) || '—')}</td><td class="r num">${L.length ? `${L.length} · ${esc(fmt(bolSoma(L.map(c => c.valor))))}` : '–'}</td><td>${ed ? `<button type="button" class="btn sm ghost" data-bol-er-rm="${i}" aria-label="Excluir a regra ${esc(r.texto)}">Excluir</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="pn-vazio">Nenhuma regra.</td></tr>'}
+      ${ed ? `<tr class="bol-rg-n"><td><input data-bol-er="texto" placeholder="ex.: TECON" aria-label="Texto do histórico do extrato"></td><td><select data-bol-er="ent" aria-label="Linha da seção 2">${fixas.map(e => `<option value="${esc(e.id)}">${esc(e.hist)}</option>`).join('')}</select></td><td></td><td><button type="button" class="btn sm" data-bol-er-add>Adicionar regra</button></td></tr>` : ''}</tbody></table></div></section>`;
+  const filt = `<div class="bol-lh bol-tlh"><div class="pn-filt bol-pf"><label class="pn-fq">Buscar<input type="search" data-bol-tq value="${esc(BOL.tq)}" placeholder="Histórico do extrato, documento, valor…" autocomplete="off"></label>
+      <label>Mostrar<select data-bol-tcat>${[['', 'Todos'], ['ent', 'Vão para as entradas'], ['fora', 'Fora das entradas']].map(([k, t]) => `<option value="${k}"${f === k ? ' selected' : ''}>${t}</option>`).join('')}<optgroup label="Linha da seção 2">${R.ent.map(e => `<option value="e:${esc(e.id)}"${f === 'e:' + e.id ? ' selected' : ''}>${esc(e.hist || 'Entrada')}</option>`).join('')}</optgroup></select></label>
+      <label>Ordem<select data-bol-tord>${[['pag', 'Data'], ['valor', 'Maior valor']].map(([k, t]) => `<option value="${k}"${(BOL.tord === 'valor' ? 'valor' : 'pag') === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <div class="bol-tcnt"><p class="num">${F.length === CR.length ? plural(F.length, 'crédito') : `${F.length} de ${CR.length} créditos`} · ${esc(fmt(bolSoma(F.map(c => c.valor))))}</p></div></div>`;
+  const vai = c => { if (!ed) return `${esc(dest(c))}${c.via === 'regra' ? ` <span class="bol-tag" title="Regra: o histórico contém ${esc(c.regra)}">regra</span>` : ''}`;
+    const rg = cfg.entRegras.find(r => r.texto && phNz(c.hist).includes(phNz(r.texto))), sel = c.via === 'man' ? (cfg.entLin[c.k] === '-' ? '-' : cfg.entLin[c.k]) : '*';
+    return `<select class="bol-cent" data-bol-cent="${esc(c.k)}" aria-label="Para que entrada vai o crédito de ${esc(fmt(c.valor))} em ${esc(fd(c.data))}"><option value="*"${sel === '*' ? ' selected' : ''}>Pela regra: ${esc(rg ? nomeE(rg.ent) || '—' : 'fora das entradas')}</option><option value="-"${sel === '-' ? ' selected' : ''}>Fora das entradas</option>${R.ent.map(e => `<option value="${esc(e.id)}"${sel === e.id ? ' selected' : ''}>${esc(e.hist || 'Entrada')}</option>`).join('')}</select>`; };
+  const linha = c => `<tr class="${c.ent ? 'bol-cin' : ''}"><td class="num">${esc(fd(c.data))}</td><td>${esc(conta(c.b))}</td><td class="bol-thist">${esc(c.hist || '—')}</td><td class="num">${esc(c.doc || '—')}</td><td>${esc(c.cat || '—')}</td><td class="bol-tcat">${vai(c)}</td><td class="r num pn-val">${esc(fmt(c.valor))}</td></tr>`;
+  const grp = BOL.tver === 'cat', ncol = 7, totF = bolSoma(F.map(c => c.valor));
+  const corpo = !F.length ? `<tbody><tr><td colspan="${ncol}" class="pn-vazio">${CR.length ? 'Nenhum crédito neste filtro.' : 'Nenhum crédito do extrato neste período e nestas contas. Importe o extrato no módulo Conciliação Bancária.'}</td></tr></tbody>`
+    : !grp ? `<tbody>${F.map(linha).join('')}</tbody>`
+    : bolGrupos(F, dest, '').map(g => `<tbody class="bol-tgrp">${bolTgCab({ ...g, l: g.l }, ncol, totF, g.k === 'Fora das entradas' ? ' <span class="bol-tag">fora</span>' : ' <span class="bol-tag ext">seção 2</span>', '').replace(/\d+ títulos?/, m => m.replace('título', 'crédito'))}${BOL.tfech.has(g.k) ? '' : g.l.map(linha).join('')}</tbody>`).join('');
+  const tab = `<div class="pn-tw pn-lt-w"><table class="pn-lt bol-tl bol-ctl${grp ? ' grp' : ''}"><caption class="pn-sr">Créditos do extrato no período</caption><thead><tr><th scope="col">Data</th><th scope="col">Conta</th><th scope="col">Histórico do extrato</th><th scope="col">Documento</th><th scope="col">Categoria (Conciliação)</th><th scope="col">Vai para</th><th scope="col" class="r">Valor</th></tr></thead>${corpo}</table></div>`;
+  return `${cab}${ori}${tots}${filt}${tab}${regras}`;
+}
+
 /* ---------- 2. projeção da semana seguinte ---------- */
 function bolProjHtml() {
   const cfg = bolCfg(), P0 = bolProj(), ed = bolPode();
@@ -16951,36 +17174,37 @@ function bolProjHtml() {
   if (!P0) return `${cab}<div class="bol-drop" data-bol-drop><span class="bol-drop-i">${BOL_IC.up}</span><p><b>Solte aqui o relatório do Contas a Pagar da semana seguinte</b><br>ou clique em “Carregar relatório” (.xlsx do Protheus, o mesmo padrão da Programação).</p></div>`;
   const L = bolProjItens(P0, cfg), total = bolProjTotal(P0), semana = P0.semana || bolModaSemana(L), forn = new Set(L.map(x => x.cod + '|' + x.loja)).size;
   const sem = L.filter(x => !x.cat && !x.nd), g = new Map();
-  for (const x of L) { const k = x.cat || (x.nd ? 'Notas de Débito' : BOL_SEM); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
+  for (const x of L) { const k = x.cat || (x.nd ? BOL_NDCAT(x.nd) : BOL_SEM); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
   const G = [...g].map(([c, l]) => ({ c, q: l.length, v: bolSoma(l.map(x => x.valor)) })).sort((a, b) => b.v - a.v), mx = G[0] ? G[0].v : 0;
   const meta = `<p class="bol-meta">${esc(P0.arquivo || 'relatório')} · carregado ${esc(phQuando(P0.em))}${P0.por ? ' por ' + esc(P0.por) : ''}${semana ? ` · semana ${esc(semana)}` : ''}</p>`;
   const tots = `<section class="pn-tots" aria-label="Totais da projeção"><div><span>Previsão de saídas</span><b class="num">${esc(fmt(total))}</b></div><div><span>Títulos</span><b class="num">${L.length}</b></div><div><span>Fornecedores</span><b class="num">${forn}</b></div>
-    <div class="${sem.length ? 'bol-tw' : ''}"><span>Sem categoria</span><b class="num">${sem.length ? `${sem.length} · ${esc(fmt(bolSoma(sem.map(x => x.valor))))}` : '0'}</b>${sem.length && ed ? '<button type="button" class="bp-lk" data-bol-ir="nat">classificar naturezas</button>' : ''}</div></section>`;
+    <div class="${sem.length ? 'bol-tw' : ''}"><span>Sem categoria</span><b class="num">${sem.length ? `${sem.length} · ${esc(fmt(bolSoma(sem.map(x => x.valor))))}` : '0'}</b>${sem.length && ed ? '<button type="button" class="bp-lk" data-bol-ir="titp">classificar</button>' : ''}</div></section>`;
   const cats = `<h3 class="bol-h3">Por categoria</h3><div class="pn-tw"><table class="pn-lt bol-pc"><thead><tr><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Proporção</span></th><th scope="col" class="r">Valor</th><th scope="col" class="r">% do total</th><th scope="col" class="r">Títulos</th></tr></thead><tbody>
       ${G.map(x => `<tr class="${x.c === BOL_SEM ? 'bol-semr' : ''}"><th scope="row">${esc(x.c)}</th><td class="bol-bc"><span class="bol-bar" style="--w:${mx ? Math.max(1, Math.round(x.v / mx * 100)) : 0}%"></span></td><td class="r num">${esc(fmt(x.v))}</td><td class="r num">${total ? (x.v / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%' : '–'}</td><td class="r num">${x.q}</td></tr>`).join('')}</tbody></table></div>`;
-  const q = phNz(BOL.pq), F = L.filter(x => !q || phNz([x.razao, x.tit, x.nat, x.natCod, x.hist, x.cat, String(x.valor).replace('.', ',')].join(' ')).includes(q));
+  const q = phNz(BOL.pq), F = L.filter(x => !q || phNz([x.razao, x.tit, x.nat, x.natCod, x.natOrig, x.natOrigD, x.hist, x.cat, String(x.valor).replace('.', ',')].join(' ')).includes(q));
   const ord = { valor: (a, b) => b.valor - a.valor, venc: (a, b) => (a.pag || '').localeCompare(b.pag || '') || b.valor - a.valor, forn: (a, b) => bolCol.compare(a.razao, b.razao) || b.valor - a.valor }[BOL.pord] || ((a, b) => b.valor - a.valor);
   const tab = `<div class="bol-lh"><h3 class="bol-h3">Títulos</h3><div class="pn-filt bol-pf"><label class="pn-fq">Buscar<input type="search" data-bol-pq value="${esc(BOL.pq)}" placeholder="Fornecedor, título, natureza, categoria…" autocomplete="off"></label>
       <label>Ordem<select data-bol-pord>${[['valor', 'Maior valor'], ['venc', 'Vencimento'], ['forn', 'Fornecedor A → Z']].map(([k, t]) => `<option value="${k}"${BOL.pord === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div></div>
     <div class="pn-tw pn-lt-w"><table class="pn-lt bol-pt"><caption class="pn-sr">Títulos da projeção</caption><thead><tr><th scope="col">Vencimento</th><th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col">Natureza</th><th scope="col">Categoria</th><th scope="col" class="r">Valor</th></tr></thead><tbody>
       ${F.slice().sort(ord).slice(0, 600).map(x => `<tr><td class="num">${x.pag ? esc(fd(x.pag)) : '—'}</td><td class="pn-forn" title="${esc(x.razao)}">${esc(x.razao)}<small class="num">${esc(x.cod)}${x.loja ? '-' + esc(x.loja) : ''}</small></td><td class="num">${esc(x.tit)}${x.parc ? '/' + esc(x.parc) : ''}</td>
-        <td class="pn-nat" title="${esc(x.nat)}"><span class="num">${esc(x.natCod)}</span> ${esc(x.nat || '—')}</td><td>${x.cat ? esc(x.cat) + (x.via === 'regra' ? ' <span class="bol-tag">regra</span>' : '') : x.nd ? 'Notas de Débito' : '<span class="bol-semt">Sem categoria</span>'}</td><td class="r num pn-val">${esc(fmt(x.valor))}</td></tr>`).join('') || '<tr><td colspan="6" class="pn-vazio">Nenhum título nesta busca.</td></tr>'}</tbody></table></div>
+        <td class="pn-nat">${bolNatCel(x, ed, false)}</td><td>${x.cat ? esc(x.cat) + (x.via === 'regra' ? ' <span class="bol-tag">regra</span>' : '') : x.nd ? esc(BOL_NDCAT(x.nd)) + ' <span class="bol-tag" title="Vai para a seção 4 do boletim">seção 4</span>' : '<span class="bol-semt">Sem categoria</span>'}</td><td class="r num pn-val">${esc(fmt(x.valor))}</td></tr>`).join('') || '<tr><td colspan="6" class="pn-vazio">Nenhum título nesta busca.</td></tr>'}</tbody></table></div>
     ${F.length > 600 ? `<p class="ph-cap">Mostrando 600 de ${F.length}. Use a busca para achar o resto.</p>` : ''}`;
   return `${cab}${meta}${tots}<div class="bol-drop sm" data-bol-drop${ed ? '' : ' hidden'}><span class="bol-drop-i">${BOL_IC.up}</span><p>Solte aqui outro relatório para trocar a projeção.</p></div>${cats}${tab}`;
 }
 
 /* ---------- 3. naturezas, categorias e regras ---------- */
 function bolNovas(cfg) {            // naturezas que aparecem no Histórico ou na projeção e não estão cadastradas
-  const m = new Map(), add = (cod, d, v, onde) => { const k = bolNk(cod); if (!k || bolNat(cfg, k)) return; const x = m.get(k) || { cod: k, d: '', q: 0, v: 0, onde: new Set() }; if (!x.d && d) x.d = d; x.q++; x.v += v; x.onde.add(onde); m.set(k, x); };
-  for (const r of phTodos()) add(r.natCod, r.nat, r.valor, 'Histórico');
-  const P = bolProj(); if (P) for (const v of P.rows) { const f = bolCampos(v); add(f.natCod, f.nat, f.valor, 'Projeção'); }
+  const m = new Map(), add = (cod, d, v, onde) => { const k = bolNk(cod); if (!k || bolNat(cfg, k) || bolNdDeTxt(d)) return; /* "Nota de Débito BELOV" já vai sozinha para a seção 4 */ const x = m.get(k) || { cod: k, d: '', q: 0, v: 0, onde: new Set() }; if (!x.d && d) x.d = d; x.q++; x.v += v; x.onde.add(onde); m.set(k, x); };
+  const troca = Object.keys(cfg.natTit || {}).length > 0;      // título com a natureza trocada não conta a natureza original
+  for (const r of phTodos()) { if (troca) { const f = bolNatTroca(bolCampos(bolLinhaHist(r)), cfg); if (f.natAlt) { add(f.natCod, f.nat, r.valor, 'Histórico'); continue; } } add(r.natCod, r.nat, r.valor, 'Histórico'); }
+  const P = bolProj(); if (P) for (const v of P.rows) { const f = bolNatTroca(bolCampos(v), cfg); add(f.natCod, f.nat, f.valor, 'Projeção'); }
   return [...m.values()].sort((a, b) => b.v - a.v);
 }
 function bolNatHtml() {
   const cfg = bolCfg(), ed = bolPode(), N = bolNovas(cfg), cats = cfg.cats.map(c => c.n).sort(bolCol.compare);
   const optCat = (sel, vazio = 'Escolha a categoria…') => `<option value="">${vazio}</option>${cats.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('')}`;
   const uso = {}; for (const k in cfg.nat) { const c = cfg.nat[k].cat || ''; uso[c] = (uso[c] || 0) + 1; }
-  const cab = `<div class="pn-sh bol-cab"><div><h2>Naturezas</h2><p class="meta">A natureza de cada título diz em que categoria ele entra no boletim (seção 3). As regras por fornecedor e histórico vêm antes da natureza.</p></div>
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Naturezas</h2><p class="meta">A natureza de cada título diz em que categoria ele entra no boletim (seção 3). As regras por fornecedor e histórico vêm antes da natureza. Para trocar a natureza de um título só, clique na natureza dele (seção 3 do boletim ou Projeção).</p></div>
     <div class="bol-acoes">${ed ? '<button type="button" class="btn sm imp" data-bol-nat-novo>+ Nova natureza</button>' : ''}</div></div>`;
   const novas = N.length ? `<section class="bol-card bol-novas" aria-labelledby="bolNovT"><h3 id="bolNovT">${BOL_IC.alerta}${plural(N.length, 'natureza nova', 'naturezas novas')} sem categoria</h3><p class="meta">Apareceram no Histórico de pagamentos ou na projeção e ainda não estão cadastradas. Escolha a categoria e cadastre: o boletim já recalcula.</p>
       <div class="pn-tw"><table class="pn-lt"><thead><tr><th scope="col">Natureza</th><th scope="col">Descrição</th><th scope="col">Onde</th><th scope="col" class="r">Títulos</th><th scope="col" class="r">Valor</th><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
@@ -16990,8 +17214,8 @@ function bolNatHtml() {
       <div class="pn-tw"><table class="pn-lt bol-rg"><thead><tr><th scope="col">Fornecedor contém</th><th scope="col">Histórico contém</th><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
       ${cfg.regras.map((r, i) => `<tr><td>${esc(r.forn || '(qualquer)')}</td><td>${esc(r.hist || '(qualquer)')}</td><td>${esc(r.cat)}</td><td>${ed ? `<button type="button" class="btn sm ghost" data-bol-regra-rm="${i}" aria-label="Excluir a regra ${esc(r.cat)}">Excluir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="pn-vazio">Nenhuma regra.</td></tr>'}
       ${ed ? `<tr class="bol-rg-n"><td><input data-bol-rg="forn" placeholder="ex.: BELOV OBRAS" aria-label="Fornecedor contém"></td><td><input data-bol-rg="hist" placeholder="ex.: REIDI" aria-label="Histórico contém"></td><td><select data-bol-rg="cat" aria-label="Categoria da regra">${optCat('')}</select></td><td><button type="button" class="btn sm" data-bol-regra-add>Adicionar regra</button></td></tr>` : ''}</tbody></table></div></section>`;
-  const catsH = `<section class="bol-card" aria-labelledby="bolCatT"><h3 id="bolCatT">Categorias</h3><p class="meta">Marcadas: aparecem na seção 3 (Saídas de recursos). Desmarcadas (aplicações, transferências entre contas, entradas) ficam fora do total de saídas.</p>
-      <ul class="bol-cats">${cfg.cats.slice().sort((a, b) => bolCol.compare(a.n, b.n)).map(c => `<li><label><input type="checkbox" data-bol-cat-s3="${esc(c.n)}"${c.s3 ? ' checked' : ''}${ed ? '' : ' disabled'}><span>${esc(c.n)}</span></label><small class="num">${uso[c.n] || 0}</small>${ed && !uso[c.n] ? `<button type="button" class="bp-x" data-bol-cat-rm="${esc(c.n)}" aria-label="Excluir a categoria ${esc(c.n)}">×</button>` : ''}</li>`).join('')}</ul>
+  const catsH = `<section class="bol-card" aria-labelledby="bolCatT"><h3 id="bolCatT">Categorias</h3><p class="meta">Marcadas: aparecem na seção 3 (Saídas de recursos). Desmarcadas (aplicações, transferências entre contas, entradas) ficam fora do total de saídas. As de notas de débito (Belov, Carioca, CTC) vão para a seção 4; natureza com o nome "Nota de Débito BELOV" (CARIOCA, CTC) já vai sozinha.</p>
+      <ul class="bol-cats">${cfg.cats.slice().sort((a, b) => bolCol.compare(a.n, b.n)).map(c => bolNdDeCat(c.n) ? `<li class="bol-cat-nd"><span class="bol-cat-s4" title="As naturezas desta categoria vão para a seção 4 (Pagamento de notas de débito)">${esc(c.n)} <span class="bol-tag">seção 4</span></span><small class="num">${uso[c.n] || 0}</small></li>` : `<li><label><input type="checkbox" data-bol-cat-s3="${esc(c.n)}"${c.s3 ? ' checked' : ''}${ed ? '' : ' disabled'}><span>${esc(c.n)}</span></label><small class="num">${uso[c.n] || 0}</small>${ed && !uso[c.n] ? `<button type="button" class="bp-x" data-bol-cat-rm="${esc(c.n)}" aria-label="Excluir a categoria ${esc(c.n)}">×</button>` : ''}</li>`).join('')}</ul>
       ${ed ? '<div class="bol-cat-n"><input data-bol-cat-nova placeholder="Nova categoria" aria-label="Nome da nova categoria"><button type="button" class="btn sm" data-bol-cat-add>Adicionar categoria</button></div>' : ''}</section>`;
   const q = phNz(BOL.nq), L = Object.entries(cfg.nat).map(([cod, n]) => ({ cod, ...n })).filter(n => (!BOL.ncat || (BOL.ncat === '-' ? !n.cat : n.cat === BOL.ncat)) && (!q || phNz([n.cod, n.d, n.cat, n.setor].join(' ')).includes(q)))
     .sort((a, b) => bolCol.compare(a.cod, b.cod));
@@ -17002,7 +17226,15 @@ function bolNatHtml() {
       ${L.map(n => `<tr><td class="num"><b>${esc(n.cod)}</b></td><td>${esc(n.d || '—')}</td><td>${ed ? `<select data-bol-nat-cat="${esc(n.cod)}" aria-label="Categoria da natureza ${esc(n.cod)}">${optCat(n.cat, 'Sem categoria')}</select>` : esc(n.cat || '—')}</td>
         <td>${esc(n.tipo || '—')}</td><td>${esc(n.setor || '—')}</td><td>${esc(n.comp || '—')}</td><td>${esc(n.fc || '—')}</td>
         <td class="bol-nac">${ed ? `<button type="button" class="btn sm ghost" data-bol-nat-ed="${esc(n.cod)}">Editar</button><button type="button" class="btn sm ghost" data-bol-nat-rm="${esc(n.cod)}" aria-label="Excluir a natureza ${esc(n.cod)}">Excluir</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="pn-vazio">Nenhuma natureza nesta busca.</td></tr>'}</tbody></table></div></section>`;
-  return `${cab}${novas}${tab}<div class="bol-duas">${regras}${catsH}</div>`;
+  const TT = Object.entries(cfg.natTit || {}).sort((a, b) => String(b[1].em || '').localeCompare(String(a[1].em || '')));
+  const trocas = TT.length ? `<section class="bol-card" aria-labelledby="bolTrT"><h3 id="bolTrT">Títulos com a natureza trocada · ${TT.length}</h3><p class="meta">Valem só no boletim (e na projeção): o Protheus e o Histórico de pagamentos continuam com a natureza original. O título é reconhecido pelo fornecedor, número, parcela e tipo, então a troca feita na projeção continua quando ele for pago.</p>
+      <div class="pn-tw pn-lt-w"><table class="pn-lt bol-trt"><thead><tr><th scope="col">Fornecedor</th><th scope="col">Título</th><th scope="col" class="r">Valor</th><th scope="col">No Protheus</th><th scope="col">No boletim</th><th scope="col">Categoria</th><th scope="col">Trocada</th><th scope="col"><span class="pn-sr">Ações</span></th></tr></thead><tbody>
+      ${TT.map(([k, o]) => { const n = bolNat(cfg, o.cod), n0 = bolNat(cfg, o.natOrig);
+        return `<tr><td class="pn-forn">${esc(o.razao || '—')}</td><td class="num">${esc(o.tit || '')}${o.parc ? '/' + esc(o.parc) : ''}</td><td class="r num">${esc(fmt(o.valor || 0))}</td>
+          <td><span class="num">${esc(o.natOrig || '—')}</span> ${esc(o.natOrigD || '')}<small class="bol-trc">${esc((n0 && n0.cat) || 'sem categoria')}</small></td><td><b class="num">${esc(o.cod)}</b> ${esc((n && n.d) || '')}</td>
+          <td>${n && n.cat ? esc(n.cat) : '<span class="bol-semt">Sem categoria</span>'}</td><td class="num">${esc(o.em ? phQuando(o.em) : '')}${o.por ? `<small class="bol-trc">${esc(o.por)}</small>` : ''}</td>
+          <td class="bol-nac">${ed ? `<button type="button" class="btn sm ghost" data-bol-tnat="${esc(k)}">Mudar</button><button type="button" class="btn sm ghost" data-bol-tnat-rm="${esc(k)}" aria-label="Desfazer a troca do título ${esc(o.tit || '')}">Desfazer</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
+  return `${cab}${novas}${trocas}${tab}<div class="bol-duas">${regras}${catsH}</div>`;
 }
 
 /* ---------- 4. boletins emitidos ---------- */
@@ -17041,7 +17273,7 @@ function bolGetPath(o, path) { let x = o; for (const k of path.split('.')) { if 
 function bolRepintar(focoSel) {
   if (!PN.aberto || PN.aba !== 'boletim') return;
   const a = document.activeElement, ds = (a && a.dataset) || {};
-  const k = focoSel || (ds.bolF ? `[data-bol-f="${ds.bolF}"]` : 'bolPq' in ds ? '[data-bol-pq]' : 'bolNq' in ds ? '[data-bol-nq]' : '');
+  const k = focoSel || (ds.bolF ? `[data-bol-f="${ds.bolF}"]` : 'bolPq' in ds ? '[data-bol-pq]' : 'bolNq' in ds ? '[data-bol-nq]' : 'bolTq' in ds ? '[data-bol-tq]' : '');
   let s0 = null, s1 = null; try { if (a && typeof a.selectionStart === 'number') { s0 = a.selectionStart; s1 = a.selectionEnd; } } catch (e) {}
   pnRepintar();
   if (!k) return; const n = document.querySelector('#pnMod ' + k); if (!n) return;
@@ -17051,6 +17283,8 @@ let bolRT = 0; const bolRepintarJa = () => { clearTimeout(bolRT); bolRT = setTim
 const bolFoco = sel => { const n = document.querySelector('#pnMod ' + sel); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
 function bolIr(qual) {
   if (qual === 'nat') { BOL.sub = 'naturezas'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('.bol-novas select, [data-bol-nq]'); return; }
+  if (qual === 'cred') { BOL.sub = 'titulos'; BOL.ver = ''; BOL.tor = 'cred'; BOL.tcat = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-tor="cred"]'); return; }
+  if (qual === 'tit' || qual === 'titp') { BOL.sub = 'titulos'; BOL.ver = ''; BOL.tor = qual === 'titp' ? 'proj' : 'pag'; BOL.tcat = 'sem'; BOL.tsel.clear(); pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('.bol-tl [data-bol-tnat], [data-bol-tq]'); return; }
   if (qual === 'proj') { BOL.sub = 'projecao'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-proj-imp]'); return; }
   bolFoco({ per: '[data-bol-per="de"]', saldo: '[data-bol-f="saldo.banco"]', contamax: '[data-bol-f="contamax"]' }[qual] || '[data-bol-per="de"]');
 }
@@ -17075,9 +17309,11 @@ function bolRetrato(st, o) {      // o que fica guardado ao emitir: o suficiente
   const { R, S, P, C, cfg } = st, Rc = JSON.parse(JSON.stringify(R)); delete Rc.emitido; delete Rc.alt; delete Rc.altPor;
   const corta = v => { const a = v.slice(); while (a.length && (a[a.length - 1] === '' || a[a.length - 1] == null)) a.pop(); return a; };
   return { v: 1, ano: o.ano, seq: o.seq, num: o.num, emissao: hojeISO(), em: new Date().toISOString(), por: bolEu(), re: o.re || 0, de: R.de, ate: R.ate, bancos: (R.bancos || []).slice(), R: Rc,
+    ea: Object.fromEntries(C.ent.filter(e => e.auto).map(e => [e.id, { v: e.auto, data: e.aData, doc: e.aDoc, l: e.aL.map(l => ({ b: l.b, data: l.data, hist: l.hist, doc: l.doc, valor: l.valor })) }])),      // entradas que vieram do extrato
     calc: { ini: C.ini.tot, totEnt: C.totEnt, totSai: C.totSai, qSai: C.qSai, totND: C.totND, disp: C.disp, prevSai: C.s7.prevSai, s7: C.s7.saldo },
-    sai: S.map(s => ({ v: corta(s.v), b: s.b, pag: s.pag, cat: s.cat, nd: s.nd, via: s.via })),
-    proj: P ? { arquivo: P.arquivo, em: P.em, semana: P.semana, total: P.total, rows: P.itens.map(x => corta(x.v)), cats: P.itens.map(x => x.cat || '') } : null,
+    sai: S.map(s => ({ v: corta(s.v), b: s.b, pag: s.pag, cat: s.cat, nd: s.nd, via: s.via, ...(s.natAlt ? { nt: { cod: s.natCod, d: s.nat } } : {}) })),
+    proj: P ? { arquivo: P.arquivo, em: P.em, semana: P.semana, total: P.total, rows: P.itens.map(x => corta(x.v)), cats: P.itens.map(x => x.cat || ''),
+      ...(P.itens.some(x => x.natAlt) ? { nts: P.itens.map(x => (x.natAlt ? { cod: x.natCod, d: x.nat } : 0)) } : {}) } : null,
     cats: cfg.cats, nat: cfg.nat, regras: cfg.regras, subTit: bolSubTitulo(cfg) };
 }
 async function bolEmitir() {
@@ -17194,6 +17430,68 @@ async function bolNatEditar(cod) {
   c2.nat[k] = { d: lido.d || '', setor: lido.setor || '', tipo: lido.tipo || 'SAIDA', comp: lido.comp || '', cat: lido.cat || '', fc: lido.fc || '' };
   bolCfgSalvar(c2); bolMarcaMudou(); pnRepintar(); toast(`Natureza ${k} ${cod ? 'salva' : 'cadastrada'}${lido.cat ? ' · ' + lido.cat : ''}.`);
 }
+/* ---------- trocar a natureza de um título só (no boletim e na projeção; o Protheus e o Histórico não mudam) ---------- */
+function bolTitInfos(tks, cfg) {     // [tk, info] dos títulos (do período, da projeção ou da lista de trocas)
+  const st = bolEstado(), M = new Map(); for (const x of st.S) M.set(x.tk, x); if (st.P) for (const x of st.P.itens) if (!M.has(x.tk)) M.set(x.tk, x);
+  return tks.map(tk => { const x = M.get(tk), o = cfg.natTit[tk];
+    if (x) return [tk, { razao: x.razao, tit: x.tit, parc: x.parc, valor: x.valor, pag: x.pag, hist: x.hist, obs: x.obs, orig: x.natAlt ? x.natOrig : x.natCod, origD: x.natAlt ? x.natOrigD : x.nat, atual: x.natCod }];
+    if (o) return [tk, { razao: o.razao, tit: o.tit, parc: o.parc, valor: o.valor, pag: o.pag, hist: o.hist || '', orig: o.natOrig, origD: o.natOrigD, atual: o.cod }];
+    return null; }).filter(Boolean);
+}
+async function bolTitNat(arg) {      // um título (chave) ou vários (lista de chaves): a mesma natureza para todos
+  if (!bolPode()) return;
+  const tks = [...new Set((Array.isArray(arg) ? arg : [arg]).filter(Boolean))]; if (!tks.length) return;
+  const cfg = bolCfg(), II = bolTitInfos(tks, cfg);
+  if (!II.length) { toast('Não achei esse título no período nem na projeção.'); return; }
+  const um = II.length === 1, I = II[0][1], temTroca = II.some(([k]) => cfg.natTit[k]);
+  const catDe = cod => { const n = bolNat(cfg, cod); return (n && n.cat) || ''; };
+  const chave = cod => { const n = bolNat(cfg, cod); return n ? Object.keys(cfg.nat).find(k => cfg.nat[k] === n) : ''; };
+  const g = new Map(); for (const [cod, n] of Object.entries(cfg.nat)) { const k = n.cat || 'Sem categoria'; if (!g.has(k)) g.set(k, []); g.get(k).push([cod, n]); }
+  const G = [...g].sort((a, b) => (a[0] === 'Sem categoria') - (b[0] === 'Sem categoria') || bolCol.compare(a[0], b[0]));
+  const atuais = new Set(II.map(([, i]) => chave(i.atual))), atual = atuais.size === 1 ? [...atuais][0] : '';
+  const origs = new Set(II.map(([, i]) => bolNk(i.orig)));
+  const opts = G.map(([k, L]) => `<optgroup label="${esc(k)}">${L.sort((a, b) => bolCol.compare(a[0], b[0])).map(([cod, n]) => `<option value="${esc(cod)}" data-cat="${esc(n.cat || '')}" data-q="${esc(phNz([cod, n.d, n.cat].join(' ')))}"${cod === atual ? ' selected' : ''}>${esc(cod)} · ${esc(n.d || '')}${origs.has(bolNk(cod)) ? ' (Protheus)' : ''}</option>`).join('')}</optgroup>`).join('');
+  const conta = (L, f) => { const m = new Map(); for (const x of L) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); };
+  const cab = um ? `<p class="bol-tn-f"><b>${esc(I.razao || '—')}</b><span class="num">Título ${esc(I.tit || '')}${I.parc ? '/' + esc(I.parc) : ''} · ${esc(fmt(I.valor || 0))}${I.pag ? ' · ' + esc(fd(I.pag)) : ''}</span></p>
+    <p class="bol-tn-o">No Protheus: <b class="num">${esc(I.orig || '—')}</b> ${esc(I.origD || '')} · ${esc(catDe(I.orig) || 'sem categoria')}</p>
+    ${I.hist || I.obs ? `<div class="bol-tn-h"><span>Histórico do título</span><p>${esc(I.hist || '—')}</p>${I.obs ? `<small>Observação: ${esc(I.obs)}</small>` : ''}</div>` : ''}`
+    : `<p class="bol-tn-f"><b>${II.length} títulos</b><span class="num">${esc(fmt(bolSoma(II.map(([, i]) => i.valor))))} · ${esc(conta(II.map(x => x[1]), i => i.razao).slice(0, 3).map(([r, n]) => r + (n > 1 ? ` (${n})` : '')).join(', '))}${new Set(II.map(([, i]) => i.razao)).size > 3 ? '…' : ''}</span></p>
+    <p class="bol-tn-o">No Protheus: ${conta(II.map(x => x[1]), i => i.orig || '—').map(([c, n]) => `<b class="num">${esc(c)}</b>${n > 1 ? ` (${n})` : ''}`).join(', ')}</p>`;
+  const html = `<div class="bol-tn">${cab}
+    <label class="bol-fm-l">Buscar natureza<input type="search" data-bol-tnq placeholder="código, descrição ou categoria" autocomplete="off"></label>
+    <label class="bol-fm-l">Natureza no boletim<select data-bol-tns size="9">${opts}</select></label>
+    <p class="bol-tn-c" aria-live="polite">Categoria no boletim: <b>${esc(atual ? catDe(atual) || 'sem categoria' : 'escolha a natureza')}</b></p>
+    <p class="meta">${um ? 'Muda só este título' : `Muda só estes ${II.length} títulos`}, no boletim e na projeção. O Protheus e o Histórico de pagamentos continuam com a natureza original.</p></div>`;
+  let lido = null;
+  const pega = ev => { if (!ev.target.closest || !ev.target.closest('.pn-dlg [data-md="ok"]')) return; const s = document.querySelector('.pn-dlg [data-bol-tns]'); lido = s ? s.value : ''; };
+  document.addEventListener('click', pega, true);
+  setTimeout(() => { const q = document.querySelector('.pn-dlg [data-bol-tnq]'); if (q) q.focus(); const s = document.querySelector('.pn-dlg [data-bol-tns]'); if (s && s.selectedOptions[0]) s.selectedOptions[0].scrollIntoView({ block: 'center' }); }, 30);
+  const v = await pnDialogo(um ? 'Mudar a natureza do título' : `Mudar a natureza de ${II.length} títulos`, html, [{ id: 'nao', txt: 'Cancelar' }, ...(temTroca ? [{ id: 'volta', txt: 'Voltar à do Protheus' }] : []), { id: 'ok', txt: 'Salvar', cls: 'imp' }]);
+  document.removeEventListener('click', pega, true);
+  const c2 = bolCfg(), fim = msg => { bolCfgSalvar(c2); bolMarcaMudou(); if (BOL.tsel) BOL.tsel.clear(); pnRepintar(); toast(msg); };
+  const quem = um ? `Título ${I.tit}` : `${II.length} títulos`;
+  if (v === 'volta') { II.forEach(([k]) => delete c2.natTit[k]); return fim(`${quem}: ${um ? 'voltou' : 'voltaram'} à natureza do Protheus${um ? ` (${I.orig || '—'})` : ''}.`); }
+  if (v !== 'ok' || !lido) return;
+  const em = new Date().toISOString(), por = bolEu();
+  for (const [k, i] of II) {
+    if (bolNk(lido) === bolNk(i.orig)) { delete c2.natTit[k]; continue; }
+    c2.natTit[k] = { cod: lido, natOrig: i.orig || '', natOrigD: i.origD || '', razao: i.razao || '', tit: i.tit || '', parc: i.parc || '', valor: i.valor || 0, pag: i.pag || '', hist: String(i.hist || '').slice(0, 300), em, por };
+  }
+  const cat = catDe(lido); fim(`${quem}: natureza ${lido} · ${cat || 'sem categoria (escolha a categoria dela em Naturezas)'}.`);
+}
+function bolTnqFiltra(t) {      // busca dentro da lista de naturezas do diálogo
+  const q = phNz(t.value), s = document.querySelector('.pn-dlg [data-bol-tns]'); if (!s) return;
+  s.querySelectorAll('optgroup').forEach(gr => { let n = 0; gr.querySelectorAll('option').forEach(op => { const ok = !q || op.dataset.q.includes(q); op.hidden = !ok; if (ok) n++; }); gr.hidden = !n; });
+}
+function bolTnsCat() { const s = document.querySelector('.pn-dlg [data-bol-tns]'), b = document.querySelector('.pn-dlg .bol-tn-c b'); if (s && b) { const op = s.selectedOptions[0]; b.textContent = (op && op.dataset.cat) || 'sem categoria'; } }
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t || !t.dataset || !('bolTnq' in t.dataset)) return;
+  if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+  e.preventDefault(); const s = document.querySelector('.pn-dlg [data-bol-tns]'); if (!s) return;      // Enter/↓: vai para a lista (a 1ª natureza da busca fica escolhida)
+  const cur = s.selectedOptions[0]; if (!cur || cur.hidden) { const op = s.querySelector('option:not([hidden])'); if (op) { s.value = op.value; bolTnsCat(); } }
+  s.focus();
+});
+document.addEventListener('dblclick', e => { if (e.target.closest && e.target.closest('.pn-dlg [data-bol-tns] option')) { const ok = document.querySelector('.pn-dlg [data-md="ok"]'); if (ok) ok.click(); } });
 function bolMarcaMudou() { const R = bolLer(BOL_K.rasc, null); if (R && R.emitido && !R.emitido.mudou) { R.emitido.mudou = true; bolGravar(BOL_K.rasc, R); } }
 
 /* ---------- eventos ---------- */
@@ -17212,12 +17510,17 @@ document.addEventListener('click', e => {
   if ((b = g('[data-bol-xls-em]'))) { bolBaixar(b.dataset.bolXlsEm); return; }
   if ((b = g('[data-bol-imprimir]'))) { bolImprimir(b.dataset.bolImprimir || ''); return; }
   if (g('[data-bol-xls]')) { bolBaixar(''); return; }
+  if ((b = g('[data-bol-tor]'))) { if (b.disabled) return; const de = BOL.tor; BOL.tor = b.dataset.bolTor; if ((de === 'cred') !== (BOL.tor === 'cred')) BOL.tcat = ''; BOL.tsel.clear(); BOL.tfech.clear(); bolRepintar(`[data-bol-tor="${BOL.tor}"]`); return; }
+  if ((b = g('[data-bol-tver]'))) { BOL.tver = b.dataset.bolTver; bolRepintar(`[data-bol-tver="${BOL.tver}"]`); return; }
+  if ((b = g('[data-bol-tg]'))) { const k = b.dataset.bolTg; BOL.tfech.has(k) ? BOL.tfech.delete(k) : BOL.tfech.add(k); bolRepintar(`[data-bol-tg="${CSS.escape(k)}"]`); return; }
+  if ((b = g('[data-bol-tg-todas]'))) { if (b.dataset.bolTgTodas === 'fechar') document.querySelectorAll('#pnMod [data-bol-tg]').forEach(x => BOL.tfech.add(x.dataset.bolTg)); else BOL.tfech.clear(); bolRepintar('[data-bol-tg-todas]'); return; }
+  if ((b = g('[data-bol-tf]'))) { const f = b.dataset.bolTf; BOL.tcat = BOL.tcat === f ? '' : f; bolRepintar('[data-bol-tcat]'); return; }
+  if ((b = g('[data-bol-cat]'))) { const c = b.dataset.bolCat; BOL.abertas.has(c) ? BOL.abertas.delete(c) : BOL.abertas.add(c); bolRepintar(`[data-bol-cat="${CSS.escape(c)}"]`); return; }      // abrir a categoria: também para quem só vê
   if (!bolPode()) return;
   if ((b = g('[data-bol-banco]'))) { const R = bolRasc(), id = b.dataset.bolBanco, on = R.bancos.includes(id);
     if (on && R.bancos.length === 1) { toast('Deixe ao menos uma conta.'); return; }
     R.bancos = on ? R.bancos.filter(x => x !== id) : R.bancos.concat(id); bolRascSalvar(R, true); bolRepintar(`[data-bol-banco="${id}"]`); return; }
   if ((b = g('[data-bol-sem]'))) { bolSemanaMove(+b.dataset.bolSem); bolFoco(`[data-bol-sem="${b.dataset.bolSem}"]`); return; }
-  if ((b = g('[data-bol-cat]'))) { const c = b.dataset.bolCat; BOL.abertas.has(c) ? BOL.abertas.delete(c) : BOL.abertas.add(c); bolRepintar(`[data-bol-cat="${CSS.escape(c)}"]`); return; }
   if (g('[data-bol-ent-add]')) { const R = bolRasc(); R.ent.push({ id: 'e' + Date.now().toString(36), hist: '', orig: '', data: '', doc: '', valor: '', fixo: false }); bolRascSalvar(R, true); bolRepintar(`[data-bol-f="ent.${R.ent.length - 1}.hist"]`); return; }
   if ((b = g('[data-bol-ent-rm]'))) { const R = bolRasc(); R.ent.splice(+b.dataset.bolEntRm, 1); bolRascSalvar(R, true); bolRepintar('[data-bol-ent-add]'); return; }
   if ((b = g('[data-bol-ir]'))) { bolIr(b.dataset.bolIr); return; }
@@ -17241,6 +17544,15 @@ document.addEventListener('click', e => {
     const forn = v('forn').trim().toUpperCase(), hist = v('hist').trim().toUpperCase(), cat = v('cat');
     if (!forn && !hist) { toast('Preencha o fornecedor ou o histórico da regra.'); return; } if (!cat) { toast('Escolha a categoria da regra.'); return; }
     const c = bolCfg(); c.regras.push({ id: 'r' + Date.now().toString(36), forn, hist, cat }); bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast('Regra adicionada.'); return; }
+  if ((b = g('[data-bol-tnat-rm]'))) { const k = b.dataset.bolTnatRm, c = bolCfg(), o = c.natTit[k]; if (!o) return; delete c.natTit[k]; bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Título ${o.tit || ''}: voltou à natureza do Protheus (${o.natOrig || '—'}).`); return; }
+  if ((b = g('[data-bol-tnat]'))) { bolTitNat(b.dataset.bolTnat); return; }
+  if (g('[data-bol-tnat-sel]')) { bolTitNat([...BOL.tsel]); return; }
+  if (g('[data-bol-tsel-x]')) { BOL.tsel.clear(); bolRepintar('[data-bol-tq]'); return; }
+  if (g('[data-bol-er-add]')) { const v = k => (document.querySelector(`#pnMod [data-bol-er="${k}"]`) || {}).value || '', texto = v('texto').trim().toUpperCase(), ent = v('ent');
+    if (!texto) { toast('Digite o texto do histórico do extrato (ex.: TECON).'); const i = document.querySelector('#pnMod [data-bol-er="texto"]'); if (i) i.focus(); return; }
+    const c = bolCfg(); if (c.entRegras.some(r => phNz(r.texto) === phNz(texto))) { toast(`Já existe uma regra para “${texto}”.`); return; }
+    c.entRegras.push({ id: 'r' + Date.now().toString(36), texto, ent }); bolCfgSalvar(c); bolMarcaMudou(); bolRepintar('[data-bol-er="texto"]'); toast(`Regra adicionada: ${texto} → ${(bolRasc().ent.find(e => e.id === ent) || {}).hist || 'entrada'}.`); return; }
+  if ((b = g('[data-bol-er-rm]'))) { const c = bolCfg(), r = c.entRegras.splice(+b.dataset.bolErRm, 1)[0]; bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Regra “${r ? r.texto : ''}” excluída.`); return; }
   if ((b = g('[data-bol-regra-rm]'))) { const c = bolCfg(); c.regras.splice(+b.dataset.bolRegraRm, 1); bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast('Regra excluída.'); return; }
   if (g('[data-bol-cat-add]')) { const i = document.querySelector('#pnMod [data-bol-cat-nova]'), n = (i && i.value || '').trim(); if (!n) { toast('Digite o nome da categoria.'); if (i) i.focus(); return; }
     const c = bolCfg(); if (c.cats.some(x => bolCol.compare(x.n, n) === 0)) { toast('Essa categoria já existe.'); return; }
@@ -17252,6 +17564,8 @@ document.addEventListener('input', e => {
   const t = e.target, ds = t.dataset || {};
   if ('bolPq' in ds) { BOL.pq = t.value; bolRepintarJa(); return; }
   if ('bolNq' in ds) { BOL.nq = t.value; bolRepintarJa(); return; }
+  if ('bolTnq' in ds) { bolTnqFiltra(t); return; }
+  if ('bolTq' in ds) { BOL.tq = t.value; bolRepintarJa(); return; }
   if (!ds.bolF || !bolPode() || t.type === 'date') return;
   const R = bolRasc(); bolSetPath(R, ds.bolF, t.value); bolRascSalvar(R);
   if (ds.bolF !== 'obs' && !/\.(doc|hist|orig)$/.test(ds.bolF)) bolRepintarJa();
@@ -17261,10 +17575,18 @@ document.addEventListener('change', e => {
   const t = e.target, ds = t.dataset || {};
   if ('bolPord' in ds) { BOL.pord = t.value; bolRepintar('[data-bol-pord]'); return; }
   if ('bolNcat' in ds) { BOL.ncat = t.value; bolRepintar('[data-bol-ncat]'); return; }
+  if ('bolTns' in ds) { bolTnsCat(); return; }
+  if ('bolTcat' in ds) { BOL.tcat = t.value; bolRepintar('[data-bol-tcat]'); return; }
+  if ('bolTord' in ds) { BOL.tord = t.value; bolRepintar('[data-bol-tord]'); return; }
   if (!bolPode()) return;
   if (ds.bolPer) { const R = bolRasc(); if (!t.value) { pnRepintar(); return; } R[ds.bolPer] = t.value; if (R.de && R.ate && R.de > R.ate) [R.de, R.ate] = [R.ate, R.de]; bolRascSalvar(R, true); bolRepintar(`[data-bol-per="${ds.bolPer}"]`); return; }
   if (ds.bolF && t.type === 'date') { const R = bolRasc(); bolSetPath(R, ds.bolF, t.value); bolRascSalvar(R, true); bolRepintar(`[data-bol-f="${ds.bolF}"]`); return; }
   if ('bolNum' in ds) { const c = bolCfg(), n = Math.max(1, Math.min(999, Math.floor(+t.value) || 1)); c.num.prox = n; bolCfgSalvar(c); bolRepintar('[data-bol-num]'); toast(`Este boletim será o nº ${bolNumTxt(n, c.num.ano)}.`); return; }
+  if ((ds.bolTsel || '') !== '') { const k = ds.bolTsel; t.checked ? BOL.tsel.add(k) : BOL.tsel.delete(k); bolRepintar(`[data-bol-tsel="${CSS.escape(k)}"]`); return; }
+  if ((ds.bolTgsel || '') !== '') { const k = ds.bolTgsel, { F } = bolTitLista(bolEstado()); F.slice(0, 800).filter(x => bolTgKey(x) === k).forEach(x => (t.checked ? BOL.tsel.add(x.tk) : BOL.tsel.delete(x.tk))); bolRepintar(`[data-bol-tgsel="${CSS.escape(k)}"]`); return; }
+  if ((ds.bolCent || '') !== '') { const c = bolCfg(), k = ds.bolCent; if (t.value === '*') delete c.entLin[k]; else c.entLin[k] = t.value; bolCfgSalvar(c); bolMarcaMudou(); bolRepintar(`[data-bol-cent="${CSS.escape(k)}"]`);
+    const cr = (bolEstado().CR || []).find(x => x.k === k); toast(cr ? `Crédito de ${fmt(cr.valor)} (${fd(cr.data)}): ${cr.ent ? 'vai para ' + ((bolRasc().ent.find(e => e.id === cr.ent) || {}).hist || 'a entrada') : 'fica fora das entradas'}.` : 'Salvo.'); return; }
+  if ('bolTselAll' in ds) { const { F } = bolTitLista(bolEstado()); F.slice(0, 800).forEach(x => (t.checked ? BOL.tsel.add(x.tk) : BOL.tsel.delete(x.tk))); bolRepintar('[data-bol-tsel-all]'); return; }
   if ((ds.bolNatCat || '') !== '') { const c = bolCfg(), n = c.nat[ds.bolNatCat]; if (!n) return; n.cat = t.value; bolCfgSalvar(c); bolMarcaMudou(); bolRepintar(`[data-bol-nat-cat="${CSS.escape(ds.bolNatCat)}"]`); toast(`Natureza ${ds.bolNatCat}: ${t.value || 'sem categoria'}.`); return; }
   if ((ds.bolCatS3 || '') !== '') { const c = bolCfg(), x = c.cats.find(y => y.n === ds.bolCatS3); if (!x) return; x.s3 = t.checked; bolCfgSalvar(c); bolMarcaMudou(); bolRepintar(`[data-bol-cat-s3="${CSS.escape(ds.bolCatS3)}"]`); return; }
 });
@@ -17385,7 +17707,9 @@ function bolXlsxArqs(st, meta) {
     COLS.forEach((c, i) => F.t(bolColL(i) + '5', 'dCab', c)); F.alto(5, 28);
     itens.forEach((x, j) => { const r = 6 + j;
       PH_COLS.forEach((c, i) => { const ref = bolColL(i) + r, v = x.v[i];
-        if (PH_DATAS.has(c)) F.d(ref, 'dDat', String(v || '').slice(0, 10));
+        if (x.natAlt && c === 'NATUREZA') F.t(ref, 'dTxt', x.natCod);      // natureza trocada no título: a planilha soma pela que vale no boletim
+        else if (x.natAlt && c === 'DESC NATUREZA') F.t(ref, 'dTxt', x.nat);
+        else if (PH_DATAS.has(c)) F.d(ref, 'dDat', String(v || '').slice(0, 10));
         else if (c === 'VALOR A PAGAR' || c === 'VALOR ORIGINAL') F.n(ref, 'dMoe', v === '' ? null : +v);
         else F.t(ref, 'dTxt', v == null ? '' : String(v)); });
       F.t(bolColL(PH_COLS.length) + r, 'dTxt', catDe(x)); F.t(bolColL(PH_COLS.length + 1) + r, 'dTxt', semanaDe(x)); });
@@ -17416,7 +17740,7 @@ function bolXlsxArqs(st, meta) {
   // 2. entradas
   barra(r, '2. ENTRADAS DE RECURSOS'); r++;
   ['DATA', 'DOCUMENTO', 'HISTÓRICO', 'ORIGEM', 'VALOR (R$)'].forEach((c, i) => F.t('BCDEF'[i] + r, 'cab', c)); r++;
-  const r2a = r; for (const e of C.ent) { F.d('B' + r, 'inDat', e.data); F.t('C' + r, 'inTxt', e.doc || ''); F.t('D' + r, 'desc', e.hist || ''); F.t('E' + r, 'cen', e.orig || ''); F.n('F' + r, 'inMoe', bolTem(e.valor) ? e.v : null); r++; }
+  const r2a = r; for (const e of C.ent) { F.d('B' + r, 'inDat', e.data || e.aData); F.t('C' + r, 'inTxt', e.doc || e.aDoc || ''); F.t('D' + r, 'desc', e.hist || ''); F.t('E' + r, 'cen', e.orig || ''); F.n('F' + r, 'inMoe', e.man || e.auto ? e.v : null); r++; }
   const rEnt = r; F.t('B' + r, 'totL', 'TOTAL ENTRADAS'); F.m('B' + r, 'E' + r, 'totL'); F.f('F' + r, 'totM', `SUM(F${r2a}:F${r - 1})`, C.totEnt); r += 2;
   // 3. saídas (fórmulas na SAIDAS_PROTHEUS: CATEGORIA na coluna AE, VALOR A PAGAR na N)
   barra(r, '3. SAÍDAS DE RECURSOS'); r++;
