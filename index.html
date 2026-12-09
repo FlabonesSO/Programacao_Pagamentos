@@ -3689,6 +3689,28 @@ input.search:is([placeholder^="Buscar"],[placeholder^="Filtrar"]){height:34px}
 .bol-et td,.bol-et th{white-space:nowrap}
 @media (max-width:720px){.bol-papel{padding:16px 12px}.bp-topo{grid-template-columns:90px minmax(0,1fr)}.bp-topo::after{display:none}.bp-logo{width:86px}.bp-id{grid-template-columns:minmax(0,1fr)}.bp-x{right:2px}}
 @media print{.bol-lado,.bol-sub,.bol-acoes,.bol-f{display:none!important}}
+/* v159: ajuste do valor do título (acréscimo/decréscimo) */
+.aj-b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:1px 3px;margin:-1px -3px;font-weight:inherit;white-space:nowrap}
+.aj-b svg{width:12px;height:12px;flex:none;opacity:0;color:var(--brand-2);transition:opacity .12s}
+tr:hover .aj-b svg,.aj-b:focus-visible svg,.aj-b.on svg{opacity:.75}
+.aj-b:hover{background:var(--surface-2)}.aj-b:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.aj-tag{display:block;margin-top:2px;font-size:11px;font-weight:700;white-space:nowrap}
+.aj-tag.acr{color:#b5470b}.aj-tag.dec{color:#17663a}.aj-tag.x{color:var(--bad);white-space:normal}
+html[data-theme="dark"] .aj-tag.acr{color:#f0a36b}html[data-theme="dark"] .aj-tag.dec{color:#7fd6a0}
+.modal.aj-m{max-width:560px}
+.aj-q{margin:0 0 4px}.aj-q b{display:block;font-size:15px}.aj-q .meta{font-size:12.5px}
+.aj-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:14px 0 10px}
+.aj-l{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.aj-l>b{font-size:20px;color:var(--text);line-height:38px}
+.aj-in{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0}
+.aj-in.num{text-align:right;font-variant-numeric:tabular-nums}
+.aj-in:focus{outline:2px solid var(--brand-2);outline-offset:0;border-color:var(--brand-2)}
+.aj-tot .aj-in{font-weight:800;font-size:17px;border-color:var(--brand-2)}
+.aj-dif{margin:2px 0 12px!important;padding:8px 12px;border-radius:8px;background:var(--surface-2);font-size:13.5px!important}
+.aj-dif.acr{background:#fdeee3;color:#8a3d0b}.aj-dif.dec{background:#e3f4e9;color:#17663a}
+html[data-theme="dark"] .aj-dif.acr{background:rgba(240,163,107,.14);color:#f0a36b}html[data-theme="dark"] .aj-dif.dec{background:rgba(127,214,160,.14);color:#7fd6a0}
+.aj-obs{margin-bottom:10px}
+@media (max-width:520px){.aj-g{grid-template-columns:1fr}}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -6416,7 +6438,7 @@ const Core = (() => {
         manualAD, devolvido: auto && manual === 'nao',
         pinta: prestacao ? (auto ? 'expr' : 'manual') : '',
         pend, tipo, obs, portador, viaPortador: viaPortador && !prestacao, lancado, naoPagar, aguardando, prestacao, situacao, programado: situacao === 'lancado' || situacao === 'livre',
-        dup: grupo[chaveDup(t)].filter(o => o !== t), parcial: !!(t.orig && t.orig - t.valor > TOL),
+        dup: grupo[chaveDup(t)].filter(o => o !== t), parcial: !!(t.orig && t.orig - (t.vRel ?? t.valor) > TOL),
         docInvalido: !!(d && !d.valido), semDoc: !d };
     });
     res.porRegra = porRegra;
@@ -7440,6 +7462,79 @@ const salvarMarcas = () => { const r = store.set(CPK.marcas, CP.marcas); if (typ
   if (n) salvarMarcas();
 })();
 const salvarCrit = () => store.set(CPK.crit, CP.crit);
+/* v159 · ajuste do valor do título (acréscimo/decréscimo) */
+const cpAjDe = t => { const m = CP.marcas[t.key]; return m && m.aj && (m.aj.acr || m.aj.dec) ? m.aj : null; };
+const cpAjLiq = aj => Math.round(((+aj.acr || 0) - (+aj.dec || 0)) * 100) / 100;
+const cpAjN = v => fmt(v).replace(/^R\$\s?/, '');
+function cpAjAplicar() {              // t.vRel = valor do relatório · t.valor = valor a pagar (com o ajuste, se o relatório não mudou)
+  for (const t of CP.titulos || []) {
+    if (t.vRel == null) t.vRel = t.valor;
+    const aj = cpAjDe(t), ok = !!aj && (aj.base == null || Math.abs(aj.base - t.vRel) < 0.005);
+    t.valor = Math.round((t.vRel + (ok ? cpAjLiq(aj) : 0)) * 100) / 100;
+    if (aj) t.ajOk = ok; else delete t.ajOk;
+  }
+}
+const cpAjTxt = t => { const aj = cpAjDe(t); if (!aj || t.ajOk === false) return '';
+  return `Valor ajustado: Protheus ${fmt(t.vRel)}${aj.acr ? ' + acréscimo ' + fmt(aj.acr) : ''}${aj.dec ? ' − decréscimo ' + fmt(aj.dec) : ''} = ${fmt(t.valor)}${aj.obs ? ' (' + aj.obs + ')' : ''}`; };
+function cpAjTag(t) {
+  const aj = cpAjDe(t); if (!aj) return '';
+  if (t.ajOk === false) return `<div class="aj-tag x" title="O ajuste foi feito sobre ${fmt(aj.base)} e o relatório agora traz ${fmt(t.vRel)}: abra o valor para refazer ou tirar o ajuste.">ajuste parado · o Protheus mudou o valor</div>`;
+  const l = cpAjLiq(aj);
+  return `<div class="aj-tag ${l >= 0 ? 'acr' : 'dec'}" title="${esc(cpAjTxt(t))}">${l >= 0 ? '+' : '−'} ${cpAjN(Math.abs(l))} ${l >= 0 ? 'acréscimo' : 'decréscimo'}</div>`;
+}
+const AJ_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6 13.4 5.4 5.6 13.2 2.4 13.6 2.8 10.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+function celValorCP(a, ed, extra = '') {
+  const t = a.t, aj = cpAjDe(t);
+  const v = ed ? `<button type="button" class="aj-b${aj ? ' on' : ''}" data-aj="${esc(t.key)}" title="Ajustar o valor a pagar (acréscimo ou decréscimo)" aria-label="Valor ${esc(fmt(t.valor))} de ${esc(t.razao)}: ajustar">${fmt(t.valor)}${AJ_IC}</button>` : fmt(t.valor);
+  return `<td class="num r cv">${v}${cpAjTag(t)}${extra}</td>`;
+}
+function cpAjAbrir(key) {
+  cpAjAplicar();
+  const t = (CP.titulos || []).find(x => x.key === key); if (!t) return;
+  const aj0 = cpAjDe(t) || {}, base = t.vRel, r2 = v => Math.round(v * 100) / 100;
+  const fI = v => (v ? Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
+  const velho = document.querySelector('.modal-bg.aj-bg'); if (velho) velho.remove();
+  const fundo = document.createElement('div'); fundo.className = 'modal-bg aj-bg';
+  fundo.innerHTML = `<div class="modal aj-m" role="dialog" aria-modal="true" aria-labelledby="ajT"><h3 id="ajT">Ajustar o valor do título</h3>
+    <div class="mdx">
+      <p class="aj-q"><b>${esc(t.razao)}</b><span class="meta">${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''} · venc. ${fd(t.venc)} · ${esc(t.cod)}-${esc(t.loja)}</span></p>
+      <div class="aj-g">
+        <div class="aj-l"><span>Valor no Protheus</span><b class="num">${fmt(base)}</b></div>
+        <label class="aj-l aj-tot"><span>Valor a pagar (o do boleto no banco)</span><input class="aj-in num" data-ajf="pagar" inputmode="decimal" autocomplete="off" value="${fI(t.ajOk === false ? base : t.valor)}"></label>
+        <label class="aj-l"><span>Acréscimo (+)</span><input class="aj-in num" data-ajf="acr" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${t.ajOk === false ? '' : fI(aj0.acr)}"></label>
+        <label class="aj-l"><span>Decréscimo (−)</span><input class="aj-in num" data-ajf="dec" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${t.ajOk === false ? '' : fI(aj0.dec)}"></label>
+      </div>
+      <p class="aj-dif" aria-live="polite"></p>
+      <label class="aj-l aj-obs"><span>Motivo (opcional)</span><input class="aj-in" data-ajf="obs" maxlength="120" placeholder="ex.: diferença de centavos no boleto" value="${esc(aj0.obs || '')}"></label>
+      <p class="meta">${t.ajOk === false ? `<b>O ajuste anterior foi feito sobre ${fmt(aj0.base)}; o Protheus agora traz ${fmt(base)}.</b> ` : ''}Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo. Se o próximo relatório trouxer outro valor para este título, o ajuste para de valer e o título avisa.</p>
+    </div>
+    <div class="mdb">${cpAjDe(t) ? '<button type="button" class="btn danger-o" data-ajm="tirar">Tirar o ajuste</button>' : ''}<button type="button" class="btn ghost" data-ajm="cancelar">Cancelar</button><button type="button" class="btn imp" data-ajm="salvar">Salvar</button></div></div>`;
+  document.body.appendChild(fundo);
+  const q = k => fundo.querySelector(`[data-ajf="${k}"]`), num = k => r2(Math.max(0, nBR(q(k).value)));
+  const pinta = () => { const liq = r2(num('acr') - num('dec')), el = fundo.querySelector('.aj-dif');
+    el.className = 'aj-dif' + (liq > 0 ? ' acr' : liq < 0 ? ' dec' : '');
+    el.innerHTML = liq ? `${liq > 0 ? 'Acréscimo' : 'Decréscimo'} de <b>${fmt(Math.abs(liq))}</b> · a pagar <b>${fmt(r2(base + liq))}</b> (Protheus ${fmt(base)})` : 'Sem ajuste: paga o valor do Protheus.'; };
+  fundo.addEventListener('input', e => { const k = e.target.dataset.ajf;
+    if (k === 'pagar') { const d = r2(nBR(q('pagar').value) - base); q('acr').value = d > 0 ? fI(d) : ''; q('dec').value = d < 0 ? fI(-d) : ''; }
+    else if (k === 'acr' || k === 'dec') q('pagar').value = fI(r2(base + num('acr') - num('dec')));
+    pinta(); });
+  const fechar = () => { document.removeEventListener('keydown', tecla, true); fundo.remove(); const b = document.querySelector(`[data-aj="${CSS.escape(key)}"]`); if (b) b.focus({ preventScroll: true }); };
+  const grava = aj => { const o = { ...(CP.marcas[key] || {}) }; if (aj) o.aj = aj; else delete o.aj; CP.marcas[key] = o; salvarMarcas(); cpAjAplicar(); salvarCP(); cpAtualizar(); };
+  const nome = t.razao.length > 34 ? t.razao.slice(0, 33) + '…' : t.razao;
+  const salvar = () => { const acr = num('acr'), dec = num('dec');
+    if (!acr && !dec) { const tinha = !!cpAjDe(t); if (tinha) grava(null); fechar(); if (tinha) toast(`Sem ajuste: ${nome} volta a ${fmt(t.vRel)}.`); return; }
+    if (r2(base + acr - dec) <= 0) { toast('O decréscimo não pode zerar o título.'); q('dec').focus(); return; }
+    grava({ acr, dec, base, obs: q('obs').value.trim(), em: new Date().toISOString() }); fechar();
+    toast(`${nome}: a pagar ${fmt(t.valor)} (Protheus ${fmt(t.vRel)}, ${cpAjLiq({ acr, dec }) > 0 ? 'acréscimo' : 'decréscimo'} ${fmt(Math.abs(cpAjLiq({ acr, dec })))}).`); };
+  const tecla = e => { if (document.querySelector('.modal-bg:last-of-type') !== fundo) return;
+    if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
+    else if (e.key === 'Enter' && e.target.matches && e.target.matches('.aj-in')) { e.preventDefault(); salvar(); } };
+  fundo.addEventListener('click', e => { if (e.target === fundo) return fechar(); const b = e.target.closest('[data-ajm]'); if (!b) return;
+    if (b.dataset.ajm === 'cancelar') return fechar(); if (b.dataset.ajm === 'salvar') return salvar();
+    if (b.dataset.ajm === 'tirar') { grava(null); fechar(); toast(`Ajuste tirado: ${nome} volta a ${fmt(t.vRel)}.`); } });
+  document.addEventListener('keydown', tecla, true);
+  pinta(); setTimeout(() => { const i = q('pagar'); if (i) { i.focus(); i.select(); } }, 30);
+}
 const SIT = {
   livre:     { t: 'A lançar no banco',       c: 'var(--brand-2)' },
   lancado:   { t: 'Lançado no banco',        c: 'var(--y-mark)' },
@@ -7558,7 +7653,7 @@ const ccDe = t => String(t.cc ?? '').trim() || '(vazio)';               // colun
 const CCK = 'csd_cp_ccusto_v1';
 CP.cc = store.get(CCK, []) || [];                                          // centros de custo escolhidos · [] = todos
 const salvarCc = () => store.set(CCK, CP.cc);
-const titulosAtivos = () => { const f = CP.cc.length ? new Set(CP.cc) : null; return (CP.titulos || []).filter(t => !excluido(t) && (!f || f.has(ccDe(t)))); };
+const titulosAtivos = () => { cpAjAplicar(); const f = CP.cc.length ? new Set(CP.cc) : null; return (CP.titulos || []).filter(t => !excluido(t) && (!f || f.has(ccDe(t)))); };
 function ccResumo() {      // todos os centros de custo do relatório (sem os excluídos), com quantidade e valor
   const g = new Map(); for (const t of CP.titulos || []) { if (excluido(t)) continue; const k = ccDe(t); const y = g.get(k) || { k, n: 0, v: 0 }; y.n++; y.v += t.valor; g.set(k, y); }
   return [...g.values()].sort((p, q) => q.v - p.v || p.k.localeCompare(q.k));
@@ -7716,7 +7811,7 @@ function novosDepois(antes, arquivo) {
   if (CP.novos) for (const [k, d] of Object.entries(CP.novos.itens)) if (agoraKeys.has(k)) itens[k] = d;     // novos de antes, ainda não vistos
   for (const t of CP.titulos) if (!ant.has(t.key) && !itens[t.key] && !excluido(t)) itens[t.key] = em;
   const saiu = antes.titulos.filter(t => !agoraKeys.has(t.key) && t.situacao !== 'excluido');
-  const alt = {}; for (const t of CP.titulos) { const a = ant.get(t.key); if (a && Math.abs(a.valor - t.valor) > 0.005) alt[t.key] = a.valor; }
+  const alt = {}; for (const t of CP.titulos) { const a = ant.get(t.key); if (a && Math.abs((a.vRel ?? a.valor) - (t.vRel ?? t.valor)) > 0.005) alt[t.key] = a.vRel ?? a.valor; }      // v159: valor do relatório
   CP.novos = Object.keys(itens).length || saiu.length || Object.keys(alt).length ? { em, arquivo, anterior: antes.arquivo, itens, saiu, alt } : null;
   salvarNovos();
 }
@@ -7855,9 +7950,9 @@ function revisarImportacao(imp, antes) {
     for (const t of imp.t) {
       const a = anN.get(t.key), b = naBase.get(t.key);
       if (b) {
-        const ab = anA.get(t.key), dv = Math.abs(b.valor - t.valor) > 0.005, ds = !!(a && ab && a.situacao !== ab.situacao);
+        const ab = anA.get(t.key), dv = Math.abs((b.vRel ?? b.valor) - t.valor) > 0.005, ds = !!(a && ab && a.situacao !== ab.situacao);
         jatem.push({ t, key: t.key, a, ab, dv, ds, sit: a ? a.situacao : 'excluido', venc: a ? a.venc : t.venc, feito: imFeito(a || ab),
-          valorHtml: dv ? `<span class="im-ant" title="Valor na base que está na tela">${fmt(b.valor)}</span><span class="im-seta">→</span><b>${fmt(t.valor)}</b>` : '',
+          valorHtml: dv ? `<span class="im-ant" title="Valor na base que está na tela">${fmt(b.vRel ?? b.valor)}</span><span class="im-seta">→</span><b>${fmt(t.valor)}</b>` : '',
           sitHtml: ds ? `${imSit(ab.situacao)}<span class="im-seta">→</span>${imSit(a.situacao)}` : '',
           tags: naoVistos.has(t.key) ? ['<span class="flag ok">novo · não visto</span>'] : [] });
       } else if (excluido(t)) { if (exclMotivo(t)) exclAutoL.push(t); else exclN++; }
@@ -8261,7 +8356,7 @@ function cmpLinhaHtml(a, C, i) {
     <td class="c-tipo"${cp(a.tipo || '')}><select class="tp cmp-tp-s" data-tipo="${esc(t.key)}" aria-label="Tipo pgto: ${esc(t.razao)}" title="Trocar o Tipo pgto (— volta o título para o Contas a Pagar)">${cpOpcoes(a.tipo)}</select></td>
     <td class="c-b"${cp(t.numBordero || '')}>${esc(t.numBordero || '—')}</td>
     <td class="c-o"${cp(a.obs || '')}>${anx ? '<span class="cmp-anx">anexo</span>' : ''}${esc(a.obs || '')}</td>
-    <td class="c-val num"${cp(cmpValorTxt(t.valor))}><b>${fmt(t.valor)}</b></td>
+    <td class="c-val num"${cp(cmpValorTxt(t.valor))}><b>${fmt(t.valor)}</b>${cpAjTag(t)}</td>
     <td class="c-q"${cp(c ? `${fd(String(c.em).slice(0, 10))} ${String(c.em).slice(11, 16)}${c.por ? ' · ' + c.por : ''}` : '')}>${c ? `<span class="cmp-q">✓ ${esc(quando)}</span>` : `<button type="button" class="cmp-vcp" data-cmp-cp="${esc(t.key)}" title="Voltar este título para o Contas a Pagar (desfaz o lançamento: fica a lançar)" aria-label="Voltar para o Contas a Pagar: ${esc(t.razao)}, ${esc(fmt(t.valor))}">↩ Contas a Pagar</button>`}</td></tr>`;
 }
 function cmpCorpo(L, C) {
@@ -9353,7 +9448,7 @@ function cpLinha(a) {
     <td class="num" title="${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''} · emissão ${fd(t.emissao)}">${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''}</td>
     <td class="tpc">${t.tp ? `<span class="tpb" data-tp="${esc(t.tp)}">${esc(t.tp)}</span>` : '<span class="meta">—</span>'}</td>
     ${celVenc(a, true)}
-    <td class="num r cv">${fmt(t.valor)}</td>
+    ${celValorCP(a, true)}
     ${celAprov(a)}${celInc(t)}
     <td class="hist${a.sug ? ' sug' : ''}">${a.sug && a.sug.campo === 'hist' ? realce(t.hist, a.sug.spans) : histHtml(t.hist)}${dev}${exc}${sg}</td>
     ${celNat(t)}
@@ -9461,7 +9556,7 @@ function anaLinha(a) {
   const t = a.t, on = CP.gsel.ana.has(t.key);
   return `<tr class="s-livre ana-r${on ? ' sel' : ''}"><td class="thsel"><input type="checkbox" class="selx" data-gsel="ana" data-k="${esc(t.key)}"${on ? ' checked' : ''} aria-label="Selecionar ${esc(t.razao)} ${esc(t.titulo)}"></td>
     ${celTitulo(t)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span>${a.foraJanela ? '<div><span class="flag jan">fora da janela</span></div>' : ''}</td>
-    <td class="num r cv">${fmt(t.valor)}${a.parcial ? `<div class="meta">parcial · original ${fmt(t.orig)}</div>` : ''}</td>
+    ${celValorCP(a, true, a.parcial ? `<div class="meta">parcial · original ${fmt(t.orig)}</div>` : '')}
     <td class="hist">${histHtml(t.hist)}${a.dup.length ? `<span class="crit dev">mesmo valor: ${esc(a.dup.map(o => o.tp + ' ' + o.titulo).join(', '))}</span>` : ''}</td>${celNat(t)}${celInc(t)}
     <td class="obsc">${obsSelHtml(t.key, a.obs)}</td>
     <td><select class="tp" data-tipo="${esc(t.key)}" aria-label="Tipo pgto (lança só este título)" title="Lança só este título">${cpOpcoes(a.tipo)}</select></td>
@@ -10628,7 +10723,7 @@ function cpLinhaBase(a) {
   return { ...cpLinhaCompleta(a), 'SITUAÇÃO': SIT[a.situacao].t,
     'ALERTAS': [a.prestacao && (a.manualAD ? 'Movido à mão para a prestação de contas' : 'Critério ' + rotulo(a.regra, a.hit)), a.devolvido && 'Devolvido da prestação de contas',
       a.excecao && !a.prestacao && 'Exceção ' + rotulo(a.excecao), a.sug && `Parece prestação de contas (${Math.round(a.sug.score * 100)}%)`,
-      a.pend && 'Pendência de aprovação', emAnalise(a) && 'Em análise', a.dup.length && 'Mesmo fornecedor e valor', a.parcial && 'Pagamento parcial', a.docInvalido && 'CPF/CNPJ inválido'].filter(Boolean).join(' · ') };
+      a.pend && 'Pendência de aprovação', emAnalise(a) && 'Em análise', a.dup.length && 'Mesmo fornecedor e valor', a.parcial && 'Pagamento parcial', a.docInvalido && 'CPF/CNPJ inválido', cpAjTxt(a.t)].filter(Boolean).join(' · ') };
 }
 const aguardOrdem = () => ordT('aguard', RS.aguardando.itens.slice().sort((x, y) => (x.venc || '').localeCompare(y.venc || '') || cmpF(x, y)));
 // v148: na cópia do Aguardando retorno, sem APROVADOR FINAL e sem AGUARDANDO DESDE; letra 10
@@ -14301,6 +14396,7 @@ document.addEventListener('click', e => {
     try { inp.showPicker(); } catch (err) { inp.classList.add('aberto'); inp.focus(); }
     return;
   }
+  const ajb = e.target.closest('[data-aj]'); if (ajb) { cpAjAbrir(ajb.dataset.aj); return; }      // v159
   const vr = e.target.closest('[data-venc-reset]');
   if (vr) {
     const k = vr.dataset.vencReset, a = AN.find(y => y.t.key === k), o = { ...(CP.marcas[k] || {}) };
