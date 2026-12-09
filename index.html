@@ -3725,6 +3725,16 @@ tr:hover .aj-e,.aj-e.on,.aj-e:focus-visible{opacity:1}
 .ph-ac{white-space:nowrap}.ph-ac .btn+.btn{margin-left:6px}
 .ph-ed{color:var(--brand-2)}.ph-ed:hover{border-color:var(--brand-2)}
 .ph-t .pn-val .aj-b{justify-content:flex-end}
+/* v159d: pagamento parcial no ajuste do valor */
+.aj-modo{display:inline-flex;gap:2px;padding:3px;margin:12px 0 2px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.aj-modo button{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.aj-modo button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(15,30,60,.14)}
+.aj-modo button:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.aj-g[hidden]{display:none}
+.aj-ab>b{font-size:20px;line-height:38px;color:#5b3fb5}
+.aj-tag.parc{color:#5b3fb5}html[data-theme="dark"] .aj-tag.parc,html[data-theme="dark"] .aj-ab>b{color:#b9a6f5}
+.aj-dif.parc{background:#efeafd;color:#40298f}.aj-dif.erro{background:var(--bad-bg,#fdecec);color:var(--bad)}
+html[data-theme="dark"] .aj-dif.parc{background:rgba(185,166,245,.14);color:#b9a6f5}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -7476,83 +7486,134 @@ const salvarMarcas = () => { const r = store.set(CPK.marcas, CP.marcas); if (typ
   if (n) salvarMarcas();
 })();
 const salvarCrit = () => store.set(CPK.crit, CP.crit);
-/* v159 · ajuste do valor do título (acréscimo/decréscimo) */
-const cpAjDe = t => { const m = CP.marcas[t.key]; return m && m.aj && (m.aj.acr || m.aj.dec) ? m.aj : null; };
-const cpAjLiq = aj => Math.round(((+aj.acr || 0) - (+aj.dec || 0)) * 100) / 100;
+/* v159 · ajuste do valor do título: acréscimo/decréscimo ou pagamento parcial (v159d) */
+const ajTem = aj => !!aj && (+aj.acr > 0 || +aj.dec > 0 || +aj.parc > 0);
+const ajR2 = v => Math.round(v * 100) / 100;
+const ajValor = (aj, base) => ajR2(+aj.parc > 0 ? +aj.parc : base + (+aj.acr || 0) - (+aj.dec || 0));      // o valor a pagar (ou pago) com o ajuste
+const ajLimpo = (aj, base) => (aj ? Object.fromEntries(Object.entries({ acr: +aj.acr || 0, dec: +aj.dec || 0, parc: +aj.parc || 0, base, obs: aj.obs || '', em: aj.em || '' }).filter(([k, v]) => v !== 0 || k === 'base')) : null);
+const cpAjDe = t => { const m = CP.marcas[t.key]; return m && ajTem(m.aj) && !t.ajBaixado ? m.aj : null; };
+const cpAjLiq = aj => ajR2((+aj.acr || 0) - (+aj.dec || 0));
 const cpAjN = v => fmt(v).replace(/^R\$\s?/, '');
+function ajDesc(aj, base, valor) {
+  const d = +aj.parc > 0 ? `Pagamento parcial: ${fmt(valor)} de ${fmt(base)}; fica em aberto ${fmt(ajR2(base - valor))}`
+    : `Valor ajustado: Protheus ${fmt(base)}${aj.acr ? ' + acréscimo ' + fmt(aj.acr) : ''}${aj.dec ? ' − decréscimo ' + fmt(aj.dec) : ''} = ${fmt(valor)}`;
+  return d + (aj.obs ? ` (${aj.obs})` : '');
+}
+function ajTagHtml(aj, base, valor) {
+  if (+aj.parc > 0) return `<div class="aj-tag parc" title="${esc(ajDesc(aj, base, valor))}">parcial · em aberto ${cpAjN(ajR2(base - valor))}</div>`;
+  const l = cpAjLiq(aj);
+  return `<div class="aj-tag ${l >= 0 ? 'acr' : 'dec'}" title="${esc(ajDesc(aj, base, valor))}">${l >= 0 ? '+' : '−'} ${cpAjN(Math.abs(l))} ${l >= 0 ? 'acréscimo' : 'decréscimo'}</div>`;
+}
 function cpAjAplicar(lista = CP.titulos, marcas = CP.marcas) {      // t.vRel = valor do relatório · t.valor = valor a pagar (com o ajuste, se o relatório não mudou)
   for (const t of lista || []) {
     if (t.vRel == null) t.vRel = t.valor;
-    const m = marcas && marcas[t.key], aj = m && m.aj && (m.aj.acr || m.aj.dec) ? m.aj : null, ok = !!aj && (aj.base == null || Math.abs(aj.base - t.vRel) < 0.005);
-    t.valor = Math.round((t.vRel + (ok ? cpAjLiq(aj) : 0)) * 100) / 100;
-    if (aj) t.ajOk = ok; else delete t.ajOk;
+    const m = marcas && marcas[t.key], aj = m && ajTem(m.aj) ? m.aj : null, ok = !!aj && (aj.base == null || Math.abs(aj.base - t.vRel) < 0.005);
+    // parcial já baixado no Protheus: o relatório traz o que ficou em aberto → paga o resto, sem aviso
+    const baixado = !!aj && !ok && +aj.parc > 0 && aj.base != null && Math.abs(ajR2(aj.base - aj.parc) - t.vRel) < 0.005;
+    t.valor = ok ? ajValor(aj, t.vRel) : t.vRel;
+    if (baixado) { t.ajBaixado = true; delete t.ajOk; } else { delete t.ajBaixado; if (aj) t.ajOk = ok; else delete t.ajOk; }
   }
 }
-const cpAjTxt = t => { const aj = cpAjDe(t); if (!aj || t.ajOk === false) return '';
-  return `Valor ajustado: Protheus ${fmt(t.vRel)}${aj.acr ? ' + acréscimo ' + fmt(aj.acr) : ''}${aj.dec ? ' − decréscimo ' + fmt(aj.dec) : ''} = ${fmt(t.valor)}${aj.obs ? ' (' + aj.obs + ')' : ''}`; };
+const cpAjTxt = t => { const aj = cpAjDe(t); return !aj || t.ajOk === false ? '' : ajDesc(aj, t.vRel, t.valor); };
 function cpAjTag(t) {
   const aj = cpAjDe(t); if (!aj) return '';
   if (t.ajOk === false) return `<div class="aj-tag x" title="O ajuste foi feito sobre ${fmt(aj.base)} e o relatório agora traz ${fmt(t.vRel)}: abra o valor para refazer ou tirar o ajuste.">ajuste parado · o Protheus mudou o valor</div>`;
-  const l = cpAjLiq(aj);
-  return `<div class="aj-tag ${l >= 0 ? 'acr' : 'dec'}" title="${esc(cpAjTxt(t))}">${l >= 0 ? '+' : '−'} ${cpAjN(Math.abs(l))} ${l >= 0 ? 'acréscimo' : 'decréscimo'}</div>`;
+  return ajTagHtml(aj, t.vRel, t.valor);
 }
 const AJ_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6 13.4 5.4 5.6 13.2 2.4 13.6 2.8 10.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 function celValorCP(a, ed, extra = '') {      // o valor fica como texto (dá para copiar); o botão de editar fica no canto direito
   const t = a.t, aj = cpAjDe(t);
-  const bt = ed ? `<button type="button" class="aj-e${aj ? ' on' : ''}" data-aj="${esc(t.key)}" title="Editar o valor a pagar (acréscimo ou decréscimo)" aria-label="Editar o valor a pagar de ${esc(t.razao)} (${esc(fmt(t.valor))})">${AJ_IC}</button>` : '';
+  const bt = ed ? `<button type="button" class="aj-e${aj ? ' on' : ''}" data-aj="${esc(t.key)}" title="Editar o valor a pagar (acréscimo, decréscimo ou pagamento parcial)" aria-label="Editar o valor a pagar de ${esc(t.razao)} (${esc(fmt(t.valor))})">${AJ_IC}</button>` : '';
   return `<td class="num r cv"><div class="aj-w"><span class="aj-v">${fmt(t.valor)}</span>${bt}</div>${cpAjTag(t)}${extra}</td>`;
 }
+const ajAviso = (nome, aj, base, valor, pago) => (!aj ? `Sem ajuste: ${nome} volta a ${fmt(base)}.`
+  : +aj.parc > 0 ? `${nome}: pagamento parcial de ${fmt(valor)}${pago ? '' : ' agora'}; fica em aberto ${fmt(ajR2(base - valor))}.`
+  : `${nome}: ${pago ? 'pago' : 'a pagar'} ${fmt(valor)} (Protheus ${fmt(base)}, ${cpAjLiq(aj) > 0 ? 'acréscimo' : 'decréscimo'} ${fmt(Math.abs(cpAjLiq(aj)))}).`);
 function cpAjAbrir(key) {
   cpAjAplicar();
   const t = (CP.titulos || []).find(x => x.key === key); if (!t) return;
   const aj0 = cpAjDe(t), nome = t.razao.length > 34 ? t.razao.slice(0, 33) + '…' : t.razao;
   ajJanela({ nome: t.razao, sub: `${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''} · venc. ${fd(t.venc)} · ${esc(t.cod)}-${esc(t.loja)}`, base: t.vRel, valor: t.valor, aj: aj0, parado: t.ajOk === false,
     foco: `[data-aj="${CSS.escape(key)}"]`,
-    gravar: aj => { const o = { ...(CP.marcas[key] || {}) }; if (aj) o.aj = aj; else delete o.aj; CP.marcas[key] = o; salvarMarcas(); cpAjAplicar(); salvarCP(); cpAtualizar(); if (typeof phAgendar === 'function') phAgendar();
-      return aj ? `${nome}: a pagar ${fmt(t.valor)} (Protheus ${fmt(t.vRel)}, ${cpAjLiq(aj) > 0 ? 'acréscimo' : 'decréscimo'} ${fmt(Math.abs(cpAjLiq(aj)))}).` : `Sem ajuste: ${nome} volta a ${fmt(t.vRel)}.`; } });
+    gravar: aj => { const o = { ...(CP.marcas[key] || {}) }; if (aj) o.aj = ajLimpo(aj, t.vRel); else delete o.aj; CP.marcas[key] = o; salvarMarcas(); cpAjAplicar(); salvarCP(); cpAtualizar(); if (typeof phAgendar === 'function') phAgendar();
+      return ajAviso(nome, aj, t.vRel, t.valor, false); } });
 }
-/* a janela do ajuste (Contas a Pagar e Histórico de pagamentos): o = { nome, sub, base, valor, aj, parado, foco, gravar(aj|null) → aviso, rotPagar, nota } */
+/* a janela do ajuste (Contas a Pagar e Histórico de pagamentos): o = { nome, sub, base, valor, aj, parado, foco, gravar(aj|null) → aviso, rotPagar, rotParc, nota }
+   dois jeitos: acréscimo/decréscimo (o boleto veio com outro valor) ou pagamento parcial (paga uma parte; o resto fica em aberto) */
 function ajJanela(o) {
-  const aj0 = o.aj || {}, base = o.base, r2 = v => Math.round(v * 100) / 100;
+  const aj0 = o.aj || {}, base = o.base, r2 = ajR2, pago = !!o.rotPagar;
   const fI = v => (v ? Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
+  let modo = !o.parado && +aj0.parc > 0 ? 'parc' : 'ad';
   const velho = document.querySelector('.modal-bg.aj-bg'); if (velho) velho.remove();
   const fundo = document.createElement('div'); fundo.className = 'modal-bg aj-bg';
+  const vP = `<div class="aj-l"><span>Valor no Protheus</span><b class="num">${fmt(base)}</b></div>`;
   fundo.innerHTML = `<div class="modal aj-m" role="dialog" aria-modal="true" aria-labelledby="ajT"><h3 id="ajT">${esc(o.titulo || 'Ajustar o valor do título')}</h3>
     <div class="mdx">
       <p class="aj-q"><b>${esc(o.nome)}</b><span class="meta">${o.sub}</span></p>
-      <div class="aj-g">
-        <div class="aj-l"><span>Valor no Protheus</span><b class="num">${fmt(base)}</b></div>
-        <label class="aj-l aj-tot"><span>${esc(o.rotPagar || 'Valor a pagar (o do boleto no banco)')}</span><input class="aj-in num" data-ajf="pagar" inputmode="decimal" autocomplete="off" value="${fI(o.parado ? base : o.valor)}"></label>
+      <div class="aj-modo" role="radiogroup" aria-label="Tipo de ajuste">
+        <button type="button" role="radio" data-ajmodo="ad">Acréscimo / decréscimo</button>
+        <button type="button" role="radio" data-ajmodo="parc">Pagamento parcial</button></div>
+      <div class="aj-g" data-ajp="ad">${vP}
+        <label class="aj-l aj-tot"><span>${esc(o.rotPagar || 'Valor a pagar (o do boleto no banco)')}</span><input class="aj-in num" data-ajf="pagar" inputmode="decimal" autocomplete="off" value="${fI(o.parado || +aj0.parc > 0 ? base : o.valor)}"></label>
         <label class="aj-l"><span>Acréscimo (+)</span><input class="aj-in num" data-ajf="acr" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${o.parado ? '' : fI(aj0.acr)}"></label>
         <label class="aj-l"><span>Decréscimo (−)</span><input class="aj-in num" data-ajf="dec" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${o.parado ? '' : fI(aj0.dec)}"></label>
       </div>
+      <div class="aj-g" data-ajp="parc">${vP}
+        <label class="aj-l aj-tot"><span>${esc(o.rotParc || 'Valor a pagar agora (parcial)')}</span><input class="aj-in num" data-ajf="parc" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${o.parado ? '' : fI(aj0.parc)}"></label>
+        <div class="aj-l aj-ab"><span>Fica em aberto no Protheus</span><b class="num" data-ajab>–</b></div>
+      </div>
       <p class="aj-dif" aria-live="polite"></p>
       <label class="aj-l aj-obs"><span>Motivo (opcional)</span><input class="aj-in" data-ajf="obs" maxlength="120" placeholder="ex.: diferença de centavos no boleto" value="${esc(aj0.obs || '')}"></label>
-      <p class="meta">${o.parado ? `<b>O ajuste anterior foi feito sobre ${fmt(aj0.base)}; o Protheus agora traz ${fmt(base)}.</b> ` : ''}${o.nota || 'Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo. Se o próximo relatório trouxer outro valor para este título, o ajuste para de valer e o título avisa.'}</p>
+      <p class="meta aj-nota"></p>
     </div>
     <div class="mdb">${o.aj ? '<button type="button" class="btn danger-o" data-ajm="tirar">Tirar o ajuste</button>' : ''}<button type="button" class="btn ghost" data-ajm="cancelar">Cancelar</button><button type="button" class="btn imp" data-ajm="salvar">Salvar</button></div></div>`;
   document.body.appendChild(fundo);
   const q = k => fundo.querySelector(`[data-ajf="${k}"]`), num = k => r2(Math.max(0, nBR(q(k).value)));
-  const pinta = () => { const liq = r2(num('acr') - num('dec')), el = fundo.querySelector('.aj-dif');
+  const notaAd = o.nota || 'Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo. Se o próximo relatório trouxer outro valor para este título, o ajuste para de valer e o título avisa.';
+  const notaParc = pago ? 'Muda o valor deste pagamento no Histórico (e no Boletim de Caixa) para o que foi pago. O resto do título continua em aberto no Protheus.'
+    : 'Paga só esta parte agora: as somas, o e-mail, os Lançados no Banco e o Histórico usam este valor. Na baixa no Protheus, faça a baixa parcial; no próximo relatório o título volta com o que ficou em aberto.';
+  const pinta = () => {
+    fundo.querySelectorAll('[data-ajmodo]').forEach(b => { const on = b.dataset.ajmodo === modo; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    fundo.querySelectorAll('[data-ajp]').forEach(p => { p.hidden = p.dataset.ajp !== modo; });
+    const el = fundo.querySelector('.aj-dif'), ab = fundo.querySelector('[data-ajab]');
+    fundo.querySelector('.aj-nota').innerHTML = (o.parado ? `<b>O ajuste anterior foi feito sobre ${fmt(aj0.base)}; o Protheus agora traz ${fmt(base)}.</b> ` : '') + (modo === 'parc' ? notaParc : notaAd);
+    if (modo === 'parc') {
+      const p = num('parc'), resto = r2(base - p);
+      ab.textContent = p ? fmt(resto) : '–';
+      el.className = 'aj-dif' + (p && p < base ? ' parc' : p >= base && p ? ' erro' : '');
+      el.innerHTML = !p ? `Digite quanto ${pago ? 'foi pago' : 'vai pagar agora'} (menos que ${fmt(base)}).` : p >= base ? `O parcial precisa ser menor que o valor do título (${fmt(base)}).` : `${pago ? 'Pago' : 'Paga agora'} <b>${fmt(p)}</b> · fica em aberto <b>${fmt(resto)}</b> (${Math.round(p / base * 100)}% do título)`;
+      return;
+    }
+    const liq = r2(num('acr') - num('dec'));
     el.className = 'aj-dif' + (liq > 0 ? ' acr' : liq < 0 ? ' dec' : '');
-    el.innerHTML = liq ? `${liq > 0 ? 'Acréscimo' : 'Decréscimo'} de <b>${fmt(Math.abs(liq))}</b> · ${o.rotPagar ? 'valor' : 'a pagar'} <b>${fmt(r2(base + liq))}</b> (Protheus ${fmt(base)})` : 'Sem ajuste: vale o valor do Protheus.'; };
+    el.innerHTML = liq ? `${liq > 0 ? 'Acréscimo' : 'Decréscimo'} de <b>${fmt(Math.abs(liq))}</b> · ${pago ? 'valor' : 'a pagar'} <b>${fmt(r2(base + liq))}</b> (Protheus ${fmt(base)})` : 'Sem ajuste: vale o valor do Protheus.'; };
+  const focar = () => { const i = q(modo === 'parc' ? 'parc' : 'pagar'); if (i) { i.focus(); i.select(); } };
   fundo.addEventListener('input', e => { const k = e.target.dataset.ajf;
     if (k === 'pagar') { const d = r2(nBR(q('pagar').value) - base); q('acr').value = d > 0 ? fI(d) : ''; q('dec').value = d < 0 ? fI(-d) : ''; }
     else if (k === 'acr' || k === 'dec') q('pagar').value = fI(r2(base + num('acr') - num('dec')));
     pinta(); });
   const fechar = () => { document.removeEventListener('keydown', tecla, true); fundo.remove(); const b = o.foco && document.querySelector(o.foco); if (b) b.focus({ preventScroll: true }); };
-  const salvar = () => { const acr = num('acr'), dec = num('dec');
+  const obs = () => q('obs').value.trim(), em = () => new Date().toISOString();
+  const salvar = () => {
+    if (modo === 'parc') { const p = num('parc');
+      if (!p) { toast(`Digite quanto ${pago ? 'foi pago' : 'vai pagar agora'}.`); q('parc').focus(); return; }
+      if (p >= base) { toast(`O pagamento parcial precisa ser menor que ${fmt(base)}. Para pagar mais, use acréscimo.`); q('parc').focus(); return; }
+      const msg = o.gravar({ parc: p, base, obs: obs(), em: em() }); fechar(); if (msg) toast(msg); return; }
+    const acr = num('acr'), dec = num('dec');
     if (!acr && !dec) { const msg = o.aj ? o.gravar(null) : ''; fechar(); if (msg) toast(msg); return; }
     if (r2(base + acr - dec) <= 0) { toast('O decréscimo não pode zerar o título.'); q('dec').focus(); return; }
-    const msg = o.gravar({ acr, dec, base, obs: q('obs').value.trim(), em: new Date().toISOString() }); fechar(); if (msg) toast(msg); };
+    const msg = o.gravar({ acr, dec, base, obs: obs(), em: em() }); fechar(); if (msg) toast(msg); };
   const tecla = e => { if (document.querySelector('.modal-bg:last-of-type') !== fundo) return;
     if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
-    else if (e.key === 'Enter' && e.target.matches && e.target.matches('.aj-in')) { e.preventDefault(); salvar(); } };
-  fundo.addEventListener('click', e => { if (e.target === fundo) return fechar(); const b = e.target.closest('[data-ajm]'); if (!b) return;
+    else if (e.key === 'Enter' && e.target.matches && e.target.matches('.aj-in')) { e.preventDefault(); salvar(); }
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.dataset && e.target.dataset.ajmodo) { e.preventDefault(); modo = modo === 'ad' ? 'parc' : 'ad'; pinta(); fundo.querySelector(`[data-ajmodo="${modo}"]`).focus(); } };
+  fundo.addEventListener('click', e => { if (e.target === fundo) return fechar();
+    const md = e.target.closest('[data-ajmodo]'); if (md) { modo = md.dataset.ajmodo; pinta(); focar(); return; }
+    const b = e.target.closest('[data-ajm]'); if (!b) return;
     if (b.dataset.ajm === 'cancelar') return fechar(); if (b.dataset.ajm === 'salvar') return salvar();
     if (b.dataset.ajm === 'tirar') { const msg = o.gravar(null); fechar(); if (msg) toast(msg); } });
   document.addEventListener('keydown', tecla, true);
-  pinta(); setTimeout(() => { const i = q('pagar'); if (i) { i.focus(); i.select(); } }, 30);
+  pinta(); setTimeout(focar, 30);
 }
 const SIT = {
   livre:     { t: 'A lançar no banco',       c: 'var(--brand-2)' },
@@ -16327,7 +16388,7 @@ const phSemEspaco = () => { if (!phAvisou) { phAvisou = true; toast('O navegador
 const phTodos = () => { const out = []; for (const m of phLer().values()) for (const id in m.itens) if (!m.itens[id].exc && pnBancoOk(m.itens[id].b)) out.push(phV(m.itens[id])); return out; };      // v125: só as contas liberadas
 function phNovo(a, b, mk, eu) {
   const L = cpLinhaCompleta(a), v = PH_COLS.map(c => phCel(L[c]));
-  const aj = a.t.ajOk && mk && mk.aj ? { acr: +mk.aj.acr || 0, dec: +mk.aj.dec || 0, base: mk.aj.base ?? a.t.vRel, obs: mk.aj.obs || '', em: mk.aj.em || '' } : null;      // v159b: acréscimo/decréscimo da programação
+  const aj = a.t.ajOk && mk && ajTem(mk.aj) ? ajLimpo(mk.aj, mk.aj.base ?? a.t.vRel) : null;      // v159b: acréscimo/decréscimo ou parcial da programação
   return { id: b.id + '|' + a.t.key + '|' + a.venc, b: b.id, k: a.t.key, pag: a.venc, v, marcado: (mk && mk.em) || '', reg: new Date().toISOString(), por: eu, ...(aj ? { aj } : {}) };
 }
 const phDifere = (x, r) => !x.v || JSON.stringify(x.v) !== JSON.stringify(r.v) || JSON.stringify(x.aj || null) !== JSON.stringify(r.aj || null);
@@ -16457,32 +16518,26 @@ function pnHistHtml() {
     : `<div class="pn-vazio-g"><p>Nenhum pagamento lançado neste filtro.</p>${va ? '<button type="button" class="btn sm" data-phv-tira>Tirar o filtro de valor</button>' : ''}</div>`;
   return `<div class="pn-an ph">${cab}${filtros}${tots}${tabela}</div>`;
 }
-/* v159b · ajustar o valor de um pagamento do histórico (acréscimo/decréscimo visto na baixa): muda o registro (também depois do dia
+/* v159b · ajustar o valor de um pagamento do histórico (acréscimo/decréscimo visto na baixa, ou pagamento parcial): muda o registro (também depois do dia
    do pagamento) e, se o título ainda estiver na programação daquela conta, o ajuste vai junto para a marca dele */
-const phAjLiq = aj => Math.round(((+aj.acr || 0) - (+aj.dec || 0)) * 100) / 100;
-function phAjTag(r) {
-  const aj = r.aj; if (!aj || !(aj.acr || aj.dec)) return '';
-  const l = phAjLiq(aj), txt = `Protheus ${fmt(aj.base)}${aj.acr ? ' + acréscimo ' + fmt(aj.acr) : ''}${aj.dec ? ' − decréscimo ' + fmt(aj.dec) : ''} = ${fmt(r.valor)}${aj.obs ? ' (' + aj.obs + ')' : ''}`;
-  return `<div class="aj-tag ${l >= 0 ? 'acr' : 'dec'}" title="${esc(txt)}">${l >= 0 ? '+' : '−'} ${cpAjN(Math.abs(l))} ${l >= 0 ? 'acréscimo' : 'decréscimo'}</div>`;
-}
+function phAjTag(r) { return ajTem(r.aj) ? ajTagHtml(r.aj, r.aj.base != null ? r.aj.base : r.valor, r.valor) : ''; }
 function phAjAbrir(id, foco) {
   const M = phLer(); let mk = null; for (const [k, m] of M) if (m.itens[id]) { mk = k; break; }
   if (!mk) return; const r = phV(M.get(mk).itens[id]), b = phBanco(r.b), base = r.aj && r.aj.base != null ? r.aj.base : r.valor;
   const nome = r.razao.length > 34 ? r.razao.slice(0, 33) + '…' : r.razao;
   ajJanela({ titulo: 'Editar o valor pago', nome: r.razao, sub: `${esc(pnSigla(b))} · ${esc(r.tp)} ${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''} · pagamento ${esc(fd(r.pag))}${r.cod ? ' · ' + esc(r.cod) + (r.loja ? '-' + esc(r.loja) : '') : ''}`,
-    base, valor: r.valor, aj: r.aj && (r.aj.acr || r.aj.dec) ? r.aj : null, rotPagar: 'Valor pago (o do banco)', foco: foco || `[data-ph-aj="${CSS.escape(id)}"]`,
+    base, valor: r.valor, aj: ajTem(r.aj) ? r.aj : null, rotPagar: 'Valor pago (o do banco)', rotParc: 'Valor pago (parcial)', foco: foco || `[data-ph-ed="${CSS.escape(id)}"]`,
     nota: 'Muda o valor deste pagamento no Histórico (e no Boletim de Caixa). Se o título ainda estiver na programação desta conta, o ajuste vai junto. Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo.',
     gravar: aj => {
       const M2 = phLer(true), m = M2.get(mk), x = m && m.itens[id]; if (!x) return 'Não achei o pagamento no histórico.';
-      const novo = Math.round((base + (aj ? phAjLiq(aj) : 0)) * 100) / 100;
+      const novo = aj ? ajValor(aj, base) : base, limpo = ajLimpo(aj, base);
       if (x.v) { x.v = x.v.slice(); x.v[PH_I['VALOR A PAGAR']] = novo; } else x.valor = novo;
-      if (aj) x.aj = { acr: aj.acr, dec: aj.dec, base, obs: aj.obs || '', em: aj.em, por: phEu() }; else delete x.aj;
+      if (aj) x.aj = { ...limpo, por: phEu() }; else delete x.aj;
       x.atu = new Date().toISOString();
       if (!phSalvar(M2, new Set([mk]))) return 'O navegador está sem espaço: não consegui gravar o ajuste.';
-      const prog = phAjNaProgramacao(r.b, r.k, aj ? { acr: aj.acr, dec: aj.dec, base, obs: aj.obs || '', em: aj.em } : null);
+      const prog = phAjNaProgramacao(r.b, r.k, limpo);
       pnRepintar();
-      return aj ? `${nome}: pago ${fmt(novo)} (Protheus ${fmt(base)}, ${phAjLiq(aj) > 0 ? 'acréscimo' : 'decréscimo'} ${fmt(Math.abs(phAjLiq(aj)))})${prog ? ' · também na programação' : ''}.`
-        : `Sem ajuste: ${nome} volta a ${fmt(base)}${prog ? ' (também na programação)' : ''}.`;
+      return ajAviso(nome, aj, base, novo, true).replace(/\.$/, prog ? ' · também na programação.' : '.');
     } });
 }
 function phAjNaProgramacao(bid, key, aj) {      // a marca do título na programação da conta, se ele ainda estiver lá
