@@ -3712,6 +3712,15 @@ html[data-theme="dark"] .aj-tag.acr{color:#f0a36b}html[data-theme="dark"] .aj-ta
 html[data-theme="dark"] .aj-dif.acr{background:rgba(240,163,107,.14);color:#f0a36b}html[data-theme="dark"] .aj-dif.dec{background:rgba(127,214,160,.14);color:#7fd6a0}
 .aj-obs{margin-bottom:10px}
 @media (max-width:520px){.aj-g{grid-template-columns:1fr}}
+/* v159c: o valor fica como texto (copiar) e o botão de editar no canto direito da célula */
+.aj-w{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.aj-v{user-select:text;-webkit-user-select:text;cursor:text}
+.aj-e{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:24px;height:24px;display:inline-grid;place-items:center;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--brand-2);opacity:.45;transition:opacity .12s,background .12s}
+.aj-e svg{width:13px;height:13px}
+tr:hover .aj-e,.aj-e.on,.aj-e:focus-visible{opacity:1}
+.aj-e:hover{background:var(--surface-2);border-color:var(--brand-2)}
+.aj-e:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.aj-e.on{border-color:var(--brand-2);background:color-mix(in srgb,var(--brand-2) 8%,var(--surface))}
 /* v159b: Editar ao lado de Excluir no Histórico */
 .ph-ac{white-space:nowrap}.ph-ac .btn+.btn{margin-left:6px}
 .ph-ed{color:var(--brand-2)}.ph-ed:hover{border-color:var(--brand-2)}
@@ -7488,10 +7497,10 @@ function cpAjTag(t) {
   return `<div class="aj-tag ${l >= 0 ? 'acr' : 'dec'}" title="${esc(cpAjTxt(t))}">${l >= 0 ? '+' : '−'} ${cpAjN(Math.abs(l))} ${l >= 0 ? 'acréscimo' : 'decréscimo'}</div>`;
 }
 const AJ_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6 13.4 5.4 5.6 13.2 2.4 13.6 2.8 10.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-function celValorCP(a, ed, extra = '') {
+function celValorCP(a, ed, extra = '') {      // o valor fica como texto (dá para copiar); o botão de editar fica no canto direito
   const t = a.t, aj = cpAjDe(t);
-  const v = ed ? `<button type="button" class="aj-b${aj ? ' on' : ''}" data-aj="${esc(t.key)}" title="Ajustar o valor a pagar (acréscimo ou decréscimo)" aria-label="Valor ${esc(fmt(t.valor))} de ${esc(t.razao)}: ajustar">${fmt(t.valor)}${AJ_IC}</button>` : fmt(t.valor);
-  return `<td class="num r cv">${v}${cpAjTag(t)}${extra}</td>`;
+  const bt = ed ? `<button type="button" class="aj-e${aj ? ' on' : ''}" data-aj="${esc(t.key)}" title="Editar o valor a pagar (acréscimo ou decréscimo)" aria-label="Editar o valor a pagar de ${esc(t.razao)} (${esc(fmt(t.valor))})">${AJ_IC}</button>` : '';
+  return `<td class="num r cv"><div class="aj-w"><span class="aj-v">${fmt(t.valor)}</span>${bt}</div>${cpAjTag(t)}${extra}</td>`;
 }
 function cpAjAbrir(key) {
   cpAjAplicar();
@@ -16433,7 +16442,7 @@ function pnHistHtml() {
       linhas.push(`<tr class="ph-g"><th scope="rowgroup" colspan="${ncol}"><span class="ph-gd">${esc(pnDataTxt(dAtual))}</span><span class="ph-gt num">${plural(G.length, 'título')} · ${fmt(cent(G.reduce((s, x) => s + x.valor, 0)))}</span>${dAtual > hojeISO() ? '<span class="pill ph-ab">a pagar</span>' : ''}</th></tr>`); }
     const b = phBanco(r.b), ac = leitor ? '' : `<button type="button" class="btn sm ghost ph-ed" data-ph-ed="${esc(r.id)}" aria-label="${esc(`Editar o valor pago: ${r.razao} título ${r.tit}`)}" title="Editar o valor pago (acréscimo ou decréscimo)">Editar</button><button type="button" class="btn sm ghost ph-x" data-ph-exc="${esc(r.id)}" aria-label="${esc(`Excluir do histórico: ${r.razao} título ${r.tit}`)}">Excluir</button>`;      // v159b: Editar ao lado de Excluir
     linhas.push(`<tr><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${esc(r.razao)}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
-      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="r num pn-val">${leitor ? fmt(r.valor) : `<button type="button" class="aj-b${r.aj ? ' on' : ''}" data-ph-aj="${esc(r.id)}" title="Ajustar o valor pago (acréscimo ou decréscimo)" aria-label="${esc(`Valor ${fmt(r.valor)} de ${r.razao}: ajustar`)}">${fmt(r.valor)}${AJ_IC}</button>`}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
+      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
       <td class="pn-nat" title="${esc(r.nat)}">${esc(r.nat || '—')}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${esc(r.hist || '—')}</td>
       <td class="ph-ac">${ac}</td></tr>`);
   }
