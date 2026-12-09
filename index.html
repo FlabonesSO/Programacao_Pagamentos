@@ -3627,6 +3627,37 @@ input.search:is([placeholder^="Buscar"],[placeholder^="Filtrar"]){height:34px}
 .bol-tbar{position:sticky;bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px auto 0;width:max-content;max-width:100%;
   padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,30,60,.18)}
 .bol-tbar b{font-size:13.5px;margin-right:6px}
+/* v158e: ordenar a seção 3 · variação de saldo final */
+.bp-ord{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:4px}
+.bp-ord span{font-size:10px;opacity:.5}.bp-ord.on span{opacity:1}.bp-ord:hover span{opacity:.9}
+.bp-ord:focus-visible{outline:2px solid #1f4e78;outline-offset:2px}
+.bp-sai th.r .bp-ord{justify-content:flex-end}
+.bol-sf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-top:6px}
+.bol-sf{display:flex;flex-direction:column;gap:6px}
+.bol-sf h3{margin:0 0 4px}
+.bol-sf-k{margin:10px 0 0;text-align:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.bol-sf-l{display:grid;grid-template-columns:96px 1fr 190px;align-items:stretch;border:1px solid #b7b7b7;border-radius:6px;overflow:hidden;background:var(--surface)}
+.bol-sf-l>span{display:flex;align-items:center;padding:8px 10px}
+.bol-sf-d{justify-content:center;font-weight:700;border-right:1px solid #b7b7b7;font-size:13px}
+.bol-sf-r{flex-direction:column;align-items:center!important;justify-content:center;font-weight:800;font-size:13px;text-align:center;border-right:1px solid #b7b7b7}
+.bol-sf-r small{font-weight:500;font-size:11px;color:var(--muted)}
+.bol-sf-v{justify-content:flex-end;background:#ffffcc;color:#1a3fd6;font-size:14px;font-weight:600}
+.bol-sf-l.in .bol-sf-v{padding:0}
+.bol-sf-in{width:100%;height:100%;min-height:40px;border:0;background:transparent;text-align:right;font:inherit;font-size:15px;font-weight:600;color:#1a3fd6;padding:0 12px}
+.bol-sf-in:focus{outline:2px solid #1f4e78;outline-offset:-2px;background:#fffbe0}
+.bol-sf-dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 0;font-size:12px;color:var(--muted)}
+.bol-sf-dl div{display:flex;flex-direction:column;align-items:center}.bol-sf-dl dt{font-weight:600}.bol-sf-dl dd{margin:0;color:var(--text)}
+.bol-sf-x{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px;border-radius:10px;background:#dde5f3;color:#1f2b3d}
+.bol-sf-x span{font-weight:800;font-size:13px}.bol-sf-x b{font-family:var(--pn-disp);font-size:24px;font-weight:800;color:#1a3fd6}
+.bol-sf-x.dif b{color:#b5470b}.bol-sf-x.ok b{color:#17663a}.bol-sf-x.vazio b{color:var(--muted)}
+.bol-sf-x em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.bol-sf-x small{display:inline-flex;align-items:center;gap:4px;color:#17663a;font-weight:700}.bol-sf-x small svg{width:14px;height:14px}
+.bol-sf-a{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}.bol-sf-a .meta{margin:0}
+.bol-sf-fim{margin:18px auto 0;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.bol-sf-fim span{font-weight:800}.bol-sf-fim b{font-family:var(--pn-disp);font-size:26px;font-weight:800}
+.bol-sf-fim.ok{border-color:var(--ok);background:var(--ok-bg)}.bol-sf-fim.ok b{color:var(--ok)}
+.bol-sf-fim.meio{border-color:var(--warn-line);background:var(--warn-bg)}.bol-sf-fim.dif{border-color:var(--bad)}.bol-sf-fim.dif b{color:var(--bad)}
+.bol-sf-fim small{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}.bol-sf-fim small svg{width:14px;height:14px;color:var(--ok)}
 /* v158d: lista por categoria, créditos do extrato, entradas do extrato, notas de débito */
 .bol-tops{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin-bottom:12px}
 .bol-tcnt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0 0 6px auto}.bol-tcnt p{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
@@ -16694,7 +16725,7 @@ const BOL_NAT0 = [
   ["2.0909", "PROPAGANDA / PUBLICIDADE / BRINDES / RECREACAO", "", "SAIDA", "ADMINISTRATIVO", "Alimentação", "Saídas"]];
 const BOL = { sub: 'boletim', ver: '', abertas: new Set(), nq: '', ncat: '', pq: '', pord: 'valor', voltarEmail: false, ultimoAviso: '',
   tor: 'pag', tq: '', tcat: '', tord: 'pag', tsel: new Set(), tver: 'lista', tfech: new Set() };      // tver: lista ou por categoria · tfech: categorias fechadas      // Títulos do período: origem (pagos/projeção), busca, filtro, ordem, seleção
-const BOL_SUBS = [['boletim', 'Boletim'], ['titulos', 'Títulos do período'], ['projecao', 'Projeção da semana seguinte'], ['naturezas', 'Naturezas'], ['emitidos', 'Boletins emitidos']];
+const BOL_SUBS = [['boletim', 'Boletim'], ['titulos', 'Títulos do período'], ['saldo', 'Variação de saldo final'], ['projecao', 'Projeção da semana seguinte'], ['naturezas', 'Naturezas'], ['emitidos', 'Boletins emitidos']];
 
 /* ---------- guardar e ler (mesma compressão do histórico de pagamentos) ---------- */
 function bolLer(k, def) {
@@ -16826,12 +16857,13 @@ function bolRascNovo(base) {
   const p = bolPer(0), B = cbmBancos(), ult = bolEmitidos()[0], u = ult ? bolEmLer(ult.k) : null;
   return { v: 1, de: p.de, ate: p.ate, bancos: B.length ? [B[0].id] : [], saldo: { banco: '', aplic: '' },
     ent: BOL_ENT0.map(([h, o], i) => ({ id: 'e' + i, hist: h, orig: o, data: '', doc: '', valor: '', fixo: true })),
-    nd: {}, ap: (base && base.ap) || (u && u.R && u.R.ap) || {}, contamax: '', prevEnt: '', obs: '', num: '', emitido: null, criado: new Date().toISOString() };
+    nd: {}, ap: (base && base.ap) || (u && u.R && u.R.ap) || {}, contamax: '', prevEnt: '', obs: '', num: '', emitido: null, criado: new Date().toISOString(),
+    sf: { inv: '', cm: '' }, s3ord: (base && base.s3ord) || null };      // v158e: saldo final do extrato consolidado · ordem da seção 3
 }
 function bolRasc() {
   let R = bolLer(BOL_K.rasc, null);
   if (!R || !R.de || !Array.isArray(R.ent)) R = bolRascNovo();
-  R.saldo = R.saldo || { banco: '', aplic: '' }; R.nd = R.nd || {}; R.ap = R.ap || {}; if (!Array.isArray(R.bancos)) R.bancos = [];
+  R.saldo = R.saldo || { banco: '', aplic: '' }; R.nd = R.nd || {}; R.ap = R.ap || {}; if (!Array.isArray(R.bancos)) R.bancos = []; if (!R.sf || typeof R.sf !== 'object') R.sf = { inv: '', cm: '' };
   return R;
 }
 let bolTimer = 0;
@@ -16854,6 +16886,13 @@ const bolProjTotal = P => (P ? bolSoma(P.rows.map(v => +v[BI['VALOR A PAGAR']] |
 function bolModaSemana(L) {
   const c = new Map(); for (const x of L) { const s = bolSemana(x.pag || x.venc); if (s) c.set(s, (c.get(s) || 0) + 1); }
   return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+}
+
+// a ordem da seção 3 (o usuário escolhe clicando no cabeçalho): categoria, quantidade, valor ou percentual; "Sem categoria" fica no fim
+function bolCatsOrd(cats, o) {
+  const k = o && o.k || 'cat', d = o && o.d === 'desc' ? -1 : 1, L = cats.filter(c => !c.sem), S = cats.filter(c => c.sem);
+  const f = { cat: (a, b) => bolCol.compare(a.c, b.c), q: (a, b) => a.q - b.q || bolCol.compare(a.c, b.c), v: (a, b) => a.v - b.v || bolCol.compare(a.c, b.c), p: (a, b) => a.p - b.p || bolCol.compare(a.c, b.c) }[k] || ((a, b) => bolCol.compare(a.c, b.c));
+  return L.sort((a, b) => d * f(a, b)).concat(S);
 }
 
 /* ---------- o cálculo das seções (o mesmo para o boletim em preparo e para o retrato emitido) ---------- */
@@ -16884,7 +16923,11 @@ function bolCalc(E) {
   const disp = cent(ini.tot + totEnt - totSai - totND);
   const prevSai = E.P ? E.P.total : 0;
   const s7 = { atual: disp, contamax: n(R.contamax), prevEnt: n(R.prevEnt), prevSai, saldo: cent(disp + n(R.contamax) + n(R.prevEnt) - prevSai) };
-  return { ini, ent, totEnt, cats, totSai, qSai, fora: foraL, nds, totND, aps, ap, disp, s7, sem: sem.length, semV: bolSoma(sem.map(x => x.valor)) };
+  // variação de saldo final: o extrato consolidado (digitado) contra o boletim; a variação das aplicações vira Rendimentos Aplicação
+  const F0 = R.sf || {}, sf = { temI: bolTem(F0.inv), temC: bolTem(F0.cm), inv: n(F0.inv), cm: n(F0.cm), bol: disp, cmBol: n(R.contamax) };
+  sf.varInv = sf.temI ? cent(sf.inv - disp) : 0; sf.difCm = sf.temC ? cent(sf.cm - sf.cmBol) : 0; sf.conc = sf.difCm;      // conciliação: depois de a variação ir para Rendimentos Aplicação
+  const rend = ent.find(e => e.id === 'e5') || ent.find(e => /RENDIMENTO/.test(phNz(e.hist))); sf.rend = rend ? rend.v : 0; sf.rendId = rend ? rend.id : '';
+  return { ini, ent, totEnt, cats, totSai, qSai, fora: foraL, nds, totND, aps, ap, disp, s7, sf, sem: sem.length, semV: bolSoma(sem.map(x => x.valor)) };
 }
 function bolEstado() {                 // o boletim em preparo, com tudo calculado
   const cfg = bolCfg(), R = bolRasc(), S = bolSaidas(R, cfg), P0 = bolProj();
@@ -16907,6 +16950,8 @@ function bolPendencias(st) {           // o que falta antes de emitir (aparece n
   L.push({ ok: !C.sem, t: 'Naturezas classificadas', d: C.sem ? `${plural(C.sem, 'título')} sem categoria · ${fmt(C.semV)}` : 'Todos os títulos têm categoria', ir: 'tit', grave: !!C.sem });
   L.push({ ok: !!P, t: 'Projeção da semana seguinte', d: P ? `${fmt(P.total)} · ${P.semana || ''}` : 'Carregue o relatório do Contas a Pagar', ir: 'proj' });
   L.push({ ok: bolTem(R.contamax), t: 'CONTAMAX', d: bolTem(R.contamax) ? fmt(bolN(R.contamax)) : 'Digite o saldo do CONTAMAX', ir: 'contamax' });
+  const sf = C.sf, okSf = sf.temI && Math.abs(sf.varInv) < 0.005 && (!sf.temC || Math.abs(sf.difCm) < 0.005);
+  L.push({ ok: okSf, t: 'Saldo final conferido', d: !sf.temI ? 'Digite o saldo do extrato consolidado (Variação de saldo final)' : Math.abs(sf.varInv) >= 0.005 ? `Variação de ${fmt(sf.varInv)} para lançar como rendimento` : sf.temC && Math.abs(sf.difCm) >= 0.005 ? `CONTAMAX difere em ${fmt(sf.difCm)}` : 'Extrato e boletim batem', ir: 'sf' });
   return L;
 }
 
@@ -16949,6 +16994,7 @@ function pnBolHtml() {
     else if (BOL.sub === 'projecao') corpo = bolProjHtml();
     else if (BOL.sub === 'naturezas') corpo = bolNatHtml();
     else if (BOL.sub === 'titulos') corpo = bolTitHtml();
+    else if (BOL.sub === 'saldo') corpo = bolSfHtml();
     else corpo = bolBoletimHtml();
   } catch (e) { console.error('Boletim de Caixa:', e); corpo = `<div class="pn-vazio-g"><p>Não consegui montar esta parte do Boletim de Caixa (${esc(e.message || 'erro')}).</p></div>`; }
   return `<div class="pn-an bol">${nav}${corpo}</div>`;
@@ -17030,8 +17076,12 @@ function bolDocHtml(st, ed, o) {
     return `<tr class="${c.sem ? 'bp-sem' : ''}${c.q ? '' : ' bp-vz'}"><th scope="row">${tit}${c.sem && ed ? ' <button type="button" class="btn sm bp-cls" data-bol-ir="tit">Classificar</button>' : ''}</th><td class="c num">${c.q || '<span class="bp-zero">–</span>'}</td>
       <td class="r num bp-yc">${bolV(c.v)}</td><td class="bp-pc"><span class="bp-bar" style="--w:${w}%" aria-hidden="true"></span><span class="num">${bolPct(c.p)}</span></td></tr>${sub}`;
   };
-  const s3 = `<table class="bp-t bp-sai"><thead><tr><th scope="col">Categoria</th><th scope="col" class="c">Qtd títulos</th><th scope="col" class="r">Valor (R$)</th><th scope="col" class="r">Percentual</th></tr></thead><tbody>
-      ${C.cats.map(linhaCat).join('')}
+  const o3 = R.s3ord || { k: 'cat', d: 'asc' };
+  const th3 = (k, t, cls) => { const on = o3.k === k, dir = o3.d === 'desc' ? 'descending' : 'ascending';
+    if (!ed) return `<th scope="col"${cls ? ` class="${cls}"` : ''}>${t}</th>`;
+    return `<th scope="col"${cls ? ` class="${cls}"` : ''} aria-sort="${on ? dir : 'none'}"><button type="button" class="bp-ord${on ? ' on' : ''}" data-bol-s3o="${k}" title="Ordenar por ${t.toLowerCase()}${on ? ` (agora ${o3.d === 'desc' ? 'do maior para o menor' : 'do menor para o maior'}; clique para inverter)` : ''}">${t}<span aria-hidden="true">${on ? (o3.d === 'desc' ? '↓' : '↑') : '↕'}</span></button></th>`; };
+  const s3 = `<table class="bp-t bp-sai"><thead><tr>${th3('cat', 'Categoria')}${th3('q', 'Qtd títulos', 'c')}${th3('v', 'Valor (R$)', 'r')}${th3('p', 'Percentual', 'r')}</tr></thead><tbody>
+      ${bolCatsOrd(C.cats, R.s3ord).map(linhaCat).join('')}
       <tr class="bp-tot"><th scope="row">TOTAL SAÍDAS</th><td class="c num">${C.qSai}</td><td class="r num">${bolV(C.totSai)}</td><td class="r num">${C.totSai ? '100%' : '<span class="bp-zero">–</span>'}</td></tr></tbody></table>
     ${C.fora.length ? `<p class="bp-nota">${BOL_IC.alerta}<span>Fora das saídas do boletim (categoria que não entra na seção 3): ${C.fora.map(f => `${esc(f.c)} · ${plural(f.q, 'título')} · ${esc(fmt(f.v))}`).join('; ')}.</span></p>` : ''}
     ${!C.qSai && !C.sem ? `<p class="bp-nota">${BOL_IC.pend}<span>Nenhum pagamento no Histórico neste período${R.bancos.length ? ' e nas contas escolhidas' : ''}.</span></p>` : ''}`;
@@ -17166,6 +17216,31 @@ function bolCredHtml(st, ed, ori, per, conta) {
   return `${cab}${ori}${tots}${filt}${tab}${regras}`;
 }
 
+/* ---------- variação de saldo final: o extrato consolidado contra o boletim (a variação vira Rendimentos Aplicação) ---------- */
+function bolSfHtml() {
+  const st = bolEstado(), { R, C } = st, ed = bolPode(), sf = C.sf, dia = R.ate ? fd(R.ate) : '—';
+  const v = x => esc(fmt(x)), zero = x => Math.abs(x) < 0.005;
+  const inpS = (path, val, rot) => ed ? `<input class="bp-in bp-num bol-sf-in" inputmode="decimal" autocomplete="off" placeholder="0,00" data-bol-f="${path}" value="${esc(BOL.foco === path ? String(val ?? '') : bolIn(val))}" aria-label="${esc(rot)}">`
+    : `<span class="num">${bolTem(val) ? v(bolN(val)) : '–'}</span>`;
+  const linha = (rot, sub, cel, cls = '') => `<div class="bol-sf-l${cls ? ' ' + cls : ''}"><span class="bol-sf-d num">${esc(dia)}</span><span class="bol-sf-r">${rot}${sub ? `<small>${sub}</small>` : ''}</span><span class="bol-sf-v">${cel}</span></div>`;
+  const res = (rot, x, tem, okTxt, extra = '') => `<div class="bol-sf-x${!tem ? ' vazio' : zero(x) ? ' ok' : ' dif'}"><span>${rot}</span><b class="num">${tem ? (zero(x) ? 'R$ 0,00' : (x > 0 ? '+ ' : '− ') + v(Math.abs(x))) : '–'}</b>${tem && zero(x) ? `<small>${BOL_IC.ok}${okTxt}</small>` : ''}${extra}</div>`;
+  const cab = `<div class="pn-sh bol-cab"><div><h2>Variação de saldo final</h2><p class="meta">Compare o saldo do investimento no extrato consolidado em ${esc(dia)} (fim do período) com o saldo final do boletim (saldo atual). A diferença é o rendimento do período: lance como Rendimentos Aplicação (seção 2) e o boletim fecha com o banco.</p></div></div>`;
+  const lanca = ed && sf.temI && !zero(sf.varInv) ? `<button type="button" class="btn sm imp" data-bol-sf-lanca>Lançar ${v(sf.varInv)} como Rendimentos Aplicação</button>` : '';
+  const inv = `<section class="bol-card bol-sf" aria-labelledby="bolSfIT"><h3 id="bolSfIT">Aplicações (saldo final investimento)</h3>
+      <p class="bol-sf-k">Saldo que consta no extrato consolidado</p>${linha('Saldo final investimento', 'digite o saldo do extrato consolidado', inpS('sf.inv', R.sf.inv, 'Saldo final investimento no extrato consolidado'), 'in')}
+      <p class="bol-sf-k">Saldo que consta no boletim</p>${linha('Saldo final boletim', 'saldo atual', `<span class="num">${v(sf.bol)}</span>`)}
+      ${res('Variação · lançar como Rendimentos Aplicação', sf.varInv, sf.temI, 'O boletim bate com o extrato', '<em>saldo do investimento − saldo final do boletim</em>')}
+      <div class="bol-sf-a">${lanca}<p class="meta">Rendimentos Aplicação no boletim agora: <b class="num">${v(sf.rend)}</b>${sf.rendId ? `${ed ? ' <button type="button" class="bp-lk" data-bol-ir="rend">ver na seção 2</button>' : ''}` : ''}</p></div></section>`;
+  const cm = `<section class="bol-card bol-sf" aria-labelledby="bolSfCT"><h3 id="bolSfCT">CONTAMAX</h3>
+      <p class="bol-sf-k">Saldo que consta no extrato consolidado</p>${linha('Saldo final CONTAMAX', 'digite o saldo do extrato consolidado', inpS('sf.cm', R.sf.cm, 'Saldo final CONTAMAX no extrato consolidado'), 'in')}
+      <p class="bol-sf-k">Saldo que consta no boletim</p>${linha('CONTAMAX', 'seção 7 do boletim', `<span class="num">${bolTem(R.contamax) ? v(sf.cmBol) : '–'}</span>`)}
+      ${res('Diferença do CONTAMAX', sf.difCm, sf.temC, 'Igual ao boletim')}
+      <div class="bol-sf-a">${ed && sf.temC && !zero(sf.difCm) ? `<button type="button" class="btn sm" data-bol-sf-cm>Usar ${v(sf.cm)} do extrato no CONTAMAX do boletim</button>` : ''}</div></section>`;
+  const tem = sf.temI || sf.temC, fim = !tem ? '' : `<section class="bol-sf-fim${zero(sf.conc) && zero(sf.varInv) ? ' ok' : zero(sf.conc) ? ' meio' : ' dif'}" aria-live="polite"><span>Conciliação de saldo final</span><b class="num">${zero(sf.conc) ? '0,00' : v(sf.conc)}</b>
+      <small>${zero(sf.conc) ? (zero(sf.varInv) ? `${BOL_IC.ok}Extrato e boletim batem${sf.temC ? ' (aplicações e CONTAMAX)' : ''}.` : `Falta lançar a variação de ${v(sf.varInv)} como Rendimentos Aplicação.`) : 'O CONTAMAX do extrato e o do boletim não batem: confira o saldo digitado.'}</small></section>`;
+  return `${cab}<div class="bol-sf-g">${inv}${cm}</div>${fim}`;
+}
+
 /* ---------- 2. projeção da semana seguinte ---------- */
 function bolProjHtml() {
   const cfg = bolCfg(), P0 = bolProj(), ed = bolPode();
@@ -17283,6 +17358,8 @@ let bolRT = 0; const bolRepintarJa = () => { clearTimeout(bolRT); bolRT = setTim
 const bolFoco = sel => { const n = document.querySelector('#pnMod ' + sel); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
 function bolIr(qual) {
   if (qual === 'nat') { BOL.sub = 'naturezas'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('.bol-novas select, [data-bol-nq]'); return; }
+  if (qual === 'sf') { BOL.sub = 'saldo'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-f="sf.inv"]'); return; }
+  if (qual === 'rend') { const R = bolRasc(), i = Math.max(0, R.ent.findIndex(e => e.id === 'e5')); BOL.sub = 'boletim'; BOL.ver = ''; pnRepintar(); bolFoco(`[data-bol-f="ent.${i}.valor"]`); return; }
   if (qual === 'cred') { BOL.sub = 'titulos'; BOL.ver = ''; BOL.tor = 'cred'; BOL.tcat = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-tor="cred"]'); return; }
   if (qual === 'tit' || qual === 'titp') { BOL.sub = 'titulos'; BOL.ver = ''; BOL.tor = qual === 'titp' ? 'proj' : 'pag'; BOL.tcat = 'sem'; BOL.tsel.clear(); pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('.bol-tl [data-bol-tnat], [data-bol-tq]'); return; }
   if (qual === 'proj') { BOL.sub = 'projecao'; BOL.ver = ''; pnRepintar(); const m = $('#pnMod'); if (m) m.scrollTop = 0; bolFoco('[data-bol-proj-imp]'); return; }
@@ -17521,6 +17598,15 @@ document.addEventListener('click', e => {
     if (on && R.bancos.length === 1) { toast('Deixe ao menos uma conta.'); return; }
     R.bancos = on ? R.bancos.filter(x => x !== id) : R.bancos.concat(id); bolRascSalvar(R, true); bolRepintar(`[data-bol-banco="${id}"]`); return; }
   if ((b = g('[data-bol-sem]'))) { bolSemanaMove(+b.dataset.bolSem); bolFoco(`[data-bol-sem="${b.dataset.bolSem}"]`); return; }
+  if ((b = g('[data-bol-s3o]'))) { const R = bolRasc(), k = b.dataset.bolS3o, o = R.s3ord || { k: 'cat', d: 'asc' };
+    R.s3ord = { k, d: o.k === k ? (o.d === 'desc' ? 'asc' : 'desc') : k === 'cat' ? 'asc' : 'desc' }; bolGravar(BOL_K.rasc, R);      // a ordem não conta como alteração do boletim emitido
+    bolRepintar(`[data-bol-s3o="${k}"]`); return; }
+  if (g('[data-bol-sf-lanca]')) { const st = bolEstado(), sf = st.C.sf; if (!sf.temI || Math.abs(sf.varInv) < 0.005) return;
+    const R = bolRasc(); let i = R.ent.findIndex(e => e.id === (sf.rendId || 'e5'));
+    if (i < 0) { R.ent.push({ id: 'e5', hist: 'Rendimentos Aplicação', orig: 'Santander', data: '', doc: '', valor: '', fixo: true }); i = R.ent.length - 1; }
+    const novo = cent(sf.rend + sf.varInv); R.ent[i].valor = bolIn(novo); if (!R.ent[i].data) R.ent[i].data = R.ate || '';
+    bolRascSalvar(R); bolRepintar('[data-bol-f="sf.inv"]'); toast(`Rendimentos Aplicação: ${fmt(novo)} (lançada a variação de ${fmt(sf.varInv)}). O boletim agora bate com o extrato.`); return; }
+  if (g('[data-bol-sf-cm]')) { const R = bolRasc(); if (!bolTem(R.sf.cm)) return; R.contamax = bolIn(R.sf.cm); bolRascSalvar(R); bolRepintar('[data-bol-f="sf.cm"]'); toast(`CONTAMAX do boletim: ${fmt(bolN(R.contamax))} (o saldo do extrato).`); return; }
   if (g('[data-bol-ent-add]')) { const R = bolRasc(); R.ent.push({ id: 'e' + Date.now().toString(36), hist: '', orig: '', data: '', doc: '', valor: '', fixo: false }); bolRascSalvar(R, true); bolRepintar(`[data-bol-f="ent.${R.ent.length - 1}.hist"]`); return; }
   if ((b = g('[data-bol-ent-rm]'))) { const R = bolRasc(); R.ent.splice(+b.dataset.bolEntRm, 1); bolRascSalvar(R, true); bolRepintar('[data-bol-ent-add]'); return; }
   if ((b = g('[data-bol-ir]'))) { bolIr(b.dataset.bolIr); return; }
@@ -17618,7 +17704,7 @@ const BOL_XF = (() => {
     s3p: [5, 2, 1, 166, 'right', 'center'], totA: [3, 5, 1, 165, 'right', 'center'], totP: [3, 5, 1, 9, 'right', 'center'], moeB: [3, 0, 1, 164, 'right', 'center'], moe: [4, 0, 1, 164, 'right', 'center'],
     labB: [3, 0, 1, 0, 'left', 'center', 1], obs: [5, 2, 1, 0, 'left', 'top', 1], cab9: [7, 4, 1, 0, 'center', 'center', 1], dCab: [3, 4, 1, 0, 'center', 'center', 1], dTxt: [4, 0, 0, 0], dDat: [4, 0, 0, 168, 'center'],
     dMoe: [4, 0, 0, 167], tit2: [1, 0, 0, 0, 'left', 'center', 1], totN: [3, 5, 1, 0, 'center', 'center'], sem: [8, 6, 1, 0, 'left', 'center', 1], semV: [8, 6, 1, 165, 'right', 'center'], semP: [8, 6, 1, 166, 'right', 'center'], semN: [8, 6, 1, 0, 'center', 'center'],
-    lab2: [3, 5, 1, 0, 'right', 'center'] };
+    lab2: [3, 5, 1, 0, 'right', 'center'], sfT: [3, 0, 0, 0, 'center', 'center'], sfD: [3, 0, 1, 168, 'center', 'center'], sfL: [3, 0, 1, 0, 'center', 'center'], sfC: [3, 0, 0, 167, 'center', 'center'] };
   const nomes = Object.keys(X), S = Object.fromEntries(nomes.map((k, i) => [k, i + 1]));
   const xf = ([f, fl, b, n, h, v, w, sh]) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0"${n ? ' applyNumberFormat="1"' : ''} applyFont="1"${fl ? ' applyFill="1"' : ''}${b ? ' applyBorder="1"' : ''}${h || v || w || sh ? ` applyAlignment="1"><alignment${h ? ` horizontal="${h}"` : ''}${v ? ` vertical="${v}"` : ''}${w ? ' wrapText="1"' : ''}${sh ? ' shrinkToFit="1"' : ''}/></xf>` : '/>'}`;
   const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
@@ -17746,7 +17832,7 @@ function bolXlsxArqs(st, meta) {
   barra(r, '3. SAÍDAS DE RECURSOS'); r++;
   F.t('B' + r, 'cab', 'DATA'); F.t('C' + r, 'cab9', 'QTD TITULOS'); F.t('D' + r, 'cab', 'CATEGORIA'); F.t('E' + r, 'cab', 'VALOR (R$)'); F.t('F' + r, 'cab', 'Percentual'); r++;
   const r3a = r, r3z = r + C.cats.length - 1, rSai = r3z + 1, uS = sai.ult, catCol = bolColL(PH_COLS.length);
-  for (const c of C.cats) { const k = c.sem ? 'sem' : 'desc';
+  for (const c of bolCatsOrd(C.cats, R.s3ord)) { /* na ordem escolhida na tela */ const k = c.sem ? 'sem' : 'desc';
     F.e('B' + r, c.sem ? 'sem' : 'inTxt'); F.f('C' + r, c.sem ? 'semN' : 'cen', `COUNTIFS(SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.q); F.t('D' + r, k, c.c);
     F.f('E' + r, c.sem ? 'semV' : 's3v', `SUMIFS(SAIDAS_PROTHEUS!$N$6:$N$${uS},SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.v);
     F.f('F' + r, c.sem ? 'semP' : 's3p', `IFERROR(E${r}/$E$${rSai},0)`, c.p); F.alto(r, 14.4); r++; }
@@ -17770,12 +17856,21 @@ function bolXlsxArqs(st, meta) {
   // 7. semana seguinte
   barra(r, '7. OBRIGAÇÕES PREVISTAS PARA A SEMANA SEGUINTE'); r++;
   ['SALDO ATUAL', 'CONTAMAX', 'PREV. ENTRADAS', 'PREV. SAÍDAS', 'SALDO (R$)'].forEach((c, i) => F.t('BCDEF'[i] + r, 'cab', c)); r++;
-  F.f('B' + r, 'inMoe', `F${rDisp}`, C.s7.atual); F.n('C' + r, 'inMoe', C.s7.contamax || null); F.n('D' + r, 'inMoe', C.s7.prevEnt || null);
+  const r7 = r; F.f('B' + r, 'inMoe', `F${rDisp}`, C.s7.atual); F.n('C' + r, 'inMoe', C.s7.contamax || null); F.n('D' + r, 'inMoe', C.s7.prevEnt || null);
   F.f('E' + r, 'inMoe', "'PREVISAO SAIDA'!F4", C.s7.prevSai); F.f('F' + r, 'moeB', `B${r}+C${r}+D${r}-E${r}`, C.s7.saldo); r += 2;
   // 8. observações
   barra(r, '8. OBSERVAÇÕES'); r++;
   F.t('B' + r, 'obs', R.obs || ''); F.m('B' + r, 'F' + (r + 2), 'obs'); const ultB = r + 2;
-  const bolXml = F.xml(bolCols([2.8, 22, 15.6, 32.2, 19.7, 18]), { dim: 'F' + ultB, fit: true, ativa: true });
+  // variação de saldo final (ao lado, fora da área de impressão, como na planilha de conciliação)
+  const sf = C.sf, Rsf = R.sf || {}, dfim = R.ate || '', tt = (lin, txt, st = 'sfT') => { F.t('H' + lin, st, txt); F.m('H' + lin, 'J' + lin, st); };
+  const lin = (l, rot) => { F.d('H' + l, 'sfD', dfim); F.t('I' + l, 'sfL', rot); };
+  tt(8, 'SALDO QUE CONSTA NO EXTRATO CONSOLIDADO'); lin(9, 'SALDO FINAL INVESTIMENTO'); F.n('J9', 'inMoe', bolTem(Rsf.inv) ? sf.inv : null);
+  tt(11, 'SALDO QUE CONSTA NO BOLETIM'); lin(12, 'SALDO FINAL BOLETIM'); F.f('J12', 'inMoe', `F${rDisp}`, C.disp);
+  tt(14, 'Lançar Variação como Rendimentos Aplicação', 'cab'); F.f('I15', 'inMoe', 'IF(J9="",0,J9-J12)', sf.varInv);
+  tt(17, 'SALDO QUE CONSTA NO EXTRATO CONSOLIDADO'); lin(18, 'SALDO FINAL CONTAMAX'); F.n('J18', 'inMoe', bolTem(Rsf.cm) ? sf.cm : null);
+  tt(20, 'SALDO QUE CONSTA NO BOLETIM'); lin(21, 'CONTAMAX'); F.f('J21', 'inMoe', `C${r7}`, sf.cmBol);
+  tt(23, 'Conciliação de Saldo Final'); F.f('H24', 'sfC', 'IF(J18="",0,J18-J21)', sf.conc); F.m('H24', 'J24', 'sfC');
+  const bolXml = F.xml(bolCols([2.8, 22, 15.6, 32.2, 19.7, 18, 3, 12, 30, 20]), { dim: 'J' + Math.max(ultB, 24), fit: true, ativa: true });
 
   // --- pacote
   const XH = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
