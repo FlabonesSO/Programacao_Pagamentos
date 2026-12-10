@@ -3735,6 +3735,20 @@ tr:hover .aj-e,.aj-e.on,.aj-e:focus-visible{opacity:1}
 .aj-tag.parc{color:#5b3fb5}html[data-theme="dark"] .aj-tag.parc,html[data-theme="dark"] .aj-ab>b{color:#b9a6f5}
 .aj-dif.parc{background:#efeafd;color:#40298f}.aj-dif.erro{background:var(--bad-bg,#fdecec);color:var(--bad)}
 html[data-theme="dark"] .aj-dif.parc{background:rgba(185,166,245,.14);color:#b9a6f5}
+/* v160: Histórico · tipo e marcar para somar */
+.ph-t th.ph-ckc,.ph-t td.ph-ckc{width:30px;padding-left:10px;padding-right:2px;text-align:center}
+.ph-ck{width:16px;height:16px;margin:0;vertical-align:middle;cursor:pointer;accent-color:var(--brand-2)}
+.ph-t tr.ph-g th .ph-ck{margin:0 10px 0 0}
+.ph-t td.tpc{white-space:nowrap}
+.ph-t tr.sel td{background:color-mix(in srgb,var(--brand-2) 9%,var(--surface))}
+.ph-t tr.sel td.ph-ckc{box-shadow:inset 3px 0 0 var(--brand-2)}
+.ph-selt{border-color:var(--brand-2)!important;background:color-mix(in srgb,var(--brand-2) 7%,var(--surface))!important}
+.ph-selt b{color:var(--brand-2)}.ph-selt small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.ph-selbar{position:sticky;bottom:14px;z-index:6;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:12px auto 0;width:max-content;max-width:100%;
+  padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--brand-2);box-shadow:0 8px 24px rgba(15,30,60,.2)}
+.ph-selq{font-size:13.5px}.ph-selq>b{font-size:17px;color:var(--brand-2)}
+.ph-selb{font-size:12.5px;color:var(--muted)}.ph-selb b{color:var(--text)}
+.ph-sela{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -15957,7 +15971,7 @@ const PN_ABAS = [['analise', 'Análise de Pagamentos'], ['lancamentos', 'Lançam
 const PN_POR = 'pn_lanc_por_v1', PN_PORES = [50, 100, 200, 500, 0];      // 0 = todos
 const pnPorIni = () => { try { const v = +localStorage.getItem(PN_POR); return PN_PORES.includes(v) && localStorage.getItem(PN_POR) !== null ? v : 200; } catch (e) { return 200; } };
 const PN = { aberto: false, aba: pnSS.get(PN_ABA) || 'analise', lf: { de: '', ate: '', banco: '', forma: '', q: '', campo: 'data', ordem: 'asc', pag: 1, por: pnPorIni() },
-  an: { banco: '', cat: '', exp: {} }, hf: { banco: '', per: '90', de: '', ate: '', dia: '', q: '', campo: 'pag', ordem: 'desc', vop: '', v1: '', v2: '' } };      // v149: ordem e filtro de valor do Histórico
+  an: { banco: '', cat: '', exp: {} }, hf: { banco: '', per: '90', de: '', ate: '', dia: '', q: '', campo: 'pag', ordem: 'desc', vop: '', v1: '', v2: '', tp: '' }, hsel: new Set() };      // v160: tipo e seleção para somar      // v149: ordem e filtro de valor do Histórico
 // v156: "Limpar filtros" ao lado da busca (apagado quando não há filtro), igual ao das abas
 const pnQf = (attr, n) => `<button type="button" class="btn sm qf-x${n ? ' on' : ''}" ${attr}${n ? '' : ' disabled'} title="${n ? `Limpa a busca e ${n === 1 ? 'o filtro ligado' : `os ${n} filtros ligados`}` : 'Nenhum filtro ligado'}">${typeof QF_IC === 'string' ? QF_IC : ''}<span>Limpar filtros</span><b class="qf-n"${n ? '' : ' hidden'}>${n || ''}</b></button>`;
 const pnTem = v => (String(v || '').trim() ? 1 : 0);
@@ -16437,7 +16451,7 @@ function phPeriodo(f) {
 /* v149: ordenar por qualquer coluna (clique no título; de novo inverte) e filtrar pelo valor (funil na coluna Valor).
    Em ordem de Pagamento a tabela fica agrupada por dia, como antes; nas outras ordens, lista corrida. */
 const PH_TCOLS = [['pag', 'Pagamento', r => r.pag || ''], ['banco', 'Banco', r => pnSigla(phBanco(r.b))], ['forn', 'Fornecedor', r => r.razao || ''],
-  ['tit', 'Título', r => String(r.tit || '') + (r.parc ? '/' + r.parc : '')], ['valor', 'Valor', r => +r.valor || 0, 'r'], ['venc', 'Vencimento', r => r.venc || ''],
+  ['tit', 'Título', r => String(r.tit || '') + (r.parc ? '/' + r.parc : '')], ['tp', 'Tipo', r => String(r.tp || '')], ['valor', 'Valor', r => +r.valor || 0, 'r'], ['venc', 'Vencimento', r => r.venc || ''],
   ['forma', 'Forma pgto', r => (r.forma ? pnForma(r.forma) : '')], ['bord', 'Borderô', r => String(r.bord || '')], ['nat', 'Natureza', r => r.nat || ''],
   ['cc', 'C. Custos', r => String(r.cc ?? '').trim()], ['hist', 'Histórico', r => r.hist || '']];
 const PH_TCOL = Object.fromEntries(PH_TCOLS.map(c => [c[0], c]));
@@ -16467,7 +16481,8 @@ function phOrdenar(R, f) {
 function phFiltrar(f) {
   const [de, ate] = phPeriodo(f), q = Core.norm(f.q || '');
   return phOrdenar(phTodos().filter(r => (!f.banco || r.b === f.banco) && (!de || r.pag >= de) && (!ate || r.pag <= ate)
-    && (!q || Core.norm([r.razao, r.doc, r.cod, r.tit, r.bord, r.nat, r.natCod, r.cc, r.aprov, r.hist, r.forma].join(' ')).includes(q))
+    && (!f.tp || String(r.tp || '').trim().toUpperCase() === f.tp)
+    && (!q || Core.norm([r.razao, r.doc, r.cod, r.tit, r.tp, r.bord, r.nat, r.natCod, r.cc, r.aprov, r.hist, r.forma].join(' ')).includes(q))
     && phVPassa(f, r.valor)), f);
 }
 const phBanco = id => cbmBancos().find(b => b.id === id) || { id, nome: id, cod: id };
@@ -16479,6 +16494,8 @@ function pnHistHtml() {
   const dias = [...new Set(todos.filter(r => !f.banco || r.b === f.banco).map(r => r.pag))]; if (f.per === 'dia' && !f.dia) f.per = '90';
   const diaFora = f.per === 'dia' && !dias.includes(f.dia); if (diaFora) dias.push(f.dia); dias.sort().reverse();      // v122: o dia escolhido fica, mesmo sem pagamento no banco escolhido
   const chip = (attr, k, t, on) => `<button type="button" class="pn-chip${on ? ' on' : ''}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
+  const tipos = [...new Set(todos.map(r => String(r.tp || '').trim().toUpperCase()).filter(Boolean))].sort(); if (f.tp && !tipos.includes(f.tp)) tipos.push(f.tp);
+  const ids = new Set(todos.map(r => r.id)); for (const k of [...PN.hsel]) if (!ids.has(k)) PN.hsel.delete(k);      // seleção: só o que ainda existe
   const cab = `<div class="pn-sh pn-an-cab"><h2>Histórico de pagamentos</h2><div class="ph-acoes">${leitor ? '' : '<button type="button" class="btn sm" data-ph-imp>Importar programações anteriores</button>'}${pnExporta() ? `<button type="button" class="btn sm" data-ph-xls${R.length ? '' : ' disabled'}>Baixar Excel</button>` : ''}</div></div>`;
   const filtros = `<div class="pn-filt ph-f" role="search">
       <div class="pn-fb"><span id="phBRot">Banco</span><div class="pn-seg" role="group" aria-labelledby="phBRot">${[['', 'Todos']].concat(bancos.map(b => [b.id, 'Ver ' + pnSigla(b)])).map(([k, t]) => chip('data-ph-b', k, t, f.banco === k)).join('')}</div></div>
@@ -16487,23 +16504,26 @@ function pnHistHtml() {
       <div class="pn-fb"><span id="phDRot">Período</span><div class="ph-dts" role="group" aria-labelledby="phDRot">${['de', 'ate'].map(k => { const v = f.per === 'livre' ? f[k] : '', rot = k === 'de' ? 'De' : 'Até';
         return `<span class="ph-dt"><button type="button" class="ph-dtb${v ? ' on' : ''}" data-ph-abre="${k}" aria-label="${rot}: ${v ? fd(v) : 'escolher a data'}">${PH_IC}<span>${rot}${v ? ' ' + fd(v) : ''}</span></button><input type="date" class="ph-dti" data-ph-f="${k}" value="${esc(v)}" tabindex="-1" aria-hidden="true"></span>`; }).join('')}
         ${f.per === 'livre' && (f.de || f.ate) ? '<button type="button" class="ph-dtx" data-ph-limpa aria-label="Tirar o período">×</button>' : ''}</div></div>
-      <label class="pn-fq">Buscar<input type="search" data-ph-f="q" value="${esc(f.q)}" placeholder="Fornecedor, CNPJ, título, borderô, natureza…" autocomplete="off"></label>
-      ${pnQf('data-ph-limpar-tudo', pnTem(f.banco) + (f.per !== '90' ? 1 : 0) + pnTem(f.q) + (phVAtivo(f) ? 1 : 0))}
+      <label>Tipo<select data-ph-tp><option value="">Todos os tipos</option>${tipos.map(t => `<option value="${esc(t)}"${f.tp === t ? ' selected' : ''}>${esc(t)} · ${todos.filter(r => String(r.tp || '').trim().toUpperCase() === t).length}</option>`).join('')}</select></label>
+      <label class="pn-fq">Buscar<input type="search" data-ph-f="q" value="${esc(f.q)}" placeholder="Fornecedor, CNPJ, título, tipo, borderô, natureza…" autocomplete="off"></label>
+      ${pnQf('data-ph-limpar-tudo', pnTem(f.banco) + (f.per !== '90' ? 1 : 0) + pnTem(f.q) + pnTem(f.tp) + (phVAtivo(f) ? 1 : 0))}
       ${phVAtivo(f) ? `<div class="pn-fb ph-vf"><span id="phVRot">Valor</span><div class="pn-seg" role="group" aria-labelledby="phVRot"><button type="button" class="pn-chip on" data-phv-abre>${esc(phVTxt(f))}</button><button type="button" class="pn-chip ph-vx" data-phv-tira aria-label="Tirar o filtro de valor">×</button></div></div>` : ''}
     </div>`;      // v149
   const tot = cent(R.reduce((s, r) => s + r.valor, 0));
-  const tots = `<section class="pn-tots" aria-label="Totais do histórico filtrado"><div><span>Lançado no banco</span><b class="num">${fmt(tot)}</b></div><div><span>Títulos</span><b class="num">${R.length}</b></div><div><span>Datas de pagamento</span><b class="num">${new Set(R.map(r => r.pag)).size}</b></div></section>`;
+  const tots = `<section class="pn-tots" aria-label="Totais do histórico filtrado"><div><span>Lançado no banco</span><b class="num">${fmt(tot)}</b></div><div><span>Títulos</span><b class="num">${R.length}</b></div><div><span>Datas de pagamento</span><b class="num">${new Set(R.map(r => r.pag)).size}</b></div>${phSelTile(todos)}</section>`;
   if (!todos.length) return `<div class="pn-an ph">${cab}<div class="pn-vazio-g"><p>O histórico começa agora: cada título marcado como lançado no banco na Programação (Tipo pgto Boleto, TED, Pix, Guia, Folha ou Lançado no banco) entra aqui e fica guardado, mesmo depois de importar o relatório da semana seguinte.</p><button type="button" class="btn imp" data-pn-prog>Acessar Programação Operacional de Pagamentos</button>${leitor ? '' : '<button type="button" class="btn" data-ph-imp>Importar programações anteriores</button><input type="file" id="phArq" accept=".xlsx,.xlsm,.xls" multiple hidden>'}</div></div>`;
   if (!PH_TCOL[f.campo]) f.campo = 'pag';
-  const ncol = 12, grupo = f.campo === 'pag';      // v149: + coluna Pagamento; agrupa por dia só na ordem de Pagamento
+  const ncol = 14, grupo = f.campo === 'pag';      // v149: + coluna Pagamento; agrupa por dia só na ordem de Pagamento
   const linhas = [];
   let dAtual = null;
   for (const r of V) {
     if (grupo && r.pag !== dAtual) { dAtual = r.pag; const G = R.filter(x => x.pag === dAtual);
-      linhas.push(`<tr class="ph-g"><th scope="rowgroup" colspan="${ncol}"><span class="ph-gd">${esc(pnDataTxt(dAtual))}</span><span class="ph-gt num">${plural(G.length, 'título')} · ${fmt(cent(G.reduce((s, x) => s + x.valor, 0)))}</span>${dAtual > hojeISO() ? '<span class="pill ph-ab">a pagar</span>' : ''}</th></tr>`); }
+      const GV = V.filter(x => x.pag === dAtual), gTodos = GV.every(x => PN.hsel.has(x.id)), gAlg = GV.some(x => PN.hsel.has(x.id));
+      linhas.push(`<tr class="ph-g"><th scope="rowgroup" colspan="${ncol}"><input type="checkbox" class="ph-ck" data-ph-gsel="${esc(dAtual)}"${gTodos ? ' checked' : ''}${gAlg && !gTodos ? ' aria-checked="mixed" data-meio' : ''} aria-label="Marcar os ${GV.length} pagamentos de ${esc(pnDataTxt(dAtual))}"><span class="ph-gd">${esc(pnDataTxt(dAtual))}</span><span class="ph-gt num">${plural(G.length, 'título')} · ${fmt(cent(G.reduce((s, x) => s + x.valor, 0)))}</span>${dAtual > hojeISO() ? '<span class="pill ph-ab">a pagar</span>' : ''}</th></tr>`); }
     const b = phBanco(r.b), ac = leitor ? '' : `<button type="button" class="btn sm ghost ph-ed" data-ph-ed="${esc(r.id)}" aria-label="${esc(`Editar o valor pago: ${r.razao} título ${r.tit}`)}" title="Editar o valor pago (acréscimo ou decréscimo)">Editar</button><button type="button" class="btn sm ghost ph-x" data-ph-exc="${esc(r.id)}" aria-label="${esc(`Excluir do histórico: ${r.razao} título ${r.tit}`)}">Excluir</button>`;      // v159b: Editar ao lado de Excluir
-    linhas.push(`<tr><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${esc(r.razao)}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
-      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
+    const on = PN.hsel.has(r.id), tp = String(r.tp || '').trim();
+    linhas.push(`<tr${on ? ' class="sel"' : ''}><td class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel="${esc(r.id)}"${on ? ' checked' : ''} aria-label="${esc(`Marcar para somar: ${r.razao} título ${r.tit} ${fmt(r.valor)}`)}"></td><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${esc(r.razao)}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
+      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="tpc">${tp ? `<span class="tpb" data-tp="${esc(tp)}">${esc(tp)}</span>` : '<span class="meta">—</span>'}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
       <td class="pn-nat" title="${esc(r.nat)}">${esc(r.nat || '—')}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${esc(r.hist || '—')}</td>
       <td class="ph-ac">${ac}</td></tr>`);
   }
@@ -16512,11 +16532,27 @@ function pnHistHtml() {
     const ord = `<button type="button" class="pn-ord${on ? ' on' : ''}" data-ph-ord="${k}" title="Ordenar por ${t.toLowerCase()}${on ? ` (agora ${f.ordem === 'asc' ? 'crescente' : 'decrescente'}; clique para inverter)` : ''}">${t} <span aria-hidden="true">${on ? (f.ordem === 'asc' ? '↑' : '↓') : '↕'}</span><span class="pn-sr">(ordenar por ${t.toLowerCase()})</span></button>`;
     const fil = k === 'valor' ? `<button type="button" class="ph-vfb${va ? ' on' : ''}" data-phv-abre aria-haspopup="dialog" aria-expanded="false" aria-label="Filtrar pelo valor${va ? ': ' + esc(phVTxt(f)) : ''}" title="${va ? 'Filtro de valor: ' + esc(phVTxt(f)) : 'Filtrar pelo valor'}">${PH_FUNIL}</button>` : '';
     return `<th scope="col"${cls ? ` class="${cls}"` : ''} aria-sort="${on ? dir : 'none'}">${fil}${ord}</th>`; };
+  const vTodos = V.length && V.every(r => PN.hsel.has(r.id)), vAlg = V.some(r => PN.hsel.has(r.id));
   const tabela = R.length ? `<div class="pn-tw pn-lt-w ph-w"><table class="pn-lt ph-t"><caption class="pn-sr">Histórico de pagamentos lançados no banco</caption><thead><tr>
-      ${PH_TCOLS.map(th).join('')}<th scope="col"><span class="pn-sr">Ação</span></th></tr></thead>
+      <th scope="col" class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel-todos${vTodos ? ' checked' : ''}${vAlg && !vTodos ? ' aria-checked="mixed" data-meio' : ''} aria-label="Marcar todos os ${V.length} pagamentos da lista" title="Marcar todos da lista"></th>${PH_TCOLS.map(th).join('')}<th scope="col"><span class="pn-sr">Ação</span></th></tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>${R.length > PH_MAX ? `<p class="ph-cap">Mostrando ${grupo && f.ordem === 'desc' ? `os ${PH_MAX} mais recentes` : `os primeiros ${PH_MAX}, na ordem escolhida,`} de ${R.length}. Use o período, o valor ou a busca para ver os outros.</p>` : ''}`
     : `<div class="pn-vazio-g"><p>Nenhum pagamento lançado neste filtro.</p>${va ? '<button type="button" class="btn sm" data-phv-tira>Tirar o filtro de valor</button>' : ''}</div>`;
-  return `<div class="pn-an ph">${cab}${filtros}${tots}${tabela}</div>`;
+  queueMicrotask(() => document.querySelectorAll('#pnMod .ph-ck[data-meio]').forEach(i => { i.indeterminate = true; }));      // "alguns marcados"
+  return `<div class="pn-an ph">${cab}${filtros}${tots}${tabela}${phSelBarra(todos)}</div>`;
+}
+/* v160 · marcar pagamentos para somar (ver quanto está baixando): a caixa no começo da linha, a do dia e a do cabeçalho */
+function phSelLista(todos) { return (todos || phTodos()).filter(r => PN.hsel.has(r.id)); }
+function phSelTile(todos) {
+  const L = phSelLista(todos); if (!L.length) return '';
+  return `<div class="ph-selt"><span>Selecionados</span><b class="num">${fmt(cent(L.reduce((s, r) => s + r.valor, 0)))}</b><small>${plural(L.length, 'título')}</small></div>`;
+}
+function phSelBarra(todos) {
+  const L = phSelLista(todos); if (!L.length) return '';
+  const tot = cent(L.reduce((s, r) => s + r.valor, 0)), f = PN.hf, vis = new Set(phFiltrar(f).map(r => r.id)), fora = L.filter(r => !vis.has(r.id)).length;
+  const porB = {}; for (const r of L) porB[r.b] = cent((porB[r.b] || 0) + r.valor);
+  const bancos = Object.keys(porB).length > 1 ? `<span class="ph-selb">${Object.entries(porB).map(([b, v]) => `${esc(pnSigla(phBanco(b)))} <b class="num">${fmt(v)}</b>`).join(' · ')}</span>` : '';
+  return `<div class="ph-selbar" role="region" aria-label="Pagamentos marcados"><span class="ph-selq"><b class="num">${fmt(tot)}</b> · ${plural(L.length, 'título marcado', 'títulos marcados')}${fora ? ` <span class="meta">(${fora} fora do filtro)</span>` : ''}</span>${bancos}
+    <span class="ph-sela"><button type="button" class="btn sm" data-ph-sel-copiar title="Copiar fornecedor, título, tipo e valor dos marcados, com o total">Copiar</button>${pnExporta() ? '<button type="button" class="btn sm" data-ph-sel-xls>Excel dos marcados</button>' : ''}<button type="button" class="btn sm ghost" data-ph-sel-x>Limpar seleção</button></span></div>`;
 }
 /* v159b · ajustar o valor de um pagamento do histórico (acréscimo/decréscimo visto na baixa, ou pagamento parcial): muda o registro (também depois do dia
    do pagamento) e, se o título ainda estiver na programação daquela conta, o ajuste vai junto para a marca dele */
@@ -16641,14 +16677,15 @@ async function phImportar(files) {
   PN.hf.per = 'tudo'; PN.hf.dia = ''; PN.hf.de = PN.hf.ate = ''; pnRepintar();
   toast(n ? `${plural(n, 'título importado', 'títulos importados')} para o histórico${dup ? ` (${dup} já estavam)` : ''}.` : 'Nada novo: esses títulos já estavam no histórico.');
 }
-function phExcel() {
-  const f = PN.hf, R = phFiltrar(f); if (!R.length) return;      // v139: Excel formatado (XF), sem depender da biblioteca
+function phExcel(soMarcados) {
+  const f = PN.hf, R = soMarcados ? phOrdenar(phSelLista(), f) : phFiltrar(f); if (!R.length) return;      // v139: Excel formatado (XF), sem depender da biblioteca · v160: só os marcados
   const rows = R.map(r => phLinhaXls(r._r || r));
   const wb = XW.utils.book_new();
   XW.utils.book_append_sheet(wb, folhaF(rows, PH_LARG, 'Nenhum título'), 'HISTORICO_PAGAMENTOS');
   const bco = f.banco ? '_' + pnSigla(phBanco(f.banco)).replace(/\W+/g, '_') : '';
-  XW.writeFile(wb, `HISTORICO_PAGAMENTOS_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}${bco}${f.per === 'dia' ? '_PAGTO_' + f.dia.replace(/-/g, '') : ''}_${hojeISO().replace(/-/g, '')}.xlsx`,
-    { sub: [pnEmp().nome, f.banco ? pnSigla(phBanco(f.banco)) : 'todos os bancos', f.per === 'dia' ? 'pagamento em ' + fd(f.dia) : '', phVAtivo(f) ? 'valor ' + phVTxt(f) : ''].filter(Boolean).join(' · ') });
+  XW.writeFile(wb, `HISTORICO_PAGAMENTOS_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}${soMarcados ? '_MARCADOS' : bco}${!soMarcados && f.per === 'dia' ? '_PAGTO_' + f.dia.replace(/-/g, '') : ''}_${hojeISO().replace(/-/g, '')}.xlsx`,
+    { sub: soMarcados ? [pnEmp().nome, `${plural(R.length, 'título marcado', 'títulos marcados')} · ${fmt(cent(R.reduce((s, r) => s + r.valor, 0)))}`].join(' · ')
+      : [pnEmp().nome, f.banco ? pnSigla(phBanco(f.banco)) : 'todos os bancos', f.per === 'dia' ? 'pagamento em ' + fd(f.dia) : '', f.tp ? 'tipo ' + f.tp : '', phVAtivo(f) ? 'valor ' + phVTxt(f) : ''].filter(Boolean).join(' · ') });
 }
 document.addEventListener('click', e => {
   if (!PN.aberto || PN.aba !== 'historico' || !e.target.closest('#pnMod')) return;
@@ -16657,7 +16694,7 @@ document.addEventListener('click', e => {
   const p = e.target.closest('[data-ph-per]'); if (p) { PN.hf.per = p.dataset.phPer; PN.hf.de = PN.hf.ate = PN.hf.dia = ''; pnRepintar(); foco(`[data-ph-per="${PN.hf.per}"]`); return; }
   const ab = e.target.closest('[data-ph-abre]'); if (ab) { const i = ab.parentElement.querySelector('.ph-dti'); try { i.showPicker(); } catch (er) { i.style.pointerEvents = 'auto'; i.focus(); i.click(); } return; }      // o ícone abre o calendário
   if (e.target.closest('[data-ph-limpa]')) { PN.hf.per = '90'; PN.hf.de = PN.hf.ate = ''; pnRepintar(); foco('[data-ph-abre="de"]'); return; }
-  if (e.target.closest('[data-ph-limpar-tudo]')) { Object.assign(PN.hf, { banco: '', per: '90', de: '', ate: '', dia: '', q: '', vop: '', v1: '', v2: '' }); pnRepintar(); foco('[data-ph-f="q"]'); toast('Filtros limpos: Histórico dos últimos 90 dias, todos os bancos.'); return; }      // v156
+  if (e.target.closest('[data-ph-limpar-tudo]')) { Object.assign(PN.hf, { banco: '', per: '90', de: '', ate: '', dia: '', q: '', vop: '', v1: '', v2: '', tp: '' }); pnRepintar(); foco('[data-ph-f="q"]'); toast('Filtros limpos: Histórico dos últimos 90 dias, todos os bancos.'); return; }      // v156
   const x = e.target.closest('[data-ph-exc]'); if (x) { phExcluir(x.dataset.phExc); return; }
   const xa = e.target.closest('[data-ph-aj]'); if (xa) { if (!phLeitor()) phAjAbrir(xa.dataset.phAj, `[data-ph-aj="${CSS.escape(xa.dataset.phAj)}"]`); return; }      // v159b
   const xe = e.target.closest('[data-ph-ed]'); if (xe) { if (!phLeitor()) phAjAbrir(xe.dataset.phEd, `[data-ph-ed="${CSS.escape(xe.dataset.phEd)}"]`); return; }
@@ -16667,9 +16704,21 @@ document.addEventListener('click', e => {
   const va = e.target.closest('[data-phv-abre]'); if (va) { if (phVFim) phVFechar(true); else phVAbrir(va); return; }      // de novo fecha
   if (e.target.closest('[data-phv-tira]')) { PN.hf.vop = PN.hf.v1 = PN.hf.v2 = ''; pnRepintar(); foco('.ph-vfb') ; toast('Filtro de valor tirado.'); return; }
   if (e.target.closest('[data-ph-xls]')) { if (pnExporta()) phExcel(); return; }
+  if (e.target.closest('[data-ph-sel-xls]')) { if (pnExporta()) phExcel(true); return; }
+  if (e.target.closest('[data-ph-sel-x]')) { PN.hsel.clear(); pnRepintar(); foco('[data-ph-sel-todos]'); toast('Seleção limpa.'); return; }
+  if (e.target.closest('[data-ph-sel-copiar]')) { const L = phOrdenar(phSelLista(), PN.hf), tot = cent(L.reduce((s, r) => s + r.valor, 0));
+    const txt = ['Pagamento\tBanco\tFornecedor\tTítulo\tTipo\tValor'].concat(L.map(r => [fd(r.pag), pnSigla(phBanco(r.b)), r.razao, r.tit + (r.parc ? '/' + r.parc : ''), r.tp || '', fmt(r.valor)].join('\t')), [`\t\t\t\tTOTAL (${L.length})\t${fmt(tot)}`]).join('\n');
+    copiarTexto(txt).then(ok => toast(ok ? `${plural(L.length, 'título copiado', 'títulos copiados')} · total ${fmt(tot)}.` : 'Não consegui copiar.')); return; }
   if (e.target.closest('[data-ph-imp]')) { phEscolher(); return; }
 });
 document.addEventListener('change', e => {
+  if (PN.aberto && PN.aba === 'historico' && e.target.closest('#pnMod')) {      // v160: marcar para somar · filtro de tipo
+    const t = e.target, ds = t.dataset || {}, V = () => phFiltrar(PN.hf).slice(0, PH_MAX);
+    if ('phSel' in ds) { t.checked ? PN.hsel.add(ds.phSel) : PN.hsel.delete(ds.phSel); pnRepintar(); foco2(`[data-ph-sel="${CSS.escape(ds.phSel)}"]`); return; }
+    if ('phGsel' in ds) { V().filter(r => r.pag === ds.phGsel).forEach(r => (t.checked ? PN.hsel.add(r.id) : PN.hsel.delete(r.id))); pnRepintar(); foco2(`[data-ph-gsel="${ds.phGsel}"]`); return; }
+    if ('phSelTodos' in ds) { V().forEach(r => (t.checked ? PN.hsel.add(r.id) : PN.hsel.delete(r.id))); pnRepintar(); foco2('[data-ph-sel-todos]'); return; }
+    if ('phTp' in ds) { PN.hf.tp = t.value; pnRepintar(); foco2('[data-ph-tp]'); return; }
+  }
   const d = e.target.closest('[data-ph-dia]');
   if (d && PN.aberto && PN.aba === 'historico') { PN.hf.dia = d.value; PN.hf.per = d.value ? 'dia' : '90'; PN.hf.de = PN.hf.ate = ''; pnRepintar(); foco2('[data-ph-dia]'); return; }      // lista dos dias de pagamento
   const i = e.target.closest('[data-ph-f]'); if (!i || !PN.aberto || PN.aba !== 'historico') return;
