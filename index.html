@@ -663,6 +663,14 @@ table.qt tr.qt-fol td{background:color-mix(in srgb,var(--warn) 10%,transparent);
 table.sdt{min-width:600px}
 .pend-scroll{overflow:auto;max-height:520px}
 table.pend-t{min-width:1050px}
+/* v161 · Emissão e Emissão X Vencimento nas Pendências */
+table.pend-ev-t{min-width:1230px}
+table.pend-ev-t td.emi{color:var(--muted)}
+table.pend-ev-t td.ev-c,table.pend-ev-t th.ev-h{text-align:center}
+.ev-b{display:inline-block;min-width:58px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--info-line);background:var(--info-bg);color:var(--info);line-height:1.5}
+.ev-b.neg{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
+.panel-h .bar .ev-res{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.panel-h .bar .ev-res b{color:var(--text)}
 .panels.uma{grid-template-columns:1fr}
 table.pend-t tr.s-pendencia td{--rowbg:var(--p-row)}
 @media (max-width:1100px){.sd-wrap{grid-template-columns:1fr}}
@@ -9713,7 +9721,7 @@ async function gselCopiar(g) {
   const base = g === 'aguard' ? aguardOrdem() : pendDe(g);
   const p = base.filter(a => CP.gsel[g].has(a.t.key)); if (!p.length) return;
   const tot = p.reduce((s, a) => s + a.t.valor, 0);
-  const { html, texto } = g === 'aguard' ? tabelaAguard(p, tot) : tabelaEmail(p, tot);
+  const { html, texto } = g === 'aguard' ? tabelaAguard(p, tot) : tabelaPend(p, tot);      // v161
   const ok = await copiarHtml(html, texto); if (ok === null) return;   // foi para o Outlook
   toast(ok ? `${plural(p.length, 'título copiado', 'títulos copiados')}: cole no e-mail com Ctrl+V` : 'Não consegui copiar aqui.');
 }
@@ -9741,7 +9749,7 @@ async function copiarCobranca(tipo, pessoa) {
   const base = tipo === 'anexo' ? anxItens() : tipo === 'aguard' ? aguardOrdem() : tipo === 'reidi' ? reidiAs() : pendDe(tipo === 'pendpr' ? 'pendpr' : 'pend');
   const p = base.filter(a => (incluidoPor(a.t) || '(sem nome)') === pessoa); if (!p.length) return;
   const tot = p.reduce((s, a) => s + a.t.valor, 0);
-  const { html, texto } = tipo === 'anexo' ? tabelaEmail(p, tot, COLS_ANEXO, linhaAnexo, 5) : tipo === 'aguard' ? tabelaAguard(p, tot) : tipo === 'reidi' ? tabelaEmail(p, tot, COLS_REIDI, linhaReidi, 5) : tabelaEmail(p, tot);
+  const { html, texto } = tipo === 'anexo' ? tabelaEmail(p, tot, COLS_ANEXO, linhaAnexo, 5) : tipo === 'aguard' ? tabelaAguard(p, tot) : tipo === 'reidi' ? tabelaEmail(p, tot, COLS_REIDI, linhaReidi, 5) : tabelaPend(p, tot);      // v161
   const ok = await copiarHtml(html, texto); if (ok === null) return;   // foi para o Outlook
   toast(ok ? `${plural(p.length, 'título')} de ${pessoa} copiado${p.length > 1 ? 's' : ''}: cole no e-mail com Ctrl+V` : 'Não consegui copiar aqui.');
 }
@@ -9768,19 +9776,38 @@ const ehPR = t => String(t.tp || '').trim().toUpperCase() === 'PR';
 const pendOrdem = () => (RS ? RS.pendEmail.itens.slice().sort((x, y) => (x.venc || '').localeCompare(y.venc || '') || cmpF(x, y)) : []);
 const pendDe = g => ordT(g === 'pendpr' ? 'pendpr' : 'pend', pendOrdem().filter(a => (g === 'pendpr') === ehPR(a.t)));
 const somaV = L => L.reduce((x, a) => x + a.t.valor, 0);
+/* v161 · Emissão X Vencimento: dias corridos da emissão até o vencimento (o mesmo da coluna Vencimento) */
+function evDias(a) {
+  const t = (a && a.t) || a || {}, e = String(t.emissao || '').slice(0, 10), v = String((a && a.venc) || t.venc || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e) || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const n = Math.round((Date.parse(v + 'T12:00:00Z') - Date.parse(e + 'T12:00:00Z')) / 864e5);
+  return isFinite(n) ? n : null;
+}
+function evTxt(n) { return n == null ? '—' : Math.abs(n) === 1 ? n + ' dia' : n + ' dias'; }
+function celEmissao(t) { return `<td class="num emi">${t.emissao ? fd(t.emissao) : '<span class="meta">—</span>'}</td>`; }
+function celEv(a) {
+  const n = evDias(a); if (n == null) return `<td class="num ev-c"><span class="meta" title="${a.t.emissao ? 'Sem vencimento' : 'Sem data de emissão no relatório'}">—</span></td>`;
+  const tit = `Emissão ${fd(a.t.emissao)} → vencimento ${fd(a.venc || a.t.venc)}: ${evTxt(n)}${n < 0 ? ' (vencimento antes da emissão)' : ''}`;
+  return `<td class="num ev-c"><span class="ev-b${n < 0 ? ' neg' : ''}" title="${esc(tit)}">${evTxt(n)}</span></td>`;
+}
+function evResumo(p) {
+  const L = p.map(evDias).filter(n => n != null); if (!L.length) return '';
+  const med = Math.round(L.reduce((s, n) => s + n, 0) / L.length), mn = Math.min(...L), mx = Math.max(...L);
+  return `<span class="ev-res" title="Emissão X Vencimento: dias corridos da data de emissão até o vencimento">Emissão X Vencimento: média <b>${evTxt(med)}</b> · de <b>${evTxt(mn)}</b> a <b>${evTxt(mx)}</b></span>`;
+}
 function cpPendHtml(g = 'pend') {
   const pr = g === 'pendpr', p = pendDe(g), tot = somaV(p); gselPodar(g, p);
   const nOutra = pendDe(pr ? 'pend' : 'pendpr').length;
-  const head = `<div class="panel-h"><h3>Pendências de aprovação${pr ? ' · <span class="pr-tag">PR</span>' : ''} · e-mail</h3><span class="bar">${p.length ? `<span class="n">${plural(p.length, 'título')} · ${fmt(tot)}</span>` : ''}
+  const head = `<div class="panel-h"><h3>Pendências de aprovação${pr ? ' · <span class="pr-tag">PR</span>' : ''} · e-mail</h3><span class="bar">${p.length ? `<span class="n">${plural(p.length, 'título')} · ${fmt(tot)}</span>${evResumo(p)}` : ''}
       <button class="btn sm" data-cp-copiar="${g}" ${p.length ? '' : 'disabled'}>Copiar p/ e-mail</button><button class="btn sm ghost" data-cp-x="${g}" ${p.length ? '' : 'disabled'}>Excel</button></span></div>`;
   if (!p.length) return head + `<div class="pempty">${pr ? '✓ Nenhum título PR com pendência de aprovação.' : `✓ Nenhuma pendência de aprovação${nOutra ? ` fora os ${plural(nOutra, 'título PR')} (tabela abaixo)` : ''}.`}</div>`;
   return head + (!pr && nOutra ? `<div class="meta pend-nota">Os títulos PR (${plural(nOutra, 'título')}) estão na tabela “Pendências de aprovação · PR”, logo abaixo.</div>` : '')
-    + cobrarHtml(p, g) + gselBarra(g, p) + `<div class="pend-scroll"><table class="cp pend-t${pr ? ' pend-pr-t' : ''}"><thead><tr>${thOrd(g, 'fornecedor', 'Fornecedor', 'thsel', gselHead(g, p))}<th>Título</th>${thOrd(g, 'venc', 'Vencimento')}${thOrd(g, 'valor', 'Valor a pagar', 'r')}<th>Aprovador final</th><th>Incluído por</th><th>Histórico</th><th>Natureza</th><th>Tipo pgto</th></tr></thead><tbody>
+    + cobrarHtml(p, g) + gselBarra(g, p) + `<div class="pend-scroll"><table class="cp pend-t pend-ev-t${pr ? ' pend-pr-t' : ''}"><thead><tr>${thOrd(g, 'fornecedor', 'Fornecedor', 'thsel', gselHead(g, p))}<th>Título</th>${thOrd(g, 'emissao', 'Emissão')}${thOrd(g, 'ev', 'Emissão X Vencimento', 'ev-h')}${thOrd(g, 'venc', 'Vencimento')}${thOrd(g, 'valor', 'Valor a pagar', 'r')}<th>Aprovador final</th><th>Incluído por</th><th>Histórico</th><th>Natureza</th><th>Tipo pgto</th></tr></thead><tbody>
     ${p.map(a => { const t = a.t, sel = a.tipo ? (a.lancado ? 'set' : 'np') : '';
-      return `<tr class="s-${a.situacao}${CP.gsel[g].has(t.key) ? ' sel' : ''}">${celFornecedor(a, g, true)}${celTitulo(t)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span></td>
+      return `<tr class="s-${a.situacao}${CP.gsel[g].has(t.key) ? ' sel' : ''}">${celFornecedor(a, g, true)}${celTitulo(t)}${celEmissao(t)}${celEv(a)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span></td>
         <td class="num r cv">${fmt(t.valor)}</td><td class="aprov pend">${esc(t.aprov || '—')}</td>${celInc(t)}<td class="hist">${histHtml(t.hist)}${a.lancado ? '<span class="crit dev">já lançado no banco</span>' : ''}</td>${celNat(t)}
         <td><select class="tp ${sel}" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo)}</select>${portTag(a)}</td></tr>`; }).join('')}
-    </tbody><tfoot><tr><td colspan="3"><b>${plural(p.length, 'título')}${pr ? ' PR' : ''}</b> · cole no e-mail para os aprovadores</td><td class="num r cv">${fmt(tot)}</td><td colspan="5"></td></tr></tfoot></table></div>`;
+    </tbody><tfoot><tr><td colspan="5"><b>${plural(p.length, 'título')}${pr ? ' PR' : ''}</b> · cole no e-mail para os aprovadores</td><td class="num r cv">${fmt(tot)}</td><td colspan="5"></td></tr></tfoot></table></div>`;
 }
 
 /* ======================= ABA 2 · PRESTAÇÃO DE CONTAS AD ======================= */
@@ -10624,6 +10651,12 @@ function emailJanela(alvo, htmlBase, textoBase) {
 }
 const COLS_EMAIL = ['FORNECEDOR', 'RAZAO SOCIAL', 'NO. TITULO', 'TIPO', 'VENCIMENTO', 'VALOR A PAGAR', 'HISTORICO', 'APROVADOR FINAL', 'INCLUIDO POR'];
 const linhaEmail = a => [a.t.cod, a.t.razao, a.t.titulo, a.t.tp, fd(a.venc), a.t.valor, a.t.hist, a.t.aprov, incluidoPor(a.t)];
+// v161: Pendências de aprovação com a data de emissão e os dias da emissão até o vencimento
+const COLS_PEND = ['FORNECEDOR', 'RAZAO SOCIAL', 'NO. TITULO', 'TIPO', 'EMISSAO', 'EMISSAO X VENCIMENTO', 'VENCIMENTO', 'VALOR A PAGAR', 'HISTORICO', 'APROVADOR FINAL', 'INCLUIDO POR'];
+const linhaPend = a => [a.t.cod, a.t.razao, a.t.titulo, a.t.tp, a.t.emissao ? fd(a.t.emissao) : '', evDias(a) == null ? '' : evTxt(evDias(a)), fd(a.venc), a.t.valor, a.t.hist, a.t.aprov, incluidoPor(a.t)];
+const tabelaPend = (itens, total) => tabelaEmail(itens, total, COLS_PEND, linhaPend, 7);
+const linhaPendX = a => { const t = a.t; return { 'FORNECEDOR': t.cod, 'RAZAO SOCIAL': t.razao, 'NO. TITULO': t.titulo, 'TIPO': t.tp, 'EMISSAO': dx(t.emissao), 'EMISSAO X VENCIMENTO (DIAS)': evDias(a),
+  'VENCIMENTO': dx(a.venc), 'VALOR A PAGAR': t.valor, 'HISTORICO': t.hist, 'APROVADOR FINAL': t.aprov, 'INCLUIDO POR': incluidoPor(t) }; };
 function tabelaEmail(itens, total, cols = COLS_EMAIL, lin = linhaEmail, iV = 5, o = {}) {
   // v148: o.pt = tamanho da letra (padrão 9). Com 10 pt vai também <font size="2"> (10 pt no Outlook) se o e-mail tirar o estilo
   const pt = o.pt || 9, fz = pt === 10 ? ' size="2"' : '';
@@ -10641,7 +10674,7 @@ function tabelaEmail(itens, total, cols = COLS_EMAIL, lin = linhaEmail, iV = 5, 
 async function copiarPendencias(g = 'pend') {
   const pr = g === 'pendpr', p = pendDe(g);
   if (!p.length) return toast(pr ? 'Nenhum título PR com pendência de aprovação.' : 'Nenhuma pendência de aprovação (fora os PR).');
-  const { html, texto } = tabelaEmail(p, somaV(p));
+  const { html, texto } = tabelaPend(p, somaV(p));      // v161: com Emissão e Emissão X Vencimento
   const ok = await copiarHtml(html, texto); if (ok === null) return;   // foi para o Outlook
   toast(ok ? `${plural(p.length, pr ? 'pendência PR copiada' : 'pendência copiada', pr ? 'pendências PR copiadas' : 'pendências copiadas')}: cole no e-mail com Ctrl+V` : 'Não consegui copiar aqui; use o botão Excel.');
 }
@@ -11342,8 +11375,9 @@ function ordtEstado() {
   if (!CP.ordT) { const v = store.get(ORDT_K, {}); CP.ordT = v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   return CP.ordT;
 }
-const ORDT_CH = { fornecedor: a => String((a.t || a).razao || ''), venc: a => String(a.venc || ''), valor: a => +((a.t || a).valor) || 0 };
-const ORDT_INI = k => (k === 'valor' ? -1 : 1);                 // valor começa do maior; fornecedor A→Z; vencimento do mais antigo
+const ORDT_CH = { fornecedor: a => String((a.t || a).razao || ''), venc: a => String(a.venc || ''), valor: a => +((a.t || a).valor) || 0,
+  emissao: a => String((a.t || a).emissao || '9999'), ev: a => { const n = evDias(a); return n == null ? -1e6 : n; } };      // v161
+const ORDT_INI = k => (k === 'valor' || k === 'ev' ? -1 : 1);      // v161: Emissão X Vencimento começa do maior prazo                 // valor começa do maior; fornecedor A→Z; vencimento do mais antigo
 const ordtCmp = (a, b) => (typeof a === 'number' ? a - b : a.localeCompare(b, 'pt-BR'));
 function ordT(g, L) {
   const o = ordtEstado()[g], f = o && ORDT_CH[o.k]; if (!f) return L;
@@ -11355,10 +11389,12 @@ function anaOrdenar(L) {                    // Em análise: os grupos (pelo tota
   const ch = y => (o.k === 'valor' ? y.v : f(y.itens[0]));
   return L.slice().sort((p, q) => ordtCmp(ch(p), ch(q)) * o.d);
 }
-const ORDT_DIR = { valor: ['menor → maior', 'maior → menor'], venc: ['mais antigo primeiro', 'mais novo primeiro'], fornecedor: ['A → Z', 'Z → A'] };
+const ORDT_DIR = { valor: ['menor → maior', 'maior → menor'], venc: ['mais antigo primeiro', 'mais novo primeiro'], fornecedor: ['A → Z', 'Z → A'],
+  emissao: ['mais antiga primeiro', 'mais nova primeiro'], ev: ['menos dias primeiro', 'mais dias primeiro'] };
 function thOrd(g, k, rot, cls = '', pre = '') {
   const o = ordtEstado()[g], on = !!(o && o.k === k), dir = on ? ORDT_DIR[k][o.d > 0 ? 0 : 1] : '';
-  const tit = on ? `Ordenado por ${rot.toLowerCase()}: ${dir}. Clique para ${o.d === ORDT_INI(k) ? 'inverter' : 'voltar à ordem padrão'}.` : `Ordenar por ${rot.toLowerCase()}`;
+  const rl = / X /.test(rot) ? rot : rot.toLowerCase();      // v161: "Emissão X Vencimento" fica como está
+  const tit = on ? `Ordenado por ${rl}: ${dir}. Clique para ${o.d === ORDT_INI(k) ? 'inverter' : 'voltar à ordem padrão'}.` : `Ordenar por ${rl}`;
   return `<th class="${cls ? cls + ' ' : ''}srt${on ? ' on' : ''}" data-tord="${g}" data-tk="${k}" tabindex="0" title="${tit}" aria-sort="${on ? (o.d > 0 ? 'ascending' : 'descending') : 'none'}">${pre}${rot}<span class="ar" aria-hidden="true">${on ? (o.d > 0 ? '▲' : '▼') : '↕'}</span></th>`;
 }
 function ordSelHtml(g, rot) {
@@ -11446,15 +11482,15 @@ function exportarCP(tipo) {
   if (!temCP()) return toast('Importe o relatório de Contas a Pagar antes de exportar.');
   if (tipo === 'banco') return abrirExportBanco();      // gera o .xlsx sem biblioteca externa
   const v = RS.vencimentos, dt = ((CP.meta.vencAte || (v.length && v[v.length - 1].iso) || new Date().toISOString().slice(0, 10)) + '').replace(/-/g, '');
-  const cEmail = [12, 46, 13, 7, 12, 15, 40, 26, 18], cPrest = cEmail.concat([22, 30]);
-  const pend = pendDe('pend').map(linhaCurta), pendPR = pendDe('pendpr').map(linhaCurta), prest = ordT('prest', prItens().slice().sort(cmpF)).map(linhaPrest);
+  const cEmail = [12, 46, 13, 7, 12, 15, 40, 26, 18], cPrest = cEmail.concat([22, 30]), cPend = [12, 46, 13, 7, 12, 11, 12, 15, 40, 26, 18];      // v161: + EMISSAO e EMISSAO X VENCIMENTO
+  const pend = pendDe('pend').map(linhaPendX), pendPR = pendDe('pendpr').map(linhaPendX), prest = ordT('prest', prItens().slice().sort(cmpF)).map(linhaPrest);
   const wb = XW.utils.book_new();
   if (tipo === 'pend') {
-    XW.utils.book_append_sheet(wb, folhaF(pend, cEmail, 'Nenhuma pendência'), 'PENDENCIAS_EMAIL');
+    XW.utils.book_append_sheet(wb, folhaF(pend, cPend, 'Nenhuma pendência'), 'PENDENCIAS_EMAIL');
     return XW.writeFile(wb, `PENDENCIAS_APROVACAO_${BANCO.cod}_${dt}.xlsx`);
   }
   if (tipo === 'pendpr') {
-    XW.utils.book_append_sheet(wb, folhaF(pendPR, cEmail, 'Nenhum título PR'), 'PENDENCIAS_PR');
+    XW.utils.book_append_sheet(wb, folhaF(pendPR, cPend, 'Nenhum título PR'), 'PENDENCIAS_PR');
     return XW.writeFile(wb, `PENDENCIAS_APROVACAO_PR_${BANCO.cod}_${dt}.xlsx`);
   }
   if (tipo === 'aguard') {
@@ -11477,8 +11513,8 @@ function exportarCP(tipo) {
   if (XLS_MAIS[tipo]) return xlsMais(wb, tipo, cComp, dt);      // v138: Excel de cada tabela
   const prog = RS.programacao.itens.slice().sort((x, y) => x.t.valor - y.t.valor).map(cpLinhaCompleta);
   XW.utils.book_append_sheet(wb, folhaF(prog, cComp, 'Programação vazia'), 'CONTAS_A_PAGAR');
-  XW.utils.book_append_sheet(wb, folhaF(pend, cEmail, 'Nenhuma pendência'), 'PENDENCIAS_EMAIL');
-  if (pendPR.length) XW.utils.book_append_sheet(wb, folhaF(pendPR, cEmail, ''), 'PENDENCIAS_PR');
+  XW.utils.book_append_sheet(wb, folhaF(pend, cPend, 'Nenhuma pendência'), 'PENDENCIAS_EMAIL');
+  if (pendPR.length) XW.utils.book_append_sheet(wb, folhaF(pendPR, cPend, ''), 'PENDENCIAS_PR');
   XW.utils.book_append_sheet(wb, folhaF(prest, cPrest, 'Nenhum título'), 'PRESTACAO_DE_CONTAS_AD');
   if (RS.naoPagar.n) XW.utils.book_append_sheet(wb, folhaM('tabela', RS.naoPagar.itens.map(cpLinhaBase), ''), 'NAO_PAGAR');
   if (RS.aguardando.n) XW.utils.book_append_sheet(wb, folhaM('aguard', aguardOrdem().map(linhaAguardXls), ''), 'AGUARDANDO_RETORNO');
