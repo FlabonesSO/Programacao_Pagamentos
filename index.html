@@ -18452,12 +18452,14 @@ function apGrupos(L, cad = apCad(), log = apLog()) {
 }
 
 /* ---------- a mensagem ---------- */
+const apNum = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });      // v164: 272.625,31 (sem R$)
 function apMsg(g, cad = apCad()) {
   const tpl = String(cad.msg || '').trim() ? cad.msg : AP_MSG0, hj = hojeISO();
-  const L = g.l.slice(0, AP_LISTA_MAX).map((x, i) => `${i + 1}. ${x.t.razao || x.t.cod || '—'} · ${[x.t.tp, x.t.titulo].filter(Boolean).join(' ')}${x.t.parc ? '/' + x.t.parc : ''} · venc. ${x.venc ? fd(x.venc) : '—'}${x.venc && x.venc < hj ? ' (vencido)' : ''} · ${fmt(x.t.valor)}`);
+  // v164: um bloco por título (TITULO / VALOR / HISTÓRICO), com uma linha em branco entre eles
+  const L = g.l.slice(0, AP_LISTA_MAX).map(x => [`TITULO: ${x.t.titulo || '—'}${x.t.parc ? '/' + x.t.parc : ''}`, `VALOR: ${apNum(x.t.valor)}`, `HISTÓRICO: ${String(x.t.hist || '').trim() || '—'}`].join('\n'));
   const resto = g.l.slice(AP_LISTA_MAX);
   if (resto.length) L.push(`… e mais ${plural(resto.length, 'título')} (${fmt(cent(resto.reduce((s, x) => s + (+x.t.valor || 0), 0)))})`);
-  const v = { nome: g.p ? apPrimeiro(g.p.nome) : apPrimeiro(g.nome), qtd: plural(g.n, 'título'), total: fmt(g.v), lista: L.join('\n'), vencimento: g.venc ? fd(g.venc) : '—', empresa: pnEmp().sigla || 'CSD' };
+  const v = { nome: g.p ? apPrimeiro(g.p.nome) : apPrimeiro(g.nome), qtd: plural(g.n, 'título'), total: fmt(g.v), lista: L.join('\n\n'), vencimento: g.venc ? fd(g.venc) : '—', empresa: pnEmp().sigla || 'CSD' };
   return tpl.replace(/\{(nome|qtd|total|lista|vencimento|empresa)\}/g, (m, k) => v[k]).replace(/ /g, ' ');
 }
 /* v163 · direto na conversa, sem a página intermediária do wa.me ("Continuar para o chat" → escolher WhatsApp Web ou aplicativo):
