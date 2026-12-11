@@ -3843,6 +3843,10 @@ button.ap-campo:hover{border-color:var(--brand-2)}
 @media (max-width:1100px){.ap-top{grid-template-columns:auto minmax(0,1fr) auto}.ap-ac{grid-column:2/-1}}
 @media (max-width:900px){.ap-top{grid-template-columns:auto minmax(0,1fr)}.ap-num{grid-column:2;text-align:left}.ap-ac{grid-column:1/-1;justify-content:flex-start;max-width:none}.ap-tog{padding-left:0}.ap-msg-g{grid-template-columns:1fr}.ap-form{grid-template-columns:1fr}}
 @media print{.ap-ac,.ap-tog,.ap .ap-sub,.ap-f{display:none!important}}
+/* v163 · Abrir no: WhatsApp Web / Aplicativo */
+.ap-acoes{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:10px 14px}
+.ap-abrir{display:flex;flex-direction:column;gap:4px}
+.ap-abrir>span{font-size:12px;font-weight:650;color:var(--muted)}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -18352,8 +18356,8 @@ function bolVoltaEmail() { if (!BOL.voltarEmail) return; BOL.voltarEmail = false
 /* ---------- v162 · Aprovação pendente (aba do Painel) ----------
    Os títulos com pendência de aprovação no TOTVS (Aprovador final "PEND - HUMBERTO.FILHO"), de todas as contas,
    separados por aprovador. Cadastro das pessoas (nome, sobrenome, telefone do WhatsApp e o usuário do TOTVS) e o
-   alerta pelo WhatsApp: o link wa.me abre o WhatsApp (aplicativo ou WhatsApp Web) com a mensagem pronta para aquela
-   pessoa; quem manda só aperta enviar. Nada sai daqui sozinho.
+   alerta pelo WhatsApp: o link abre a conversa daquela pessoa direto no WhatsApp Web ou no aplicativo (v163), com a
+   mensagem pronta; quem manda só aperta enviar. Nada sai daqui sozinho.
    Chaves na nuvem, por empresa: csd_aprov_contatos_v1 (pessoas e texto do alerta) e csd_aprov_alertas_v1 (quando
    cada alerta foi aberto). Painel gerencial e "Só vê": veem e mandam o alerta, mas não mudam o cadastro. */
 const AP_K = { cad: 'csd_aprov_contatos_v1', log: 'csd_aprov_alertas_v1' };
@@ -18393,7 +18397,7 @@ const AP_MIN = new Set(['da', 'de', 'do', 'das', 'dos', 'e']);
 const apNomeDe = login => String(login || '').toLowerCase().split(/[._\s-]+/).filter(Boolean).map((w, i) => (i && AP_MIN.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 const apNomeCompleto = p => [p.nome, p.sobrenome].map(x => String(x || '').trim()).filter(Boolean).join(' ');
 const apPrimeiro = s => String(s || '').trim().split(/\s+/)[0] || '';
-function apTelDig(s) {               // número do WhatsApp no formato do wa.me: 55 + DDD + número (só dígitos)
+function apTelDig(s) {               // número do WhatsApp: 55 + DDD + número (só dígitos)
   let d = String(s || '').replace(/\D/g, '');
   if (d.startsWith('00')) d = d.slice(2);
   if (/^0\d{10,11}$/.test(d)) d = d.slice(1);          // 0 + DDD (discagem nacional)
@@ -18456,13 +18460,30 @@ function apMsg(g, cad = apCad()) {
   const v = { nome: g.p ? apPrimeiro(g.p.nome) : apPrimeiro(g.nome), qtd: plural(g.n, 'título'), total: fmt(g.v), lista: L.join('\n'), vencimento: g.venc ? fd(g.venc) : '—', empresa: pnEmp().sigla || 'CSD' };
   return tpl.replace(/\{(nome|qtd|total|lista|vencimento|empresa)\}/g, (m, k) => v[k]).replace(/ /g, ' ');
 }
-const apWaUrl = (tel, msg) => `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+/* v163 · direto na conversa, sem a página intermediária do wa.me ("Continuar para o chat" → escolher WhatsApp Web ou aplicativo):
+   · WhatsApp Web: web.whatsapp.com/send abre a conversa já com o texto, sempre na mesma aba (aba "csd_whatsapp");
+   · Aplicativo: whatsapp://send abre o WhatsApp instalado no computador (ou no celular). O navegador pergunta uma vez
+     "Abrir WhatsApp?"; marcando "Sempre permitir", nas próximas abre direto.
+   A escolha fica neste computador (não vai para a nuvem): ap_whatsapp_abrir. */
+const AP_WA_K = 'ap_whatsapp_abrir';
+const AP_WA_MODOS = [['web', 'WhatsApp Web', 'Abre a conversa no WhatsApp Web, sempre na mesma aba do navegador'], ['app', 'Aplicativo', 'Abre a conversa direto no aplicativo do WhatsApp instalado neste computador (ou no celular)']];
+const apCelular = () => /Android|iPhone|iPad|iPod/i.test((navigator && navigator.userAgent) || '');
+function apWaModo() { let m = ''; try { m = localStorage.getItem(AP_WA_K) || ''; } catch (e) {} return m === 'web' || m === 'app' ? m : apCelular() ? 'app' : 'web'; }
+function apWaUrl(tel, msg) { const q = `phone=${tel}&text=${encodeURIComponent(msg)}`; return apWaModo() === 'app' ? `whatsapp://send?${q}` : `https://web.whatsapp.com/send?${q}`; }
+const apWaAlvo = () => (apWaModo() === 'app' ? '' : ' target="csd_whatsapp"');      // a mesma aba do WhatsApp Web a cada envio
+function apWaSel() {
+  const m = apWaModo();
+  return `<div class="ap-abrir"><span id="apWaRot">Abrir no</span><div class="pn-seg" role="group" aria-labelledby="apWaRot">${AP_WA_MODOS.map(([k, t, d]) => `<button type="button" class="pn-chip${m === k ? ' on' : ''}" data-ap-wamodo="${k}" aria-pressed="${m === k}" title="${d}">${t}</button>`).join('')}</div></div>`;
+}
 const apBolha = s => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>');      // prévia: *negrito* como no WhatsApp
 function apRegistrar(g) {
   if (!apPode() || !g || !g.login) return;
   const log = apLog(), l = Array.isArray(log[g.login]) ? log[g.login] : [];
   l.push({ em: new Date().toISOString(), n: g.n, v: g.v, por: bolEu() }); log[g.login] = l.slice(-30); apGravar(AP_K.log, log);
 }
+const apWaAviso = nome => (apWaModo() === 'app'
+  ? `Abrindo o aplicativo do WhatsApp na conversa com ${nome}: é só apertar Enter. Se não abrir, escolha "WhatsApp Web" em "Abrir no".`
+  : `WhatsApp Web aberto na conversa com ${nome}, com a mensagem escrita: é só apertar Enter.`);
 const apGrupoDe = login => apGrupos(apFiltrar(apItens())).find(g => g.login === login) || null;
 
 /* ---------- telas ---------- */
@@ -18481,8 +18502,8 @@ function apAprovHtml() {
   const bancos = cbmBancos().filter(b => pnBancoOk(b.id) && todos.some(x => x.bancos.some(y => y.id === b.id)));
   if (AP.banco && !bancos.some(b => b.id === AP.banco)) AP.banco = '';
   const L = apFiltrar(todos, cad), G = apGrupos(L, cad, log), com = G.filter(g => g.login && g.tel), semTel = G.filter(g => g.login && !g.tel);
-  const cab = `<div class="pn-sh pn-an-cab ap-cab"><div><h2>Aprovação pendente</h2><p>Títulos com pendência de aprovação no TOTVS, por aprovador (Aprovador final "PEND - …"). O alerta abre o WhatsApp com a mensagem pronta para a pessoa: é só enviar.</p></div>
-    <div class="ph-acoes">${com.length ? `<button type="button" class="btn sm ap-wa" data-ap-todos>${AP_IC.wa}<span>Alertar ${com.length === 1 ? com[0].nome : `os ${com.length} aprovadores`} no WhatsApp</span></button>` : ''}</div></div>`;
+  const cab = `<div class="pn-sh pn-an-cab ap-cab"><div><h2>Aprovação pendente</h2><p>Títulos com pendência de aprovação no TOTVS, por aprovador (Aprovador final "PEND - …"). O alerta abre a conversa da pessoa direto no WhatsApp, com a mensagem pronta: é só apertar Enter.</p></div>
+    <div class="ph-acoes ap-acoes">${com.length ? apWaSel() : ''}${com.length ? `<button type="button" class="btn sm ap-wa" data-ap-todos>${AP_IC.wa}<span>Alertar ${com.length === 1 ? com[0].nome : `os ${com.length} aprovadores`} no WhatsApp</span></button>` : ''}</div></div>`;
   if (!todos.length) return `${cab}<div class="pn-vazio-g"><p>Nenhum título com pendência de aprovação no relatório do Contas a Pagar${bancos.length > 1 ? ' das contas' : ''}. Quando o Aprovador final vier como "PEND - NOME", o título aparece aqui, no grupo de quem precisa aprovar.</p></div>`;
   const chip = (attr, k, t, on) => `<button type="button" class="pn-chip${on ? ' on' : ''}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
   const filtros = `<div class="pn-filt ap-f" role="search">
@@ -18511,7 +18532,7 @@ function apCardHtml(g, cad, pode, multi) {
     : g.login ? '<p class="ap-ult meta">Nenhum alerta enviado</p>' : '';
   const msgOk = !!g.login;
   const acoes = [
-    g.login && g.tel ? `<a class="btn sm ap-wa" href="${esc(apWaUrl(g.tel, apMsg(g, cad)))}" target="_blank" rel="noopener" data-ap-wa="${esc(g.login)}">${AP_IC.wa}<span>Enviar no WhatsApp</span></a>` : '',
+    g.login && g.tel ? `<a class="btn sm ap-wa" href="${esc(apWaUrl(g.tel, apMsg(g, cad)))}"${apWaAlvo()} data-ap-wa="${esc(g.login)}">${AP_IC.wa}<span>Enviar no WhatsApp</span></a>` : '',
     g.login && !g.tel && pode ? `<button type="button" class="btn sm imp" data-ap-cad="${esc(g.login)}">${g.p ? 'Corrigir telefone' : 'Cadastrar telefone'}</button>` : '',
     msgOk ? `<button type="button" class="btn sm" data-ap-copiar="${esc(g.login)}">Copiar mensagem</button>` : '',
     g.p && g.tel && pode ? `<button type="button" class="btn sm ghost" data-ap-cad="${esc(g.login)}" aria-label="Editar o cadastro de ${esc(g.nome)}">Editar</button>` : ''].filter(Boolean).join('');
@@ -18636,9 +18657,9 @@ function apTodos() {
   if (!com.length) { toast('Nenhum aprovador com telefone cadastrado.'); return; }
   const fundo = document.createElement('div'); fundo.className = 'modal-bg pn-dlg-bg';
   fundo.innerHTML = `<div class="modal pn-dlg ap-dlg ap-todos" role="dialog" aria-modal="true" aria-labelledby="apTodT"><h3 id="apTodT">Alertar no WhatsApp</h3>
-    <div class="pn-dlg-c"><p class="ap-todos-n">O navegador abre um WhatsApp por vez: clique em cada pessoa e envie a mensagem que já vem escrita.</p>
+    <div class="pn-dlg-c"><p class="ap-todos-n">Clique em cada pessoa: ${apWaModo() === 'app' ? 'o aplicativo do WhatsApp abre na conversa' : 'o WhatsApp Web abre na conversa, sempre na mesma aba,'} com a mensagem escrita; aperte Enter para enviar e volte para a próxima.</p>
       <ol class="ap-fila">${com.map(g => `<li data-ap-li="${esc(g.login)}"><span class="ap-av sm" aria-hidden="true">${esc(apIni(g.nome))}</span><span class="ap-fila-i"><b>${esc(g.nome)}</b><small>${plural(g.n, 'título')} · ${fmt(g.v)} · <span class="ap-nw">${esc(apTelFmt(g.tel))}</span></small></span>
-        <a class="btn sm ap-wa" href="${esc(apWaUrl(g.tel, apMsg(g, cad)))}" target="_blank" rel="noopener" data-ap-wa="${esc(g.login)}" data-ap-fila>${AP_IC.wa}<span>Abrir WhatsApp</span></a><span class="ap-ok" hidden>Aberto</span></li>`).join('')}</ol>
+        <a class="btn sm ap-wa" href="${esc(apWaUrl(g.tel, apMsg(g, cad)))}"${apWaAlvo()} data-ap-wa="${esc(g.login)}" data-ap-fila>${AP_IC.wa}<span>Abrir WhatsApp</span></a><span class="ap-ok" hidden>Aberto</span></li>`).join('')}</ol>
       ${sem.length ? `<p class="ap-todos-s">Sem telefone, ficam de fora: ${sem.map(g => esc(g.nome)).join(', ')}.</p>` : ''}</div>
     <div class="mdb"><button type="button" class="btn" data-ap-dlg="x">Fechar</button></div></div>`;
   const volta = document.activeElement;
@@ -18685,12 +18706,17 @@ document.addEventListener('click', e => {
     const x = document.querySelector(`#pnMod [data-ap-abre="${CSS.escape(k)}"]`); if (x) x.focus({ preventScroll: true }); return; }
   if ((b = t.closest('a[data-ap-wa]'))) {          // o link abre o WhatsApp; aqui só fica registrado quando foi
     const g = apGrupoDe(b.dataset.apWa); apRegistrar(g);
-    toast(`WhatsApp aberto com a mensagem para ${g ? g.nome : b.dataset.apWa}: é só enviar.`);
+    toast(apWaAviso(g ? g.nome : b.dataset.apWa));
     setTimeout(() => pnRepintar(), 80); return;
   }
   if ((b = t.closest('[data-ap-copiar]'))) {
     const g = apGrupoDe(b.dataset.apCopiar); if (!g) return;
     copiarTexto(apMsg(g)).then(ok => toast(ok ? `Mensagem para ${g.nome} copiada: cole no WhatsApp.` : 'Não consegui copiar. Tente de novo.')); return;
+  }
+  if ((b = t.closest('[data-ap-wamodo]'))) {
+    try { localStorage.setItem(AP_WA_K, b.dataset.apWamodo); } catch (er) {}
+    toast(b.dataset.apWamodo === 'app' ? 'O alerta abre direto no aplicativo do WhatsApp deste computador.' : 'O alerta abre direto no WhatsApp Web, sempre na mesma aba.');
+    pnRepintar(); const x = document.querySelector(`#pnMod [data-ap-wamodo="${b.dataset.apWamodo}"]`); if (x) x.focus({ preventScroll: true }); return;
   }
   if ((b = t.closest('[data-ap-todos]'))) { apTodos(); return; }
   if ((b = t.closest('[data-ap-novo]'))) { apCadastrar('', ''); return; }
