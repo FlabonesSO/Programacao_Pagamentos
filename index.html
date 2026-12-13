@@ -3847,6 +3847,79 @@ button.ap-campo:hover{border-color:var(--brand-2)}
 .ap-acoes{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:10px 14px}
 .ap-abrir{display:flex;flex-direction:column;gap:4px}
 .ap-abrir>span{font-size:12px;font-weight:650;color:var(--muted)}
+
+/* ---------- v165 · Separar comprovantes ---------- */
+.cs-cab{align-items:flex-start}
+.cs-cab p{max-width:78ch}
+.cs-volta{appearance:none;border:0;background:none;padding:0 0 6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand-2);cursor:pointer;display:inline-flex;gap:6px}
+.cs-volta:hover{text-decoration:underline;text-underline-offset:2px}
+.cs-volta:focus-visible,.cs-troca:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.cs-mais{position:relative;cursor:pointer}
+.cs-mais:focus-within{outline:2px solid var(--brand-2);outline-offset:2px}
+.cs-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:260px;padding:32px 24px;border:2px dashed var(--line);border-radius:16px;background:var(--surface);cursor:pointer;color:var(--muted);font-size:13.5px;transition:border-color .15s,background .15s}
+.cs-drop b{font-size:17px;color:var(--text)}
+.cs-drop u{color:var(--brand-2);text-underline-offset:2px}
+.cs-drop small{margin-top:8px;font-size:12px;color:var(--faint)}
+.cs-drop:hover,.cs-drop.sobre{border-color:var(--brand-2);background:var(--brand-soft)}
+.cs-drop:focus-within{outline:2px solid var(--brand-2);outline-offset:3px}
+.cs-drop-ic{width:46px;height:46px;color:var(--brand-2)}
+.cs-drop-ic svg{width:100%;height:100%}
+.cs-lendo{cursor:default;flex-direction:row;gap:12px}
+.cs-lendo:hover{border-color:var(--line);background:var(--surface)}
+.cs-spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--brand-soft);border-top-color:var(--brand-2);animation:cs-gira .8s linear infinite}
+@keyframes cs-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cs-spin{animation:none}}
+.cs-tots small{font-size:11.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.cs-tots>div.cs-tile-av{border-color:var(--warn-line);background:color-mix(in srgb,var(--warn-bg) 55%,var(--surface))}
+.cs-tots>div.cs-tile-av b{color:var(--warn)}
+.cs-modelo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cs-modelo-l{display:flex;align-items:center;gap:8px;flex:1 1 460px;min-width:0}
+.cs-modelo-l label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.cs-modelo-l input{flex:1;min-width:0;font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.cs-modelo-l input:focus-visible{outline:2px solid var(--brand-2);outline-offset:0;border-color:var(--brand-2)}
+.cs-ext{font-size:12.5px;color:var(--muted)}
+.cs-tw{margin-bottom:70px}
+.cs-t td{vertical-align:middle}
+.cs-t tr.sel td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.cs-t tr.cs-conf td.cs-hist{background:color-mix(in srgb,var(--warn-bg) 60%,transparent)}
+.cs-pg{color:var(--muted);width:44px}
+.cs-tp{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.cs-tp[data-tp="PIX"]{color:#0f6a5d;background:#e3f4f1;border-color:#b9e2da}
+.cs-tp[data-tp="Boleto"]{color:var(--brand);background:var(--brand-soft);border-color:transparent}
+.cs-tp[data-tp="TED"],.cs-tp[data-tp="Transferência"]{color:#5b3fa0;background:#efeafa;border-color:#ddd2f3}
+.cs-tp[data-tp="DARF"],.cs-tp[data-tp="GPS"],.cs-tp[data-tp="FGTS"]{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.cs-fav{max-width:240px}
+.cs-fav b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-fav small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-hist{min-width:220px;max-width:300px}
+.cs-hist>span{display:block}
+.cs-tit{font-weight:700;font-variant-numeric:tabular-nums}
+.cs-rz{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-lg{display:inline-block!important;margin-top:2px;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.cs-lg-valor{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.cs-lg-man,.cs-lg-soma{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.cs-troca{appearance:none;border:0;background:none;padding:2px 0 0;font:inherit;font-size:12px;font-weight:700;color:var(--brand-2);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cs-nm{min-width:340px}
+.cs-nome{width:100%;min-width:320px;font:inherit;font-size:12.5px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.cs-nome:focus-visible{outline:2px solid var(--brand-2);outline-offset:0;border-color:var(--brand-2)}
+.cs-ac{white-space:nowrap}
+.cs-ac .btn+.btn{margin-left:4px}
+.cs-barra{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:-58px;padding:10px 14px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 8px 24px rgba(10,30,60,.22)}
+.cs-barra .meta{color:rgba(255,255,255,.8)}
+.cs-barra-ac{margin-left:auto;display:flex;gap:8px}
+.cs-barra .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.cs-barra .btn.imp{background:#fff;color:var(--brand);border-color:#fff;font-weight:800}
+.cs-barra .btn:disabled{opacity:.55}
+.cs-dlg{width:min(680px,94vw)}
+.cs-dlg-c{margin:0 0 10px;font-size:13.5px}
+.cs-dlg-q{margin-bottom:8px}
+.cs-dlg-l{display:flex;flex-direction:column;gap:4px;max-height:min(50vh,420px);overflow:auto;padding:2px}
+.cs-op{display:flex;gap:10px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:13px}
+.cs-op.igual{border-color:var(--ok-line);background:color-mix(in srgb,var(--ok-bg) 50%,var(--surface))}
+.cs-op small{display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cs-op input{margin-top:3px}
+.cs-dlg-s{margin:8px 0 0;font-size:12.5px;font-weight:650;color:var(--muted);min-height:1.2em}
+@media print{.cs-barra,.cs-modelo,.cs-f,.cs-ac,.cs-troca{display:none!important}}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -16183,7 +16256,7 @@ function pnPintar() {
       <nav class="pn-nav" aria-label="Painel">${pnAbasOk().map(([k, t]) => `<button type="button" class="pn-tab${PN.aba === k ? ' on' : ''}" data-pn-aba="${k}"${PN.aba === k ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
       ${soP ? `<div class="pn-nuv" id="pnNuv">${pnTemCalc() ? '<button type="button" class="btn pn-rc" data-pn-rc>Calculadora REIDI</button>' : ''}</div>` : `<button type="button" class="btn imp pn-prog" data-pn-prog>${PN_SVG.prog}<span class="pn-prog-l">Acessar Programação Operacional de Pagamentos</span><span class="pn-prog-c">Programação</span></button>`}
     </header>
-    <main class="pn-mesa${PN.aba === 'lancamentos' || PN.aba === 'historico' || PN.aba === 'boletim' || PN.aba === 'aprovacao' ? ' larga' : ''}" id="pnMesa">${PN.aba === 'lancamentos' ? pnLancHtml() : PN.aba === 'historico' ? pnHistHtml() : PN.aba === 'boletim' ? pnBolHtml() : PN.aba === 'aprovacao' ? pnApHtml() : pnAnaliseHtml()}</main>`;
+    <main class="pn-mesa${PN.aba === 'lancamentos' || PN.aba === 'historico' || PN.aba === 'boletim' || PN.aba === 'aprovacao' ? ' larga' : ''}" id="pnMesa">${PN.aba === 'lancamentos' ? pnLancHtml() : PN.aba === 'historico' ? (CS.on ? pnCompHtml() : pnHistHtml()) : PN.aba === 'boletim' ? pnBolHtml() : PN.aba === 'aprovacao' ? pnApHtml() : pnAnaliseHtml()}</main>`;
   pnNuvLugar(nb);      // v127
 }
 function pnSeloAcesso() {                 // v125: quem só consulta vê o próprio nível (e até quando vale)
@@ -16622,7 +16695,7 @@ function pnHistHtml() {
   const chip = (attr, k, t, on) => `<button type="button" class="pn-chip${on ? ' on' : ''}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
   const tipos = [...new Set(todos.map(r => String(r.tp || '').trim().toUpperCase()).filter(Boolean))].sort(); if (f.tp && !tipos.includes(f.tp)) tipos.push(f.tp);
   const ids = new Set(todos.map(r => r.id)); for (const k of [...PN.hsel]) if (!ids.has(k)) PN.hsel.delete(k);      // seleção: só o que ainda existe
-  const cab = `<div class="pn-sh pn-an-cab"><h2>Histórico de pagamentos</h2><div class="ph-acoes">${leitor ? '' : '<button type="button" class="btn sm" data-ph-imp>Importar programações anteriores</button>'}${pnExporta() ? `<button type="button" class="btn sm" data-ph-xls${R.length ? '' : ' disabled'}>Baixar Excel</button>` : ''}</div></div>`;
+  const cab = `<div class="pn-sh pn-an-cab"><h2>Histórico de pagamentos</h2><div class="ph-acoes"><button type="button" class="btn sm" data-cs-abrir-tela title="Um PDF com vários comprovantes do banco vira um PDF por comprovante, com o nome pronto">Separar comprovantes</button>${leitor ? '' : '<button type="button" class="btn sm" data-ph-imp>Importar programações anteriores</button>'}${pnExporta() ? `<button type="button" class="btn sm" data-ph-xls${R.length ? '' : ' disabled'}>Baixar Excel</button>` : ''}</div></div>`;
   const filtros = `<div class="pn-filt ph-f" role="search">
       <div class="pn-fb"><span id="phBRot">Banco</span><div class="pn-seg" role="group" aria-labelledby="phBRot">${[['', 'Todos']].concat(bancos.map(b => [b.id, 'Ver ' + pnSigla(b)])).map(([k, t]) => chip('data-ph-b', k, t, f.banco === k)).join('')}</div></div>
       <div class="pn-fb"><span id="phPRot">Pagamento</span><div class="pn-seg" role="group" aria-labelledby="phPRot">${[['90', 'Últimos 90 dias'], ['mes', 'Este mês'], ['ant', 'Mês passado'], ['tudo', 'Tudo']].map(([k, t]) => chip('data-ph-per', k, t, f.per === k)).join('')}</div></div>
@@ -18745,6 +18818,398 @@ document.addEventListener('input', e => {
   }
   if (t.matches('#pnMod [data-ap-msg]')) { apPrevia(t.value); clearTimeout(apMsgT); const v = t.value; apMsgT = setTimeout(() => apMsgSalvar(v), 400); }
 });
+
+/* ---------- v165 · Separar comprovantes (dentro do Histórico de pagamentos) ----------
+   Um PDF do banco com vários comprovantes (ex.: Santander "Pagamento a Fornecedores · Emissão 2ª Via", um por página)
+   vira um PDF por comprovante, já com o nome do arquivo. Tudo acontece no navegador: o PDF não sai do computador.
+   · lê o texto de cada página com o pdf.js (o mesmo da conferência) pela posição dos rótulos: o valor fica embaixo do
+     rótulo (mesma coluna) ou na mesma linha, à direita (layout do DARF);
+   · reconhece Boleto (pagamento de títulos), PIX, TED, Transferência (crédito em conta), DARF e outros comprovantes;
+     página sem cabeçalho de comprovante é continuação da anterior (comprovante com mais de uma página);
+   · liga cada comprovante ao título do Histórico de pagamentos: mesmo valor, mesma data (até 5 dias de diferença) e
+     CNPJ/CPF ou nome parecido; sem isso, só pelo valor e data quando não há outro igual; e a soma de vários títulos do
+     mesmo fornecedor no mesmo dia;
+   · separa as páginas com o pdf-lib (carregado na primeira vez) e entrega um ZIP, uma pasta escolhida ou um por um.
+   O modelo do nome fica neste computador (chave sem "csd_", não vai para a nuvem). */
+const CS = { on: false, itens: [], arqs: [], f: '', tp: '', q: '', lendo: '', sel: new Set(), fontes: new Map() };
+const CS_K = 'comprovantes_modelo_nome';
+const CS_MODELO0 = '{data} - {favorecido} - {titulo} - {valor}';
+const CS_CAMPOS = [['{data}', 'a data do pagamento (18-11-2026)'], ['{favorecido}', 'quem recebeu (a razão social do histórico, quando ligado)'], ['{titulo}', 'o tipo e o número do título (NF 000017727)'],
+  ['{valor}', 'o valor (4.001,40)'], ['{tipo}', 'Boleto, PIX, TED, Transferência ou DARF'], ['{fornecedor}', 'o código do fornecedor no TOTVS'], ['{doc}', 'o nº do compromisso no banco']];
+const CS_LIG = { doc: ['CNPJ', 'Mesmo CNPJ/CPF, valor e data'], nome: ['nome', 'Nome parecido, mesmo valor e data'], valor: ['valor e data', 'Só pelo valor e pela data: confira'],
+  soma: ['soma', 'Soma de títulos do mesmo fornecedor no dia'], man: ['manual', 'Ligado por você'] };
+const CS_RE = { data: /^\d{2}\/\d{2}\/\d{4}$/, valor: /^(R\$\s*)?\d{1,3}(\.\d{3})*,\d{2}$/, doc: /^[\d*]{2,3}\.[\d*]{3}\.[\d*]{3}(\/[\d*]{4})?-[\d*]{2}$/ };
+const csIso = s => { const m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+const csNum = s => { const v = +String(s || '').replace(/[^\d,]/g, '').replace(',', '.'); return isFinite(v) ? Math.round(v * 100) / 100 : NaN; };
+const csBR = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const csDig = s => String(s || '').replace(/\D/g, '');
+const csDias = (a, b) => Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b + 'T12:00:00Z')) / 864e5);
+const csModelo = () => { let m = ''; try { m = localStorage.getItem(CS_K) || ''; } catch (e) {} return m.trim() ? m : CS_MODELO0; };
+
+/* ---------- bibliotecas ---------- */
+let csLibP = null;
+function csPdfLib() {                 // pdf-lib (separar as páginas), carregada só quando precisa
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  if (csLibP) return csLibP;
+  const urls = ['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js', 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'];
+  const carrega = u => new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.async = true;
+    s.onload = () => (window.PDFLib ? res(window.PDFLib) : rej(new Error('pdf-lib'))); s.onerror = () => { s.remove(); rej(new Error('pdf-lib')); }; document.head.appendChild(s); });
+  csLibP = urls.reduce((p, u) => p.catch(() => carrega(u)), Promise.reject(new Error('início')))
+    .catch(() => { csLibP = null; throw new Error('Não consegui carregar o separador de PDF. Verifique a internet e tente de novo.'); });
+  return csLibP;
+}
+async function csTexto(bytes, aviso) {          // [{ n, I: [{ s, x, y, w }] }] por página
+  if (!window.pdfjsLib) throw new Error('O leitor de PDF não carregou. Verifique a internet e recarregue a página.');
+  if (!pdfjsLib.GlobalWorkerOptions.workerSrc) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const doc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise, out = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    if (aviso) aviso(n, doc.numPages);
+    const tc = await (await doc.getPage(n)).getTextContent();
+    out.push({ n, I: tc.items.filter(i => i.str && i.str.trim()).map(i => ({ s: i.str.replace(/\s+/g, ' ').trim(), x: i.transform[4], y: i.transform[5], w: i.width || 0 })) });
+  }
+  try { doc.destroy(); } catch (e) {}
+  return out;
+}
+
+/* ---------- uma página → dados do comprovante ---------- */
+function csPagina(I) {
+  const rot = (re, abaixoDe) => I.filter(i => re.test(i.s) && (!abaixoDe || i.y < abaixoDe.y - 1)).sort((a, b) => b.y - a.y)[0] || null;
+  const naoRot = s => !/:$/.test(s) && !/^(Nome|CNPJ\/CPF|CPF\/CNPJ|Valor|Data|Agência|Conta|Banco)\b/i.test(s);
+  function val(re, ok = naoRot, abaixoDe) {      // o valor do rótulo: no mesmo item, embaixo (mesma coluna) ou à direita, na mesma linha
+    const l = rot(re, abaixoDe); if (!l) return '';
+    const cauda = l.s.replace(re, '').replace(/^[:\s]+/, '').trim(); if (cauda && ok(cauda)) return cauda;
+    const baixo = I.filter(i => i !== l && Math.abs(i.x - l.x) <= 4 && i.y < l.y - 3 && l.y - i.y <= 22).sort((a, b) => b.y - a.y)[0];
+    if (baixo && ok(baixo.s)) return baixo.s;
+    const lado = I.filter(i => i !== l && Math.abs(i.y - l.y) <= 2.5 && i.x > l.x + l.w - 2 && i.x - (l.x + l.w) < 260).sort((a, b) => a.x - b.x)[0];
+    return lado && ok(lado.s) ? lado.s : '';
+  }
+  const tem = re => I.some(i => re.test(i.s)), eData = s => CS_RE.data.test(s), eValor = s => CS_RE.valor.test(s), eDoc = s => CS_RE.doc.test(s);
+  const tipo = tem(/Pagamento de T[ií]tulos/i) ? 'Boleto' : tem(/Pagamento de PIX/i) ? 'PIX' : tem(/\bDARF\b/) ? 'DARF' : tem(/\bGPS\b|Previd[eê]ncia/i) ? 'GPS'
+    : tem(/\bFGTS\b/) ? 'FGTS' : tem(/Concession[aá]ria|Conta de Consumo/i) ? 'Concessionária'
+    : tem(/Cr[eé]dito ao Favorecido/i) ? (tem(/^TED\b/) || tem(/^Dados do Destinat[aá]rio$/i) ? 'TED' : 'Transferência')
+    : tem(/^COMPROVANTE\b|Comprovante de/i) ? 'Comprovante' : '';
+  const c = { tipo, nome: '', doc: '', nome2: '', doc2: '', valor: NaN, data: '', id: '', inst: '' };
+  if (tipo === 'Boleto') {
+    c.nome = val(/^Nome\/Raz[aã]o Social do Benefici[aá]rio Original/i); c.doc = val(/^CPF\/CNPJ do Benefici[aá]rio Original/i, eDoc);
+    c.nome2 = val(/^Nome\/Raz[aã]o Social do Sacador Avalista/i); c.doc2 = val(/^CPF\/CNPJ do Sacador Avalista/i, eDoc);
+  } else if (/^(PIX|TED|Transferência)$/.test(tipo)) {
+    const h = rot(/^Dados do (Favorecido|Destinat[aá]rio|Recebedor)$/i);
+    c.nome = val(/^Nome$/i, naoRot, h); c.doc = val(/^(CNPJ\/CPF|CPF\/CNPJ)$/i, eDoc, h);
+  } else if (/^(DARF|GPS|FGTS)$/.test(tipo)) {
+    c.nome = tipo;
+  } else if (tipo) {
+    c.nome = val(/^(Favorecido|Benefici[aá]rio|Recebedor|Destinat[aá]rio|Nome)(:|$)/i);
+  }
+  const v = val(/^Valor$/i, eValor) || val(/^Valor Total:?/i, eValor) || val(/^Valor (a Pagar|Pago|do Pagamento|Cobrado|do Documento):?/i, eValor);
+  c.valor = csNum(v);
+  c.data = csIso(val(/^Data do Cr[eé]dito$/i, eData) || val(/^Data de Pagamento:?/i, eData) || val(/^Data (da Transa[cç][aã]o|do Pagamento|de D[eé]bito|da Opera[cç][aã]o):?/i, eData)
+    || (I.find(i => eData(i.s)) || {}).s);
+  c.id = val(/^No\. compromisso banco$/i, s => /^\d{4,}$/.test(s)) || val(/^N[uú]mero do Documento:?/i, s => /\d/.test(s)) || val(/^ID\/Transa[cç][aã]o:?/i, s => /\w{8,}/.test(s));
+  c.inst = val(/^Institui[cç][aã]o Financeira Favorecida$/i);
+  c.inicio = !!tipo || (isFinite(c.valor) && !!c.data);
+  return c;
+}
+function csSeparar(paginas, arq) {               // páginas → comprovantes (página sem cabeçalho = continuação)
+  const L = [];
+  for (const p of paginas) {
+    const c = csPagina(p.I);
+    if (!c.inicio && L.length && L[L.length - 1].arq === arq) { L[L.length - 1].pags.push(p.n); continue; }
+    L.push({ ...c, arq, pags: [p.n], tipo: c.tipo || 'Comprovante' });
+  }
+  return L;
+}
+
+/* ---------- ligar ao Histórico de pagamentos ---------- */
+const CS_VAZIO = new Set(['LTDA', 'EIRELI', 'ME', 'EPP', 'SA', 'S/A', 'DE', 'DA', 'DO', 'DAS', 'DOS', 'E', 'COM', 'COMERCIO', 'COMERCIAL', 'SERVICOS', 'IND', 'INDUSTRIA', 'BCO', 'BANCO', 'BRASIL', 'GRUPO', 'CIA']);
+const csTok = s => new Set(String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().split(/[^A-Z0-9]+/).filter(t => t.length >= 3 && !CS_VAZIO.has(t)));
+function csNomeNota(a, b) { const A = csTok(a), B = csTok(b); if (!A.size || !B.size) return 0; let n = 0; for (const t of A) if (B.has(t)) n++; return n / Math.min(A.size, B.size); }
+function csDocNota(m, d) {                       // m: CNPJ/CPF do comprovante (pode vir mascarado: 04.***.***/****-73); d: dígitos do histórico
+  if (!m || !d) return 0; const dm = csDig(m);
+  if (!/\*/.test(m)) return dm === d ? 100 : dm.length === 14 && d.length === 14 && dm.slice(0, 8) === d.slice(0, 8) ? 80 : 0;
+  const fmtd = d.length === 14 ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : d.length === 11 ? d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4') : '';
+  if (!fmtd || fmtd.length !== m.length) return 0;
+  for (let i = 0; i < m.length; i++) if (m[i] !== '*' && m[i] !== fmtd[i]) return 0;
+  return 60;
+}
+function csNota(c, x) {
+  const doc = Math.max(csDocNota(c.doc, x.doc), csDocNota(c.doc2, x.doc));
+  const nome = Math.round(Math.max(csNomeNota(c.nome, x.nome), csNomeNota(c.nome2, x.nome)) * 50);
+  return Math.max(doc, nome);
+}
+const csPago = r => { try { return r.aj && typeof ajValor === 'function' ? ajValor(r.aj, r.valor) : r.valor; } catch (e) { return r.valor; } };
+function csHist() { try { return phTodos().filter(r => r.pag).map(r => ({ r, v: cent(+csPago(r) || 0), d: String(r.pag).slice(0, 10), doc: csDig(r.doc), nome: r.razao })); } catch (e) { return []; } }
+function csLigar(L, H = csHist()) {
+  const usados = new Set();
+  for (const c of L) if (c.lig && c.lig.conf === 'man') c.lig.rows.forEach(r => usados.add(r.id));      // o que foi ligado à mão fica
+  for (const c of L) if (!(c.lig && c.lig.conf === 'man')) c.lig = null;
+  const pares = [];
+  L.forEach((c, ci) => { if (c.lig || c.semLig || !isFinite(c.valor) || !c.data) return;
+    H.forEach((x, ri) => { if (usados.has(x.r.id) || Math.abs(x.v - c.valor) > 0.005) return; const dd = Math.abs(csDias(x.d, c.data)); if (dd > 5) return;
+      pares.push({ ci, ri, s: csNota(c, x) - dd * 4 + (dd ? 0 : 5), dd }); }); });
+  pares.sort((a, b) => b.s - a.s || a.dd - b.dd);
+  const porC = new Map(), porR = new Map();
+  for (const p of pares) { porC.set(p.ci, (porC.get(p.ci) || 0) + 1); porR.set(p.ri, (porR.get(p.ri) || 0) + 1); }
+  for (const p of pares) {
+    const c = L[p.ci], x = H[p.ri]; if (c.lig || usados.has(x.r.id)) continue;
+    const docsDiferem = !!(c.doc && !/\*/.test(c.doc) && x.doc) && !csDocNota(c.doc, x.doc) && !csDocNota(c.doc2, x.doc);      // CNPJ dos dois lados e diferentes: não liga só pelo valor
+    const forte = p.s >= 25, unico = p.dd === 0 && porC.get(p.ci) === 1 && porR.get(p.ri) === 1 && !docsDiferem;
+    if (!forte && !unico) continue;
+    const n = csNota(c, x); c.lig = { rows: [x.r], conf: n >= 60 ? 'doc' : n >= 25 ? 'nome' : 'valor' }; usados.add(x.r.id);
+  }
+  for (const c of L) {                           // um pagamento para vários títulos do mesmo fornecedor no dia
+    if (c.lig || c.semLig || !isFinite(c.valor) || !c.data) continue;
+    const cand = H.filter(x => !usados.has(x.r.id) && x.d === c.data && x.v < c.valor + 0.005 && csNota(c, x) >= 25).slice(0, 16);
+    if (cand.length < 2) continue;
+    let achou = null; const alvo = Math.round(c.valor * 100), V = cand.map(x => Math.round(x.v * 100));
+    for (let m = 3; m < (1 << cand.length) && !achou; m++) { if ((m & (m - 1)) === 0) continue; let s = 0; for (let i = 0; i < cand.length; i++) if (m & (1 << i)) s += V[i]; if (s === alvo) achou = cand.filter((_, i) => m & (1 << i)); }
+    if (achou) { achou.forEach(x => usados.add(x.r.id)); c.lig = { rows: achou.map(x => x.r), conf: 'soma' }; }
+  }
+  return L;
+}
+
+/* ---------- nome do arquivo ---------- */
+const csTitTxt = r => [String(r.tp || '').trim(), String(r.tit || '').trim()].filter(Boolean).join(' ') + (String(r.parc || '').trim() ? '-' + String(r.parc).trim() : '');
+function csNomeAuto(c, modelo = csModelo()) {
+  const R = c.lig ? c.lig.rows : [];
+  const v = { data: c.data ? c.data.split('-').reverse().join('-') : '', favorecido: R.length ? R[0].razao : c.nome || c.nome2 || c.tipo, titulo: R.map(csTitTxt).join(' + '),
+    valor: isFinite(c.valor) ? csBR(c.valor) : '', tipo: c.tipo, fornecedor: R.length ? String(R[0].cod || '') : '', doc: c.id || '' };
+  let s = modelo.replace(/\{(data|favorecido|titulo|valor|tipo|fornecedor|doc)\}/g, (m, k) => v[k] || '');
+  s = s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/(\s*[-_]\s*){2,}/g, ' - ').replace(/^\s*[-_]\s*|\s*[-_]\s*$/g, '').replace(/\s+/g, ' ').trim();
+  return (s || 'comprovante pagina ' + c.pags[0]).slice(0, 150).trim();
+}
+const csLimpo = s => String(s || '').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 150);
+function csNomes(L = CS.itens) {                 // nome final de cada um (sem repetir: " (2)", " (3)")
+  const vistos = new Map();
+  return L.map(c => { const b = (c.nomeMan != null && csLimpo(c.nomeMan)) || csNomeAuto(c), k = b.toLowerCase(), n = (vistos.get(k) || 0) + 1; vistos.set(k, n); return (n > 1 ? `${b} (${n})` : b) + '.pdf'; });
+}
+
+/* ---------- ler arquivos ---------- */
+async function csLer(files) {
+  const pdfs = [...files].filter(f => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+  if (!pdfs.length) { toast('Escolha um arquivo PDF com os comprovantes.'); return; }
+  CS.lendo = 'Abrindo o PDF…'; pnRepintar();
+  let novos = 0;
+  try {
+    for (const f of pdfs) {
+      const bytes = new Uint8Array(await f.arrayBuffer()), ai = CS.arqs.length;
+      const pags = await csTexto(bytes, (n, t) => { CS.lendo = `Lendo ${pdfs.length > 1 ? f.name + ': ' : ''}página ${n} de ${t}…`; const e = document.getElementById('csProg'); if (e) e.textContent = CS.lendo; });
+      const L = csSeparar(pags, ai);
+      CS.arqs.push({ nome: f.name, bytes, pags: pags.length });
+      L.forEach(c => { c.i = CS.itens.length; CS.itens.push(c); CS.sel.add(c.i); }); novos += L.length;
+    }
+    csLigar(CS.itens);
+    const lig = CS.itens.filter(c => c.lig).length;
+    toast(`${plural(novos, 'comprovante separado', 'comprovantes separados')}${lig ? `; ${lig} ligados ao histórico` : ''}. Confira os nomes e baixe.`);
+  } catch (e) { console.error('Separar comprovantes:', e); toast(e.message || 'Não consegui ler o PDF.'); }
+  CS.lendo = ''; pnRepintar();
+}
+async function csFonte(ai) {
+  if (CS.fontes.has(ai)) return CS.fontes.get(ai);
+  const PL = await csPdfLib(), p = PL.PDFDocument.load(CS.arqs[ai].bytes, { ignoreEncryption: true }); CS.fontes.set(ai, p);
+  try { return await p; } catch (e) { CS.fontes.delete(ai); throw e; }
+}
+async function csGerar(c, nome) {
+  const PL = await csPdfLib(), src = await csFonte(c.arq), d = await PL.PDFDocument.create();
+  (await d.copyPages(src, c.pags.map(n => n - 1))).forEach(p => d.addPage(p));
+  d.setTitle(nome.replace(/\.pdf$/i, '')); d.setCreator('Programação de Pagamentos · Separar comprovantes'); d.setProducer('pdf-lib');
+  return d.save();
+}
+function csBaixar(blob, nome) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+const csEscolhidos = () => CS.itens.filter(c => CS.sel.has(c.i));
+async function csArquivos(L) {
+  const nomes = csNomes(), out = [];
+  for (const c of L) { const e = document.getElementById('csProg2'); if (e) e.textContent = `Separando ${out.length + 1} de ${L.length}…`; out.push({ name: nomes[c.i], data: await csGerar(c, nomes[c.i]) }); }
+  return out;
+}
+async function csZip() {
+  const L = csEscolhidos(); if (!L.length) { toast('Marque ao menos um comprovante.'); return; }
+  try {
+    CS.ocupado = true; pnRepintar();
+    const F = await csArquivos(L), z = XB.zip(F), d = L.map(c => c.data).filter(Boolean).sort();
+    csBaixar(new Blob([z], { type: 'application/zip' }), `COMPROVANTES_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}_${(d[0] || hojeISO()).replace(/-/g, '')}${d.length && d[d.length - 1] !== d[0] ? '_A_' + d[d.length - 1].replace(/-/g, '') : ''}.zip`);
+    toast(`ZIP com ${plural(F.length, 'comprovante')} baixado.`);
+  } catch (e) { console.error(e); toast(e.message || 'Não consegui montar o ZIP.'); }
+  CS.ocupado = false; pnRepintar();
+}
+async function csPasta() {
+  const L = csEscolhidos(); if (!L.length) { toast('Marque ao menos um comprovante.'); return; }
+  if (typeof window.showDirectoryPicker !== 'function') { toast('Este navegador não salva direto numa pasta: use "Baixar ZIP".'); return; }
+  let dir; try { dir = await window.showDirectoryPicker({ id: 'comprovantes', mode: 'readwrite' }); } catch (e) { return; }      // cancelou
+  try {
+    CS.ocupado = true; pnRepintar();
+    const F = await csArquivos(L);
+    for (const f of F) { const h = await dir.getFileHandle(f.name, { create: true }), w = await h.createWritable(); await w.write(f.data); await w.close(); }
+    toast(`${plural(F.length, 'comprovante salvo', 'comprovantes salvos')} na pasta ${dir.name}.`);
+  } catch (e) { console.error(e); toast('Não consegui salvar na pasta: ' + (e.message || e)); }
+  CS.ocupado = false; pnRepintar();
+}
+async function csAbrir(i) {
+  const c = CS.itens[i]; if (!c) return;
+  const jan = window.open('', '_blank');                    // abre já no clique (o navegador não bloqueia) e recebe o PDF depois
+  try { const nome = csNomes()[i], b = await csGerar(c, nome), u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+    if (jan) jan.location.href = u; else csBaixar(new Blob([b], { type: 'application/pdf' }), nome); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+  catch (e) { if (jan) jan.close(); toast(e.message || 'Não consegui abrir o comprovante.'); }
+}
+async function csUm(i) {
+  const c = CS.itens[i]; if (!c) return;
+  try { const nome = csNomes()[i]; csBaixar(new Blob([await csGerar(c, nome)], { type: 'application/pdf' }), nome); } catch (e) { toast(e.message || 'Não consegui separar este comprovante.'); }
+}
+function csExcel() {
+  const L = csFiltrados(); if (!L.length) return; const nomes = csNomes();
+  const rows = L.map(c => ({ 'PÁGINA': c.pags.join(', '), 'TIPO': c.tipo, 'FAVORECIDO': c.nome || c.nome2 || '', 'CNPJ/CPF': c.doc || c.doc2 || '', 'DATA': c.data ? dx(c.data) : null, 'VALOR': isFinite(c.valor) ? c.valor : null,
+    'TÍTULO NO HISTÓRICO': c.lig ? c.lig.rows.map(csTitTxt).join(' + ') : '', 'FORNECEDOR NO HISTÓRICO': c.lig ? c.lig.rows[0].razao : '', 'LIGAÇÃO': c.lig ? CS_LIG[c.lig.conf][1] : 'Sem título no histórico',
+    'Nº NO BANCO': c.id || '', 'ARQUIVO': nomes[c.i] }));
+  const wb = XW.utils.book_new(); XW.utils.book_append_sheet(wb, folhaF(rows, [8, 13, 40, 20, 12, 15, 26, 40, 30, 14, 60], 'Nenhum comprovante'), 'COMPROVANTES');
+  XW.writeFile(wb, `COMPROVANTES_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}_${hojeISO().replace(/-/g, '')}.xlsx`, { sub: [pnEmp().nome, CS.arqs.map(a => a.nome).join(', '), plural(L.length, 'comprovante')].join(' · ') });
+}
+
+/* ---------- tela ---------- */
+function csFiltrados() {
+  const q = Core.norm(CS.q || '');
+  return CS.itens.filter(c => (!CS.f || (CS.f === 'lig' ? !!c.lig : CS.f === 'conf' ? !!c.lig && c.lig.conf === 'valor' : !c.lig)) && (!CS.tp || c.tipo === CS.tp)
+    && (!q || Core.norm([c.nome, c.nome2, c.doc, c.tipo, c.id, csBR(c.valor), c.lig ? c.lig.rows.map(r => r.razao + ' ' + csTitTxt(r)).join(' ') : ''].join(' ')).includes(q)));
+}
+function pnCompHtml() {
+  const cab = `<div class="pn-sh pn-an-cab cs-cab"><div><button type="button" class="cs-volta" data-cs-sair><span aria-hidden="true">←</span> Histórico de pagamentos</button><h2>Separar comprovantes</h2>
+      <p>O PDF do banco com vários comprovantes vira um PDF por comprovante, com o nome pronto. O arquivo é lido aqui no navegador e não sai do seu computador.</p></div>
+    <div class="ph-acoes">${CS.itens.length ? `<label class="btn sm cs-mais">Juntar outro PDF<input type="file" accept="application/pdf,.pdf" multiple data-cs-arq class="sr-only"></label>${pnExporta() ? '<button type="button" class="btn sm" data-cs-xls>Excel da lista</button>' : ''}<button type="button" class="btn sm ghost" data-cs-limpar>Começar de novo</button>` : ''}</div></div>`;
+  if (CS.lendo) return `<div class="pn-an cs">${cab}<div class="cs-drop cs-lendo" role="status" aria-live="polite"><span class="cs-spin" aria-hidden="true"></span><b id="csProg">${esc(CS.lendo)}</b></div></div>`;
+  if (!CS.itens.length) return `<div class="pn-an cs">${cab}<label class="cs-drop" data-cs-drop><input type="file" accept="application/pdf,.pdf" multiple data-cs-arq class="sr-only">
+      <span class="cs-drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 16.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <b>Arraste aqui o PDF dos comprovantes</b><span>ou <u>clique para escolher</u>. Pode ser mais de um arquivo.</span>
+      <small>Testado com o Santander (Pagamento a Fornecedores · 2ª via): boleto, PIX, TED, transferência e DARF.</small></label></div>`;
+  const nomes = csNomes(), L = csFiltrados(), T = CS.itens, lig = T.filter(c => c.lig), tot = cent(T.reduce((s, c) => s + (isFinite(c.valor) ? c.valor : 0), 0));
+  const tits = lig.reduce((s, c) => s + c.lig.rows.length, 0), conf = lig.filter(c => c.lig.conf === 'valor').length;
+  const tots = `<section class="pn-tots cs-tots" aria-label="Resumo dos comprovantes">
+      <div><span>Comprovantes</span><b class="num">${T.length}</b><small>${esc(CS.arqs.map(a => `${a.nome} · ${plural(a.pags, 'página')}`).join(' · '))}</small></div>
+      <div><span>Valor total</span><b class="num">${fmt(tot)}</b></div>
+      <div><span>Ligados ao histórico</span><b class="num">${lig.length}</b><small>${plural(tits, 'título')}${conf ? ` · <button type="button" class="ap-lnk" data-cs-f="conf">${conf} para conferir</button>` : ''}</small></div>
+      <div class="${T.length - lig.length ? 'cs-tile-av' : ''}"><span>Sem título no histórico</span><b class="num">${T.length - lig.length}</b><small>o nome usa o favorecido do comprovante</small></div>
+    </section>`;
+  const modelo = csModelo();
+  const nomeBox = `<section class="cs-modelo" aria-labelledby="csModH"><div class="cs-modelo-l"><label id="csModH" for="csMod">Nome dos arquivos</label>
+      <input id="csMod" data-cs-modelo value="${esc(modelo)}" spellcheck="false" autocomplete="off"><span class="cs-ext">.pdf</span>
+      ${modelo !== CS_MODELO0 ? '<button type="button" class="btn sm ghost" data-cs-modelo0>Padrão</button>' : ''}</div>
+      <div class="ap-campos" role="group" aria-label="Campos para o nome">${CS_CAMPOS.map(([k, d]) => `<button type="button" class="ap-campo" data-cs-campo="${k}" title="Inserir ${d}">${k}</button>`).join('')}</div></section>`;
+  const tipos = [...new Set(T.map(c => c.tipo))].sort();
+  const chip = (attr, k, t, on) => `<button type="button" class="pn-chip${on ? ' on' : ''}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
+  const filtros = `<div class="pn-filt cs-f" role="search">
+      <div class="pn-fb"><span id="csFRot">Mostrar</span><div class="pn-seg" role="group" aria-labelledby="csFRot">${[['', 'Todos'], ['lig', 'Ligados'], ['sem', 'Sem título'], ['conf', 'Para conferir']].map(([k, t]) => chip('data-cs-f', k, t, CS.f === k)).join('')}</div></div>
+      ${tipos.length > 1 ? `<div class="pn-fb"><span id="csTRot">Tipo</span><div class="pn-seg" role="group" aria-labelledby="csTRot">${[['', 'Todos']].concat(tipos.map(t => [t, t])).map(([k, t]) => chip('data-cs-tp', k, t, CS.tp === k)).join('')}</div></div>` : ''}
+      <label class="pn-fq">Buscar<input type="search" data-cs-q value="${esc(CS.q)}" placeholder="Favorecido, CNPJ, título, valor…" autocomplete="off"></label>
+      ${pnQf('data-cs-limparf', pnTem(CS.f) + pnTem(CS.tp) + pnTem(CS.q))}
+    </div>`;
+  const todosSel = L.length && L.every(c => CS.sel.has(c.i)), algumSel = L.some(c => CS.sel.has(c.i));
+  const linhas = L.map(c => {
+    const R = c.lig ? c.lig.rows : [], lg = c.lig ? CS_LIG[c.lig.conf] : null, nm = nomes[c.i].replace(/\.pdf$/, '');
+    const hist = R.length ? `<span class="cs-tit">${esc(R.map(csTitTxt).join(' + '))}</span><span class="cs-rz" title="${esc(R[0].razao)}">${esc(R[0].razao)}</span><span class="cs-lg cs-lg-${c.lig.conf}" title="${esc(lg[1])}">${esc(lg[0])}</span>`
+      : '<span class="meta">Sem título no histórico</span>';
+    return `<tr class="${CS.sel.has(c.i) ? 'sel' : ''}${c.lig && c.lig.conf === 'valor' ? ' cs-conf' : ''}">
+      <td class="ph-ckc"><input type="checkbox" class="ph-ck" data-cs-sel="${c.i}"${CS.sel.has(c.i) ? ' checked' : ''} aria-label="Marcar o comprovante da página ${c.pags[0]}"></td>
+      <td class="num cs-pg">${c.pags.join(', ')}</td><td><span class="cs-tp" data-tp="${esc(c.tipo)}">${esc(c.tipo)}</span></td>
+      <td class="cs-fav"><b title="${esc(c.nome)}">${esc(c.nome || c.nome2 || '—')}</b>${c.nome2 && c.nome2 !== c.nome ? `<small title="Sacador avalista">${esc(c.nome2)}</small>` : ''}${c.doc ? `<small class="num">${esc(c.doc)}</small>` : ''}</td>
+      <td class="num">${c.data ? fd(c.data) : '—'}</td><td class="r num pn-val">${isFinite(c.valor) ? fmt(c.valor) : '—'}</td>
+      <td class="cs-hist">${hist}<button type="button" class="cs-troca" data-cs-ligar="${c.i}">${R.length ? 'Trocar' : 'Ligar a um título'}</button></td>
+      <td class="cs-nm"><input class="cs-nome" data-cs-nome="${c.i}" value="${esc(nm)}" aria-label="Nome do arquivo do comprovante da página ${c.pags[0]}" spellcheck="false" autocomplete="off"></td>
+      <td class="cs-ac"><button type="button" class="btn sm ghost" data-cs-abrir="${c.i}" title="Abrir este comprovante numa aba">Abrir</button><button type="button" class="btn sm ghost" data-cs-um="${c.i}" title="Baixar só este">Baixar</button></td></tr>`;
+  }).join('');
+  const tab = L.length ? `<div class="pn-tw pn-lt-w cs-tw"><table class="pn-lt cs-t"><caption class="sr-only">Comprovantes separados</caption><thead><tr>
+      <th class="ph-ckc"><input type="checkbox" class="ph-ck" data-cs-todos${todosSel ? ' checked' : ''}${!todosSel && algumSel ? ' data-meio' : ''} aria-label="Marcar todos os comprovantes da lista"></th>
+      <th class="num">Pág.</th><th>Tipo</th><th>Favorecido</th><th class="num">Data</th><th class="r">Valor</th><th>Título no histórico</th><th>Nome do arquivo</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>${linhas}</tbody></table></div>`
+    : '<div class="pn-vazio-g"><p>Nenhum comprovante com esse filtro.</p></div>';
+  const E = csEscolhidos(), soma = cent(E.reduce((s, c) => s + (isFinite(c.valor) ? c.valor : 0), 0)), pasta = typeof window.showDirectoryPicker === 'function';
+  const barra = `<div class="cs-barra" role="region" aria-label="Baixar os comprovantes"><span><b>${plural(E.length, 'comprovante marcado', 'comprovantes marcados')}</b> · ${fmt(soma)}</span><span id="csProg2" class="meta" aria-live="polite">${CS.ocupado ? 'Separando…' : ''}</span>
+      <span class="cs-barra-ac">${pasta ? `<button type="button" class="btn sm" data-cs-pasta${E.length && !CS.ocupado ? '' : ' disabled'}>Salvar numa pasta</button>` : ''}<button type="button" class="btn sm imp" data-cs-zip${E.length && !CS.ocupado ? '' : ' disabled'}>Baixar ZIP</button></span></div>`;
+  return `<div class="pn-an cs">${cab}${tots}${nomeBox}${filtros}${tab}${barra}</div>`;
+}
+
+/* ---------- ligar à mão ---------- */
+function csJanelaLigar(i) {
+  const c = CS.itens[i]; if (!c) return;
+  const H = csHist(), usadosOutros = new Set(); CS.itens.forEach(o => { if (o !== c && o.lig) o.lig.rows.forEach(r => usadosOutros.add(r.id)); });
+  const perto = x => (c.data ? Math.abs(csDias(x.d, c.data)) : 99);
+  const cand = H.filter(x => perto(x) <= 7 || (isFinite(c.valor) && Math.abs(x.v - c.valor) < 0.005))
+    .map(x => ({ x, igual: isFinite(c.valor) && Math.abs(x.v - c.valor) < 0.005, nota: csNota(c, x), dd: perto(x) }))
+    .sort((a, b) => b.igual - a.igual || b.nota - a.nota || a.dd - b.dd || Math.abs(a.x.v - c.valor) - Math.abs(b.x.v - c.valor)).slice(0, 80);
+  const atual = new Set((c.lig ? c.lig.rows : []).map(r => r.id));
+  const fundo = document.createElement('div'); fundo.className = 'modal-bg pn-dlg-bg';
+  fundo.innerHTML = `<div class="modal pn-dlg ap-dlg cs-dlg" role="dialog" aria-modal="true" aria-labelledby="csDlgT"><h3 id="csDlgT">Ligar o comprovante a títulos do histórico</h3>
+    <div class="pn-dlg-c"><p class="cs-dlg-c"><b>${esc(c.nome || c.tipo)}</b> · ${c.data ? fd(c.data) : 'sem data'} · ${isFinite(c.valor) ? fmt(c.valor) : 'sem valor'}</p>
+      <label class="pn-fq cs-dlg-q">Buscar<input type="search" data-csd-q placeholder="Fornecedor, título, valor…" autocomplete="off"></label>
+      <div class="cs-dlg-l" role="group" aria-label="Títulos do histórico">${cand.length ? cand.map(o => `<label class="cs-op${o.igual ? ' igual' : ''}" data-csd-txt="${esc(Core.norm([o.x.nome, csTitTxt(o.x.r), csBR(o.x.v), o.x.r.doc].join(' ')))}"><input type="checkbox" value="${esc(o.x.r.id)}"${atual.has(o.x.r.id) ? ' checked' : ''}>
+        <span><b>${esc(csTitTxt(o.x.r) || '—')}</b> ${esc(o.x.nome)}<small>${fd(o.x.d)} · ${fmt(o.x.v)}${o.igual ? ' · mesmo valor' : ''}${usadosOutros.has(o.x.r.id) ? ' · já ligado a outro comprovante' : ''}</small></span></label>`).join('')
+        : '<p class="meta">Nenhum título no histórico perto dessa data.</p>'}</div>
+      <p class="cs-dlg-s" aria-live="polite"></p></div>
+    <div class="mdb"><button type="button" class="btn ghost" data-csd="tirar"${c.lig ? '' : ' hidden'}>Deixar sem título</button><button type="button" class="btn" data-csd="x">Cancelar</button><button type="button" class="btn imp" data-csd="ok">Ligar</button></div></div>`;
+  const soma = () => { const ids = [...fundo.querySelectorAll('.cs-op input:checked')].map(x => x.value), v = cent(cand.filter(o => ids.includes(o.x.r.id)).reduce((s, o) => s + o.x.v, 0));
+    fundo.querySelector('.cs-dlg-s').textContent = ids.length ? `${plural(ids.length, 'título marcado', 'títulos marcados')} · ${fmt(v)}${isFinite(c.valor) && Math.abs(v - c.valor) > 0.005 ? ` (o comprovante tem ${fmt(c.valor)})` : ''}` : ''; };
+  const volta = document.activeElement;
+  const fim = () => { document.removeEventListener('keydown', tecla, true); fundo.remove(); if (volta && volta.isConnected) volta.focus({ preventScroll: true }); };
+  const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); fim(); } };
+  fundo.addEventListener('change', soma);
+  fundo.addEventListener('input', e => { if (!e.target.matches('[data-csd-q]')) return; const q = Core.norm(e.target.value); fundo.querySelectorAll('.cs-op').forEach(l => { l.hidden = !!q && !l.dataset.csdTxt.includes(q); }); });
+  fundo.addEventListener('click', e => {
+    const b = e.target.closest('[data-csd]'); if (!b && e.target !== fundo) return;
+    const a = b ? b.dataset.csd : 'x';
+    if (a === 'ok') { const ids = new Set([...fundo.querySelectorAll('.cs-op input:checked')].map(x => x.value)); const R = cand.filter(o => ids.has(o.x.r.id)).map(o => o.x.r);
+      CS.itens.forEach(o => { if (o !== c && o.lig) { o.lig.rows = o.lig.rows.filter(r => !ids.has(r.id)); if (!o.lig.rows.length) o.lig = null; } });
+      c.lig = R.length ? { rows: R, conf: 'man' } : null; c.semLig = !R.length; toast(R.length ? `Ligado a ${plural(R.length, 'título')}.` : 'Comprovante sem título.'); }
+    if (a === 'tirar') { c.lig = null; c.semLig = true; toast('Comprovante sem título no histórico.'); }
+    fim(); if (a === 'ok' || a === 'tirar') pnRepintar();
+  });
+  document.addEventListener('keydown', tecla, true);
+  document.body.appendChild(fundo); soma();
+  const q = fundo.querySelector('[data-csd-q]'); if (q) q.focus();
+}
+
+/* ---------- ações ---------- */
+const csNaTela = e => PN.aberto && PN.aba === 'historico' && !!e.target.closest && !!e.target.closest('#pnMod');
+let csQT = 0, csMT = 0;
+document.addEventListener('click', e => {
+  if (!csNaTela(e)) return;
+  const t = e.target; let b;
+  if ((b = t.closest('[data-cs-abrir-tela]'))) { CS.on = true; pnRepintar(); const x = document.querySelector('#pnMod [data-cs-drop], #pnMod [data-cs-sair]'); if (x) x.focus({ preventScroll: true }); return; }
+  if (!CS.on) return;
+  if ((b = t.closest('[data-cs-sair]'))) { CS.on = false; pnRepintar(); const x = document.querySelector('#pnMod [data-cs-abrir-tela]'); if (x) x.focus({ preventScroll: true }); return; }
+  if ((b = t.closest('[data-cs-limpar]'))) { CS.itens = []; CS.arqs = []; CS.sel.clear(); CS.fontes.clear(); CS.f = ''; CS.tp = ''; CS.q = ''; pnRepintar(); return; }
+  if ((b = t.closest('[data-cs-f]'))) { CS.f = b.dataset.csF; pnRepintar(); return; }
+  if ((b = t.closest('[data-cs-tp]'))) { CS.tp = b.dataset.csTp; pnRepintar(); return; }
+  if ((b = t.closest('[data-cs-limparf]'))) { CS.f = ''; CS.tp = ''; CS.q = ''; pnRepintar(); return; }
+  if ((b = t.closest('[data-cs-zip]'))) { csZip(); return; }
+  if ((b = t.closest('[data-cs-pasta]'))) { csPasta(); return; }
+  if ((b = t.closest('[data-cs-xls]'))) { csExcel(); return; }
+  if ((b = t.closest('[data-cs-abrir]'))) { csAbrir(+b.dataset.csAbrir); return; }
+  if ((b = t.closest('[data-cs-um]'))) { csUm(+b.dataset.csUm); return; }
+  if ((b = t.closest('[data-cs-ligar]'))) { csJanelaLigar(+b.dataset.csLigar); return; }
+  if ((b = t.closest('[data-cs-modelo0]'))) { try { localStorage.removeItem(CS_K); } catch (er) {} CS.itens.forEach(c => { delete c.nomeMan; }); pnRepintar(); return; }
+  if ((b = t.closest('[data-cs-campo]'))) {
+    const inp = document.querySelector('#pnMod [data-cs-modelo]'); if (!inp) return;
+    const s0 = inp.selectionStart ?? inp.value.length, s1 = inp.selectionEnd ?? s0, k = b.dataset.csCampo;
+    inp.value = inp.value.slice(0, s0) + k + inp.value.slice(s1); inp.focus(); inp.setSelectionRange(s0 + k.length, s0 + k.length);
+    inp.dispatchEvent(new Event('input', { bubbles: true })); return;
+  }
+});
+document.addEventListener('change', e => {
+  if (!csNaTela(e) || !CS.on) return;
+  const t = e.target;
+  if (t.matches('[data-cs-arq]')) { const f = [...(t.files || [])]; t.value = ''; if (f.length) csLer(f); return; }
+  if (t.matches('[data-cs-sel]')) { const i = +t.dataset.csSel; if (t.checked) CS.sel.add(i); else CS.sel.delete(i); pnRepintar(); const x = document.querySelector(`#pnMod [data-cs-sel="${i}"]`); if (x) x.focus({ preventScroll: true }); return; }
+  if (t.matches('[data-cs-todos]')) { const L = csFiltrados(), on = t.checked; L.forEach(c => (on ? CS.sel.add(c.i) : CS.sel.delete(c.i))); pnRepintar(); const x = document.querySelector('#pnMod [data-cs-todos]'); if (x) x.focus({ preventScroll: true }); return; }
+});
+document.addEventListener('input', e => {
+  if (!csNaTela(e) || !CS.on) return;
+  const t = e.target;
+  if (t.matches('[data-cs-q]')) { CS.q = t.value; clearTimeout(csQT); csQT = setTimeout(() => { const s = t.selectionStart; pnRepintar(); const n = document.querySelector('#pnMod [data-cs-q]'); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(s, s); } catch (er) {} } }, 250); return; }
+  if (t.matches('[data-cs-nome]')) { const c = CS.itens[+t.dataset.csNome]; if (c) c.nomeMan = t.value; return; }
+  if (t.matches('[data-cs-modelo]')) {
+    try { if (t.value.trim() && t.value !== CS_MODELO0) localStorage.setItem(CS_K, t.value); else localStorage.removeItem(CS_K); } catch (er) {}
+    CS.itens.forEach(c => { delete c.nomeMan; });
+    clearTimeout(csMT); csMT = setTimeout(() => { const s = t.selectionStart; pnRepintar(); const n = document.querySelector('#pnMod [data-cs-modelo]'); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(s, s); } catch (er) {} } }, 350);
+  }
+});
+document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('[data-cs-drop]'); if (!z) return; e.preventDefault(); z.classList.add('sobre'); });
+document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('[data-cs-drop]'); if (z) z.classList.remove('sobre'); });
+document.addEventListener('drop', e => { const z = e.target.closest && e.target.closest('[data-cs-drop]'); if (!z) return; e.preventDefault(); z.classList.remove('sobre'); const f = [...((e.dataTransfer && e.dataTransfer.files) || [])]; if (f.length) csLer(f); });
 
 (function pnIniciar() {
   if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa') return;
