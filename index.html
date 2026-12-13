@@ -824,6 +824,11 @@ body[data-banco="fres"]{--bco:var(--bco-fres);--bco-soft:var(--bco-fres-soft)}
 .ccbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
 .ccbar .ccl-t{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ccbar .ccb.on{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn);font-weight:800}
+/* v167 · C.Custo Deb. como lista suspensa na barra dos filtros */
+.cp-cc:empty{display:none}
+.sel.ccsel{cursor:pointer;text-align:left;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23334155' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;line-height:1.15;padding-top:7.5px;padding-bottom:7.5px}
+.sel.ccsel:hover{border-color:var(--brand-2)}
+.sel.ccsel.on{background-color:var(--warn-bg);border-color:var(--warn-line);color:var(--warn);font-weight:700}
 .ccind{margin-top:4px;font-size:12px;font-weight:700;color:var(--warn)}
 table.cp td.ccc{white-space:nowrap;font-size:12px}
 .ccfun{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;font-size:10px;line-height:1;padding:2px 5px;margin-left:6px;cursor:pointer;vertical-align:1px}
@@ -8506,8 +8511,10 @@ function pintarCc() {
   if (!temCc && !temTl) { bar.hidden = true; bar.innerHTML = ''; return; }
   const fora = CP.cc.length ? L.filter(c => !CP.cc.includes(c.k)) : [];
   bar.hidden = false;
-  bar.innerHTML = (temCc ? `<span class="ccl-t">C.Custo Deb.</span><button class="btn sm ccb ${CP.cc.length ? 'on' : ''}" data-cc-abrir>${CP.cc.length ? (CP.cc.length === 1 ? esc(CP.cc[0]) : plural(CP.cc.length, 'selecionado')) : `Todos (${L.length})`} ▾</button>
-    <span class="meta">${CP.cc.length ? `${plural(fora.reduce((s, c) => s + c.n, 0), 'título')} de outros centros de custo (${fmt(fora.reduce((s, c) => s + c.v, 0))}) ficam fora de todas as abas deste banco · <button class="lk" data-cc-limpar>mostrar todos</button>` : 'Mostrando todos os centros de custo. Escolha um ou mais para tratar só eles em todas as abas.'}</span>` : '')
+  const cs = $('#cpCc');      // v167: C.Custo Deb. é uma lista suspensa na barra dos filtros do Contas a Pagar
+  if (cs) cs.innerHTML = temCc ? `<button type="button" class="sel ccsel${CP.cc.length ? ' on' : ''}" data-cc-abrir aria-haspopup="dialog" title="${CP.cc.length ? `${esc(plural(fora.reduce((s, c) => s + c.n, 0), 'título'))} de outros centros de custo (${esc(fmt(fora.reduce((s, c) => s + c.v, 0)))}) ficam fora de todas as abas deste banco` : 'Escolha um ou mais centros de custo para tratar só eles em todas as abas deste banco'}">C.Custo Deb.: ${CP.cc.length ? (CP.cc.length === 1 ? esc(CP.cc[0] === '(vazio)' ? '(sem C.Custo)' : CP.cc[0]) : plural(CP.cc.length, 'selecionado')) : 'todos'}</button>` : '';
+  if (!temTl) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.innerHTML = ''
     + (temTl ? `<span class="tl-ind"><span class="ccl-t">Período</span><button class="btn sm ccb on" data-tl-ir title="Abrir a linha do tempo no Contas a Pagar">${esc(tlTxt(CP.tl.de, CP.tl.ate))}</button><span class="meta">só os vencimentos do período, em todas as abas · <button class="lk" data-tl="tudo">mostrar todos</button></span></span>` : '');
 }
 function ccAbrir(anc) {
@@ -9374,6 +9381,7 @@ function cpEsqueleto() {
       <select class="sel" id="cpVenc" aria-label="Vencimento"></select>
       <select class="sel" id="cpTipo" aria-label="Tipo do título (NF, PA...)"></select>
       <select class="sel" id="cpBord" aria-label="Num Bordero" hidden></select>
+      <span id="cpCc" class="cp-cc"></span>
       <label class="tgl" title="Janelas de pagamento: segunda e quarta. Vencimento na quinta ou sexta passa para a quarta-feira da mesma semana."><input type="checkbox" id="cpRegra"> Quinta/sexta → quarta</label>
       <input class="search" id="cpQ" placeholder="Buscar fornecedor, título, histórico, CNPJ ou valor">${qfBtn('cp')}
     </div>
@@ -9429,7 +9437,7 @@ function cpAvisos() {
   const nva = novosAviso(); if (nva) ch.push(nva);
   const altL = CP.novos ? AN.filter(a => a.situacao === 'lancado' && novoAlt(a.t.key) !== null) : [];
   if (altL.length) ch.push(['bad', `${plural(altL.length, 'título lançado', 'títulos lançados')} no banco ${altL.length > 1 ? 'mudaram' : 'mudou'} de valor no relatório novo: conferir no banco`]);
-  if (RS.dup.n) { const g = {}; RS.dup.itens.forEach(a => { const k = a.t.razao + ' · ' + fmt(a.t.valor); g[k] = (g[k] || 0) + 1; }); ch.push(['bad', 'Mesmo fornecedor e valor: ' + Object.entries(g).map(([k, n]) => n + '× ' + k).join('; ')]); }
+  // v167: sem o aviso "Mesmo fornecedor e valor" (a marca continua na linha do título)
   if (RS.docInvalido.n) ch.push(['bad', plural(RS.docInvalido.n, 'CPF/CNPJ inválido', 'CPF/CNPJ inválidos')]);
   const comPA = AN.filter(a => a.programado && paSinal(a.t));
   const nPaExt = comPA.filter(a => paSinal(a.t).nExt).length;
@@ -9454,15 +9462,13 @@ function cpAvisos() {
         L.length === 1 ? ` <button class="lk" data-ag-jan-dlg="${L[0].split('|')[0]}">mudar</button>` : '']);
     }
   }
-  if (RS.sugestoes.n) ch.push(['info', `${plural(RS.sugestoes.n, 'histórico parece', 'históricos parecem')} prestação de contas: revisar`]);
+  // v167: sem o aviso "histórico parece prestação de contas" (a marca continua na linha do título)
   const nPort = AN.filter(a => a.viaPortador && a.lancado).length;
   if (nPort) ch.push(['ok', `${plural(nPort, 'título lançado', 'títulos lançados')} no banco pela coluna Porta-dor`]);
   if (RS.quiSex.n && CP.regraQuarta) ch.push(['ok', `${plural(RS.ajusteRegra.n, 'vencimento')} de quinta/sexta → quarta`]);
   if (RS.ajusteManual.n) ch.push(['info', `${plural(RS.ajusteManual.n, 'vencimento alterado', 'vencimentos alterados')} à mão`]);
-  if (RS.parcial.n) ch.push(['info', plural(RS.parcial.n, 'pagamento parcial', 'pagamentos parciais')]);
-  const autoEx = (CP.titulos || []).filter(t => excluido(t) && exclMotivo(t));
-  if (autoEx.length) { const g = new Map(); autoEx.forEach(t => { const x = exclRot(exclMotivo(t)); g.set(x, (g.get(x) || 0) + 1); });
-    ch.push(['info', `${plural(autoEx.length, 'título excluído', 'títulos excluídos')} pelos critérios de exclusão (${[...g].map(([k, n]) => `${k}: ${n}`).join(' · ')}) · ${fmt(autoEx.reduce((s, t) => s + t.valor, 0))}`, ' <button class="lk" data-ir-excl>ver</button>']); }
+  // v167: sem o aviso "pagamento parcial" (a marca continua na linha do título)
+  // v167: sem o aviso "título excluído pelos critérios de exclusão" (a lista continua em Títulos excluídos)
   const rdp = cpTemReidi() ? reidiPend() : [];
   if (rdp.length) ch.push(['bad', `${plural(rdp.length, 'título')} no seu C.Custo sem REIDI aguardando retorno da área (${fmt(rdp.reduce((x, t) => x + t.valor, 0))})`, ' <button class="lk" data-ir-reidi>ver</button>']);
   const pas = AN.filter(a => naTabela(a) && a.t.tp === 'PA');
