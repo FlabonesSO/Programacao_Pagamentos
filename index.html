@@ -17867,7 +17867,7 @@ function bolNatHtml() {
   const optCat = (sel, vazio = 'Escolha a categoria…') => `<option value="">${vazio}</option>${cats.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('')}`;
   const uso = {}; for (const k in cfg.nat) { const c = cfg.nat[k].cat || ''; uso[c] = (uso[c] || 0) + 1; }
   const cab = `<div class="pn-sh bol-cab"><div><h2>Naturezas</h2><p class="meta">A natureza de cada título diz em que categoria ele entra no boletim (seção 3). As regras por fornecedor e histórico vêm antes da natureza. Para trocar a natureza de um título só, clique na natureza dele (seção 3 do boletim ou Projeção).</p></div>
-    <div class="bol-acoes">${ed ? '<button type="button" class="btn sm imp" data-bol-nat-novo>+ Nova natureza</button>' : ''}</div></div>`;
+    <div class="bol-acoes">${pnExporta() ? `<button type="button" class="btn sm" data-bol-nat-xls title="${BOL.nq || BOL.ncat ? 'Baixa em Excel as naturezas desta busca/categoria, mais as categorias e as regras' : 'Baixa em Excel todas as naturezas cadastradas (no modelo da aba NATUREZA_CATEGORIA), mais as categorias e as regras'}">Baixar Excel</button>` : ''}${ed ? '<button type="button" class="btn sm imp" data-bol-nat-novo>+ Nova natureza</button>' : ''}</div></div>`;
   const novas = N.length ? `<section class="bol-card bol-novas" aria-labelledby="bolNovT"><h3 id="bolNovT">${BOL_IC.alerta}${plural(N.length, 'natureza nova', 'naturezas novas')} sem categoria</h3><p class="meta">Apareceram no Histórico de pagamentos ou na projeção e ainda não estão cadastradas. Escolha a categoria e cadastre: o boletim já recalcula.</p>
       <div class="pn-tw"><table class="pn-lt"><thead><tr><th scope="col">Natureza</th><th scope="col">Descrição</th><th scope="col">Onde</th><th scope="col" class="r">Títulos</th><th scope="col" class="r">Valor</th><th scope="col">Categoria</th><th scope="col"><span class="pn-sr">Ação</span></th></tr></thead><tbody>
       ${N.map(x => `<tr><td class="num"><b>${esc(x.cod)}</b></td><td>${esc(x.d || '—')}</td><td>${esc([...x.onde].join(' e '))}</td><td class="r num">${x.q}</td><td class="r num">${esc(fmt(cent(x.v)))}</td>
@@ -18209,6 +18209,7 @@ document.addEventListener('click', e => {
     if (!cat) { toast('Escolha a categoria antes de cadastrar.'); if (s) s.focus(); return; }
     const c = bolCfg(); c.nat[cod] = { d: b.dataset.d || '', setor: '', tipo: 'SAIDA', comp: '', cat, fc: 'Saídas' }; bolCfgSalvar(c); bolMarcaMudou(); pnRepintar(); toast(`Natureza ${cod} cadastrada em ${cat}.`); bolFoco('.bol-novas select, [data-bol-nq]'); return; }
   if (g('[data-bol-nat-novo]')) { bolNatEditar(null); return; }
+  if (g('[data-bol-nat-xls]')) { bolNatExcel(); return; }      // v172
   if ((b = g('[data-bol-nat-ed]'))) { bolNatEditar(b.dataset.bolNatEd); return; }
   if ((b = g('[data-bol-nat-rm]'))) { const cod = b.dataset.bolNatRm;
     pnDialogo('Excluir natureza', `<p>A natureza <b>${esc(cod)}</b> sai do cadastro. Os títulos com ela passam a aparecer como “Sem categoria”.</p>`, [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Excluir', cls: 'imp' }])
@@ -18550,6 +18551,37 @@ async function bolEmail(k) {
   toast(`E-mail do Boletim de Caixa com o ${meta.previa ? 'Excel (prévia, ainda não emitido)' : 'Excel'} anexado: ${nome}.`);
 }
 function bolVoltaEmail() { if (!BOL.voltarEmail) return; BOL.voltarEmail = false; try { pnAbrir('boletim'); } catch (e) {} }
+
+/* ---------- v172 · Naturezas em Excel (aba Naturezas do Boletim de Caixa) ----------
+   1ª aba NATUREZA_CATEGORIA: as naturezas cadastradas, nas colunas da aba do modelo da planilha (as mesmas do Excel do
+   boletim); com busca ou categoria escolhida na tela, só as que aparecem. Depois: CATEGORIAS (onde entram no boletim e
+   quantas naturezas), REGRAS (fornecedor/histórico), e, quando houver, NATUREZAS_NOVAS (sem cadastro) e NATUREZA_TROCADA. */
+function bolNatExcel() {
+  if (!pnExporta()) return;
+  const cfg = bolCfg(), q = phNz(BOL.nq), filtro = !!(q || BOL.ncat);
+  const L = Object.entries(cfg.nat).map(([cod, n]) => ({ cod, ...n }))
+    .filter(n => (!BOL.ncat || (BOL.ncat === '-' ? !n.cat : n.cat === BOL.ncat)) && (!q || phNz([n.cod, n.d, n.cat, n.setor].join(' ')).includes(q)))
+    .sort((a, b) => bolCol.compare(a.cod, b.cod));
+  if (!L.length) { toast('Nenhuma natureza nesta busca para baixar.'); return; }
+  const wb = XW.utils.book_new();
+  XW.utils.book_append_sheet(wb, folhaF(L.map(n => ({ NATUREZA: n.cod, 'DESCRIÇÃO': n.d || '', SETOR: n.setor || '', TIPO: n.tipo || '', 'COMPORTAMENTO CAIXA': n.comp || '',
+    CATEGORIA: n.cat || '', 'CATEGORIA FLUXO DE CAIXA': n.fc || '' })), [12, 60, 18, 12, 22, 34, 28], 'Nenhuma natureza'), 'NATUREZA_CATEGORIA');
+  const uso = {}; for (const k in cfg.nat) { const c = cfg.nat[k].cat || ''; uso[c] = (uso[c] || 0) + 1; }
+  const secao = c => bolNdDeCat(c.n) ? 'Seção 4 · Pagamento de notas de débito' : c.s3 ? 'Seção 3 · Saídas de recursos' : 'Fora das saídas';
+  XW.utils.book_append_sheet(wb, folhaF(cfg.cats.slice().sort((a, b) => bolCol.compare(a.n, b.n)).map(c => ({ CATEGORIA: c.n, 'NO BOLETIM': secao(c), NATUREZAS: uso[c.n] || 0 }))
+    .concat(uso[''] ? [{ CATEGORIA: '(sem categoria)', 'NO BOLETIM': 'Fica fora do boletim até ter categoria', NATUREZAS: uso[''] }] : []), [34, 40, 12], 'Nenhuma categoria'), 'CATEGORIAS');
+  XW.utils.book_append_sheet(wb, folhaF(cfg.regras.map(r => ({ 'FORNECEDOR CONTÉM': r.forn || '(qualquer)', 'HISTÓRICO CONTÉM': r.hist || '(qualquer)', CATEGORIA: r.cat })), [34, 34, 34], 'Nenhuma regra'), 'REGRAS');
+  const N = bolNovas(cfg);
+  if (N.length) XW.utils.book_append_sheet(wb, folhaF(N.map(x => ({ NATUREZA: x.cod, 'DESCRIÇÃO': x.d || '', ONDE: [...x.onde].join(' e '), 'TÍTULOS': x.q, VALOR: cent(x.v) })), [12, 46, 30, 10, 16], ''), 'NATUREZAS_NOVAS');
+  const TT = Object.values(cfg.natTit || {});
+  if (TT.length) XW.utils.book_append_sheet(wb, folhaF(TT.map(o => { const n = bolNat(cfg, o.cod), n0 = bolNat(cfg, o.natOrig);
+    return { FORNECEDOR: o.razao || '', 'TÍTULO': (o.tit || '') + (o.parc ? '/' + o.parc : ''), VALOR: +o.valor || 0, 'NATUREZA NO PROTHEUS': o.natOrig || '', 'DESCRIÇÃO NO PROTHEUS': o.natOrigD || (n0 && n0.d) || '',
+      'NATUREZA NO BOLETIM': o.cod || '', 'DESCRIÇÃO NO BOLETIM': (n && n.d) || '', CATEGORIA: (n && n.cat) || '', 'TROCADA POR': o.por || '' }; }), [40, 14, 16, 12, 36, 12, 36, 30, 18], ''), 'NATUREZA_TROCADA');
+  const cat = BOL.ncat === '-' ? 'sem categoria' : BOL.ncat ? 'categoria ' + BOL.ncat : '';
+  XW.writeFile(wb, `NATUREZAS_BOLETIM_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}${filtro ? '_FILTRO' : ''}_${hojeISO().replace(/-/g, '')}.xlsx`,
+    { sub: [pnEmp().nome, filtro ? `${plural(L.length, 'natureza', 'naturezas')} de ${Object.keys(cfg.nat).length}` : plural(L.length, 'natureza cadastrada', 'naturezas cadastradas'), cat, BOL.nq ? `busca "${BOL.nq}"` : ''].filter(Boolean).join(' · ') });
+  toast(`Excel com ${plural(L.length, 'natureza', 'naturezas')}${filtro ? ' (o que está na tela)' : ''} baixado.`);
+}
 
 /* ---------- v162 · Aprovação pendente (aba do Painel) ----------
    Os títulos com pendência de aprovação no TOTVS (Aprovador final "PEND - HUMBERTO.FILHO"), de todas as contas,
