@@ -4007,6 +4007,13 @@ button.ap-campo:hover{border-color:var(--brand-2)}
 .ph-iop b{font-weight:750}
 /* v171 · provisórios fora da Aprovação pendente */
 .ap-tots .ap-prv{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+/* v173 · importar: completar/substituir o que já está no histórico */
+div.ph-iop{cursor:default}
+.ph-iatu label{cursor:pointer}
+.ph-iatu select{font:inherit;font-size:12.5px;padding:2px 6px;margin:0 2px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text)}
+.ph-iatu select:disabled{opacity:.55}
+.ph-imud{color:var(--text)}
+.ph-it tr[data-ph-ir] td:last-child{white-space:normal;min-width:180px}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -16948,17 +16955,54 @@ function phItensDe(x) {
   const fora = new Set(); for (const l of phRepetidos(L)) { const ult = l.reduce((a, i) => (i.pag > a ? i.pag : a), ''); l.forEach(i => { if (i.pag !== ult) fora.add(i); }); }
   return L.filter(i => !fora.has(i));
 }
+/* v173: completar ou substituir o que já está no histórico com os dados da planilha. A data do pagamento e o valor a pagar
+   (é por eles que o título é achado) não mudam; célula vazia na planilha nunca apaga o que o histórico tem; a forma de
+   pagamento escrita no histórico não vira "Lançado no banco" (o que a importação põe nos que vêm sem forma). */
+const PH_PROT = new Set(['VENCIMENTO', 'VALOR A PAGAR']);
+const phVazio = z => z == null || String(z).trim() === '';
+function phMescla(velho, novo, modo, semForma) {
+  const v = velho.slice(), mud = [];
+  PH_COLS.forEach((c, i) => { if (PH_PROT.has(c)) return; const n = novo[i], o = v[i]; if (phVazio(n)) return;
+    if (c === 'TIPO PGTO' && semForma && !phVazio(o)) return;
+    if (modo === 'substituir' ? String(o ?? '').trim() !== String(n).trim() : phVazio(o)) { v[i] = n; mud.push(c); } });
+  return { v, mud };
+}
+const PH_COLN = { 'NATUREZA': 'natureza', 'DESC NATUREZA': 'descrição da natureza', 'C.CUSTO DEB.': 'C.Custo Deb.', 'C. DE CUSTO': 'C. de custo', 'CNPJ/CPF': 'CNPJ/CPF', 'HISTORICO': 'histórico',
+  'RAZAO SOCIAL': 'razão social', 'NO. TITULO': 'nº do título', 'DATA DE EMISSAO': 'emissão', 'VENCTO ORIGINAL': 'vencto original', 'TIPO PGTO': 'tipo pgto', 'NUM BORDERO': 'borderô', 'INCLUIDO POR': 'incluído por' };
+const phColNome = c => PH_COLN[c] || c.toLowerCase();
+const phNzc = s => { s = String(s ?? '').trim().toUpperCase(); return /^\d+$/.test(s) ? s.replace(/^0+/, '') || '0' : s; };      // 007432 = 7432
 function phDatasTxt(ds) { return !ds.length ? '—' : ds.length <= 3 ? ds.map(d => fd(d)).join(', ') : `${fd(ds[0])} a ${fd(ds[ds.length - 1])} · ${ds.length} datas`; }
 async function phImportar(files) {
   if (!files.length || phLeitor()) return;
   if (typeof XLSX === 'undefined' || !XLSX.read) return toast('A biblioteca do Excel não carregou: confira a internet.');
   const L = []; for (const f of files) { try { L.push(await phLerArquivo(f)); } catch (e) { L.push({ nome: f.name, erro: e.message || 'arquivo não abriu', itens: [] }); } }
-  const ja = new Set(phTodos().map(r => r.id)), B = cbmBancos();
-  const conta = x => { const I = phItensDe(x), ids = I.map(i => `${x.banco}|${i.t.key}|${i.pag}`); return { novos: x.banco ? ids.filter(id => !ja.has(id)).length : I.length, ja: x.banco ? ids.filter(id => ja.has(id)).length : 0 }; };
-  const linha = (x, i) => { const I = x.erro ? [] : phItensDe(x), c = conta(x), v = cent(I.reduce((s, it) => s + (+it.t.valor || 0), 0)), ds = [...new Set(I.map(it => it.pag))].sort();
+  const B = cbmBancos(), eu = phEu(), TOD = new Map(phTodos().map(r => [r.id, r]));
+  /* v173: título já no histórico = o mesmo id (banco, fornecedor, loja, tipo, título, parcela e data) ou, no mesmo banco, o mesmo
+     fornecedor, título, parcela e valor a pagar; na mesma data é o mesmo; em outra data, só se "não entram de novo" estiver marcado */
+  const chH = (b, cod, tit, parc, v) => [b, phNzc(cod), phNzc(tit), phNzc(parc), cent(+v || 0)].join('|');
+  const vPag = r => (r._r && Array.isArray(r._r.v) ? r._r.v[PH_I['VALOR A PAGAR']] : r.valor);
+  const IDX = new Map(); for (const r of TOD.values()) { const k = chH(r.b, r.cod, r.tit, r.parc, vPag(r)); (IDX.get(k) || IDX.set(k, []).get(k)).push(r); }
+  L.forEach(x => { x.atualizar = true; x.modo = 'completar'; x.outraData = true; });
+  const plano = x => {
+    const ck = [x.banco, x.comSem, x.soUltima, x.atualizar, x.modo, x.outraData].join('|'); if (x._pk === ck) return x._p;
+    const P = { novos: [], ja: [], outraTot: 0, muda: {}, nUpd: 0 }, I = x.erro ? [] : phItensDe(x), b = B.find(b => b.id === x.banco);
+    for (const it of I) {
+      if (!b) { P.novos.push(it); continue; }
+      const id = `${x.banco}|${it.t.key}|${it.pag}`; let rows = TOD.has(id) ? [TOD.get(id)] : null, outra = false;
+      if (!rows) { const C = IDX.get(chH(x.banco, it.t.cod, it.t.titulo, it.t.parc, it.t.valor)) || [], mesma = C.filter(r => r.pag === it.pag);
+        if (mesma.length) rows = mesma; else if (C.length) { rows = C; outra = true; P.outraTot++; } }
+      if (!rows || (outra && !x.outraData)) { P.novos.push(it); continue; }
+      const u = { it, rows, nv: null }; P.ja.push(u);
+      if (x.atualizar) { u.nv = phNovo({ t: it.t, venc: it.pag, tipo: it.tipo, vencOrigem: '', obs: it.t.obs || '', prestacao: false }, b, null, eu).v;
+        for (const r of rows) { const v0 = r._r && r._r.v; if (!Array.isArray(v0)) continue; const { mud } = phMescla(v0, u.nv, x.modo, it.sem);
+          if (mud.length) { P.nUpd++; mud.forEach(c => { P.muda[c] = (P.muda[c] || 0) + 1; }); } } }
+    }
+    x._pk = ck; x._p = P; return P;
+  };
+  const linha = (x, i) => { const I = x.erro ? [] : phItensDe(x), P = x.erro ? null : plano(x), c = P ? { novos: P.novos.length, ja: P.ja.length } : {}, v = cent(I.reduce((s, it) => s + (+it.t.valor || 0), 0)), ds = [...new Set(I.map(it => it.pag))].sort();
     return `<tr data-ph-ir="${i}"><td class="ph-in" title="${esc(x.nome)}">${esc(x.nome)}</td><td>${x.erro ? '—' : `<select data-ph-ib="${i}" aria-label="Banco de ${esc(x.nome)}"><option value="">Escolha o banco</option>${B.map(b => `<option value="${b.id}"${x.banco === b.id ? ' selected' : ''}>${esc(pnSigla(b))}</option>`).join('')}</select>`}</td>
       <td class="num">${x.erro ? '' : phDatasTxt(ds)}</td><td class="r num">${x.erro ? '' : I.length}</td><td class="r num">${x.erro ? '' : fmt(v)}</td>
-      <td>${x.erro ? `<span class="ph-ie">${esc(x.erro)}</span>` : !I.length ? `<span class="ph-ie">${x.sem && x.sem.length ? 'nenhum título com forma de pagamento: marque abaixo se foram pagos' : 'nenhum título lançado no arquivo'}</span>` : c.ja ? `${plural(c.novos, 'novo')} · ${c.ja} já no histórico` : plural(c.novos, 'novo')}</td></tr>${opcoes(x, i)}`; };
+      <td>${x.erro ? `<span class="ph-ie">${esc(x.erro)}</span>` : !I.length ? `<span class="ph-ie">${x.sem && x.sem.length ? 'nenhum título com forma de pagamento: marque abaixo se foram pagos' : 'nenhum título lançado no arquivo'}</span>` : c.ja ? `${plural(c.novos, 'novo')} · ${c.ja} já no histórico${x.atualizar && P.nUpd ? ` (${P.nUpd} a ${x.modo === 'substituir' ? 'atualizar' : 'completar'})` : ''}` : plural(c.novos, 'novo')}</td></tr>${opcoes(x, i)}`; };
   /* v170: opções do arquivo, embaixo da linha dele */
   const opcoes = (x, i) => { if (x.erro) return ''; const o = [];
     if (x.sem && x.sem.length) { const vs = cent(x.sem.reduce((s, it) => s + (+it.t.valor || 0), 0));
@@ -16966,40 +17010,56 @@ async function phImportar(files) {
     const rep = phRepetidos(x.comSem ? x.itens.concat(x.sem || []) : x.itens);
     if (rep.length) { const nm = rep.map(l => `${esc(String(l[0].t.razao || l[0].t.nome || l[0].t.titulo || '').trim())} (${[...new Set(l.map(it => it.pag))].sort().map(d => fd(d).slice(0, 5)).join(' e ')})`);
       o.push(`<label class="ph-iop"><input type="checkbox" data-ph-irep="${i}"${x.soUltima ? ' checked' : ''}> <span><b>${plural(rep.length, 'título repetido', 'títulos repetidos')}</b> com o mesmo valor em mais de uma data (reprogramado): entra só a última data. ${nm.join(' · ')}.</span></label>`); }
+    const P = x.banco ? plano(x) : null;      // v173: os que já estão no histórico
+    if (P && P.outraTot) o.push(`<label class="ph-iop"><input type="checkbox" data-ph-ioutra="${i}"${x.outraData ? ' checked' : ''}> <span><b>${plural(P.outraTot, 'título está', 'títulos estão')} no histórico em outra data</b> com o mesmo fornecedor, título, parcela e valor: é o mesmo pagamento, não ${P.outraTot === 1 ? 'entra' : 'entram'} de novo. Desmarque se ${P.outraTot === 1 ? 'foi pago' : 'foram pagos'} duas vezes.</span></label>`);
+    if (P && P.ja.length) { const cols = Object.entries(P.muda).sort((a, b) => b[1] - a[1]);
+      o.push(`<div class="ph-iop ph-iatu"><input type="checkbox" id="phIatu${i}" data-ph-iatu="${i}"${x.atualizar ? ' checked' : ''}> <span><label for="phIatu${i}"><b>${plural(P.ja.length, 'título já está', 'títulos já estão')} no histórico</b> (mesmo fornecedor, título, parcela e valor):</label>
+        <select data-ph-imodo="${i}" aria-label="Como atualizar os que já estão no histórico"${x.atualizar ? '' : ' disabled'}><option value="completar"${x.modo !== 'substituir' ? ' selected' : ''}>completar só o que está em branco</option><option value="substituir"${x.modo === 'substituir' ? ' selected' : ''}>substituir pelos dados da planilha</option></select>
+        <span class="ph-imud">${!x.atualizar ? 'ficam como estão.' : P.nUpd ? `${plural(P.nUpd, 'título muda', 'títulos mudam')}: ${cols.slice(0, 6).map(([c, q]) => `${esc(phColNome(c))} em ${q}`).join(', ')}${cols.length > 6 ? ` e mais ${cols.length - 6} colunas` : ''}.` : 'nada a mudar: o que a planilha tem já está no histórico.'} A data do pagamento e o valor ficam como estão.</span></span></div>`); }
     return o.length ? `<tr class="ph-isub" data-ph-io="${i}"><td colspan="6">${o.join('')}</td></tr>` : ''; };
   const ok = L.filter(x => !x.erro && (x.itens.length || (x.sem && x.sem.length)));
+  const refaz = (d, k, foco) => {      // refaz a linha do arquivo e as opções dele (o foco volta para o que foi mexido)
+    const tr = d.querySelector(`tr[data-ph-ir="${k}"]`); if (!tr) return; const tmp = document.createElement('tbody'); tmp.innerHTML = linha(L[k], k);
+    const nova = tmp.querySelector(`tr[data-ph-ir="${k}"]`); [...tr.children].forEach((td, j) => { if (j !== 1) td.replaceWith(nova.children[j].cloneNode(true)); });
+    const o = d.querySelector(`tr[data-ph-io="${k}"]`), oN = tmp.querySelector(`tr[data-ph-io="${k}"]`);
+    if (o && oN) o.replaceWith(oN); else if (oN) tr.after(oN); else if (o) o.remove();
+    if (foco) { const f = d.querySelector(foco); if (f) f.focus(); }
+  };
   for (;;) {                                // sem banco escolhido, a janela volta (com o que já foi escolhido)
     const html = `<div class="pn-tw ph-iw"><table class="pn-lt ph-it"><thead><tr><th>Arquivo</th><th>Banco</th><th>Pagamento</th><th class="r">Títulos</th><th class="r">Total</th><th>No histórico</th></tr></thead><tbody>${L.map(linha).join('')}</tbody></table></div>`;
     setTimeout(() => { const d = document.querySelector('.pn-dlg'); if (d) d.addEventListener('change', e => {
-      const s = e.target.closest('[data-ph-ib]'); if (s) { const k = +s.dataset.phIb; L[k].banco = s.value; const tr = d.querySelector(`tr[data-ph-ir="${k}"]`), o = d.querySelector(`tr[data-ph-io="${k}"]`);
-        if (tr) { const tmp = document.createElement('tbody'); tmp.innerHTML = linha(L[k], k); tr.lastElementChild.replaceWith(tmp.querySelector(`tr[data-ph-ir="${k}"]`).lastElementChild); } return; }
-      const c = e.target.closest('[data-ph-isem],[data-ph-irep]'); if (!c) return;      // v170: marcar/desmarcar refaz a linha do arquivo (o foco fica na caixa)
-      const k = +(c.dataset.phIsem ?? c.dataset.phIrep); if (c.dataset.phIsem != null) L[k].comSem = c.checked; else L[k].soUltima = c.checked;
-      const tr = d.querySelector(`tr[data-ph-ir="${k}"]`); if (!tr) return; const tmp = document.createElement('tbody'); tmp.innerHTML = linha(L[k], k);
-      const nova = tmp.querySelector(`tr[data-ph-ir="${k}"]`); [...tr.children].forEach((td, j) => { if (j !== 1) td.replaceWith(nova.children[j].cloneNode(true)); });
-      const o = d.querySelector(`tr[data-ph-io="${k}"]`), oN = tmp.querySelector(`tr[data-ph-io="${k}"]`);
-      if (o && oN) o.querySelectorAll('label').forEach((lb, j) => { const n = oN.querySelectorAll('label')[j]; if (n) lb.querySelector('span').replaceWith(n.querySelector('span')); });
+      const t = e.target, A = [['phIb', 'banco', 'v'], ['phIsem', 'comSem', 'c'], ['phIrep', 'soUltima', 'c'], ['phIatu', 'atualizar', 'c'], ['phImodo', 'modo', 'v'], ['phIoutra', 'outraData', 'c']];
+      const a = A.find(([k]) => t.dataset && t.dataset[k] != null); if (!a) return;
+      const k = +t.dataset[a[0]]; L[k][a[1]] = a[2] === 'c' ? t.checked : t.value;
+      refaz(d, k, a[0] === 'phIb' ? null : `[data-${a[0].replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${k}"]`);
     }); }, 0);
     const v = await pnDialogo('Importar programações anteriores', html, ok.length ? [{ id: 'nao', txt: 'Cancelar' }, { id: 'sim', txt: 'Importar para o histórico', cls: 'imp' }] : [{ id: 'nao', txt: 'Fechar', cls: 'imp' }]);
     if (v !== 'sim') return;
     const semBanco = ok.filter(x => !x.banco); if (!semBanco.length) break;
     toast(`Escolha o banco de ${semBanco.map(x => x.nome).join(', ')}.`);
   }
-  const eu = phEu(), agora = new Date().toISOString(), meses = phLer(true), sujo = new Set(); let n = 0, dup = 0;
-  for (const x of ok) { const b = B.find(b => b.id === x.banco);
-    for (const it of phItensDe(x)) {
+  const agora = new Date().toISOString(), meses = phLer(true), sujo = new Set(), mudC = {}; let n = 0, dup = 0, upd = 0;
+  for (const x of ok) { const b = B.find(b => b.id === x.banco), P = plano(x);
+    if (x.atualizar) for (const u of P.ja) for (const r0 of u.rows) {      // v173: completar/substituir os que já estão no histórico
+      const mk = phDia(r0.pag), m = meses.get(mk), r = m && m.itens[r0.id]; if (!r || !Array.isArray(r.v) || !u.nv) continue;
+      const { v, mud } = phMescla(r.v, u.nv, x.modo, u.it.sem); if (!mud.length) continue;
+      r.v = v; r.atu = { em: agora, por: eu, imp: x.nome, modo: x.modo, cols: mud }; sujo.add(mk); upd++; mud.forEach(c => { mudC[c] = (mudC[c] || 0) + 1; });
+    }
+    for (const it of P.novos) {
       const a = { t: it.t, venc: it.pag, tipo: it.tipo, vencOrigem: '', obs: it.t.obs || '', prestacao: false };
       const r = { ...phNovo(a, b, null, eu), reg: agora, imp: x.nome }, mk = phDia(r.pag);
       if (meses.has(mk) && meses.get(mk).itens[r.id]) { dup++; continue; }
       if (!meses.has(mk)) meses.set(mk, { v: 2, itens: {}, apagados: {} }); const m = meses.get(mk);
       m.itens[r.id] = r; delete m.apagados[r.id]; sujo.add(mk); n++;
     } }
-  if (n && !phSalvar(meses, sujo, true)) {
+  if ((n || upd) && !phSalvar(meses, sujo, true)) {
     await pnDialogo('Sem espaço no navegador', `<p class="ph-dl">Os ${plural(n, 'título', 'títulos')} não couberam no espaço que o navegador reserva para o sistema, então nada foi importado.</p><p class="ph-dl2">Importe menos arquivos de cada vez (um mês, por exemplo). Se ainda assim não couber, apague do histórico os períodos que não precisa mais consultar.</p>`, [{ id: 'ok', txt: 'Entendi', cls: 'imp' }]);
     return;
   }
   PN.hf.per = 'tudo'; PN.hf.dia = ''; PN.hf.de = PN.hf.ate = ''; pnRepintar();
-  toast(n ? `${plural(n, 'título importado', 'títulos importados')} para o histórico${dup ? ` (${dup} já estavam)` : ''}.` : 'Nada novo: esses títulos já estavam no histórico.');
+  const mc = Object.entries(mudC).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, q]) => `${phColNome(c)} em ${q}`).join(', ');
+  toast(n || upd ? [n ? `${plural(n, 'título importado', 'títulos importados')} para o histórico` : '', upd ? `${plural(upd, 'título atualizado', 'títulos atualizados')} (${mc})` : ''].filter(Boolean).join(' · ') + (dup ? ` (${dup} já estavam)` : '') + '.'
+    : 'Nada novo: esses títulos já estavam no histórico, com os mesmos dados.');
 }
 function phExcel(soMarcados) {
   const f = PN.hf, R = soMarcados ? phOrdenar(phSelLista(), f) : phFiltrar(f); if (!R.length) return;      // v139: Excel formatado (XF), sem depender da biblioteca · v160: só os marcados
