@@ -4005,6 +4005,8 @@ button.ap-campo:hover{border-color:var(--brand-2)}
 .ph-iop{display:flex;align-items:flex-start;gap:8px;max-width:760px;margin:6px 0;font-size:12.5px;line-height:1.45;cursor:pointer}
 .ph-iop input{margin-top:2px;flex:none;width:15px;height:15px;accent-color:var(--brand-2)}
 .ph-iop b{font-weight:750}
+/* v171 · provisórios fora da Aprovação pendente */
+.ap-tots .ap-prv{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -18617,11 +18619,16 @@ function apQuando(iso) {
 }
 
 /* ---------- os títulos pendentes, por aprovador ---------- */
+/* v171: provisórios (tipo PR, número "PRV-…") não entram na Aprovação pendente nem no alerta */
+const apEhPRV = t => String(t.tp || '').trim().toUpperCase() === 'PR' || /^PRV/i.test(String(t.titulo || '').trim());
+let apPRV = new Set();      // chaves dos provisórios deixados de fora (para o aviso no cartão)
 function apItens() {             // os mesmos da tabela "Pendências de aprovação" da Programação, de cada conta (sem repetir)
-  const M = new Map();
+  const M = new Map(); apPRV = new Set();
   for (const c of pnContas()) for (const a of c.an || []) {
     if (!a || !a.t || !a.pend || a.naoPagar || a.prestacao || a.aguardando) continue;
-    const k = a.t.key || [a.t.cod, a.t.tp, a.t.titulo, a.t.parc].join('|'), x = M.get(k);
+    const k = a.t.key || [a.t.cod, a.t.tp, a.t.titulo, a.t.parc].join('|');
+    if (apEhPRV(a.t)) { apPRV.add(k); continue; }
+    const x = M.get(k);
     if (x) { if (!x.bancos.some(b => b.id === c.b.id)) x.bancos.push(c.b); continue; }
     M.set(k, { k, a, t: a.t, venc: a.venc || a.t.venc || '', bancos: [c.b], login: apAprovador(a.t) });
   }
@@ -18652,7 +18659,7 @@ const apNum = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2,
 function apMsg(g, cad = apCad()) {
   const tpl = String(cad.msg || '').trim() ? cad.msg : AP_MSG0, hj = hojeISO();
   // v164: um bloco por título (TITULO / VALOR / HISTÓRICO), com uma linha em branco entre eles
-  const L = g.l.slice(0, AP_LISTA_MAX).map(x => [`TITULO: ${x.t.titulo || '—'}${x.t.parc ? '/' + x.t.parc : ''}`, `VALOR: ${apNum(x.t.valor)}`, `HISTÓRICO: ${String(x.t.hist || '').trim() || '—'}`].join('\n'));
+  const L = g.l.slice(0, AP_LISTA_MAX).map(x => [`TITULO: ${x.t.titulo || '—'}${x.t.parc ? '/' + x.t.parc : ''}`, `VALOR: ${apNum(x.t.valor)}`, `VENCE: ${x.venc ? fd(x.venc) : '—'}`, `HISTÓRICO: ${String(x.t.hist || '').trim() || '—'}`].join('\n'));
   const resto = g.l.slice(AP_LISTA_MAX);
   if (resto.length) L.push(`… e mais ${plural(resto.length, 'título')} (${fmt(cent(resto.reduce((s, x) => s + (+x.t.valor || 0), 0)))})`);
   const v = { nome: g.p ? apPrimeiro(g.p.nome) : apPrimeiro(g.nome), qtd: plural(g.n, 'título'), total: fmt(g.v), lista: L.join('\n\n'), vencimento: g.venc ? fd(g.venc) : '—', empresa: pnEmp().sigla || 'CSD' };
@@ -18696,13 +18703,13 @@ function pnApHtml() {
 }
 
 function apAprovHtml() {
-  const cad = apCad(), log = apLog(), todos = apItens(), pode = apPode(), hj = hojeISO();
+  const cad = apCad(), log = apLog(), todos = apItens(), nPRV = apPRV.size, pode = apPode(), hj = hojeISO();
   const bancos = cbmBancos().filter(b => pnBancoOk(b.id) && todos.some(x => x.bancos.some(y => y.id === b.id)));
   if (AP.banco && !bancos.some(b => b.id === AP.banco)) AP.banco = '';
   const L = apFiltrar(todos, cad), G = apGrupos(L, cad, log), com = G.filter(g => g.login && g.tel), semTel = G.filter(g => g.login && !g.tel);
   const cab = `<div class="pn-sh pn-an-cab ap-cab"><div><h2>Aprovação pendente</h2><p>Títulos com pendência de aprovação no TOTVS, por aprovador (Aprovador final "PEND - …"). O alerta abre a conversa da pessoa direto no WhatsApp, com a mensagem pronta: é só apertar Enter.</p></div>
     <div class="ph-acoes ap-acoes">${com.length ? apWaSel() : ''}${com.length ? `<button type="button" class="btn sm ap-wa" data-ap-todos>${AP_IC.wa}<span>Alertar ${com.length === 1 ? com[0].nome : `os ${com.length} aprovadores`} no WhatsApp</span></button>` : ''}</div></div>`;
-  if (!todos.length) return `${cab}<div class="pn-vazio-g"><p>Nenhum título com pendência de aprovação no relatório do Contas a Pagar${bancos.length > 1 ? ' das contas' : ''}. Quando o Aprovador final vier como "PEND - NOME", o título aparece aqui, no grupo de quem precisa aprovar.</p></div>`;
+  if (!todos.length) return `${cab}<div class="pn-vazio-g"><p>Nenhum título com pendência de aprovação no relatório do Contas a Pagar${bancos.length > 1 ? ' das contas' : ''}${nPRV ? ` (fora ${nPRV === 1 ? 'o provisório' : `os ${nPRV} provisórios`} PRV, que não entram aqui)` : ''}. Quando o Aprovador final vier como "PEND - NOME", o título aparece aqui, no grupo de quem precisa aprovar.</p></div>`;
   const chip = (attr, k, t, on) => `<button type="button" class="pn-chip${on ? ' on' : ''}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
   const filtros = `<div class="pn-filt ap-f" role="search">
       ${bancos.length > 1 ? `<div class="pn-fb"><span id="apBRot">Banco</span><div class="pn-seg" role="group" aria-labelledby="apBRot">${[['', 'Todos']].concat(bancos.map(b => [b.id, 'Ver ' + pnSigla(b)])).map(([k, t]) => chip('data-ap-b', k, t, AP.banco === k)).join('')}</div></div>` : ''}
@@ -18713,7 +18720,7 @@ function apAprovHtml() {
   const tv = cent(L.reduce((s, x) => s + (+x.t.valor || 0), 0)), nv = L.filter(x => x.venc && x.venc < hj).length;
   const tots = `<section class="pn-tots ap-tots" aria-label="Totais da aprovação pendente">
       <div><span>Aguardando aprovação</span><b class="num">${fmt(tv)}</b></div>
-      <div><span>Títulos</span><b class="num">${L.length}</b>${nv ? `<small class="ap-tag bad">${plural(nv, 'já vencido', 'já vencidos')}</small>` : ''}</div>
+      <div><span>Títulos</span><b class="num">${L.length}</b>${nv ? `<small class="ap-tag bad">${plural(nv, 'já vencido', 'já vencidos')}</small>` : ''}${nPRV ? `<small class="ap-prv">sem ${nPRV === 1 ? 'o provisório' : `os ${nPRV} provisórios`} (PRV)</small>` : ''}</div>
       <div><span>Aprovadores</span><b class="num">${G.filter(g => g.login).length}</b></div>
       <div class="${semTel.length ? 'ap-tile-av' : ''}"><span>Sem telefone cadastrado</span><b class="num">${semTel.length}</b>${semTel.length && pode ? '<button type="button" class="ap-lnk" data-ap-sub="pessoas">Cadastrar</button>' : ''}</div>
     </section>`;
