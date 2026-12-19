@@ -4014,6 +4014,12 @@ div.ph-iop{cursor:default}
 .ph-iatu select:disabled{opacity:.55}
 .ph-imud{color:var(--text)}
 .ph-it tr[data-ph-ir] td:last-child{white-space:normal;min-width:180px}
+/* v174 · abas por empresa */
+.tab[hidden],nav.mods[hidden],.mods .mod[hidden]{display:none!important}
+.mn-abas-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.mn-ab{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;min-height:28px}
+.mn-ab input{width:16px;height:16px;flex:none;accent-color:var(--ec,#1d5fa8)}
+.mn-abas-at{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -4820,6 +4826,11 @@ const EMPRESA = (() => {
 
   // ---------- cadastro ----------
   const PAGTO = { dias: [1, 3], antecedencia: 2 };                       // segunda e quarta; lançar 2 dias úteis antes
+  /* v174: abas e módulos que cada empresa pode ter */
+  const ABAS_EMP = { prog: [['cp', '1 · Contas a Pagar'], ['lanc', '2 · Lançados no Banco'], ['prest', '3 · Prestação de Contas'], ['saldo', '4 · Saldo e Resgate'],
+    ['conf', '5 · Conferência Banco × ERP'], ['pa', '6 · PA em Aberto'], ['dados', '7 · Dados Bancários']],
+    outros: [['painel', 'Painel gerencial'], ['cal', 'Calendário'], ['conc', 'Conciliação Bancária'], ['email', 'E-mails']] };
+  const temAba = (emp, k) => { const a = emp && emp.abas; return !Array.isArray(a) || !a.length || a.includes(k); };
   const CORES = ['#1d5fa8', '#0f766e', '#7a3db8', '#b45309', '#b42318', '#3f6212', '#0e7490', '#475467'];
   const CSD = { id: 'csd', nome: 'Consórcio Irmã Santa Dulce', sigla: 'CSD', cnpj: '', cor: '#1d5fa8', logo: '', fixa: true, pagto: PAGTO,
     bancos: [
@@ -4833,6 +4844,7 @@ const EMPRESA = (() => {
     return { id: r.id, nome: r.nome || base.nome || r.id, sigla: r.sigla || base.sigla || r.id.toUpperCase(), cnpj: r.cnpj || c.cnpj || '',
       cor: r.cor || c.cor || base.cor || CORES[0], logo: c.logo || r.logo || '', logoW: c.logoW || r.logoW || 0, logoH: c.logoH || r.logoH || 0, fixa: r.id === 'csd', pendente: !!r.pendente,
       pagto: { ...PAGTO, ...(base.pagto || {}), ...(c.pagto || r.pagto || {}) },
+      abas: Array.isArray(c.abas) ? c.abas.filter(k => typeof k === 'string') : null,      // v174: o que aparece (null = tudo)
       bancos: r.id === 'csd' ? CSD.bancos : (Array.isArray(c.bancos) ? c.bancos : Array.isArray(r.bancos) ? r.bancos : []),
       origem, atualizado_em: r.atualizado_em || r.em || '' };
   }
@@ -5022,6 +5034,7 @@ const EMPRESA = (() => {
     K, CSD, CORES, PAGTO, lista, achar, salvarLocal, tirarLocal, idNovo, abrir, irMenu, painel, lerDe, fisica, doBanco, norm, escH, mono,
     lerJ, gravar: ls, inicio: () => lg(K.inicio) || 'menu', definirInicio: v => ls(K.inicio, v === 'ultima' ? 'ultima' : null),
     unica: unicaLigada, definirUnica: v => ls(K.unica, v ? null : '0'), semMenu, empsPainel, soCalc, temCalc,
+    ABAS_EMP, temAba, tem: k => temAba(ATIVA, k),      // v174
   };
 })();
 
@@ -5485,6 +5498,12 @@ const MENU = (() => {
         <div class="mn-fl"><span id="mnDiasL">Dias de pagamento</span><div class="mn-dias" role="group" aria-labelledby="mnDiasL">${dias}</div></div>
         <label class="mn-fl mn-ant"><span>Dias úteis inteiros entre o lançamento no sistema e o pagamento</span><input name="antecedencia" type="number" min="0" max="10" value="${esc(e.pagto.antecedencia)}"><em>com 2: pagamento na segunda → lançar até a quarta anterior; na quarta → até a sexta anterior. Prazo fixo: feriado não muda.</em></label>
       </fieldset>
+      <fieldset class="mn-gs mn-abas"><legend>Abas desta empresa</legend>
+        <p class="mn-dica">Desmarque o que esta empresa não usa: some da navegação de todos que entram nela. Os dados não são apagados e voltam ao marcar de novo.</p>
+        <div class="mn-fl"><span id="mnAbP">Programação</span><div class="mn-abas-g" role="group" aria-labelledby="mnAbP">${E.ABAS_EMP.prog.map(([k, n]) => `<label class="mn-ab"><input type="checkbox" name="aba" value="${k}"${E.temAba(e, k) ? ' checked' : ''}> <span>${esc(n)}</span></label>`).join('')}</div></div>
+        <div class="mn-fl"><span id="mnAbO">Painel e módulos</span><div class="mn-abas-g" role="group" aria-labelledby="mnAbO">${E.ABAS_EMP.outros.map(([k, n]) => `<label class="mn-ab"><input type="checkbox" name="aba" value="${k}"${E.temAba(e, k) ? ' checked' : ''}> <span>${esc(n)}</span></label>`).join('')}</div></div>
+        <div class="mn-abas-at"><button type="button" class="btn sm" data-mn-abas="conf">Só a Conferência Banco × ERP</button><button type="button" class="btn sm" data-mn-abas="todas">Marcar todas</button></div>
+      </fieldset>
       <fieldset class="mn-gs"><legend>Contas bancárias</legend>
         ${fixa ? `<p class="mn-dica">As contas do consórcio são as da página original:</p><ul class="mn-fixas">${e.bancos.map(b => `<li><b>${esc(b.nome)}</b> · Ag. ${esc(b.ag)} · C/C ${esc(b.cc)}</li>`).join('')}</ul>`
         : `<p class="mn-dica">O código entra no nome dos arquivos (CONTAS_A_PAGAR_<b>CÓDIGO</b>_aaaammdd) e ajuda a reconhecer o relatório de cada conta.</p>
@@ -5507,6 +5526,7 @@ const MENU = (() => {
     e.nome = f.nome.value.trim(); e.sigla = f.sigla.value.trim().toUpperCase(); e.cnpj = f.cnpj.value.replace(/\D/g, '');
     const c = f.querySelector('[name=cor]:checked'); if (c) e.cor = c.value;
     e.pagto = { dias: [...f.querySelectorAll('[name=dia]:checked')].map(x => +x.value), antecedencia: Math.max(0, Math.min(10, parseInt(f.antecedencia.value, 10) || 0)) };
+    { const ab = [...f.querySelectorAll('[name=aba]')]; if (ab.length) { const on = ab.filter(x => x.checked).map(x => x.value); e.abas = on.length === ab.length ? null : on; } }      // v174
     if (e.id !== 'csd') e.bancos = [...f.querySelectorAll('[data-mn-ct]')].map((d, i) => {
       const ant = e.bancos[i] || contaVazia(), bt = d.querySelector('[name=bco]').value.trim(), m = /^(\d{3})\s*[·\-–]?\s*(.*)$/.exec(bt);
       const nome = d.querySelector('[name=cnome]').value.trim().toUpperCase();
@@ -5527,6 +5547,7 @@ const MENU = (() => {
     if (!e.sigla || !/^[A-Z0-9][A-Z0-9 .\-&]{0,11}$/.test(e.sigla)) return ['sigla', 'Digite uma sigla curta (letras e números, até 12).'];
     if (e.cnpj && !cnpjOk(e.cnpj)) return ['cnpj', 'O CNPJ não confere (dígitos verificadores). Confira ou deixe em branco.'];
     if (!e.pagto.dias.length) return ['dia', 'Marque pelo menos um dia de pagamento.'];
+    if (Array.isArray(e.abas) && !E.ABAS_EMP.prog.some(([k]) => e.abas.includes(k))) return ['aba', 'Marque pelo menos uma aba da Programação.'];      // v174
     if (e.id === 'csd') return null;
     if (!e.bancos.length) return ['cnome', 'Inclua pelo menos uma conta.'];
     const cods = new Set();
@@ -5549,7 +5570,7 @@ const MENU = (() => {
     const usados = new Set(e.bancos.map(b => b.id).filter(Boolean));
     e.bancos.forEach((b, i) => { if (!b.id) { while (usados.has(e.id + n)) n++; b.id = e.id + n; usados.add(b.id); } if (!b.cor) b.cor = E.CORES[(E.CORES.indexOf(e.cor) + i) % E.CORES.length]; });
     const bt = $m('#mnGF [type=submit]'); bt.disabled = true; dizer('');
-    const config = { pagto: e.pagto, logo: e.logo || '', logoW: e.logoW || 0, logoH: e.logoH || 0, bancos: e.id === 'csd' ? undefined : e.bancos.map(({ id, nome, cod, inst, bco, ag, cc, cor }) => ({ id, nome, cod, inst, bco, ag, cc, cor })) };
+    const config = { pagto: e.pagto, abas: Array.isArray(e.abas) ? e.abas : undefined, logo: e.logo || '', logoW: e.logoW || 0, logoH: e.logoH || 0, bancos: e.id === 'csd' ? undefined : e.bancos.map(({ id, nome, cod, inst, bco, ag, cc, cor }) => ({ id, nome, cod, inst, bco, ag, cc, cor })) };
     try {
       if (logado() && e.origem !== 'local') {
         await NUVEM.rpc('app_empresa_salvar', { p_id: e.id, p_nome: e.nome, p_sigla: e.sigla, p_cnpj: e.cnpj || null, p_cor: e.cor, p_config: config, p_nova: G.nova });
@@ -5624,6 +5645,9 @@ const MENU = (() => {
     if (t.closest('[data-mn-nova]')) { abrirGaveta(null); return; }
     const ed = t.closest('[data-mn-editar]'); if (ed) { abrirGaveta(ed.dataset.mnEditar); return; }
     if (t.closest('[data-mn-gfechar]') || t.classList.contains('mn-gbg')) { fecharGaveta(); return; }
+    { const pa = t.closest('[data-mn-abas]'); if (pa) {      // v174: atalhos das abas
+      const so = pa.dataset.mnAbas === 'conf'; document.querySelectorAll('#mnGF [name=aba]').forEach(x => { x.checked = !so || x.value === 'conf'; });
+      const q = document.querySelector(`#mnGF [name=aba][value="${so ? 'conf' : 'cp'}"]`); if (q) q.focus(); return; } }
     if (t.closest('[data-mn-ct-mais]')) { lerGaveta(); G.emp.bancos.push(contaVazia()); pintarGaveta(); const l = [...document.querySelectorAll('[data-mn-ct] [name=bco]')].pop(); if (l) l.focus(); return; }
     const cx = t.closest('[data-mn-ctx]'); if (cx) { lerGaveta(); G.emp.bancos.splice(+cx.dataset.mnCtx, 1); pintarGaveta(); return; }
     if (t.closest('[data-mn-semlogo]')) { lerGaveta(); G.emp.logo = ''; G.emp.logoW = G.emp.logoH = 0; pintarGaveta(); return; }
@@ -8515,7 +8539,7 @@ function vincular(on) {
 /* ---------- abas ---------- */
 function setTab(t) {
   if (document.body.classList.contains('cp-cheia')) document.body.classList.remove('cp-cheia');
-  TAB = ABAS.includes(t) ? t : 'cp'; store.set(CPK.aba, TAB); document.body.dataset.tab = TAB;
+  TAB = ABAS.includes(t) && EMPRESA.tem(t) ? t : (ABAS.find(a => EMPRESA.tem(a)) || 'cp'); store.set(CPK.aba, TAB); document.body.dataset.tab = TAB;      // v174: só as abas da empresa
   document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === TAB); b.setAttribute('aria-selected', b.dataset.tab === TAB); });
   if (TAB === 'conf') render(); else renderCP();
   setPill(); window.scrollTo({ top: 0 });
@@ -13378,7 +13402,7 @@ function cbmTransicao(entrando, origem, fim) {
   a.onfinish = a.oncancel = () => { if (fim) fim(); };
 }
 function cbmAbrirModulo(origem, banco) {
-  const m = $('#cbMod'); if (!m) return;
+  const m = $('#cbMod'); if (!m || !EMPRESA.tem('conc')) return;      // v174
   if (!CBM.aberto) {
     CBM.aberto = true; fecharMenus();
     m.hidden = false; document.body.classList.add('cbm-on'); const app = $('#app'); if (app) app.inert = true;
@@ -14037,7 +14061,7 @@ function agHash() {
   else cbmHash();
 }
 function agAbrirModulo(origem, dia) {
-  const m = $('#agMod'); if (!m) return;
+  const m = $('#agMod'); if (!m || !EMPRESA.tem('cal')) return;      // v174
   if (!AGM.aberto) {
     AGM.aberto = true; fecharMenus(); AGM.titulo = document.title;
     m.hidden = false; document.body.classList.add('agm-on');
@@ -15372,7 +15396,7 @@ function emmSel(id, quieto) {
   if (quieto) return; mlSalvar(); emmPintar(); const t = $('#emmTit'); if (t) t.focus({ preventScroll: true }); const md = $('#emMod'); if (md) md.scrollTop = 0;
 }
 function emmAbrir(origem) {
-  const el = $('#emMod'); if (!el) return;
+  const el = $('#emMod'); if (!el || !EMPRESA.tem('email')) return;      // v174
   if (!EMM.aberto) {
     EMM.aberto = true; fecharMenus(); EMM.titulo = document.title;
     el.hidden = false; document.body.classList.add('emm-on'); const app = $('#app'); if (app) app.inert = true;
@@ -16200,6 +16224,13 @@ document.addEventListener('change', e => { if (e.target.id !== 'dbTipoF') return
 window.addEventListener('storage', e => { if (e.key === null || e.key === DBK) { DB = dbLer(); pintarDados(); } });
 window.addEventListener('storage', e => { if ((e.key === null || e.key === DBK) && TAB === 'cp' && temCP()) pintarCP(); });   // v142: sinal no Contas a Pagar
 
+/* v174: esconde as abas e os módulos que a empresa não usa (cadastro da empresa › Abas desta empresa) */
+function empAbas() {
+  document.querySelectorAll('.tab[data-tab]').forEach(b => { b.hidden = !EMPRESA.tem(b.dataset.tab); });
+  [['cal', '#agBtn'], ['conc', '#cbBtn'], ['email', '#emmBtn']].forEach(([k, q]) => { const b = $(q); if (b) b.hidden = !EMPRESA.tem(k); });
+  const mods = $('nav.mods'); if (mods) mods.hidden = !['cal', 'conc', 'email'].some(k => EMPRESA.tem(k));
+  const so = ABAS.filter(a => EMPRESA.tem(a)); document.body.classList.toggle('emp-1aba', so.length === 1);
+}
 /* ---------- início ---------- */
 function iniciar() {
   try {                                     // veio do "Ver no SANTANDER CSD": abre a aba PA em Aberto filtrada pelo fornecedor
@@ -16207,18 +16238,19 @@ function iniciar() {
     if (ir && ir.banco === BANCO.id) { TAB = 'pa'; PA.f = { cod: ir.cod || '', nome: '', tipo: '', q: '', chip: 'todos' }; }
   } catch (e) {}
   const eraConc = store.get(CPK.aba, '') === 'conc';          // a Conciliação era a aba 6: quem estava nela volta para o módulo
+  empAbas();      // v174
   document.body.dataset.tab = TAB;
   renderCP(); render(); setTab(TAB);
   const soPainel = (() => { try { return NUVEM.papelDe(EMPRESA.id) === 'gerencial'; } catch (e) { return false; } })();   // v125
   try {                                     // extrato trazido de outro banco (versão anterior da página)
     const pend = JSON.parse(sessionStorage.getItem('csd_conc_pend') || 'null'); sessionStorage.removeItem('csd_conc_pend');
-    if (pend && BANCOS[pend.banco] && pend.ext && !soPainel) { cbmAbrir(pend.banco); concAplicar(pend.ext, pend.nome); return; }
+    if (pend && BANCOS[pend.banco] && pend.ext && !soPainel && EMPRESA.tem('conc')) { cbmAbrir(pend.banco); concAplicar(pend.ext, pend.nome); return; }
   } catch (e) { console.error(e); }
   const hm = /^#conciliacao(?:\/(\w+))?$/.exec(location.hash || '');
   if (!soPainel) {
-    if (hm || eraConc) cbmAbrirModulo(null, hm && hm[1]);
-    if (location.hash === '#calendario') agAbrirModulo(null);
-    if (location.hash === '#emails') emmAbrir(null);
+    if ((hm || eraConc) && EMPRESA.tem('conc')) cbmAbrirModulo(null, hm && hm[1]);
+    if (location.hash === '#calendario' && EMPRESA.tem('cal')) agAbrirModulo(null);
+    if (location.hash === '#emails' && EMPRESA.tem('email')) emmAbrir(null);
   }
   agBadge(); emmBadge();
 }
@@ -16317,6 +16349,7 @@ const PN_SVG = {
 };
 function pnAbrir(aba) {
   if (typeof EMPRESA !== 'undefined' && EMPRESA.modo !== 'empresa') return;
+  if (!pnTemPainel()) return;      // v174: empresa sem o Painel
   if (aba && PN_ABAS.some(a => a[0] === aba)) PN.aba = aba;
   { const ok = pnAbasOk(); if (!ok.some(a => a[0] === PN.aba)) PN.aba = ok[0][0]; }      // v125: só as abas liberadas
   pnSS.set(PN_ABA, PN.aba); pnSS.set(PN_TELA, 'painel'); pnHash(pnHashAba());
@@ -17222,8 +17255,11 @@ addEventListener('nuvem:equipe', () => {
   if (pnSoPainel()) { pnFecharModulos(); if (!PN.aberto || !pnAbasOk().some(x => x[0] === PN.aba)) { pnAbrir(); return; } }
   if (PN.aberto) pnRepintar();      // mantém a rolagem
 });
+/* v174: o Painel gerencial pode ser desmarcado no cadastro da empresa (Abas desta empresa); quem só tem o nível
+   Painel gerencial continua vendo o Painel (é tudo o que essa pessoa tem) */
+const pnTemPainel = () => { try { return EMPRESA.tem('painel') || pnSoPainel(); } catch (e) { return true; } };
 function pnBotaoTopo() {                  // na Programação, o botão "Painel" ao lado de "Empresas"
-  if ($('.pn-volta')) return;
+  if ($('.pn-volta') || !pnTemPainel()) return;
   const sw = document.querySelector('header.top .emp-sw'); if (!sw) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'emp-sw pn-volta'; b.dataset.pnIr = ''; b.title = 'Voltar ao painel gerencial da empresa';
   b.innerHTML = `<span class="emp-sw-m pn-volta-i" aria-hidden="true">${PN_SVG.painel}</span><span class="emp-sw-t">Painel</span>`;
@@ -19649,6 +19685,7 @@ document.addEventListener('drop', e => { const z = csArea(e); if (!z) return; e.
   pnBotaoTopo(); phArqEl();
   setTimeout(() => { try { phSync(); } catch (er) { console.warn('Histórico de pagamentos:', er); } }, 2000);      // v117: o que já está lançado entra no histórico
   if (pnSoPainel()) { pnFecharModulos(); const m0 = /^#painel(?:\/(\w+))?$/.exec(location.hash || ''); pnAbrir(m0 && m0[1]); return; }      // v125: Painel gerencial não entra na Programação
+  if (!pnTemPainel()) { pnSS.set(PN_TELA, 'prog'); if (/^#painel/.test(location.hash || '')) pnHash('#programacao'); document.documentElement.classList.remove('pn-cedo'); return; }      // v174: empresa sem o Painel
   const outro = ['cbm-on', 'agm-on', 'emm-on'].some(c => document.body.classList.contains(c));
   if (outro) { pnSS.set(PN_TELA, 'prog'); return; }
   const h = location.hash || '', m = /^#painel(?:\/(\w+))?$/.exec(h);
