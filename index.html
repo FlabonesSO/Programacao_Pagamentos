@@ -6947,13 +6947,17 @@ function aprender(novo) {
 const salvarFolhas = () => store.set(KEYS.folha, ST.folhas);
 function confDatasBanco() { const b = ST.banco || {}; return new Set((b.pagamentos || []).concat(b.inativos || []).filter(p => p.origem !== 'folha').map(p => Core.isoData(p.data)).filter(Boolean)); }
 function confFolhasAtivas() { const ds = confDatasBanco(); return (ST.folhas || []).filter(x => !ds.size || ds.has(x.data)); }
+function confPodarFolhas() {      // v177: folha informada vale só para o arquivo do banco aberto; as de outras datas saem
+  const ds = confDatasBanco(); if (!ds.size || !(ST.folhas || []).length) return;
+  const f = ST.folhas.filter(x => ds.has(x.data)); if (f.length !== ST.folhas.length) { ST.folhas = f; salvarFolhas(); }
+}
 function confPagamentos() {
   const P = (ST.banco && ST.banco.pagamentos) || [];
   return P.concat(confFolhasAtivas().map(x => ({ id: 'FL' + x.id, data: Core.fmtData(x.data), favorecido: 'FOLHA DE PAGAMENTO', doc: '', numero: 'FOLHA ' + x.data.slice(8, 10) + '/' + x.data.slice(5, 7),
     cliente: '', valor: x.valor, tipo: 'FOLHA DE PAGAMENTO', situacao: 'Informada à mão', canal: 'Autorização', origem: 'folha', obsFolha: x.obs || '' })));
 }
 function folhaHtml(c) {
-  const ds = [...confDatasBanco()].sort(), at = confFolhasAtivas(), fora = (ST.folhas || []).filter(x => !at.includes(x));
+  const ds = [...confDatasBanco()].sort(), at = confFolhasAtivas();
   const tF = (ST.titulos || []).filter(t => Core.folhaNivel(t, CONF_SIT ? CONF_SIT(t) : null) === 2 && !(c.ret && c.ret.has(t.id)));
   const lin = x => { const l = R && R.linhas.find(y => y.pag.id === 'FL' + x.id), st = l ? l.status : '';
     const ch = !l ? '' : st === 'ok' || st === 'agrupado' ? `<span class="check ok">confere com ${plural(l.titulos.length, 'título')} de folha</span>`
@@ -6964,8 +6968,7 @@ function folhaHtml(c) {
       <div><b>Folha de pagamento</b><span class="meta">Não vem no arquivo do banco (fica só na tela de autorização). Informe o valor da folha para conferir com os títulos de folha do ERP.</span></div></div>
     ${pede ? `<p class="fl-aviso">O ERP tem ${plural(tF.length, 'título')} marcado${tF.length > 1 ? 's' : ''} como FOLHA (${fmt(tF.reduce((s, t) => s + t.valor, 0))}) e a folha ainda não foi informada.</p>` : ''}
     ${at.length ? `<ul class="fl-l">${at.map(lin).join('')}</ul>` : ''}
-    ${fora.length ? `<details class="fl-fora"><summary>${plural(fora.length, 'folha informada', 'folhas informadas')} para outras datas (não entram neste arquivo)</summary><ul class="fl-l">${fora.map(lin).join('')}</ul></details>` : ''}
-    <div class="fl-f"><label class="fl">Data<input class="search" type="date" id="flData" value="${ds[0] || new Date().toISOString().slice(0, 10)}"></label>
+    <div class="fl-f"><label class="fl">Data<input class="search" type="date" id="flData" value="${ds[0] || new Date().toISOString().slice(0, 10)}"${ds.length ? ` min="${ds[0]}" max="${ds[ds.length - 1]}"` : ''}></label>
       <label class="fl">Valor da folha<input class="search num" id="flValor" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
       <label class="fl fl-o">Observação<input class="search" id="flObs" placeholder="opcional (ex.: lote, salário, férias)" maxlength="60" autocomplete="off"></label>
       <button type="button" class="btn imp" data-fl-add>Informar folha</button></div></section>`;
@@ -6977,6 +6980,7 @@ function render() {
     else ST.vinculo = false;
   }
   const temB = !!(ST.banco && ST.banco.pagamentos), temE = !!(ST.titulos && ST.titulos.length);
+  if (temB) confPodarFolhas();      // v177
   const m = temB ? ST.banco.meta : {};
   setPill();
   document.body.classList.toggle('compact', ST.compacto);
@@ -7185,27 +7189,16 @@ function semBancoHtml(c) {
 function progressHtml(c) {
   const n = c.L.length || 1, segs = ['ok', 'agrupado', 'confirmar', 'valor', 'sem', 'retido', 'naoconf', 'divergente'].map(s => [s, c.cnt(s)]).filter(x => x[1]);
   const vB = s => c.L.filter(l => l.status === s).reduce((a, l) => a + l.pag.valor, 0);
-  const ch = [];
-  ch.push([Math.abs(c.diff) < .005 ? 'ok' : 'bad', `Total banco ${Math.abs(c.diff) < .005 ? '=' : '≠'} total ERP`]);
-  if (ST.vinculo) { const nF = confFaltaN(); ch.push(nF ? ['warn', `${plural(nF, 'lançado', 'lançados')} em “Falta conferir” na aba 2 (fora da conta)`] : ['ok', 'Todos os lançados conferidos na aba 2']); }
-  const comDoc = c.L.filter(l => Core.docInfo(l.pag.doc)).length;
-  if (comDoc) ch.push([c.nInv ? 'bad' : 'ok', c.nInv ? `${c.nInv} CPF/CNPJ com dígito inválido` : `${comDoc} CPF/CNPJ válidos`]);
-  const erpDocs = ST.titulos.map(t => Core.docInfo(t.doc)).filter(Boolean), erpInv = erpDocs.filter(x => !x.valido).length;
-  if (erpDocs.length) ch.push([erpInv ? 'bad' : 'ok', erpInv ? `${erpInv} CPF/CNPJ inválido(s) no ERP` : `ERP com CPF/CNPJ em ${erpDocs.length} de ${ST.titulos.length} títulos`]);
-  else ch.push(['info', 'ERP sem coluna CPF/CNPJ — confronto pelo nome e pela base aprendida']);
-  const nDocX = c.L.filter(l => l.docCmp === 'diferente').length; if (nDocX) ch.push(['bad', `${plural(nDocX, 'pagamento')} com CPF/CNPJ diferente do ERP`]);
-  const m = ST.banco.meta;
-  if (m.totalQtd != null) ch.push([m.totalQtd === confPagsDe(c.L).length + c.inat.length ? 'ok' : 'bad', `Lidos ${confPagsDe(c.L).length + c.inat.length} de ${m.totalQtd} do PDF`]);
-  if (c.nDup) ch.push(['bad', plural(c.nDup, 'possível duplicidade', 'possíveis duplicidades')]);
-  if (c.inat.length) ch.push(['info', `${plural(c.inat.length, 'cancelado')} fora da conta` + (c.inat.every(i => i.reprogramado) ? ' (reprogramado)' : '')]);
-  const lac = Core.lacunasSequencia(confPagsDe(c.L).concat(c.inat));
-  const nJ = c.L.filter(l => l.junto); if (nJ.length) ch.push(['info', `${plural(confPagsDe(nJ).length, 'pagamento juntado', 'pagamentos juntados')} em ${plural(nJ.length, 'grupo')} (vários pagamentos para os mesmos títulos)`]); if (lac.length) ch.push(['info', `Sequência sem o nº ${lac.join(', ')}`]);
-  if (R.naoProgramados.length) ch.push(['bad', `${plural(R.naoProgramados.length, 'título')} do ERP fora do banco`]);
+  /* v177: sem as legendas de verificação (total, CPF/CNPJ, duplicidade, juntados, cancelados…: já aparecem nos totais,
+     em cada pagamento e nos quadros). Ficam só os avisos que não aparecem em outro lugar. */
+  const ch = [], m = ST.banco.meta, lidos = confPagsDe(c.L).length + c.inat.length;
+  if (m.totalQtd != null && m.totalQtd !== lidos) ch.push(['bad', `Lidos ${lidos} de ${m.totalQtd} do PDF`]);
+  const lac = Core.lacunasSequencia(confPagsDe(c.L).concat(c.inat)); if (lac.length) ch.push(['info', `Sequência sem o nº ${lac.join(', ')}`]);
   return `<div class="progress">
     <div class="row1"><b>${confPagsDe(c.L.filter(l => ['ok', 'agrupado'].includes(l.status))).length} de ${confPagsDe(c.L).length} pagamentos conferidos</b><span>${c.L.filter(l => l.docCmp === 'igual' || l.docCmp === 'raiz').length} com CPF/CNPJ idêntico Banco × ERP · ${c.L.filter(l => ['cnpj', 'cnpj-nome'].includes(l.via) && ['ok', 'agrupado'].includes(l.status)).length} pela base · ${c.L.filter(l => l.via === 'nome' && ['ok', 'agrupado'].includes(l.status)).length} só pelo nome</span></div>
     <div class="segs">${segs.map(([s, k]) => `<div title="${S[s].t}: ${k}" style="flex:${k};background:${S[s].c}"></div>`).join('')}</div>
     <div class="legend">${segs.map(([s, k]) => `<span><i style="background:${S[s].c}"></i>${S[s].t} <b>${k}</b> · ${fmt(vB(s))}</span>`).join('')}</div>
-    <div class="checks">${ch.map(x => `<span class="check ${x[0]}">${esc(x[1])}</span>`).join('')}</div></div>`;
+    ${ch.length ? `<div class="checks">${ch.map(x => `<span class="check ${x[0]}">${esc(x[1])}</span>`).join('')}</div>` : ''}</div>`;
 }
 
 function listHtml(c) {
@@ -7665,6 +7658,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-fl-add]')) {
     const d = ($('#flData') || {}).value, v = Core.money(($('#flValor') || {}).value), o = (($('#flObs') || {}).value || '').trim();
     if (!d) { toast('Informe a data da folha.'); $('#flData').focus(); return; }
+    { const ds = confDatasBanco(); if (ds.size && !ds.has(d)) { toast(`A folha vale só para a data do arquivo do banco (${[...ds].sort().map(fdata).join(', ')}).`); $('#flData').focus(); return; } }      // v177
     if (!isFinite(v) || v <= 0) { toast('Informe o valor da folha (ex.: 123.456,78).'); $('#flValor').focus(); return; }
     ST.folhas.push({ id: Date.now().toString(36), data: d, valor: Math.round(v * 100) / 100, obs: o, em: new Date().toISOString() }); salvarFolhas(); render();
     const l = R && R.linhas.find(x => x.pag.id === 'FL' + ST.folhas[ST.folhas.length - 1].id);
