@@ -4020,6 +4020,45 @@ div.ph-iop{cursor:default}
 .mn-ab{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;min-height:28px}
 .mn-ab input{width:16px;height:16px;flex:none;accent-color:var(--ec,#1d5fa8)}
 .mn-abas-at{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* v176 · Conferência: vista Arquivo do banco */
+.cf-vistas{display:flex;gap:4px;margin:14px 0 12px;border-bottom:1px solid var(--line)}
+.cf-vb{font:inherit;font-size:14px;font-weight:650;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px 8px;margin-bottom:-1px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.cf-vb:hover{color:var(--text)}
+.cf-vb.on{color:var(--text);border-bottom-color:var(--info)}
+.cf-vb:focus-visible{outline:2px solid var(--info);outline-offset:2px;border-radius:6px}
+.cf-vb .n{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.cf-vb .n.at{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.cf-banco .cf-bres{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px 0;font-size:13px}
+.cf-banco .cf-bdica{margin:6px 16px 0}
+.cf-banco .toolbar{padding:10px 16px}
+.cf-bt-w{overflow:auto;max-height:70vh;border-top:1px solid var(--line)}
+.cf-banco .toolbar .search{flex:1 1 300px;min-width:240px}
+.cf-bt .cf-bver{display:block;margin-top:3px;font-size:12px}
+.cf-bt{width:100%;border-collapse:collapse;font-size:13px}
+.cf-bt th{position:sticky;top:0;z-index:1;background:var(--surface-2);text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:0;border-bottom:1px solid var(--line);white-space:nowrap}
+.cf-bt th>span.sr,.cf-bt th:not(:has(button)){padding:8px 10px}
+.cf-bt th.r{text-align:right}
+.cf-bo{font:inherit;color:inherit;background:none;border:0;padding:8px 10px;cursor:pointer;width:100%;text-align:inherit}
+.cf-bo.on,.cf-bo:hover{color:var(--text)}
+.cf-bt td{padding:7px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.cf-bt td.num{white-space:nowrap}
+.cf-bt td.r{text-align:right}
+.cf-bt td .meta{font-size:12px;margin-top:2px}
+.cf-bt .cf-bfav{font-weight:600;min-width:170px}
+.cf-bt .cf-bv{font-weight:700;white-space:nowrap}
+.cf-bt .cf-bc{min-width:230px;max-width:360px}
+.cf-bs{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text)}
+.cf-bs::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cf-bt .meta.dif{color:var(--warn);font-weight:650}
+.cf-br.k-valor,.cf-br.k-sem,.cf-br.k-confirmar,.cf-br.k-naoconf,.cf-br.k-retido{background:color-mix(in srgb,var(--warn-bg) 55%,transparent)}
+.cf-br.k-divergente{background:color-mix(in srgb,var(--bad-bg) 60%,transparent)}
+.cf-br.k-cancel td{color:var(--faint)}
+.cf-br.k-cancel .cf-bv{text-decoration:line-through}
+.cf-br.alvo td{box-shadow:inset 0 2px 0 var(--info),inset 0 -2px 0 var(--info)}
+.cf-br.alvo td:first-child{box-shadow:inset 3px 0 0 var(--info),inset 0 2px 0 var(--info),inset 0 -2px 0 var(--info)}
+.cf-br:focus{outline:none}
+.cf-bt tfoot td{font-weight:700;background:var(--surface-2);border-top:1px solid var(--line);position:sticky;bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script>const FN_USUARIOS = 'hyper-api';      // Edge Function que cria logins (código: supabase_admin-usuarios.ts); no Supabase o URL termina em /functions/v1/hyper-api</script>
 <script>/* v124: F5 no Painel gerencial: esconde a Programação operacional até o Painel abrir (mesma regra do pnIniciar) */
@@ -6877,7 +6916,8 @@ const ST = {
   arquivos: sess ? sess.arquivos : (BANCO.id === 'csd' ? { ...SEED.arquivos } : { banco: '', protheus: '' }),
   cadastro: store.get(KEYS.cadastro, null) || { linhas: [], arquivo: '' },
   depara: store.get(KEYS.depara, {}), base: store.get(KEYS.base, {}), aglut: store.get(KEYS.aglut, {}) || {}, juntar: store.get(KEYS.juntar, {}) || {}, separar: store.get(KEYS.separar, []) || [], folhas: store.get(KEYS.folha, []) || [],
-  filtro: 'atencao', q: '', compacto: !!ui.compacto, vinculo: !!(sess && sess.vinculo)
+  filtro: 'atencao', q: '', compacto: !!ui.compacto, vinculo: !!(sess && sess.vinculo),
+  vista: (() => { try { return localStorage.getItem('conf_vista_v1') === 'banco' ? 'banco' : 'conf'; } catch (e) { return 'conf'; } })(), bf: 'todos', bq: '', bord: 'num', bAlvo: ''      // v176: Arquivo do banco
 };
 const S = {
   divergente: { t: 'Fornecedor divergente', c: 'var(--bad)', ic: '✕', ord: 0 },
@@ -6942,9 +6982,9 @@ function render() {
   document.body.classList.toggle('compact', ST.compacto);
   $('#btnCompact').textContent = ST.compacto ? 'Modo detalhado' : 'Modo compacto';
 
-  if (!temB || !temE) { R = null; $('#body').innerHTML = scaleHtml(null) + inicioHtml(temB, temE); atualizarAbas(); return; }
+  if (!temB || !temE) { R = null; $('#body').innerHTML = scaleHtml(null) + (temB ? cfVistaHtml(null) : '') + (temB && ST.vista === 'banco' ? cfBancoHtml(null) : inicioHtml(temB, temE)); cfBancoDepois(); atualizarAbas(); return; }
   CONF_NC = ST.vinculo ? confNcMapa() : null;                      // v136: o ERP são os conferidos da aba 2
-  if (ST.vinculo && !confConferidosN()) { R = null; $('#body').innerHTML = scaleHtml(null) + confSemConferidosHtml(); atualizarAbas(); return; }
+  if (ST.vinculo && !confConferidosN()) { R = null; $('#body').innerHTML = scaleHtml(null) + cfVistaHtml(null) + (ST.vista === 'banco' ? cfBancoHtml(null) : confSemConferidosHtml()); cfBancoDepois(); atualizarAbas(); return; }
 
   const d = {}; for (const k in ST.depara) d[k] = ST.depara[k].cod;
   const ret = ST.vinculo ? cpRetidos() : null;
@@ -6960,13 +7000,89 @@ function render() {
   const nInv = L.filter(l => l.docInvalido).length, nDup = L.filter(l => l.duplicado).length;
   const ctx = { L, inat, totB, totE, diff, nDiv, nAt, nOk, nInv, nDup, cnt, ret };
 
-  let h = scaleHtml(ctx) + folhaHtml(ctx) + verdictHtml(ctx) + progressHtml(ctx) + semBancoHtml(ctx) + listHtml(ctx) + panelsHtml(ctx);
+  if (ST.vista === 'banco') { $('#body').innerHTML = scaleHtml(ctx) + cfVistaHtml(ctx) + cfBancoHtml(ctx); cfBancoDepois(); atualizarAbas(); return; }      // v176
+  let h = scaleHtml(ctx) + cfVistaHtml(ctx) + folhaHtml(ctx) + verdictHtml(ctx) + progressHtml(ctx) + semBancoHtml(ctx) + listHtml(ctx) + panelsHtml(ctx);
   h += `<div class="foot">Identificação: CPF/CNPJ do banco × coluna CNPJ/CPF do ERP → cadastro e base aprendida → CNPJ na razão social (MEI) → nome (razão social/fantasia) → guias DARF/FGTS pelo valor. Casamento: valor exato → soma de títulos do mesmo fornecedor → valor igual com fornecedor diferente → mesmo fornecedor com valor diferente. Cancelados ficam fora da conta.</div>`;
   $('#body').innerHTML = h;
   const q = $('#q'); if (q && ST._focusQ) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   atualizarAbas();
 }
 
+/* ---------- v176: Arquivo do banco ----------
+   O que veio no arquivo do banco, linha a linha (ativos e cancelados), com o resultado da conferência de cada pagamento:
+   para ver, quando a conferência acusa divergência, o valor que foi lançado no banco. */
+function cfVistaHtml(c) {
+  const b = ST.banco, n = b.pagamentos.length + (b.inativos || []).length, at = c ? c.nDiv + c.nAt : 0, v = ST.vista === 'banco';
+  return `<div class="cf-vistas" role="tablist" aria-label="O que ver na conferência">
+    <button type="button" role="tab" id="cfVtConf" class="cf-vb${v ? '' : ' on'}" aria-selected="${!v}" tabindex="${v ? -1 : 0}" data-cf-vista="conf">Conferência${at ? ` <span class="n at" title="Precisam de atenção">${at}</span>` : ''}</button>
+    <button type="button" role="tab" id="cfVtBanco" class="cf-vb${v ? ' on' : ''}" aria-selected="${v}" tabindex="${v ? 0 : -1}" data-cf-vista="banco">Arquivo do banco <span class="n">${n}</span></button></div>`;
+}
+const cfNq = x => String(x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+const cfDig = x => String(x ?? '').replace(/\D/g, '');
+const cfBRL = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function cfBancoItens(c) {      // cada pagamento do arquivo + a linha da conferência em que ele entrou
+  const b = ST.banco, M = new Map(), Mn = new Map();
+  if (R && R.linhas) for (const l of R.linhas) for (const p of (l.pag.partes || [l.pag])) { if (!p) continue; if (p.id) M.set(p.id, l); Mn.set(String(p.numero) + '|' + cent(p.valor), l); }
+  const rep = new Map((c && c.inat ? c.inat : Core.analisarInativos(b.inativos, b.pagamentos)).map(p => [p.id, p.reprogramado]));
+  const at = b.pagamentos.map(p => ({ p, inat: false, l: M.get(p.id) || Mn.get(String(p.numero) + '|' + cent(p.valor)) || null }));
+  const ca = (b.inativos || []).map(p => ({ p, inat: true, l: null, rep: rep.get(p.id) || '' }));
+  return at.concat(ca).map(x => {
+    let k, t, cor, det = '', erp = '';
+    if (x.inat) { k = 'cancel'; t = 'Cancelado no banco'; cor = 'var(--faint)'; det = x.rep ? `refeito no pagamento ${x.rep}` : 'não refeito'; }
+    else if (!x.l) { k = 'fora'; t = R ? 'Fora da conferência' : 'Sem ERP para conferir'; cor = 'var(--faint)'; }
+    else { const l = x.l, ts = l.titulos, vE = ts.reduce((a, t2) => a + t2.valor, 0), dif = Math.round((l.pag.valor - vE) * 100) / 100;
+      k = l.status === 'agrupado' ? 'ok' : l.status; t = S[l.status].t; cor = S[l.status].c;
+      if (l.pag.partes) det = `junto com mais ${plural(l.pag.partes.length - 1, 'pagamento')} (soma ${fmt(l.pag.valor)})`;
+      if (ts.length) { erp = `ERP ${fmt(vE)}${ts.length > 1 ? ` (${plural(ts.length, 'título')})` : ''}`; if (Math.abs(dif) >= .005) erp += ` · diferença ${fmt(dif)}`; }
+      x.tits = ts.map(t2 => `${t2.tp} ${t2.titulo}${t2.parc ? '/' + t2.parc : ''}`).join(', '); x.razao = ts[0] ? ts[0].razao : ''; x.dif = ts.length ? dif : null; }
+    return { ...x, k, t, cor, det, erp };
+  });
+}
+const CF_BF = [['todos', 'Todos'], ['atencao', 'Precisam de atenção'], ['valor', 'Valor divergente'], ['sem', 'Sem título no ERP'], ['divergente', 'Fornecedor divergente'], ['ok', 'Conferidos'], ['cancel', 'Cancelados']];
+const cfBfOk = (x, f) => f === 'todos' || (f === 'atencao' ? !x.inat && x.l && !['ok', 'agrupado'].includes(x.l.status) : f === 'ok' ? x.k === 'ok' : x.k === f);
+function cfBancoHtml(c) {
+  const b = ST.banco, I = cfBancoItens(c), m = b.meta || {};
+  const nA = b.pagamentos.length, tA = b.pagamentos.reduce((s, p) => s + p.valor, 0), nI = (b.inativos || []).length, tI = (b.inativos || []).reduce((s, p) => s + p.valor, 0);
+  const cnt = f => I.filter(x => cfBfOk(x, f)).length;
+  if (!CF_BF.some(([f]) => f === ST.bf) || (ST.bf !== 'todos' && !cnt(ST.bf))) ST.bf = 'todos';
+  const T = cfNq(String(ST.bq || '').replace(/R\$/gi, ' ')).split(' ').map(x => x.replace(/^[.,;:/-]+|[.,;:/-]+$/g, '')).filter(Boolean);
+  const feno = x => cfNq([x.p.numero, x.p.data, x.p.favorecido, x.p.doc, cfDig(x.p.doc), x.p.cliente, x.p.tipo, x.p.situacao, cfBRL(x.p.valor), cfBRL(x.p.valor).replace(/\./g, ''), x.t, x.tits, x.razao].join(' '));
+  let L = I.filter(x => cfBfOk(x, ST.bf) && (!T.length || (h => T.every(t => h.includes(t)))(feno(x))));
+  const o = ST.bord, num = x => +x.p.numero || 0, dt = x => String(x.p.data || '').split('/').reverse().join('');
+  L.sort(o === 'valor' ? (a, b2) => b2.p.valor - a.p.valor || num(a) - num(b2) : o === 'fav' ? (a, b2) => cfNq(a.p.favorecido).localeCompare(cfNq(b2.p.favorecido)) || num(a) - num(b2)
+    : o === 'data' ? (a, b2) => dt(a).localeCompare(dt(b2)) || num(a) - num(b2) : o === 'conf' ? (a, b2) => (S[a.k] ? S[a.k].ord : 9) - (S[b2.k] ? S[b2.k].ord : 9) || num(a) - num(b2) : (a, b2) => num(a) - num(b2));
+  const th = (k, txt, cls = '') => `<th class="${cls}" aria-sort="${o === k ? (k === 'valor' ? 'descending' : 'ascending') : 'none'}"><button type="button" class="cf-bo${o === k ? ' on' : ''}" data-bord="${k}" title="Ordenar por ${txt.toLowerCase()}">${txt}${o === k ? (k === 'valor' ? ' ↓' : ' ↑') : ''}</button></th>`;
+  const chips = CF_BF.map(([f, txt]) => { const n = cnt(f); if (f !== 'todos' && !n) return '';
+    return `<button type="button" class="chip${ST.bf === f ? ' on' : ''}" data-bf="${f}" aria-pressed="${ST.bf === f}"><span class="dot" style="background:${f === 'todos' ? 'var(--faint)' : f === 'atencao' ? 'var(--bad)' : f === 'cancel' ? 'var(--faint)' : S[f].c}"></span>${txt} <span class="n">${n}</span></button>`; }).join('');
+  const filtrado = ST.bf !== 'todos' || T.length, tot = L.reduce((s, x) => s + x.p.valor, 0);
+  const linha = x => { const p = x.p, d = Core.docInfo(p.doc);
+    return `<tr class="cf-br k-${x.k}${ST.bAlvo && ST.bAlvo === p.id ? ' alvo' : ''}" data-cf-bid="${esc(p.id)}"${ST.bAlvo && ST.bAlvo === p.id ? ' tabindex="-1"' : ''}>
+      <td class="num">${esc(p.numero) || '—'}</td><td class="num">${esc(p.data)}</td><td class="cf-bfav"${p.cliente ? ` title="Nº cliente ${esc(p.cliente)}"` : ''}>${esc(p.favorecido)}</td>
+      <td class="num">${d ? `${d.tipo} ${esc(d.fmt)}` : esc(p.doc) || '—'}</td><td>${esc(p.tipo) || '—'}</td><td>${esc(p.situacao) || '—'}</td>
+      <td class="r num cf-bv">${fmt(p.valor)}</td>
+      <td class="cf-bc"><span class="cf-bs" style="--c:${x.cor}">${esc(x.t)}</span>${x.k === 'ok' ? (x.tits ? `<span class="meta"> · ${esc(x.tits)}</span>` : '')
+        : `${x.erp ? `<div class="meta${x.dif != null && Math.abs(x.dif) >= .005 ? ' dif' : ''}">${esc(x.erp)}</div>` : ''}${x.razao ? `<div class="meta">${esc(x.razao)}${x.tits ? ' · ' + esc(x.tits) : ''}</div>` : ''}`}${x.det ? `<div class="meta">${esc(x.det)}</div>` : ''}${x.l ? `<button type="button" class="lk cf-bver" data-cf-verconf="${esc(p.id)}">ver na conferência ›</button>` : ''}</td></tr>`; };
+  return `<section class="panel cf-banco" aria-label="Arquivo do banco">
+    <div class="panel-h"><h3>Arquivo do banco · como foi importado</h3><span class="bar"><span class="meta">${esc(ST.arquivos.banco || '')}</span></span></div>
+    <div class="cf-bres"><span><b>${plural(nA, 'pagamento ativo', 'pagamentos ativos')}</b> · ${fmt(tA)}</span>${nI ? `<span>${plural(nI, 'cancelado')} · ${fmt(tI)}</span>` : ''}${m.periodo ? `<span>pagamento em ${esc(m.periodo)}</span>` : ''}<span>${esc(m.origem || '')}</span></div>
+    <p class="meta cf-bdica">É o que veio no arquivo do banco, linha a linha, com o que a conferência achou de cada pagamento. Quando a conferência acusar divergência, veja aqui o valor que foi lançado no banco.</p>
+    <div class="toolbar"><div class="chips">${chips}</div>
+      <input class="search" id="bq" type="search" placeholder="Buscar favorecido, CPF/CNPJ, nº do pagamento ou valor" value="${esc(ST.bq)}" aria-label="Buscar no arquivo do banco">
+      ${filtrado ? '<button type="button" class="btn sm ghost" data-bf-limpar>Limpar filtros</button>' : ''}</div>
+    ${L.length ? `<div class="cf-bt-w"><table class="cf-bt"><thead><tr>${th('num', 'Nº pagamento')}${th('data', 'Data')}${th('fav', 'Favorecido')}<th>CPF/CNPJ</th><th>Tipo</th><th>Situação no banco</th>${th('valor', 'Valor no banco', 'r')}${th('conf', 'Na conferência')}</tr></thead>
+      <tbody>${L.map(linha).join('')}</tbody>
+      <tfoot><tr><td colspan="6">${filtrado ? `${plural(L.length, 'pagamento')} de ${I.length}` : plural(L.length, 'pagamento')}${L.some(x => x.inat) ? ' (com os cancelados)' : ''}</td><td class="r num">${fmt(tot)}</td><td></td></tr></tfoot></table></div>`
+      : `<div class="empty-list">Nenhum pagamento neste filtro.${filtrado ? ' <button type="button" class="btn sm ghost" data-bf-limpar>Limpar filtros</button>' : ''}</div>`}
+  </section>`;
+}
+function cfBancoDepois() {      // devolve o cursor à busca e leva até o pagamento escolhido
+  const q = $('#bq'); if (q && ST._focusBq) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  if (ST.vista === 'banco' && ST.bAlvo && ST._irAlvo) { ST._irAlvo = false; const tr = document.querySelector(`.cf-br[data-cf-bid="${CSS.escape(ST.bAlvo)}"]`); if (tr) { tr.scrollIntoView({ block: 'center' }); tr.focus({ preventScroll: true }); } }
+}
+function cfVista(v, foco = true) {
+  ST.vista = v === 'banco' ? 'banco' : 'conf'; try { localStorage.setItem('conf_vista_v1', ST.vista); } catch (e) {}
+  render(); if (foco) { const b = $(ST.vista === 'banco' ? '#cfVtBanco' : '#cfVtConf'); if (b) b.focus(); }
+}
 function scaleHtml(c) {
   const b = ST.banco, e = ST.titulos;
   const srcB = b && b.pagamentos ? `<div class="src">
@@ -7136,7 +7252,8 @@ function itemHtml(l) {
     const txt = [l.obs, l.extra].filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
     const btn = (t0 && (s === 'confirmar' || s === 'divergente') ? `<button class="btn sm" data-dp="${esc(p.id)}">${s === 'confirmar' ? 'Confirmar: é o mesmo fornecedor' : 'Está certo (salvar de-para)'}</button>` : '')
       + (l.folha ? `<button class="btn sm" data-fl-ir>Corrigir o valor da folha</button>` : ['valor', 'sem'].includes(s) && !ehAglut(l) ? `<button class="btn sm${l.dica ? ' imp' : ''}" data-ag-montar="${esc(p.id)}">Montar aglutinação</button>` : '') + confNcBotoes(l);
-    alerta = `<div class="alert"><div class="txt"><b>${titulo}</b>${txt}</div>${btn ? `<div class="bar">${btn}</div>` : ''}</div>`;
+    const vb = p.origem !== 'folha' ? `<button class="btn sm ghost" data-cf-verbanco="${esc((p.partes ? p.partes[0] : p).id)}" title="Abre o Arquivo do banco nesta linha, para ver o valor lançado no banco">Ver no arquivo do banco</button>` : '';      // v176
+    alerta = `<div class="alert"><div class="txt"><b>${titulo}</b>${txt}</div>${btn || vb ? `<div class="bar">${btn}${vb}</div>` : ''}</div>`;
   } else if (l.duplicado) alerta = `<div class="alert"><div class="txt"><b>Atenção</b><p>Mesmo favorecido e valor do pagamento ${esc(l.duplicado)}.</p></div></div>`;
   return `<div class="item st-${s}"><div class="main">${ladoB}<div class="val b num">${fmt(p.valor)}</div><div class="link"><span title="${S[s].t}">${S[s].ic}</span></div>${valE}${ladoE}</div>${alerta}${ehAglut(l) ? aglutHtml(l) : ''}</div>`;
 }
@@ -7537,6 +7654,14 @@ document.addEventListener('click', e => {
   const mb = e.target.closest('[data-menu]'); if (mb) { const m = mb.closest('.menu'), abrir = !m.classList.contains('open'); fecharMenus(); if (abrir) m.classList.add('open'); return; }
   if (e.target.closest('.menu-pop')) setTimeout(fecharMenus, 0); else fecharMenus();
   const f = e.target.closest('[data-f]'); if (f) { ST.filtro = f.dataset.f; render(); return; }
+  { const t = e.target;      // v176: Arquivo do banco
+    const cv = t.closest('[data-cf-vista]'); if (cv) { cfVista(cv.dataset.cfVista); return; }
+    const bf = t.closest('[data-bf]'); if (bf) { ST.bf = bf.dataset.bf; render(); const n = $(`[data-bf="${ST.bf}"]`); if (n) n.focus(); return; }
+    if (t.closest('[data-bf-limpar]')) { ST.bf = 'todos'; ST.bq = ''; render(); const q = $('#bq'); if (q) q.focus(); return; }
+    const bo = t.closest('[data-bord]'); if (bo) { ST.bord = bo.dataset.bord; render(); const n = $(`[data-bord="${ST.bord}"]`); if (n) n.focus(); return; }
+    const vc = t.closest('[data-cf-verconf]'); if (vc) { const id = vc.dataset.cfVerconf, p = ST.banco.pagamentos.find(x => x.id === id);
+      ST.bAlvo = id; ST.filtro = 'todos'; ST.q = p ? String(p.numero || p.favorecido) : ''; cfVista('conf', false); const q = $('#q'); if (q) { q.scrollIntoView({ block: 'center' }); q.focus(); } return; }
+    const vb = t.closest('[data-cf-verbanco]'); if (vb) { ST.bAlvo = vb.dataset.cfVerbanco; ST.bf = 'todos'; ST.bq = ''; ST._irAlvo = true; cfVista('banco', false); return; } }
   if (e.target.closest('[data-fl-add]')) {
     const d = ($('#flData') || {}).value, v = Core.money(($('#flValor') || {}).value), o = (($('#flObs') || {}).value || '').trim();
     if (!d) { toast('Informe a data da folha.'); $('#flData').focus(); return; }
@@ -7601,6 +7726,11 @@ document.addEventListener('click', e => {
   const r = e.target.closest('[data-rm]'); if (r) { delete ST.depara[r.dataset.rm]; store.set(KEYS.depara, ST.depara); render(); }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.ag')) { if (d.open) CONF_AG_ABERTOS.add(d.dataset.ag); else CONF_AG_ABERTOS.delete(d.dataset.ag); } }, true);
+document.addEventListener('input', e => { if (e.target.id === 'bq') { ST.bq = e.target.value; ST._focusBq = true; render(); ST._focusBq = false; } });      // v176
+document.addEventListener('keydown', e => {      // v176: setas trocam a vista (Conferência / Arquivo do banco)
+  const b = e.target.closest && e.target.closest('[data-cf-vista]'); if (!b || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault(); cfVista(['ArrowRight', 'End'].includes(e.key) ? 'banco' : 'conf');
+});
 document.addEventListener('input', e => { if (e.target.id === 'q') { ST.q = e.target.value; if (ST.q && ST.filtro === 'atencao') ST.filtro = 'todos'; ST._focusQ = true; render(); ST._focusQ = false; } });
 $('#btnTheme').addEventListener('click', () => { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark'; });
 $('#btnCompact').addEventListener('click', () => { ST.compacto = !ST.compacto; store.set(KEYS.ui, { compacto: ST.compacto }); render(); });
