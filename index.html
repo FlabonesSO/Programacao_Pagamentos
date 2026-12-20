@@ -9955,7 +9955,7 @@ function anaBarra(itens) {
 function cpAnaHtml() {
   const itens = anaItens(); gselPodar('ana', itens);
   const G = anaGrupos(), tot = anaSoma(itens), fora = (CP.anTodos || []).filter(a => emAnalise(a) && !noPeriodo(a)).length;
-  const ult = anaUltimo ? `<div class="ana-ult">✓ ${esc(anaUltimo.txt)} · <button class="lk" data-ana-desfazer>desfazer</button></div>` : '';
+  const ult = anaUltimo ? `<div class="ana-ult" role="status">✓ ${esc(anaUltimo.txt)} · <button class="lk" data-ana-desfazer title="Volta os títulos para “Em análise”">desfazer</button> · <button class="lk" data-ana-limpar title="Tira este aviso: os títulos continuam em “Lançado no banco”">limpar</button></div>` : '';
   const head = `<div class="panel-h"><h3>Em análise · por fornecedor</h3><span class="bar">${itens.length ? `<span class="n">${plural(itens.length, 'título')} · ${plural(G.length, 'fornecedor', 'fornecedores')} · ${fmt(tot)}</span><button class="btn sm ghost" data-cp-x="ana" title="Baixa em Excel os títulos em análise, na ordem da tela">Excel</button><button class="btn sm ghost" data-ana-dev-todos>↩ Devolver todos</button>` : ''}</span></div>`;
   const foraTxt = fora ? ` ${plural(fora, 'título em análise está', 'títulos em análise estão')} fora do período da linha do tempo.` : '';
   if (!itens.length) return head + ult + `<div class="pempty">Nenhum título em análise. Para separar o grupo de um fornecedor, escolha “Em análise · os N deste fornecedor” (ou “Em análise”) no Tipo pgto da linha, ou selecione as linhas e clique em “Em análise”. Aqui eles ficam juntos por fornecedor para conferir e lançar com a forma de pagamento.${foraTxt}</div>`;
@@ -14884,6 +14884,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-ana-dev-sel]')) { devolverAnalise([...CP.gsel.ana]); return; }
   if (e.target.closest('[data-ana-dev-todos]')) { devolverAnalise(anaItens().map(a => a.t.key)); return; }
   if (e.target.closest('[data-ana-desfazer]')) { anaDesfazer(); return; }
+  if (e.target.closest('[data-ana-limpar]')) { anaUltimo = null; cpAtualizar(); const h = document.querySelector('#cpAna .panel-h h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } return; }      // v175
   const gex = e.target.closest('[data-gsel-excluir]'); if (gex) { const g = gex.dataset.gselExcluir, ks = [...CP.gsel[g]]; CP.gsel[g].clear(); excluirTitulos(ks); return; }
   const gli = e.target.closest('[data-gsel-limpar]'); if (gli) { CP.gsel[gli.dataset.gselLimpar].clear(); gselRepintar(gli.dataset.gselLimpar); return; }
   const gco = e.target.closest('[data-gsel-copiar]'); if (gco) { gselCopiar(gco.dataset.gselCopiar); return; }
