@@ -17224,9 +17224,9 @@ async function phImportar(files) {
 }
 function phExcel(soMarcados) {
   const f = PN.hf, R = soMarcados ? phOrdenar(phSelLista(), f) : phFiltrar(f); if (!R.length) return;      // v139: Excel formatado (XF), sem depender da biblioteca · v160: só os marcados
-  const rows = R.map(r => phLinhaXls(r._r || r));
+  const rows = R.map(r => ({ ...phLinhaXls(r._r || r), 'BANCO DO PAGAMENTO': r.b ? phBanco(r.b).nome || r.b : '' }));      // v181: a conta do pagamento no fim
   const wb = XW.utils.book_new();
-  XW.utils.book_append_sheet(wb, folhaF(rows, PH_LARG, 'Nenhum título'), 'HISTORICO_PAGAMENTOS');
+  XW.utils.book_append_sheet(wb, folhaF(rows, PH_LARG.concat([22]), 'Nenhum título'), 'HISTORICO_PAGAMENTOS');
   const bco = f.banco ? '_' + pnSigla(phBanco(f.banco)).replace(/\W+/g, '_') : '';
   XW.writeFile(wb, `HISTORICO_PAGAMENTOS_${(pnEmp().sigla || 'CSD').replace(/\W+/g, '_')}${soMarcados ? '_MARCADOS' : bco}${!soMarcados && f.per === 'dia' ? '_PAGTO_' + f.dia.replace(/-/g, '') : ''}_${hojeISO().replace(/-/g, '')}.xlsx`,
     { sub: soMarcados ? [pnEmp().nome, `${plural(R.length, 'título marcado', 'títulos marcados')} · ${fmt(cent(R.reduce((s, r) => s + r.valor, 0)))}`].join(' · ')
