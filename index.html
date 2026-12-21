@@ -11321,14 +11321,14 @@ const XB = (() => {
     ['Valor Original', t => (t.orig != null ? t.orig : t.valor), 'n'], ['VALOR PAGAR', t => t.valor, 'n'], ['Primeiro Aprovador', t => bruto(t, 'aprov1')], ['Status', t => bruto(t, 'status')],
     ['Aprovador Final', t => bruto(t, 'aprov')], ['Dt Liber', t => t.dtLiber, 'd'], ['Incluido por', t => bruto(t, 'inc')], ['C.Custo Deb.', t => t.cc], ['REB (S/N)?', t => bruto(t, 'reb')],
     ['Historico', t => bruto(t, 'hist')], ['Natureza', t => t.natCod], ['Desc Natureza', t => bruto(t, 'nat')], ['Porta-dor', t => bruto(t, 'portador')], ['C. de Custo', t => bruto(t, 'ccusto')],
-    ['CNPJ/CPF', t => t.doc], ['Num Bordero', t => t.numBordero], ['Forma de Pagamento', t => t.forma || 'A LANÇAR']];
-  const NC = COLS.length, ULT = L(NC - 1), iVal = 11, iNat = 21;
+    ['CNPJ/CPF', t => t.doc], ['Num Bordero', t => t.numBordero], ['Forma de Pagamento', t => t.forma || 'A LANÇAR'], ['Observação', t => t.obs || '']];      // v182: Observação no fim
+  const NC = COLS.length, ULT = L(NC - 1), iVal = 11, iNat = 21, iForma = COLS.findIndex(c => c[0] === 'Forma de Pagamento');
   // v144: borda fina preta em todas as células do cabeçalho e dos títulos; a linha TOTAL só com a borda externa
   const S_HDR = COLS.map(() => 34);
   const S_DAT = COLS.map(c => (c[2] === 'd' ? 33 : c[2] === 'n' ? 32 : 31));
   const S_TOT = COLS.map((c, i) => (i === 0 ? 35 : i === NC - 1 ? 38 : i === iVal ? 37 : 36));
   const LARG = [13.21875, 7.21875, 63.6640625, 14.88671875, 13.21875, 10.21875, 5.21875, 9.21875, 61.21875, 14.88671875, 10.77734375, 10.77734375, 23.6640625, 23.6640625,
-    18.33203125, 18.109375, 15.33203125, 15.33203125, 13.21875, 34.6640625, 11.21875, 33.77734375, 12.21875, 14.21875, 14.88671875, 13.21875, 21.6640625];
+    18.33203125, 18.109375, 15.33203125, 15.33203125, 13.21875, 34.6640625, 11.21875, 33.77734375, 12.21875, 14.21875, 14.88671875, 13.21875, 21.6640625, 40];
   const fd2 = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
   // itens: títulos (na ordem do relatório) · o: { data (ISO), conta, saldo, resgate, aplicacao }
@@ -11388,9 +11388,9 @@ const XB = (() => {
     row(nT, [cel(`C${nT}`, 3, 'Total Geral'), cel(`D${nT}`, 19, total, 'n'), cel(`E${nT}`, 10, total ? 1 : 0, 'n'), cel(`F${nT}`, 0, titulos.length, 'n')]);
     // FORMA DE PAGAMENTO ao lado da natureza: gráfico de barras (I..L, topo alinhado com a natureza) e, embaixo dele, o resumo
     // com fórmulas na Tabela1 (mudou a forma de um título no Excel, o resumo e o gráfico acompanham)
-    const nmForma = COLS[NC - 1][0], LANC = Core.TIPOS_LANCADO;
+    const nmForma = COLS[iForma][0], LANC = Core.TIPOS_LANCADO;
     const r2x = v => Math.round(v * 100) / 100, brl = v => 'R$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const gF = new Map(); titulos.forEach(t => { const k = COLS[NC - 1][1](t); const y = gF.get(k) || { k, v: 0, n: 0 }; y.v += t.valor; y.n++; gF.set(k, y); });
+    const gF = new Map(); titulos.forEach(t => { const k = COLS[iForma][1](t); const y = gF.get(k) || { k, v: 0, n: 0 }; y.v += t.valor; y.n++; gF.set(k, y); });
     const classe = k => (LANC.includes(k) ? 0 : k === 'A LANÇAR' ? 1 : 2), COR = ['254061', 'EB6834', 'A6A49B'];   // v76: barras na cor dos quadros RESUMO PAGAMENTOS e FORMA DE PAGAMENTO (#254061)
     const FF = [...gF.values()].sort((p, q) => classe(p.k) - classe(q.k) || q.v - p.v || cmpTxt(p.k, q.k));
     const gLin = Math.max(13, 7 + 2 * FF.length), f0 = n0 + gLin + 1, fA = f0 + 1, fB = f0 + FF.length, fT = fB + 1;
@@ -11558,7 +11558,7 @@ function bbPadrao() {
 async function baixarBaseBanco(o) {         // salva na pasta do Caminho da pasta (ou baixa) · null = nada exportado
   const base = bbItens(BB_SO), itens = o && o.ordem === 'cmp' ? cmpOrdenar(base) : base;      // v143: da aba 2, na ordem da composição
   if (!itens.length) { toast('Nenhum título lançado no banco: a base programada leva só os lançados. Marque o Tipo pgto dos títulos lançados e exporte de novo.'); return null; }
-  const bytes = XB.gerar(itens.map(a => Object.assign({}, a.t, { forma: bbForma(a) })), o);
+  const bytes = XB.gerar(itens.map(a => Object.assign({}, a.t, { forma: bbForma(a), obs: a.obs || '' })), o);      // v182: com a observação
   return salvarArquivo(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), bbNome(o.data));
 }
 const bbOnde = r => (r.pasta ? `em 📂 ${r.pasta}: ${r.nome}` : `${r.nome} (pasta Downloads)`);
