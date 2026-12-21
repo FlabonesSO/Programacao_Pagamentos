@@ -17599,6 +17599,7 @@ function bolNat(cfg, cod) {
 const bolCatS3 = cfg => cfg.cats.filter(c => c.s3).map(c => c.n).sort(bolCol.compare);
 const bolNumTxt = (seq, ano) => `${String(seq).padStart(3, '0')}/${ano}`;
 const bolNumArq = (seq, ano) => `${String(seq).padStart(4, '0')}-${ano}`;
+const bolNumAba = (seq, ano) => `${String(seq).padStart(3, '0')}-${ano}`;      // v180: a aba do boletim no Excel: 012-2026
 
 /* ---------- títulos: o histórico de pagamentos e a projeção viram a mesma linha (as 30 colunas do Contas a Pagar) ---------- */
 const BI = PH_I;      // índices das colunas (FORNECEDOR, ..., NUM BORDERO)
@@ -18611,23 +18612,28 @@ async function bolZipar(files) {
   } catch (e) { console.warn('boletim: zip sem compressão', e); return XB.zip(files); }
 }
 function bolXlsxArqs(st, meta) {
-  const { R, S, P, C, cfg } = st, A = meta.aba, sh = A.replace(/'/g, "''");
+  const { R, S, P, C, cfg } = st, A = meta.seq != null && meta.ano ? bolNumAba(meta.seq, meta.ano) : meta.aba, sh = A.replace(/'/g, "''");
   // --- SAIDAS_PROTHEUS e PREVISAO SAIDA (as 30 colunas do Contas a Pagar + CATEGORIA + SEMANA)
-  const COLS = PH_COLS.concat(['CATEGORIA', 'SEMANA']), LARG = [15.8, 7.9, 48, 10, 13.8, 17.4].concat(PH_LARG.slice(6), [34, 26]), UC = bolColL(COLS.length - 1);      // A:F como na planilha (logo + total cabem)
+  /* v180: sem VENCTO ORIGINAL, AJUSTE VENCTO, TIPO PGTO e OBSERVAÇÃO */
+  const BOL_XFORA = new Set(['VENCTO ORIGINAL', 'AJUSTE VENCTO', 'TIPO PGTO', 'OBSERVAÇÃO']);
+  const XI = PH_COLS.map((c, i) => i).filter(i => !BOL_XFORA.has(PH_COLS[i])), XC = XI.map(i => PH_COLS[i]);
+  const LARG0 = [15.8, 7.9, 48, 10, 13.8, 17.4].concat(PH_LARG.slice(6));
+  const COLS = XC.concat(['CATEGORIA', 'SEMANA']), LARG = XI.map(i => LARG0[i]).concat([34, 26]), UC = bolColL(COLS.length - 1);      // A:F como na planilha (logo + total cabem)
+  const colV = bolColL(XC.indexOf('VALOR A PAGAR'));      // VALOR A PAGAR (era a N)
   const catDe = x => x.cat || (x.nd ? 'Notas de Débito ' + (BOL_CONS.find(c => c[0] === x.nd) || ['', ''])[1] : BOL_SEM);
   function dados(titulo, rotTot, itens, semanaDe) {
     const F = bolFolha(), n = itens.length, ult = 5 + Math.max(n, 1);
     F.t('C1', 'tit2', titulo); F.m('C1', 'J3', 'tit2'); F.alto(1, 18); F.alto(2, 18); F.alto(3, 18);
-    F.t('D4', 'lab2', rotTot); F.m('D4', 'E4', 'lab2'); F.f('F4', 'totM', `SUM(N6:N${ult})`, bolSoma(itens.map(x => x.valor)));
+    F.t('D4', 'lab2', rotTot); F.m('D4', 'E4', 'lab2'); F.f('F4', 'totM', `SUM(${colV}6:${colV}${ult})`, bolSoma(itens.map(x => x.valor)));
     COLS.forEach((c, i) => F.t(bolColL(i) + '5', 'dCab', c)); F.alto(5, 28);
     itens.forEach((x, j) => { const r = 6 + j;
-      PH_COLS.forEach((c, i) => { const ref = bolColL(i) + r, v = x.v[i];
+      XI.forEach((i, j2) => { const c = PH_COLS[i], ref = bolColL(j2) + r, v = x.v[i];
         if (x.natAlt && c === 'NATUREZA') F.t(ref, 'dTxt', x.natCod);      // natureza trocada no título: a planilha soma pela que vale no boletim
         else if (x.natAlt && c === 'DESC NATUREZA') F.t(ref, 'dTxt', x.nat);
         else if (PH_DATAS.has(c)) F.d(ref, 'dDat', String(v || '').slice(0, 10));
         else if (c === 'VALOR A PAGAR' || c === 'VALOR ORIGINAL') F.n(ref, 'dMoe', v === '' ? null : +v);
         else F.t(ref, 'dTxt', v == null ? '' : String(v)); });
-      F.t(bolColL(PH_COLS.length) + r, 'dTxt', catDe(x)); F.t(bolColL(PH_COLS.length + 1) + r, 'dTxt', semanaDe(x)); });
+      F.t(bolColL(XC.length) + r, 'dTxt', catDe(x)); F.t(bolColL(XC.length + 1) + r, 'dTxt', semanaDe(x)); });
     return { xml: F.xml(bolCols(LARG), { dim: UC + ult, filtro: `A5:${UC}${ult}`, congela: 6 }), ult };
   }
   const sai = dados(`PAGAMENTOS DA SEMANA ANTERIOR: ${bolPerTxt(R.de, R.ate).replace(' a ', ' até ')}`, 'TOTAL PAGO', S, x => bolSemana(x.pag));
@@ -18660,10 +18666,10 @@ function bolXlsxArqs(st, meta) {
   // 3. saídas (fórmulas na SAIDAS_PROTHEUS: CATEGORIA na coluna AE, VALOR A PAGAR na N)
   barra(r, '3. SAÍDAS DE RECURSOS'); r++;
   F.t('B' + r, 'cab', 'DATA'); F.t('C' + r, 'cab9', 'QTD TITULOS'); F.t('D' + r, 'cab', 'CATEGORIA'); F.t('E' + r, 'cab', 'VALOR (R$)'); F.t('F' + r, 'cab', 'Percentual'); r++;
-  const r3a = r, r3z = r + C.cats.length - 1, rSai = r3z + 1, uS = sai.ult, catCol = bolColL(PH_COLS.length);
+  const r3a = r, r3z = r + C.cats.length - 1, rSai = r3z + 1, uS = sai.ult, catCol = bolColL(XC.length);
   for (const c of bolCatsOrd(C.cats, R.s3ord)) { /* na ordem escolhida na tela */ const k = c.sem ? 'sem' : 'desc';
     F.e('B' + r, c.sem ? 'sem' : 'inTxt'); F.f('C' + r, c.sem ? 'semN' : 'cen', `COUNTIFS(SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.q); F.t('D' + r, k, c.c);
-    F.f('E' + r, c.sem ? 'semV' : 's3v', `SUMIFS(SAIDAS_PROTHEUS!$N$6:$N$${uS},SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.v);
+    F.f('E' + r, c.sem ? 'semV' : 's3v', `SUMIFS(SAIDAS_PROTHEUS!$${colV}$6:$${colV}$${uS},SAIDAS_PROTHEUS!$${catCol}$6:$${catCol}$${uS},D${r})`, c.v);
     F.f('F' + r, c.sem ? 'semP' : 's3p', `IFERROR(E${r}/$E$${rSai},0)`, c.p); F.alto(r, 14.4); r++; }
   F.t('B' + r, 'totL', 'TOTAL SAÍDAS'); F.f('C' + r, 'totN', `SUM(C${r3a}:C${r3z})`, C.qSai); F.e('D' + r, 'totL'); F.f('E' + r, 'totA', `SUM(E${r3a}:E${r3z})`, C.totSai); F.f('F' + r, 'totP', `SUM(F${r3a}:F${r3z})`, C.totSai ? 1 : 0); r += 2;
   // 4. notas de débito
