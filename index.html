@@ -4026,6 +4026,11 @@ div.ph-iop{cursor:default}
 .aj-nat .aj-sel{font:inherit;font-size:13.5px;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
 .aj-nat .aj-sel:focus-visible{outline:2px solid var(--info);outline-offset:1px}
 .aj-nat .aj-nat-i{margin:6px 0 0;font-size:12.5px}
+.aj-nat .aj-l{margin-bottom:4px}
+.aj-nat .aj-nat-q{font-size:13.5px;padding:7px 9px;margin-bottom:6px}
+.aj-nat select[size]{padding:4px;max-height:220px}
+.aj-nat select[size] option{padding:4px 6px;border-radius:4px}
+.aj-nat .aj-nat-c{margin:6px 0 0;font-size:12.5px;color:var(--text)}
 .ph-ntr{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:700;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
 .pn-lt.bol-tl td.bol-tcat{white-space:normal;overflow-wrap:break-word;max-width:200px}
 /* v176 · Conferência: vista Arquivo do banco */
@@ -8000,7 +8005,10 @@ function ajJanela(o) {
       <p class="aj-dif" aria-live="polite"></p>
       <label class="aj-l aj-obs"><span>Motivo (opcional)</span><input class="aj-in" data-ajf="obs" maxlength="120" placeholder="ex.: diferença de centavos no boleto" value="${esc(aj0.obs || '')}"></label>
       <p class="meta aj-nota"></p>
-      ${o.nat ? `<div class="aj-nat"><label class="aj-l"><span>Natureza do título</span><select class="aj-sel" data-ajf="nat">${o.nat.opts}</select></label><p class="meta aj-nat-i" aria-live="polite"></p></div>` : ''}
+      ${o.nat ? `<div class="aj-nat"><label class="aj-l" for="ajNat"><span>Natureza do título</span></label>
+        <input type="search" class="aj-in aj-nat-q" data-ajf="natq" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Pesquisar natureza pelo nome ou código" aria-label="Pesquisar natureza pelo nome ou código" aria-controls="ajNat">
+        <select class="aj-sel" id="ajNat" data-ajf="nat">${o.nat.opts}</select>
+        <p class="meta aj-nat-c" aria-live="polite" hidden></p><p class="meta aj-nat-i" aria-live="polite"></p></div>` : ''}
     </div>
     <div class="mdb">${o.aj ? '<button type="button" class="btn danger-o" data-ajm="tirar">Tirar o ajuste</button>' : ''}<button type="button" class="btn ghost" data-ajm="cancelar">Cancelar</button><button type="button" class="btn imp" data-ajm="salvar">Salvar</button></div></div>`;
   document.body.appendChild(fundo);
@@ -8008,8 +8016,29 @@ function ajJanela(o) {
   const notaAd = o.nota || 'Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo. Se o próximo relatório trouxer outro valor para este título, o ajuste para de valer e o título avisa.';
   const notaParc = pago ? 'Muda o valor deste pagamento no Histórico (e no Boletim de Caixa) para o que foi pago. O resto do título continua em aberto no Protheus.'
     : 'Paga só esta parte agora: as somas, o e-mail, os Lançados no Banco e o Histórico usam este valor. Na baixa no Protheus, faça a baixa parcial; no próximo relatório o título volta com o que ficou em aberto.';
+  // v184: pesquisa da natureza
+  const natN = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const NATL = o.nat ? [...q('nat').querySelectorAll('optgroup')].map(g => ({ g: g.label, ops: [...g.querySelectorAll('option')].map(op => {
+    const t = op.textContent, h = natN(t + ' ' + g.label); return { v: op.value, t, h: h + ' ' + h.replace(/[.\-\s]/g, '') }; }) })) : [];
+  let natSel = o.nat ? q('nat').value : '', natAch = [];
+  const natTxt = v => { for (const G of NATL) for (const x of G.ops) if (x.v === v) return x.t; return v || '(em branco)'; };
+  const natFiltrar = () => {
+    const sel = q('nat'), qv = natN(q('natq').value).trim();
+    const P = qv.split(/\s+/).filter(Boolean), ok = x => P.every(p => x.h.includes(p));
+    const L = P.length ? NATL.map(G => ({ g: G.g, ops: G.ops.filter(ok) })).filter(G => G.ops.length) : NATL;
+    natAch = [].concat(...L.map(G => G.ops)).map(x => x.v);
+    sel.innerHTML = L.map(G => `<optgroup label="${esc(G.g)}">${G.ops.map(x => `<option value="${esc(x.v)}">${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
+    if (P.length) { sel.size = Math.max(2, Math.min(8, natAch.length + L.length)); sel.hidden = !natAch.length; }
+    else { sel.removeAttribute('size'); sel.hidden = false; }
+    sel.value = natSel; if (sel.value !== natSel || !natAch.includes(natSel)) sel.selectedIndex = -1;
+    if (!P.length) sel.value = natSel;
+    natConta(); };
+  const natConta = () => { const c = fundo.querySelector('.aj-nat-c'), tq = esc(q('natq').value.trim()), fora = !natAch.includes(natSel);
+    c.hidden = !tq; c.innerHTML = !tq ? '' : !natAch.length ? `Nenhuma natureza com “${tq}”. Tente parte do nome (sem acento) ou o código.`
+      : `${plural(natAch.length, 'natureza', 'naturezas')} com “${tq}” — clique na que quer${natAch.length > 1 ? ' (Enter escolhe a primeira)' : ' ou tecle Enter'}.${fora ? ` Escolhida: <b>${esc(natTxt(natSel))}</b>.` : ''}`; };
+  const natEscolher = v => { natSel = v; const sel = q('nat'); sel.value = v; pinta(); };
   const pinta = () => {
-    if (o.nat) { const i = fundo.querySelector('.aj-nat-i'), s2 = q('nat'); if (i && s2) i.innerHTML = o.nat.info(s2.value); }      // v183
+    if (o.nat) { const i = fundo.querySelector('.aj-nat-i'); if (i) i.innerHTML = o.nat.info(natSel); }      // v183 · v184: a escolhida
     fundo.querySelectorAll('[data-ajmodo]').forEach(b => { const on = b.dataset.ajmodo === modo; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     fundo.querySelectorAll('[data-ajp]').forEach(p => { p.hidden = p.dataset.ajp !== modo; });
     const el = fundo.querySelector('.aj-dif'), ab = fundo.querySelector('[data-ajab]');
@@ -8026,12 +8055,14 @@ function ajJanela(o) {
     el.innerHTML = liq ? `${liq > 0 ? 'Acréscimo' : 'Decréscimo'} de <b>${fmt(Math.abs(liq))}</b> · ${pago ? 'valor' : 'a pagar'} <b>${fmt(r2(base + liq))}</b> (Protheus ${fmt(base)})` : 'Sem ajuste: vale o valor do Protheus.'; };
   const focar = () => { const i = q(modo === 'parc' ? 'parc' : 'pagar'); if (i) { i.focus(); i.select(); } };
   fundo.addEventListener('input', e => { const k = e.target.dataset.ajf;
+    if (k === 'natq') { natFiltrar(); return; }      // v184
+    if (k === 'nat') { if (q('nat').selectedIndex >= 0) natSel = q('nat').value; natConta(); pinta(); return; }
     if (k === 'pagar') { const d = r2(nBR(q('pagar').value) - base); q('acr').value = d > 0 ? fI(d) : ''; q('dec').value = d < 0 ? fI(-d) : ''; }
     else if (k === 'acr' || k === 'dec') q('pagar').value = fI(r2(base + num('acr') - num('dec')));
     pinta(); });
   const fechar = () => { document.removeEventListener('keydown', tecla, true); fundo.remove(); const b = o.foco && document.querySelector(o.foco); if (b) b.focus({ preventScroll: true }); };
   const obs = () => q('obs').value.trim(), em = () => new Date().toISOString();
-  const nx = () => { if (!o.nat) return null; const v = q('nat').value; return v !== o.nat.atual ? v : null; };      // v183: natureza escolhida (null = a mesma)
+  const nx = () => { if (!o.nat) return null; const v = natSel; return v !== o.nat.atual ? v : null; };      // v183: natureza escolhida (null = a mesma)
   const salvar = () => {
     if (modo === 'parc') { const p = num('parc');
       if (!p) { toast(`Digite quanto ${pago ? 'foi pago' : 'vai pagar agora'}.`); q('parc').focus(); return; }
@@ -8042,7 +8073,11 @@ function ajJanela(o) {
     if (r2(base + acr - dec) <= 0) { toast('O decréscimo não pode zerar o título.'); q('dec').focus(); return; }
     const msg = o.gravar({ acr, dec, base, obs: obs(), em: em() }, nx()); fechar(); if (msg) toast(msg); };
   const tecla = e => { if (document.querySelector('.modal-bg:last-of-type') !== fundo) return;
-    if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
+    const nq = e.target.matches && e.target.matches('.aj-nat-q');      // v184
+    if (nq && e.key === 'Escape' && e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; natFiltrar(); }
+    else if (nq && e.key === 'Enter') { e.preventDefault(); if (natAch.length && q('natq').value.trim()) { natEscolher(natAch.includes(natSel) ? natSel : natAch[0]); natFiltrar(); } }
+    else if (nq && e.key === 'ArrowDown' && natAch.length && q('natq').value.trim()) { e.preventDefault(); const sel = q('nat'); if (sel.selectedIndex < 0) natEscolher(natAch[0]); sel.focus(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
     else if (e.key === 'Enter' && e.target.matches && e.target.matches('.aj-in')) { e.preventDefault(); salvar(); }
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.dataset && e.target.dataset.ajmodo) { e.preventDefault(); modo = modo === 'ad' ? 'parc' : 'ad'; pinta(); fundo.querySelector(`[data-ajmodo="${modo}"]`).focus(); } };
   fundo.addEventListener('click', e => { if (e.target === fundo) return fechar();
@@ -8050,7 +8085,7 @@ function ajJanela(o) {
     const b = e.target.closest('[data-ajm]'); if (!b) return;
     if (b.dataset.ajm === 'cancelar') return fechar(); if (b.dataset.ajm === 'salvar') return salvar();
     if (b.dataset.ajm === 'tirar') { const msg = o.gravar(null, nx()); fechar(); if (msg) toast(msg); } });
-  fundo.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.ajf === 'nat') pinta(); });      // v183
+  fundo.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.ajf === 'nat') { if (e.target.selectedIndex >= 0) natSel = e.target.value; natConta(); pinta(); } });      // v183 · v184
   document.addEventListener('keydown', tecla, true);
   pinta(); setTimeout(focar, 30);
 }
