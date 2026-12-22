@@ -4022,6 +4022,11 @@ div.ph-iop{cursor:default}
 .mn-abas-at{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .bol-tops-p{align-items:flex-end;margin-top:18px}
 .bol-tops-p .bol-h3{margin:0}
+.aj-nat{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.aj-nat .aj-sel{font:inherit;font-size:13.5px;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.aj-nat .aj-sel:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+.aj-nat .aj-nat-i{margin:6px 0 0;font-size:12.5px}
+.ph-ntr{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:700;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
 .pn-lt.bol-tl td.bol-tcat{white-space:normal;overflow-wrap:break-word;max-width:200px}
 /* v176 · Conferência: vista Arquivo do banco */
 .cf-vistas{display:flex;gap:4px;margin:14px 0 12px;border-bottom:1px solid var(--line)}
@@ -7995,6 +8000,7 @@ function ajJanela(o) {
       <p class="aj-dif" aria-live="polite"></p>
       <label class="aj-l aj-obs"><span>Motivo (opcional)</span><input class="aj-in" data-ajf="obs" maxlength="120" placeholder="ex.: diferença de centavos no boleto" value="${esc(aj0.obs || '')}"></label>
       <p class="meta aj-nota"></p>
+      ${o.nat ? `<div class="aj-nat"><label class="aj-l"><span>Natureza do título</span><select class="aj-sel" data-ajf="nat">${o.nat.opts}</select></label><p class="meta aj-nat-i" aria-live="polite"></p></div>` : ''}
     </div>
     <div class="mdb">${o.aj ? '<button type="button" class="btn danger-o" data-ajm="tirar">Tirar o ajuste</button>' : ''}<button type="button" class="btn ghost" data-ajm="cancelar">Cancelar</button><button type="button" class="btn imp" data-ajm="salvar">Salvar</button></div></div>`;
   document.body.appendChild(fundo);
@@ -8003,6 +8009,7 @@ function ajJanela(o) {
   const notaParc = pago ? 'Muda o valor deste pagamento no Histórico (e no Boletim de Caixa) para o que foi pago. O resto do título continua em aberto no Protheus.'
     : 'Paga só esta parte agora: as somas, o e-mail, os Lançados no Banco e o Histórico usam este valor. Na baixa no Protheus, faça a baixa parcial; no próximo relatório o título volta com o que ficou em aberto.';
   const pinta = () => {
+    if (o.nat) { const i = fundo.querySelector('.aj-nat-i'), s2 = q('nat'); if (i && s2) i.innerHTML = o.nat.info(s2.value); }      // v183
     fundo.querySelectorAll('[data-ajmodo]').forEach(b => { const on = b.dataset.ajmodo === modo; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     fundo.querySelectorAll('[data-ajp]').forEach(p => { p.hidden = p.dataset.ajp !== modo; });
     const el = fundo.querySelector('.aj-dif'), ab = fundo.querySelector('[data-ajab]');
@@ -8024,15 +8031,16 @@ function ajJanela(o) {
     pinta(); });
   const fechar = () => { document.removeEventListener('keydown', tecla, true); fundo.remove(); const b = o.foco && document.querySelector(o.foco); if (b) b.focus({ preventScroll: true }); };
   const obs = () => q('obs').value.trim(), em = () => new Date().toISOString();
+  const nx = () => { if (!o.nat) return null; const v = q('nat').value; return v !== o.nat.atual ? v : null; };      // v183: natureza escolhida (null = a mesma)
   const salvar = () => {
     if (modo === 'parc') { const p = num('parc');
       if (!p) { toast(`Digite quanto ${pago ? 'foi pago' : 'vai pagar agora'}.`); q('parc').focus(); return; }
       if (p >= base) { toast(`O pagamento parcial precisa ser menor que ${fmt(base)}. Para pagar mais, use acréscimo.`); q('parc').focus(); return; }
-      const msg = o.gravar({ parc: p, base, obs: obs(), em: em() }); fechar(); if (msg) toast(msg); return; }
+      const msg = o.gravar({ parc: p, base, obs: obs(), em: em() }, nx()); fechar(); if (msg) toast(msg); return; }
     const acr = num('acr'), dec = num('dec');
-    if (!acr && !dec) { const msg = o.aj ? o.gravar(null) : ''; fechar(); if (msg) toast(msg); return; }
+    if (!acr && !dec) { const n = nx(); const msg = o.aj ? o.gravar(null, n) : n != null ? o.gravar(undefined, n) : ''; fechar(); if (msg) toast(msg); return; }      // undefined: valor sem mudança
     if (r2(base + acr - dec) <= 0) { toast('O decréscimo não pode zerar o título.'); q('dec').focus(); return; }
-    const msg = o.gravar({ acr, dec, base, obs: obs(), em: em() }); fechar(); if (msg) toast(msg); };
+    const msg = o.gravar({ acr, dec, base, obs: obs(), em: em() }, nx()); fechar(); if (msg) toast(msg); };
   const tecla = e => { if (document.querySelector('.modal-bg:last-of-type') !== fundo) return;
     if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
     else if (e.key === 'Enter' && e.target.matches && e.target.matches('.aj-in')) { e.preventDefault(); salvar(); }
@@ -8041,7 +8049,8 @@ function ajJanela(o) {
     const md = e.target.closest('[data-ajmodo]'); if (md) { modo = md.dataset.ajmodo; pinta(); focar(); return; }
     const b = e.target.closest('[data-ajm]'); if (!b) return;
     if (b.dataset.ajm === 'cancelar') return fechar(); if (b.dataset.ajm === 'salvar') return salvar();
-    if (b.dataset.ajm === 'tirar') { const msg = o.gravar(null); fechar(); if (msg) toast(msg); } });
+    if (b.dataset.ajm === 'tirar') { const msg = o.gravar(null, nx()); fechar(); if (msg) toast(msg); } });
+  fundo.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.ajf === 'nat') pinta(); });      // v183
   document.addEventListener('keydown', tecla, true);
   pinta(); setTimeout(focar, 30);
 }
@@ -16884,7 +16893,8 @@ function phSync(op = {}) {                 // grava no histórico o que está la
     if (!mk) { const alvo = phDia(r.pag); if (!meses.has(alvo)) meses.set(alvo, { v: 2, itens: {}, apagados: {} }); meses.get(alvo).itens[r.id] = r; sujo.add(alvo); continue; }
     const x = meses.get(mk).itens[r.id];
     if (x.pag <= hoje) continue;                                           // já travado (v122: desde o dia do pagamento)
-    if (phDifere(x, r)) { meses.get(mk).itens[r.id] = { ...r, reg: x.reg || r.reg, por: x.por || r.por, marcado: x.marcado || r.marcado, ...(x.v ? { atu: new Date().toISOString() } : {}) }; sujo.add(mk); }
+    const r1 = x.natTr ? (() => { const y = { ...r, natTr: x.natTr }; phNatPor(y, x.natTr.cod, x.natTr.d); return y; })() : r;      // v183
+    if (phDifere(x, r1)) { meses.get(mk).itens[r.id] = { ...r1, reg: x.reg || r.reg, por: x.por || r.por, marcado: x.marcado || r.marcado, ...(x.v ? { atu: new Date().toISOString() } : {}) }; sujo.add(mk); }
   }
   for (const [mk, m] of meses) for (const id in m.itens) {                 // desmarcado (ou mudou de data) antes do pagamento: sai
     const x = m.itens[id]; if (atuais.has(id) || x.pag <= hoje) continue;
@@ -16975,11 +16985,11 @@ function pnHistHtml() {
     if (grupo && r.pag !== dAtual) { dAtual = r.pag; const G = R.filter(x => x.pag === dAtual);
       const GV = V.filter(x => x.pag === dAtual), gTodos = GV.every(x => PN.hsel.has(x.id)), gAlg = GV.some(x => PN.hsel.has(x.id));
       linhas.push(`<tr class="ph-g"><th scope="rowgroup" colspan="${ncol}"><input type="checkbox" class="ph-ck" data-ph-gsel="${esc(dAtual)}"${gTodos ? ' checked' : ''}${gAlg && !gTodos ? ' aria-checked="mixed" data-meio' : ''} aria-label="Marcar os ${GV.length} pagamentos de ${esc(pnDataTxt(dAtual))}"><span class="ph-gd">${esc(pnDataTxt(dAtual))}</span><span class="ph-gt num">${plural(G.length, 'título')} · ${fmt(cent(G.reduce((s, x) => s + x.valor, 0)))}</span>${dAtual > hojeISO() ? '<span class="pill ph-ab">a pagar</span>' : ''}</th></tr>`); }
-    const b = phBanco(r.b), ac = leitor ? '' : `<button type="button" class="btn sm ghost ph-ed" data-ph-ed="${esc(r.id)}" aria-label="${esc(`Editar o valor pago: ${r.razao} título ${r.tit}`)}" title="Editar o valor pago (acréscimo ou decréscimo)">Editar</button><button type="button" class="btn sm ghost ph-x" data-ph-exc="${esc(r.id)}" aria-label="${esc(`Excluir do histórico: ${r.razao} título ${r.tit}`)}">Excluir</button>`;      // v159b: Editar ao lado de Excluir
+    const b = phBanco(r.b), ac = leitor ? '' : `<button type="button" class="btn sm ghost ph-ed" data-ph-ed="${esc(r.id)}" aria-label="${esc(`Editar o pagamento: ${r.razao} título ${r.tit}`)}" title="Editar o pagamento: valor pago (acréscimo, decréscimo ou parcial) e natureza">Editar</button><button type="button" class="btn sm ghost ph-x" data-ph-exc="${esc(r.id)}" aria-label="${esc(`Excluir do histórico: ${r.razao} título ${r.tit}`)}">Excluir</button>`;      // v159b: Editar ao lado de Excluir
     const on = PN.hsel.has(r.id), tp = String(r.tp || '').trim();
     linhas.push(`<tr${on ? ' class="sel"' : ''}><td class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel="${esc(r.id)}"${on ? ' checked' : ''} aria-label="${esc(`Marcar para somar: ${r.razao} título ${r.tit} ${fmt(r.valor)}`)}"></td><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${esc(r.razao)}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
       <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="tpc">${tp ? `<span class="tpb" data-tp="${esc(tp)}">${esc(tp)}</span>` : '<span class="meta">—</span>'}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
-      <td class="pn-nat" title="${esc(r.nat)}">${esc(r.nat || '—')}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${esc(r.hist || '—')}</td>
+      <td class="pn-nat" title="${esc(r.natCod ? r.natCod + ' · ' : '')}${esc(r.nat)}${r._r && r._r.natTr ? esc(` (trocada no Histórico; no Protheus: ${r._r.natTr.orig || 'em branco'})`) : ''}">${esc(r.nat || '—')}${r._r && r._r.natTr ? ' <span class="ph-ntr" aria-label="natureza trocada no Histórico">trocada</span>' : ''}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${esc(r.hist || '—')}</td>
       <td class="ph-ac">${ac}</td></tr>`);
   }
   const va = phVAtivo(f);
@@ -17016,20 +17026,49 @@ function phAjAbrir(id, foco) {
   const M = phLer(); let mk = null; for (const [k, m] of M) if (m.itens[id]) { mk = k; break; }
   if (!mk) return; const r = phV(M.get(mk).itens[id]), b = phBanco(r.b), base = r.aj && r.aj.base != null ? r.aj.base : r.valor;
   const nome = r.razao.length > 34 ? r.razao.slice(0, 33) + '…' : r.razao;
-  ajJanela({ titulo: 'Editar o valor pago', nome: r.razao, sub: `${esc(pnSigla(b))} · ${esc(r.tp)} ${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''} · pagamento ${esc(fd(r.pag))}${r.cod ? ' · ' + esc(r.cod) + (r.loja ? '-' + esc(r.loja) : '') : ''}`,
+  const x0 = M.get(mk).itens[id], NT = phNatOpcoes(r, x0);      // v183
+  ajJanela({ titulo: 'Editar o pagamento', nome: r.razao, nat: NT, sub: `${esc(pnSigla(b))} · ${esc(r.tp)} ${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''} · pagamento ${esc(fd(r.pag))}${r.cod ? ' · ' + esc(r.cod) + (r.loja ? '-' + esc(r.loja) : '') : ''}`,
     base, valor: r.valor, aj: ajTem(r.aj) ? r.aj : null, rotPagar: 'Valor pago (o do banco)', rotParc: 'Valor pago (parcial)', foco: foco || `[data-ph-ed="${CSS.escape(id)}"]`,
     nota: 'Muda o valor deste pagamento no Histórico (e no Boletim de Caixa). Se o título ainda estiver na programação desta conta, o ajuste vai junto. Na baixa no Protheus, lance o mesmo acréscimo ou decréscimo.',
-    gravar: aj => {
+    gravar: (aj, nat) => {
       const M2 = phLer(true), m = M2.get(mk), x = m && m.itens[id]; if (!x) return 'Não achei o pagamento no histórico.';
-      const novo = aj ? ajValor(aj, base) : base, limpo = ajLimpo(aj, base);
-      if (x.v) { x.v = x.v.slice(); x.v[PH_I['VALOR A PAGAR']] = novo; } else x.valor = novo;
-      if (aj) x.aj = { ...limpo, por: phEu() }; else delete x.aj;
+      const soNat = aj === undefined, novo = aj ? ajValor(aj, base) : base, limpo = soNat ? null : ajLimpo(aj, base);
+      if (!soNat) { if (x.v) { x.v = x.v.slice(); x.v[PH_I['VALOR A PAGAR']] = novo; } else x.valor = novo;
+        if (aj) x.aj = { ...limpo, por: phEu() }; else delete x.aj; }
+      const natMsg = nat != null ? phNatTrocar(x, nat, NT) : '';      // v183
       x.atu = new Date().toISOString();
-      if (!phSalvar(M2, new Set([mk]))) return 'O navegador está sem espaço: não consegui gravar o ajuste.';
-      const prog = phAjNaProgramacao(r.b, r.k, limpo);
+      if (!phSalvar(M2, new Set([mk]))) return 'O navegador está sem espaço: não consegui gravar.';
+      const prog = soNat ? false : phAjNaProgramacao(r.b, r.k, limpo);
       pnRepintar();
-      return ajAviso(nome, aj, base, novo, true).replace(/\.$/, prog ? ' · também na programação.' : '.');
+      if (soNat) return `${nome}: ${natMsg}.`;
+      return ajAviso(nome, aj, base, novo, true).replace(/\.$/, (prog ? ' · também na programação' : '') + (natMsg ? ' · ' + natMsg : '') + '.');
     } });
+}
+/* v183: natureza do título no Histórico. Lista das naturezas cadastradas no Boletim (por categoria); a do Protheus
+   fica em x.natTr.orig e volta escolhendo-a na lista. x.natTr = { cod, d, orig, origD, em, por } */
+function phNatPor(x, cod, d) { if (x.v) { x.v = x.v.slice(); x.v[PH_I['NATUREZA']] = cod; x.v[PH_I['DESC NATUREZA']] = d; } else { x.natCod = cod; x.nat = d; } }
+function phNatOpcoes(r, x) {
+  const cfg = bolCfg(), nk = c => bolNk(String(c || '')), orig = x.natTr ? x.natTr.orig : r.natCod, origD = x.natTr ? x.natTr.origD : r.nat;
+  const chave = c => Object.keys(cfg.nat).find(k => nk(k) === nk(c)) || '';
+  const atual = chave(r.natCod) || String(r.natCod || ''), kOrig = chave(orig);
+  const g = new Map(); for (const [cod, n] of Object.entries(cfg.nat)) { const k = n.cat || 'Sem categoria'; if (!g.has(k)) g.set(k, []); g.get(k).push([cod, n]); }
+  const G = [...g].sort((a, b) => (a[0] === 'Sem categoria') - (b[0] === 'Sem categoria') || bolCol.compare(a[0], b[0]));
+  const op = (v, txt, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(txt)}</option>`;
+  const fora = [];      // a atual e a do Protheus quando não estão cadastradas no Boletim
+  if (!chave(r.natCod)) fora.push(op(String(r.natCod || ''), `${r.natCod || '(em branco)'}${r.nat ? ' · ' + r.nat : ''} — sem cadastro${x.natTr ? '' : ' (a do Protheus)'}`, true));
+  if (x.natTr && !kOrig && nk(orig) !== nk(r.natCod)) fora.push(op(String(orig || ''), `${orig || '(em branco)'}${origD ? ' · ' + origD : ''} — a do Protheus`, false));
+  const opts = (fora.length ? `<optgroup label="Atual">${fora.join('')}</optgroup>` : '')
+    + G.map(([k, L]) => `<optgroup label="${esc(k)}">${L.sort((a, b) => bolCol.compare(a[0], b[0])).map(([cod, n]) => op(cod, `${cod} · ${n.d || ''}${kOrig && cod === kOrig ? ' — a do Protheus' : ''}`, cod === atual)).join('')}</optgroup>`).join('');
+  const desc = c => { const n = cfg.nat[chave(c)]; return n ? n.d || '' : nk(c) === nk(orig) ? origD || '' : nk(c) === nk(r.natCod) ? r.nat || '' : ''; };
+  const info = c => { const n = cfg.nat[chave(c)], cat = n && n.cat;
+    return `Categoria no boletim: <b>${esc(cat || 'sem categoria')}</b>${nk(c) !== nk(orig) || x.natTr ? ` · no Protheus: <b class="num">${esc(orig || 'em branco')}</b>${origD ? ' ' + esc(origD) : ''}` : ''}. Muda só no Histórico (e no Boletim de Caixa e no Excel); no Protheus continua a original.`; };
+  return { opts, atual, info, desc, orig, origD, nk };
+}
+function phNatTrocar(x, cod, NT) {
+  const d = NT.desc(cod);
+  if (NT.nk(cod) === NT.nk(NT.orig)) { phNatPor(x, NT.orig, NT.origD); delete x.natTr; return `natureza voltou à do Protheus (${NT.orig || 'em branco'})`; }
+  phNatPor(x, cod, d); x.natTr = { cod, d, orig: NT.orig || '', origD: NT.origD || '', em: new Date().toISOString(), por: phEu() };
+  return `natureza ${cod}${d ? ' · ' + d : ''}`;
 }
 function phAjNaProgramacao(bid, key, aj) {      // a marca do título na programação da conta, se ele ainda estiver lá
   if (!key) return false;
