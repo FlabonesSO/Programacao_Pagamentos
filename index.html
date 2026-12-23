@@ -3264,6 +3264,8 @@ th[aria-sort="ascending"] .cmp-th,th[aria-sort="descending"] .cmp-th{color:var(-
 .cmp-t select.cmp-tp-s{width:168px;font-size:11.5px;font-weight:650;padding:4px 3px}
 .cmp-tp{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line);border-radius:6px;font-size:11px;font-weight:700}
 .cmp-t .c-o{font-size:12.5px;max-width:240px}
+.cmp-t .c-o select.obs-sel{min-width:140px;max-width:200px}
+.cmp-selbar select.obs-sel{width:auto;min-width:220px;max-width:none}
 .cmp-anx{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:700}
 .cmp-t .c-val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cmp-t .c-val b{font-size:14px}
@@ -8898,7 +8900,7 @@ function cmpResumoHtml(L, C) {
     <div class="cmp-prog" role="progressbar" aria-label="Conferidos" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${ok.length}"><i style="width:${pct}%"></i><span>${ok.length} de ${L.length} conferidos · ${pct}%</span></div>`;
 }
 function cmpLinhaHtml(a, C, i) {
-  const t = a.t, c = C[t.key], d = Core.docInfo(t.doc), anx = a.obs && obsAnexo(a.obs);
+  const t = a.t, c = C[t.key], d = Core.docInfo(t.doc);
   const quando = c ? `${fd(String(c.em).slice(0, 10)).slice(0, 5)} ${String(c.em).slice(11, 16)}${c.por ? ' · ' + c.por : ''}` : '';
   const cl = t.cod + (t.loja ? '-' + t.loja : ''), cp = v => ` data-cp="${esc(v)}"`;      // v136: o que o clique copia em "Conferidos"
   const sl = CMP.sel.has(t.key);      // v153
@@ -8911,7 +8913,7 @@ function cmpLinhaHtml(a, C, i) {
     <td class="c-v"${cp(fd(a.venc) || '')}>${fd(a.venc) || '—'}<span class="meta">${cmpDia(a.venc)}</span></td>
     <td class="c-tipo"${cp(a.tipo || '')}><select class="tp cmp-tp-s" data-tipo="${esc(t.key)}" aria-label="Tipo pgto: ${esc(t.razao)}" title="Trocar o Tipo pgto (— volta o título para o Contas a Pagar)">${cpOpcoes(a.tipo)}</select></td>
     <td class="c-b"${cp(t.numBordero || '')}>${esc(t.numBordero || '—')}</td>
-    <td class="c-o"${cp(a.obs || '')}>${anx ? '<span class="cmp-anx">anexo</span>' : ''}${esc(a.obs || '')}</td>
+    <td class="c-o"${cp(a.obs || '')}>${obsSelHtml(t.key, a.obs, 'Observação: ' + t.razao)}</td>
     <td class="c-val num"${cp(cmpValorTxt(t.valor))}><b>${fmt(t.valor)}</b>${cpAjTag(t)}</td>
     <td class="c-q"${cp(c ? `${fd(String(c.em).slice(0, 10))} ${String(c.em).slice(11, 16)}${c.por ? ' · ' + c.por : ''}` : '')}>${c ? `<span class="cmp-q">✓ ${esc(quando)}</span>` : `<button type="button" class="cmp-vcp" data-cmp-cp="${esc(t.key)}" title="Voltar este título para o Contas a Pagar (desfaz o lançamento: fica a lançar)" aria-label="Voltar para o Contas a Pagar: ${esc(t.razao)}, ${esc(fmt(t.valor))}">↩ Contas a Pagar</button>`}</td></tr>`;
 }
@@ -9009,7 +9011,7 @@ function cmpSelPintar(L = cmpItens(), C = cmpChecks(), V = cmpLista(L, C)) {
   bar.classList.add('on');
   bar.innerHTML = `<div class="cmp-sb-n" role="status" aria-live="polite"><b class="num">${plural(S.length, 'selecionado', 'selecionados')}</b> <b class="num cmp-sb-v">${fmt(soma(S))}</b></div>
     <div class="cmp-sb-d">${porTipo} <span class="meta">${nOk ? `${nOk === S.length ? 'todos' : nOk} já conferido${nOk > 1 ? 's' : ''}` : 'nenhum conferido ainda'}${fora ? ` · ${fora} fora da tela (filtro ou outra lista)` : ''}</span></div>
-    <div class="cmp-sb-b">${falta ? `<button type="button" class="btn sm imp" data-cmp-sel-conf>Marcar ${falta === 1 ? 'como conferido' : `os ${falta} como conferidos`}</button> ` : ''}<button type="button" class="btn sm" data-cmp-sel-copiar title="Copia os selecionados (com o total) para colar no Excel ou no e-mail">Copiar seleção</button> <button type="button" class="btn sm ghost" data-cmp-sel-limpar title="Tira todos da seleção (Esc)">Limpar</button></div>`;
+    <div class="cmp-sb-b">${falta ? `<button type="button" class="btn sm imp" data-cmp-sel-conf>Marcar ${falta === 1 ? 'como conferido' : `os ${falta} como conferidos`}</button> ` : ''}<select class="obs-sel" id="cmpSelObs" aria-label="Observação para os selecionados"><option value="">Observação para os selecionados…</option>${obsOpcoes(null)}<option value="__limpar">— limpar Observação</option><optgroup label="Lista"><option value="__novo">+ Incluir novo item…</option></optgroup></select> <button type="button" class="btn sm" data-cmp-sel-copiar title="Copia os selecionados (com o total) para colar no Excel ou no e-mail">Copiar seleção</button> <button type="button" class="btn sm ghost" data-cmp-sel-limpar title="Tira todos da seleção (Esc)">Limpar</button></div>`;
 }
 function cmpSelTroca(k, on, shift) {
   const V = cmpLista(cmpItens(), cmpChecks()).map(a => a.t.key);
@@ -9147,7 +9149,15 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target; if (!t.closest || !t.closest('#cpComp')) return;
   if (t.id === 'cmpOrd') { const [k, d] = t.value.split(':'); CMP.ord = { k, d: +d }; try { localStorage.setItem('app_cmp_ordem_v1', JSON.stringify(CMP.ord)); } catch (er) {} cmpCorpo(cmpItens(), cmpChecks()); return; }
-  const f = t.dataset.cmpF; if (f) { CMP[f] = t.value; cmpCorpo(cmpItens(), cmpChecks()); }
+  const f = t.dataset.cmpF; if (f) { CMP[f] = t.value; cmpCorpo(cmpItens(), cmpChecks()); return; }
+  if (t.id === 'cmpSelObs') {      // v185: Observação em lote nos selecionados (a seleção continua, para a soma)
+    const v = t.value, L = cmpItens(), ks = L.filter(a => CMP.sel.has(a.t.key)).map(a => a.t.key); if (!v || !ks.length) return;
+    if (v === '__novo') { t.value = ''; obsNovoJanela(ks); return; }
+    const nv = v === '__limpar' ? '' : v, mud = L.filter(a => ks.includes(a.t.key) && (a.obs || '') !== nv).length;
+    obsDefinir(ks, nv);
+    toast(v === '__limpar' ? `Observação limpa em ${plural(ks.length, 'título')}${mud < ks.length ? ` (${ks.length - mud} já sem)` : ''}.` : `${v} em ${plural(ks.length, 'título')}.`);
+    const n = $('#cmpSelObs'); if (n) n.focus({ preventScroll: true });
+  }
 });
 document.addEventListener('input', e => { if (e.target.id === 'cmpQ') { CMP.q = e.target.value; cmpCorpo(cmpItens(), cmpChecks()); } });
 // Esc na busca limpa; Enter na busca marca o único título encontrado (conferir digitando o valor do anexo)
@@ -9868,7 +9878,8 @@ function obsOpcoes(it) {                  // os grupos de itens da lista (pendê
 const OBS_LISTA_OPS = '<optgroup label="Lista"><option value="__novo">+ Incluir novo item…</option><option value="__lista">Editar a lista…</option></optgroup>';
 function obsSelHtml(k, val, rot = 'Observação') {
   const v = String(val || '').trim(), it = obsItem(v), cls = 'obs-sel' + (v ? ' on' : '') + (v && obsAnexo(v) ? ' anx' : '');
-  return `<select class="${cls}" data-obs-sel="${esc(k)}" aria-label="${esc(rot)}" title="${esc(v || rot)}"><option value=""${v ? '' : ' selected'}>${v ? '— sem observação' : esc(rot)}</option>`
+  const r0 = String(rot).split(':')[0];      // v185: "Observação: FORNECEDOR" no leitor de tela; na lista, só "Observação"
+  return `<select class="${cls}" data-obs-sel="${esc(k)}" aria-label="${esc(rot)}" title="${esc(v || r0)}"><option value=""${v ? '' : ' selected'}>${v ? '— sem observação' : esc(r0)}</option>`
     + (v && !it ? `<optgroup label="Texto anterior (fora da lista)"><option value="${esc(v)}" selected>${esc(v)}</option></optgroup>` : '') + obsOpcoes(it) + OBS_LISTA_OPS + '</select>';
 }
 function obsDefinir(keys, v) {            // grava a Observação dos títulos ('' = sem observação, por cima da do relatório)
