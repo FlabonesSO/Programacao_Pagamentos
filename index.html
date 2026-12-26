@@ -1446,6 +1446,23 @@ button.ag-jf-b{cursor:pointer} button.ag-jf-b:hover{border-color:var(--brand-2)}
 .cb-acao[hidden]{display:none}
 .cb-scroll{max-height:calc(100vh - 80px)}
 table.cb-t td.hist{min-width:260px}
+.cb-tools .search.cb-vq{width:200px}
+.cb-tools .search.cb-vq.on{border-color:var(--brand-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 16%,transparent)}
+.cb-tools .search.cb-vq.ruim{border-color:var(--bad)}
+.cb-tools #cbOrd.on{border-color:var(--brand-2)}
+.cb-vres{margin:2px 0 8px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.cb-vres b{color:var(--text)} .cb-vres .cb-vi{color:var(--bad);font-weight:650}
+table.cb-t th.cb-sth{padding:0}
+table.cb-t .cb-so{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+table.cb-t th.r .cb-so{justify-content:flex-end}
+table.cb-t .cb-so:hover{background:color-mix(in srgb,var(--brand-2) 8%,transparent)}
+table.cb-t .cb-so:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px}
+table.cb-t .cb-sa{font-size:11px;opacity:.45;min-width:.8em;text-align:center}
+table.cb-t th.on .cb-sa{opacity:1;color:var(--brand-2)}
+table.cb-t th.on{color:var(--text)}
+table.cb-t td.cv.cb-vhit{background:color-mix(in srgb,var(--brand-2) 12%,var(--rowbg,transparent));font-weight:700}
+table.cb-t .cb-dlk2{all:unset;cursor:pointer;border-bottom:1px dotted currentColor} table.cb-t .cb-dlk2:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+@media (max-width:760px){.cb-tools .search.cb-vq{width:100%}}
 table.cb-t th.cb-ck,table.cb-t td.cb-ck{width:34px;text-align:center}
 table.cb-t tr.cb-dia td{background:var(--surface-2);font-size:12.5px;padding:7px 10px;border-bottom:1px solid var(--line)}
 .cb-dp{font-size:11px;font-weight:800;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:1px 8px;margin-left:6px}
@@ -9772,8 +9789,8 @@ const QF = {
   pa: { n: () => qfTem(PA.f.cod) + qfTem(PA.f.nome) + qfTem(PA.f.tipo) + qfTem(PA.f.q) + (PA.f.chip !== 'todos'),
         limpar: () => { PA.f = { cod: '', nome: '', tipo: '', q: '', chip: 'todos' }; const i = qfVal('paQ'); pintarPA(); return i; } },
   db: { n: () => qfTem(DBF.q) + qfTem(DBF.tipo) + !!DBF.conf, limpar: () => { DBF = { q: '', tipo: '', conf: false }; const i = qfVal('dbQ'); pintarDados(); return i; } },
-  cb: { n: () => (CB.f.st !== 'PENDENTE') + qfTem(CB.f.cat) + qfTem(CB.f.q) + !!CB.f.quebra + !!(CB.f.de || CB.f.ate),
-        limpar: () => { Object.assign(CB.f, { st: 'PENDENTE', cat: '', q: '', quebra: false, de: '', ate: '' }); CB.sel.clear(); const i = qfVal('cbQ'); pintarConc(); return i; } }
+  cb: { n: () => (CB.f.st !== 'PENDENTE') + qfTem(CB.f.cat) + qfTem(CB.f.q) + qfTem(CB.f.v) + !!CB.f.quebra + !!(CB.f.de || CB.f.ate),
+        limpar: () => { Object.assign(CB.f, { st: 'PENDENTE', cat: '', q: '', v: '', quebra: false, de: '', ate: '' }); CB.sel.clear(); qfVal('cbV'); const i = qfVal('cbQ'); pintarConc(); return i; } }
 };
 function qfPintar() {
   document.querySelectorAll('[data-qf-limpar]').forEach(b => {
@@ -12863,7 +12880,7 @@ const CB = Object.assign({ linhas: [], conta: null, ultima: null, lote: 0, lotes
 if (!CB.lotes || typeof CB.lotes !== 'object') CB.lotes = {};
 if (!Array.isArray(CB.linhas)) CB.linhas = [];
 CB.regras = Array.isArray(store.get(CBR, [])) ? store.get(CBR, []) : [];
-CB.f = { st: 'PENDENTE', cat: '', q: '', ordem: 'desc', quebra: false, de: '', ate: '' }; CB.sel = new Set();
+CB.f = { st: 'PENDENTE', cat: '', q: '', v: '', ordem: 'desc', quebra: false, de: '', ate: '' }; CB.sel = new Set();
 const salvarCB = () => { try { localStorage.setItem(chaveBanco(CBK, CBB.id), JSON.stringify({ linhas: CB.linhas, conta: CB.conta, ultima: CB.ultima, lote: CB.lote, lotes: CB.lotes || {} })); } catch (e) { toast('Não consegui salvar a conciliação neste navegador (armazenamento cheio).'); } };
 const salvarCBR = () => store.set(CBR, CB.regras);
 const cbDig = s => String(s || '').replace(/\D/g, '').replace(/^0+/, '');
@@ -13169,15 +13186,17 @@ function concEsqueleto() {
       <div class="chips" id="cbChips"></div>
       <div class="bar">
         <select class="sel" id="cbCat" aria-label="Tipo"></select>
-        <select class="sel" id="cbOrd" aria-label="Ordem"><option value="desc">Mais recentes primeiro</option><option value="asc">Mais antigos primeiro</option></select>
+        <select class="sel" id="cbOrd" aria-label="Ordem" title="Maior e menor valor: comparado sem o sinal (entradas e saídas juntas)"><optgroup label="Data"><option value="desc">Mais recentes primeiro</option><option value="asc">Mais antigos primeiro</option></optgroup><optgroup label="Valor (sem o sinal)"><option value="vdesc">Maior valor primeiro</option><option value="vasc">Menor valor primeiro</option></optgroup></select>
         <button type="button" class="btn sm ghost" id="cbExpTodas" data-cb-exp-todas></button>
+        <input type="search" class="search cb-vq" id="cbV" inputmode="decimal" placeholder="Valor: 1.234,56 · 100 a 500" autocomplete="off" spellcheck="false" aria-label="Pesquisar valor" aria-describedby="cbVRes" title="${esc(CB_V_DICA)}">
         <input class="search" id="cbQ" placeholder="Buscar histórico, documento ou valor" autocomplete="off">${qfBtn('cb')}
       </div>
     </div>
+    <p class="cb-vres" id="cbVRes" aria-live="polite" hidden></p>
     <div class="cb-acao" id="cbAcao"></div>
     <div class="cp-scroll cb-scroll"><table class="cp cb-t"><thead><tr>
       <th class="cb-ck"><input type="checkbox" class="selx" id="cbSelAll" title="Selecionar os lançamentos da tela" aria-label="Selecionar todos"></th>
-      <th>Data</th><th>Histórico</th><th>Documento</th><th class="r">Valor (R$)</th><th class="r">Saldo (R$)</th><th>Tipo</th><th>Status</th><th>Observação</th></tr></thead>
+      <th class="cb-sth" data-cb-th="data"><button type="button" class="cb-so" data-cb-ord="data">Data<span class="cb-sa" aria-hidden="true"></span></button></th><th>Histórico</th><th>Documento</th><th class="r cb-sth" data-cb-th="valor"><button type="button" class="cb-so" data-cb-ord="valor">Valor (R$)<span class="cb-sa" aria-hidden="true"></span></button></th><th class="r">Saldo (R$)</th><th>Tipo</th><th>Status</th><th>Observação</th></tr></thead>
       <tbody id="cbTbody"></tbody></table></div></section>
     <details class="cb-reg" id="cbContas"><summary><b>Contas no ERP</b> <span class="meta">conta corrente e aplicações deste banco · usadas no “▸ contas” das aplicações e resgates</span></summary><div id="cbContasBody"></div></details>
     <details class="cb-reg" id="cbReg"><summary><b>Regras de tipo</b> <span class="meta">varredura do histórico · as suas regras valem antes das padrão e para ${TB.os}</span></summary><div id="cbRegBody"></div></details>`;
@@ -13187,7 +13206,7 @@ function pintarConc() {
   if (!CBM.aberto || CBM.tela !== 'banco') return;
   const pane = $('#cbWork'); if (!pane) return;
   if (!CB.linhas.length) { pane.innerHTML = concVazio(); pane.dataset.built = ''; cbmBarra(); return; }
-  if (pane.dataset.built !== '1') { pane.innerHTML = concEsqueleto(); pane.dataset.built = '1'; $('#cbQ').value = CB.f.q; }
+  if (pane.dataset.built !== '1') { pane.innerHTML = concEsqueleto(); pane.dataset.built = '1'; $('#cbQ').value = CB.f.q; $('#cbV').value = CB.f.v || ''; }
   const A = cbAnalise(); CB.A = A;
   const Ad = cbTemData() ? A.filter(cbNaData) : A;
   $('#cbTopo').innerHTML = cbTopoHtml(A);
@@ -13204,10 +13223,13 @@ function pintarConc() {
   const cats = cbCats(A), cnt = c => Ad.filter(x => x.cat === c).length;
   if (CB.f.cat && !A.some(x => x.cat === CB.f.cat)) CB.f.cat = '';
   $('#cbCat').innerHTML = `<option value="">Tipo: todos</option>` + cats.filter(c => cnt(c) || c === CB.f.cat).map(c => `<option value="${esc(c)}">${esc(c)} (${cnt(c)})</option>`).join('');
-  $('#cbCat').value = CB.f.cat; $('#cbCat').classList.toggle('on', !!CB.f.cat); $('#cbOrd').value = CB.f.ordem;
+  $('#cbCat').value = CB.f.cat; $('#cbCat').classList.toggle('on', !!CB.f.cat); $('#cbOrd').value = CB.f.ordem; $('#cbOrd').classList.toggle('on', CB.f.ordem !== 'desc');
+  cbOrdPintar();
   const vis = cbVisiveis(A); CB.vis = vis.map(x => x.l.id);
   [...CB.sel].forEach(id => { if (!CB.linhas.some(l => l.id === id)) CB.sel.delete(id); });
-  $('#cbTbody').innerHTML = vis.length ? cbLinhasHtml(vis, A, cats) : `<tr><td colspan="9" class="empty">${cbTemData() && !Ad.length ? `Nenhum lançamento no extrato em ${esc(cbPerTxt())}.`
+  const VF = cbVFaixa(); cbVResPintar(A, vis, VF);
+  $('#cbTbody').innerHTML = vis.length ? cbLinhasHtml(vis, A, cats) : `<tr><td colspan="9" class="empty">${VF ? `Nenhum lançamento com valor ${esc(VF.txt)} nesta lista.`
+    : cbTemData() && !Ad.length ? `Nenhum lançamento no extrato em ${esc(cbPerTxt())}.`
     : CB.f.st === 'PENDENTE' && !CB.f.cat && !CB.f.q && !CB.f.quebra ? (cbTemData() ? `✓ Nenhum lançamento pendente no período (${esc(cbPerTxt())}).` : '✓ Nenhum lançamento pendente: tudo conciliado.') : 'Nenhum lançamento neste filtro.'}</td></tr>`;
   const sa = $('#cbSelAll'); if (sa) { const n = vis.filter(x => CB.sel.has(x.l.id)).length; sa.checked = !!vis.length && n === vis.length; sa.indeterminate = n > 0 && n < vis.length; }
   cbAcaoPintar(vis, cats);
@@ -13217,11 +13239,79 @@ function pintarConc() {
   if (eb) { const todas = nMov && vis.filter(cbEhMov).every(x => CB.abertos.has(x.l.id)); eb.hidden = !nMov; eb.textContent = todas ? 'Recolher contas das aplicações' : `▸ Expandir contas das aplicações (${nMov})`; eb.dataset.acao = todas ? 'fechar' : 'abrir'; }
   cbmBarra();
 }
+const cbStOk = x => CB.f.quebra ? !!x.quebra : (!CB.f.st || (CB.f.st === 'FEITO' ? x.l.status === 'FEITO' : x.l.status !== 'FEITO'));
+const cbQOk = (x, q, qd) => !q || Core.norm(`${x.l.hist} ${x.l.doc} ${x.cat} ${x.l.obs || ''}`).includes(q) || (qd.length > 1 && fmt(x.l.valor).replace(/\./g, '').includes(qd));      // v187: 1.234,56 ou 1234,56
 function cbVisiveis(A) {
-  const q = Core.norm(CB.f.q), qd = CB.f.q.replace(/[^\d,]/g, '');
-  let v = A.filter(x => cbNaData(x) && (CB.f.quebra ? !!x.quebra : (!CB.f.st || (CB.f.st === 'FEITO' ? x.l.status === 'FEITO' : x.l.status !== 'FEITO'))) && (!CB.f.cat || x.cat === CB.f.cat));
-  if (q) v = v.filter(x => Core.norm(`${x.l.hist} ${x.l.doc} ${x.cat} ${x.l.obs || ''}`).includes(q) || (qd && fmt(x.l.valor).includes(qd)));
-  return CB.f.ordem === 'asc' ? v.slice().reverse() : v;
+  const q = Core.norm(CB.f.q), qd = CB.f.q.replace(/[^\d,]/g, ''), VF = cbVFaixa();
+  let v = A.filter(x => cbNaData(x) && cbStOk(x) && (!CB.f.cat || x.cat === CB.f.cat) && cbQOk(x, q, qd) && (!VF || cbVBate(x.l.valor, VF)));
+  const o = CB.f.ordem;
+  if (o === 'asc') return v.slice().reverse();
+  if (o === 'vdesc' || o === 'vasc') {      // v187: pelo valor sem o sinal; empate: o mais recente primeiro (a ordem de A)
+    const ix = new Map(v.map((x, i) => [x, i]), ), c = x => Math.round(Math.abs(x.l.valor) * 100);
+    return v.slice().sort((a, b) => (o === 'vdesc' ? c(b) - c(a) : c(a) - c(b)) || ix.get(a) - ix.get(b));
+  }
+  return v;
+}
+/* v187 · pesquisar valor: "1.234,56" exato · "1234" qualquer centavo · "1234,5" 1.234,50 a 1.234,59 · "100 a 500" faixa
+   · ">1000" a partir de · "<50" até · "-250" só saídas · "+250" só entradas. Sem o sinal, vale para entradas e saídas. */
+const CB_V_DICA = 'Pesquisar valor: 1.234,56 (exato) · 1234 (qualquer centavo) · 100 a 500 (faixa) · >1000 (a partir de) · <50 (até) · -250 (só saídas) · +250 (só entradas)';
+function cbVNum(x) {                       // "1.234,56" · "1234,5" · "1234" · "1234.56" → [de, até, com centavos?] em centavos
+  x = String(x || '').trim(); if (!x) return null;
+  let i, d = null;
+  if (/^\d[\d.]*,\d{0,2}$/.test(x)) { [i, d] = x.split(','); i = i.replace(/\./g, ''); }
+  else if (/^\d+\.\d{1,2}$/.test(x)) [i, d] = x.split('.');      // ponto como vírgula (1234.56)
+  else if (/^\d{1,3}(\.\d{3})+$|^\d+$/.test(x)) i = x.replace(/\./g, '');
+  else return null;
+  const b = +i * 100; if (!isFinite(b)) return null;
+  if (d == null || d === '') return [b, b + 99, false];
+  if (d.length === 1) return [b + +d * 10, b + +d * 10 + 9, true];
+  return [b + +d, b + +d, true];
+}
+function cbVParse(s) {
+  let t = String(s || '').replace(/r\$\s*/gi, '').replace(/\s+/g, ' ').trim(); if (!t) return null;
+  let sinal = 0, cmp = '';
+  if (/^[-−]/.test(t)) { sinal = -1; t = t.replace(/^[-−]\s*/, ''); } else if (/^\+/.test(t)) { sinal = 1; t = t.replace(/^\+\s*/, ''); }
+  if (/^[><]=?/.test(t)) { cmp = t[0]; t = t.replace(/^[><]=?\s*/, ''); }
+  if (!sinal && /^[-−]/.test(t)) { sinal = -1; t = t.replace(/^[-−]\s*/, ''); }
+  const P = t.replace(/\s+(a|até|ate)\s+/i, '|').replace(/\s*[–—]\s*/, '|').replace(/(\d)\s*-\s*(\d)/, '$1|$2').replace(/\.\.+/, '|').split('|').map(z => z.trim()).filter(Boolean);
+  if (!P.length || P.length > 2 || (cmp && P.length > 1)) return { erro: true };
+  const a = cbVNum(P[0]), b = P[1] != null ? cbVNum(P[1]) : null; if (!a || (P.length === 2 && !b)) return { erro: true };
+  let lo = a[0], hi = a[1];
+  const fim = z => (z[2] ? z[1] : z[0]);      // numa faixa, "500" é até 500,00 (com centavos, até o centavo digitado)
+  if (b) { lo = Math.min(a[0], b[0]); hi = Math.max(fim(a), fim(b)); }
+  if (cmp === '>') hi = Infinity; else if (cmp === '<') { hi = fim(a); lo = 0; }
+  const so = sinal < 0 ? ' (só saídas)' : sinal > 0 ? ' (só entradas)' : '', f = c => fmt(c / 100);
+  const txt = (cmp === '>' ? 'a partir de ' + f(lo) : cmp === '<' ? 'até ' + f(hi) : lo === hi ? f(lo) : b ? `de ${f(lo)} a ${f(hi)}` : `${f(lo)} a ${f(hi)}`) + so;
+  return { lo, hi, sinal, txt };
+}
+const cbVFaixa = () => { const r = cbVParse(CB.f.v); return r && !r.erro ? r : null; };
+const cbVBate = (valor, F) => { const c = Math.round(Math.abs(valor) * 100); return c >= F.lo && c <= F.hi && (!F.sinal || Math.sign(valor) === F.sinal); };
+function cbVResPintar(A, vis, VF) {        // a linha abaixo da barra: quantos, a soma e, se não achou aqui, onde há
+  const el = $('#cbVRes'), i = $('#cbV'); if (!el) return;
+  const r = cbVParse(CB.f.v); if (i) { i.classList.toggle('on', !!VF); i.classList.toggle('ruim', !!(r && r.erro)); i.setAttribute('aria-invalid', r && r.erro ? 'true' : 'false'); }
+  if (!r) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  if (r.erro) { el.innerHTML = `<span class="cb-vi">Valor não entendido.</span> Use, por exemplo: <b>1.234,56</b> · <b>1234</b> · <b>100 a 500</b> · <b>&gt;1000</b> · <b>-250</b> (só saídas).`; return; }
+  const soma = cent(vis.reduce((s, x) => s + x.l.valor, 0)), limpa = '<button type="button" class="lk" data-cb-vlimpar>limpar valor ×</button>';
+  if (vis.length) { el.innerHTML = `<b>${plural(vis.length, 'lançamento', 'lançamentos')}</b> com valor ${esc(r.txt)} · soma <b class="num ${soma < 0 ? 'neg' : 'pos'}">${fmt(soma)}</b> ${limpa}`; return; }
+  // não achou na lista: há em outro status, em outra data ou em outro tipo?
+  const q = Core.norm(CB.f.q), qd = CB.f.q.replace(/[^\d,]/g, ''), T = A.filter(x => cbVBate(x.l.valor, r) && cbQOk(x, q, qd));
+  const outroSt = T.filter(x => cbNaData(x) && (!CB.f.cat || x.cat === CB.f.cat)).length, foraData = T.filter(x => !cbNaData(x)).length, outroTipo = T.filter(x => cbNaData(x) && cbStOk(x) && CB.f.cat && x.cat !== CB.f.cat).length;
+  const dicas = [];
+  if (outroSt && (CB.f.st || CB.f.quebra)) dicas.push(`<button type="button" class="lk" data-cb-st-f="">ver ${plural(outroSt, 'em Todos', 'em Todos')}</button>`);
+  if (outroTipo) dicas.push(`<button type="button" class="lk" data-cb-cat-f="${esc(CB.f.cat)}">${plural(outroTipo, 'em outro tipo', 'em outros tipos')} — mostrar todos os tipos</button>`);
+  if (foraData) dicas.push(`<button type="button" class="lk" data-cb-per="">${plural(foraData, 'fora do período', 'fora do período')} — todas as datas</button>`);
+  el.innerHTML = `Nenhum lançamento com valor ${esc(r.txt)} nesta lista${dicas.length ? ': ' + dicas.join(' · ') : T.length ? '.' : ' no extrato deste banco.'} ${limpa}`;
+}
+function cbOrdPintar() {                    // seta e aria-sort nos títulos Data e Valor
+  const o = CB.f.ordem, por = o === 'vdesc' || o === 'vasc' ? 'valor' : 'data', desc = o === 'desc' || o === 'vdesc';
+  document.querySelectorAll('#cbWork [data-cb-th]').forEach(th => {
+    const on = th.dataset.cbTh === por, b = th.querySelector('.cb-so'), a = th.querySelector('.cb-sa');
+    th.setAttribute('aria-sort', on ? (desc ? 'descending' : 'ascending') : 'none'); th.classList.toggle('on', on);
+    if (a) a.textContent = on ? (desc ? '↓' : '↑') : '↕';
+    if (b) b.title = th.dataset.cbTh === 'valor' ? (on && desc ? 'Ordenado do maior para o menor valor (sem o sinal). Clique para o menor primeiro.' : on ? 'Ordenado do menor para o maior valor. Clique para o maior primeiro.' : 'Ordenar pelo valor (maior primeiro, sem o sinal)')
+      : (on && desc ? 'Mais recentes primeiro. Clique para os mais antigos primeiro.' : on ? 'Mais antigos primeiro. Clique para os mais recentes primeiro.' : 'Ordenar pela data (mais recentes primeiro)');
+  });
 }
 // ---------- filtro por data ----------
 const cbTemData = () => !!(CB.f.de || CB.f.ate);
@@ -13302,18 +13392,18 @@ function cbCatsHtml(A) {
 function cbLinhasHtml(vis, A, cats) {
   const porDia = new Map(); for (const x of A) { const d = porDia.get(x.l.data) || { n: 0, ent: 0, sai: 0, p: 0, fim: null }; d.n++; if (x.l.valor > 0) d.ent += x.l.valor; else d.sai += x.l.valor; if (x.l.status !== 'FEITO') d.p++; if (d.fim == null && x.l.saldo != null) d.fim = x.l.saldo; porDia.set(x.l.data, d); }
   const opc = (sel, auto) => cats.map(c => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(c)}${c === auto ? ' · auto' : ''}</option>`).join('');
-  let dia = '', h = '';
+  let dia = '', h = ''; const porValor = CB.f.ordem === 'vdesc' || CB.f.ordem === 'vasc', VF = cbVFaixa();      // v187
   for (const x of vis) {
     const l = x.l, feito = l.status === 'FEITO', novo = CB.ultima && l.loteNovo === CB.ultima.lote && CB.ultima.ja + CB.ultima.novos > CB.ultima.novos;
-    if (l.data !== dia) { dia = l.data; const d = porDia.get(dia);
+    if (!porValor && l.data !== dia) { dia = l.data; const d = porDia.get(dia);
       const so = CB.f.de === dia && CB.f.ate === dia;
       h += `<tr class="cb-dia"><td colspan="9"><button type="button" class="cb-dlk${so ? ' on' : ''}" data-cb-dia="${dia}" title="${so ? 'Voltar a todas as datas' : 'Ver só este dia'}">${fd(dia)}</button> <span class="meta">${nomeDia(dia)} · ${plural(d.n, 'lançamento')}${d.ent ? ` · entradas ${fmt(cent(d.ent))}` : ''}${d.sai ? ` · saídas ${fmt(cent(d.sai))}` : ''}${d.fim != null ? ` · saldo do dia ${fmt(d.fim)}` : ''}</span>${d.p ? ` <span class="cb-dp">${d.p} pendente${d.p > 1 ? 's' : ''}</span>` : ' <span class="cb-df">✓ dia conciliado</span>'}</td></tr>`; }
     h += `<tr class="cb-r${feito ? ' feito' : ''}${CB.sel.has(l.id) ? ' sel' : ''}">
       <td class="cb-ck"><input type="checkbox" class="selx" data-cb-sel="${esc(l.id)}"${CB.sel.has(l.id) ? ' checked' : ''} aria-label="Selecionar"></td>
-      <td class="num">${fd(l.data)}</td>
+      <td class="num">${porValor ? `<button type="button" class="cb-dlk2" data-cb-dia="${l.data}" title="Ver só ${esc(nomeDia(l.data))}, ${fd(l.data)}">${fd(l.data)}</button>` : fd(l.data)}</td>
       <td class="hist">${cbEhMov(x) ? `<button type="button" class="cb-exp${CB.abertos.has(l.id) ? ' on' : ''}" data-cb-exp="${esc(l.id)}" aria-expanded="${CB.abertos.has(l.id)}" title="${CB.abertos.has(l.id) ? 'Recolher' : 'Ver de qual conta sai e em qual entra no ERP'}"><span class="cb-ex">${CB.abertos.has(l.id) ? '▾' : '▸'}</span>contas</button>` : ''}${esc(l.hist)}${novo ? ' <span class="flag ok">novo</span>' : ''}${x.quebra ? `<div><span class="flag dup" title="Saldo esperado ${fmt(cent(l.saldo - x.quebra.dif))}">saldo não fecha: diferença ${fmt(x.quebra.dif)}</span></div>` : ''}</td>
       <td class="num">${esc(l.doc || '')}</td>
-      <td class="num r cv ${l.valor < 0 ? 'neg' : 'pos'}">${fmt(l.valor)}</td>
+      <td class="num r cv ${l.valor < 0 ? 'neg' : 'pos'}${VF ? ' cb-vhit' : ''}">${fmt(l.valor)}</td>
       <td class="num r ${l.saldo != null && l.saldo < 0 ? 'neg' : ''}">${l.saldo != null ? fmt(l.saldo) : '—'}</td>
       <td><select class="sel cb-tp${l.catManual ? ' man' : ''}" data-cb-tp="${esc(l.id)}" title="${l.catManual ? `Escolhido à mão (automático: ${esc(x.auto)})` : 'Tipo pela varredura do histórico'}" aria-label="Tipo">${opc(x.cat, x.auto)}</select></td>
       <td><button type="button" class="cb-st ${feito ? 'feito' : 'pend'}" data-cb-st="${esc(l.id)}" title="${feito ? 'Voltar para PENDENTE' : 'Marcar como FEITO'}">${feito ? '✓ FEITO' : 'PENDENTE'}</button></td>
@@ -13448,6 +13538,9 @@ document.addEventListener('click', e => {
   const lt = e.target.closest('[data-cb-lote]'); if (lt) { const n = cbMarcar([...CB.sel], lt.dataset.cbLote); CB.sel.clear(); pintarConc(); toast(`${plural(n, 'lançamento', 'lançamentos')} como ${lt.dataset.cbLote}.`); return; }
   const tl = e.target.closest('[data-cb-tela]'); if (tl) { const n = cbMarcar(CB.vis || [], tl.dataset.cbTela); toast(`${plural(n, 'lançamento', 'lançamentos')} da tela como ${tl.dataset.cbTela}.`); return; }
   if (e.target.closest('[data-cb-limpar]')) { CB.sel.clear(); pintarConc(); return; }
+  const so = e.target.closest('[data-cb-ord]');      // v187: clicar no título Data ou Valor ordena (e inverte)
+  if (so) { const o = CB.f.ordem; CB.f.ordem = so.dataset.cbOrd === 'valor' ? (o === 'vdesc' ? 'vasc' : 'vdesc') : (o === 'desc' ? 'asc' : 'desc'); pintarConc(); const b = $(`#cbWork [data-cb-ord="${so.dataset.cbOrd}"]`); if (b) b.focus({ preventScroll: true }); return; }
+  if (e.target.closest('[data-cb-vlimpar]')) { CB.f.v = ''; const i = $('#cbV'); if (i) i.value = ''; pintarConc(); if (i) i.focus({ preventScroll: true }); return; }
   if (e.target.closest('[data-cb-excel]')) { cbExcel(); return; }
   if (e.target.closest('[data-cb-limpar-tudo]')) { fecharMenus(); cbLimpar(); return; }
   if (e.target.closest('[data-cb-rep-desfazer]')) { fecharMenus(); cbDesfazerRep(); return; }      // v150
@@ -13484,7 +13577,11 @@ document.addEventListener('input', e => {
   if (!CBM.aberto || CBM.tela !== 'banco') return;
   const o = e.target.closest('[data-cb-obs]'); if (o) { const l = CB.linhas.find(x => x.id === o.dataset.cbObs); if (l) { l.obs = o.value; clearTimeout(tCbObs); tCbObs = setTimeout(salvarCB, 400); } return; }
   if (e.target.id === 'cbQ') { CB.f.q = e.target.value; clearTimeout(tCbQ); tCbQ = setTimeout(pintarConc, 160); }
+  if (e.target.id === 'cbV') { CB.f.v = e.target.value; clearTimeout(tCbQ); tCbQ = setTimeout(pintarConc, 160); }      // v187
 });
+document.addEventListener('keydown', e => {      // v187: Esc no campo Valor limpa
+  if (e.key === 'Escape' && e.target && e.target.id === 'cbV' && e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; CB.f.v = ''; pintarConc(); }
+}, true);
 
 /* ======================= MÓDULO · CONCILIAÇÃO BANCÁRIA =======================
    Separado da Programação de Pagamentos: botão próprio no topo (transição), escolha do banco na entrada
@@ -13497,7 +13594,7 @@ function cbCarregar(id) {                // traz para a memória a conciliação
   const d = store.getDe(CBB.id, CBK, {}) || {};
   CB.linhas = Array.isArray(d.linhas) ? d.linhas : []; CB.conta = d.conta || null; CB.ultima = d.ultima || null; CB.lote = d.lote || 0; CB.lotes = d.lotes && typeof d.lotes === 'object' ? d.lotes : {};
   CB.contas = cbContasDe(CBB.id); CB.abertos = new Set(); CB.sel.clear(); CB.A = null; CB.vis = [];
-  CB.f = { st: 'PENDENTE', cat: '', q: '', ordem: 'desc', quebra: false, de: '', ate: '' };
+  CB.f = { st: 'PENDENTE', cat: '', q: '', v: '', ordem: CB.f && CB.f.ordem || 'desc', quebra: false, de: '', ate: '' };      // v187: a ordem escolhida continua ao trocar de banco
   CBM.railFim = true;
 }
 function cbResumoDe(id) {                // situação da conciliação de um banco (escolha do banco, barra e botão do topo)
