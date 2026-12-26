@@ -2395,6 +2395,11 @@ th .th-cfg:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
 .db-ed input[name=forn]::placeholder,.db-ed input[name=titular]::placeholder{text-transform:none}
 /* v96 · Nuvem (Supabase): botão no topo, aviso, tela de entrar e janelas */
 .nuv{position:relative;margin-left:auto}
+.nuv-junto{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--ok-bg);color:var(--text);font-size:12px;font-weight:600;vertical-align:middle;cursor:default;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nuv-junto[hidden]{display:none}
+.nuv-junto:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.nuv-jp{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+@media (max-width:760px){.nuv-junto{max-width:150px}}
 .nuv-btn svg{width:17px;height:17px;flex:none}
 .nuv-btn .nuv-t{font-weight:700}
 .nuv-s{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--muted);font-size:12.5px}
@@ -4316,6 +4321,122 @@ const NUVEM = (() => {
   function addPend(k) { const p = lerPend(); if (!p.includes(k)) { p.push(k); gravJ(K.pend, p); } }
   function tirarPend(k) { const p = lerPend(), i = p.indexOf(k); if (i >= 0) { p.splice(i, 1); gravJ(K.pend, p); } }
 
+  // ---------- v186 · trabalho ao mesmo tempo: juntar por título ----------
+  // Marcações, conferidos da aba 2 e apagados são mapas "título → dados". Para cada um, o navegador guarda a cópia da última
+  // versão da nuvem que conhece; quando a nuvem tem outra (alguém salvou antes), junta: cada título (e cada campo dele) fica
+  // com quem o mudou. Só se os dois mudaram o MESMO campo do MESMO título fica o deste computador (o último a salvar).
+  const MESC_RE = /^csd_cp_(marcas|check|adiados)_v1$/;
+  const JUNTA = [{ re: MESC_RE, ler: t => JSON.parse(t), gravar: o => JSON.stringify(o), vazio: () => ({}), ok: x => ehMapa(x), juntar: (B, L, R) => juntar3(B, L, R) }];
+  const adaptDe = lk => { const b = semBanco(lk); return JUNTA.find(a => a.re.test(b)) || null; };
+  const mesclavel = lk => !!adaptDe(lk);
+  function juntavel(a) {                    // a página registra outros itens que dá para juntar (ex.: Histórico de pagamentos, comprimido)
+    if (a && a.re instanceof RegExp && typeof a.ler === 'function' && typeof a.gravar === 'function' && typeof a.juntar === 'function') JUNTA.push({ vazio: () => ({}), ok: x => !!x && typeof x === 'object', ...a });
+  }
+  const SNAPK = lk => 'csd_nuvem_snap_v1:' + lk;
+  function snapSet(lk, ver, val) { if (!mesclavel(lk)) return; if (val == null || !ver) { lsDel(SNAPK(lk)); return; } if (!lsSet(SNAPK(lk), JSON.stringify({ ver, val }))) lsDel(SNAPK(lk)); }
+  function snapGet(lk, ver) { const x = lerJ(SNAPK(lk), null); return x && x.ver === ver && typeof x.val === 'string' ? x.val : null; }
+  const estavel = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => { o[c] = x[c]; return o; }, {}) : x);
+  const igual = (a, b) => a === b || estavel(a) === estavel(b);
+  const ehMapa = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  function juntar3(B, L, R) {               // B = última versão conhecida, L = deste computador, R = da nuvem agora
+    const out = {}, st = { deles: 0, meus: 0, mesmo: 0 };
+    for (const k of new Set([...Object.keys(B), ...Object.keys(L), ...Object.keys(R)])) {
+      const b = B[k], l = L[k], r = R[k]; let v = l;
+      if (igual(l, r)) v = l;
+      else if (igual(l, b)) { v = r; st.deles++; }
+      else if (igual(r, b)) { v = l; st.meus++; }
+      else if (ehMapa(l) && ehMapa(r)) {    // os dois mexeram no mesmo título: campo a campo
+        const bb = ehMapa(b) ? b : {}; let choque = false; v = {};
+        for (const f of new Set([...Object.keys(bb), ...Object.keys(l), ...Object.keys(r)])) {
+          const x = bb[f], y = l[f], z = r[f], w = igual(y, z) || igual(z, x) ? y : igual(y, x) ? z : (choque = true, y);
+          if (w !== undefined) v[f] = w;
+        }
+        if (choque) st.mesmo++; else { st.deles++; st.meus++; }
+      } else { v = l; st.mesmo++; }
+      if (v !== undefined) out[k] = v;
+    }
+    return { v: out, st };
+  }
+  function nTitulos(lk, a, b) {             // quantos títulos mudaram entre duas versões (marcações e conferidos)
+    if (!MESC_RE.test(semBanco(lk))) return 0;
+    let A, Z; try { A = JSON.parse(a || '{}'); Z = JSON.parse(b || '{}'); } catch (e) { return 0; }
+    if (!ehMapa(A) || !ehMapa(Z)) return 0; let n = 0;
+    for (const k of new Set([...Object.keys(A), ...Object.keys(Z)])) if (!igual(A[k], Z[k])) n++;
+    return n;
+  }
+  const avisarApp = lks => { try { window.dispatchEvent(new CustomEvent('nuvem:chegou', { detail: { chaves: lks } })); } catch (e) { console.error('[nuvem]', e); } };
+  const nomeCurto = q => /^(você|o administrador|outra pessoa)/.test(q) ? q : q.split(/\s+/)[0];
+  const tits = n => n + (n === 1 ? ' título' : ' títulos');
+  function bancoDe(lk) { const r = rotulo(lk), i = r.indexOf(' · '); return i < 0 ? '' : r.slice(i + 3); }
+  let juntoT = 0, juntoAc = null;
+  function avisoJunto(por, lks, n) {        // discreto: no máximo um aviso a cada 40 s, somando o que chegou no intervalo
+    if (!n) return;
+    const a = juntoAc || (juntoAc = { por: new Set(), b: new Set(), n: 0 });
+    por.forEach(x => x && a.por.add(x)); lks.forEach(l => { const b = bancoDe(l); if (b) a.b.add(b); }); a.n += n;
+    clearTimeout(N.tJunto);
+    N.tJunto = setTimeout(() => {
+      const x = juntoAc; juntoAc = null; juntoT = agora(); if (!x) return;
+      const eu = (lerSessao() || {}).uid, outros = [...x.por].filter(u => u !== eu).map(quem).map(nomeCurto);
+      toastN(`${outros.length ? outros.join(' e ') : 'Você, em outro computador,'} alterou ${tits(x.n)}${x.b.size ? ' no ' + [...x.b].join(' e ') : ''}. Já está na sua tela.`);
+    }, Math.max(400, 40000 - (agora() - juntoT)));
+  }
+  function avisoJuntou(lk, por, st) {
+    const q = quem(por), eu = /^você/.test(q), b = bancoDe(lk);
+    toastN(`${eu ? 'Você também alterou em outro computador' : nomeCurto(q) + ' também estava alterando'}${b ? ' o ' + b : ''}: juntei as alterações — ${st.deles === 1 ? 'entrou 1 título' : st.deles ? 'entraram ' + tits(st.deles) : 'entrou o que mudou lá'} e as suas ficaram.`
+      + (st.mesmo ? ` Em ${tits(st.mesmo)} vocês mudaram a mesma coisa: ficou a sua.` : ''));
+  }
+  async function juntarEnviar(lk, r0) {     // a nuvem tem outra versão: junta e envia a junção (tenta de novo se mudar no meio)
+    const s = lerSessao(); let r = r0;
+    for (let i = 0; i < 4 && r; i++) {
+      const AD = adaptDe(lk), v0 = (lerBase().v[lk]) || 0, bt = v0 ? snapGet(lk, v0) : null;
+      if (!AD || (v0 && bt == null)) return false;      // sem a cópia da versão conhecida: pergunta como antes (v0 = 0: o item ainda não existia na nuvem)
+      const lv = lsGet(lk); let B, L, R;
+      try { B = bt == null ? AD.vazio() : AD.ler(bt); L = lv == null ? AD.vazio() : AD.ler(lv); R = r.valor == null ? AD.vazio() : AD.ler(r.valor); } catch (e) { return false; }
+      if (!AD.ok(B) || !AD.ok(L) || !AD.ok(R)) return false;
+      const { v: M, st } = AD.juntar(B, L, R), txt = AD.gravar(M);
+      lsSet(lk, txt); setBase(lk, r.versao); snapSet(lk, r.versao, r.valor); avisarApp([lk]);     // a página já passa a usar a junção
+      const r2 = await req('POST', '/rest/v1/rpc/csd_salvar', { p_chave: nuvemDe(lk, s.uid), p_valor: txt, p_versao: r.versao, p_forcar: false }, { prazo: 90000 });
+      if (r2 && (r2.ok || r2.valor === txt)) { setBase(lk, r2.versao); snapSet(lk, r2.versao, txt); if (lsGet(lk) === txt) tirarPend(lk); if (!AD.calado) avisoJuntou(lk, r.por, st); return true; }
+      r = r2;
+    }
+    return false;
+  }
+  async function trazerJunto(mesc) {        // alguém salvou e aqui não há nada pendente: entra direto, sem recarregar a página
+    const rows = await valores(mesc.map(m => m.chave)), s = lerSessao(), pend = new Set(lerPend()), ok = [], antes = new Map();
+    for (const r of rows) { const lk = localDe(r.chave, s.uid); if (!lk || pend.has(lk)) continue; antes.set(lk, lsGet(lk)); ok.push(r); }   // mudou aqui durante a busca: vai no envio (que junta)
+    if (!ok.length) return 0;
+    aplicar(ok); const lks = ok.map(r => localDe(r.chave, s.uid)); lks.forEach(l => N.remoto.delete(l)); avisarApp(lks);
+    let n = 0; ok.forEach((r, i) => { n += nTitulos(lks[i], antes.get(lks[i]), r.valor); });
+    avisoJunto(ok.map(r => r.atualizado_por), lks, n);
+    return ok.length;
+  }
+  function snapsQueFaltam(todas, pend) {    // 1ª vez (ou cópia perdida): sem pendência e na mesma versão, o daqui é igual ao da nuvem
+    const b = lerBase(); if (!b) return;
+    for (const r of todas) if (mesclavel(r.lk) && !pend.has(r.lk) && b.v[r.lk] === r.versao && snapGet(r.lk, r.versao) == null) { const v = lsGet(r.lk); if (v != null) snapSet(r.lk, r.versao, v); }
+  }
+  function presenca(todas) {                // quem mais salvou alguma coisa desta empresa nos últimos 15 minutos
+    const eu = (lerSessao() || {}).uid, lim = agora() - 15 * 60000, emp = empAtiva() || 'csd', m = new Map();
+    for (const r of todas) {
+      if (!r.atualizado_por || r.atualizado_por === eu || empDe(r.lk) !== emp) continue;
+      const t = Date.parse(r.atualizado_em); if (!(t > lim)) continue;
+      const x = m.get(r.atualizado_por) || { t: 0, b: new Set() }; x.t = Math.max(x.t, t); x.b.add(rotulo(r.lk)); m.set(r.atualizado_por, x);
+    }
+    N.junto = [...m].map(([u, x]) => ({ nome: quem(u), t: x.t, b: [...x.b] })).sort((a, b) => b.t - a.t);
+    pintarJunto();
+  }
+  function pintarJunto() {
+    const box = document.getElementById('nuvBox'); if (!box) return;
+    let el = document.getElementById('nuvJunto'); const L = N.junto || [];
+    if (!L.length) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('span'); el.id = 'nuvJunto'; el.className = 'nuv-junto'; el.tabIndex = 0; box.insertBefore(el, box.firstChild); }
+    const nomes = L.map(x => nomeCurto(x.nome));
+    el.hidden = false;
+    el.innerHTML = `<span class="nuv-jp" aria-hidden="true"></span>Também aqui: ${escH(nomes.length > 2 ? nomes.slice(0, 2).join(', ') + ' +' + (nomes.length - 2) : nomes.join(' e '))}`;
+    const tx = L.map(x => `${x.nome} alterou ${quando(new Date(x.t).toISOString())}: ${x.b.slice(0, 3).join('; ')}${x.b.length > 3 ? ` e mais ${x.b.length - 3}` : ''}`).join('\n');
+    el.title = 'Trabalhando agora\n' + tx + '\nAs marcações e os conferidos de cada um se juntam por título.';
+    el.setAttribute('aria-label', 'Trabalhando agora: ' + tx.replace(/\n/g, '; '));
+  }
+
   // ---------- acompanhar as gravações da página ----------
   function marcar(k) {
     if (!N.ativa || !vinculado()) return;            // navegador nunca ligado à nuvem: a 1ª entrada compara tudo
@@ -4420,7 +4541,7 @@ const NUVEM = (() => {
     return m ? (m.nome || m.email || 'outra pessoa') : 'outra pessoa';
   }
   const ROT = [[/^csd_cp_dados_v1$/, 'Contas a Pagar (relatório)'], [/^csd_cp_marcas_v1$/, 'Contas a Pagar (marcações e observações)'],
-    [/^csd_cp_criterios_v[34]$/, 'Critérios'], [/^csd_cp_/, 'Contas a Pagar'], [/^csd_saldo_v\d$/, 'Saldo e Resgate'],
+    [/^csd_cp_criterios_v[34]$/, 'Critérios'], [/^csd_cp_check_v1$/, 'Conferidos da aba 2'], [/^csd_cp_adiados_v1$/, 'Títulos apagados ao importar'], [/^csd_cp_/, 'Contas a Pagar'], [/^csd_hist_pg_v2_/, 'Histórico de pagamentos'], [/^csd_saldo_v\d$/, 'Saldo e Resgate'],
     [/^csd_conf_/, 'Conferência Banco × ERP'], [/^csd_base_banco_v1$/, 'Base do banco'], [/^csd_pa_/, 'PA em Aberto'],
     [/^csd_conc_/, 'Conciliação Bancária'], [/^csd_agenda_v1$/, 'Calendário de atividades'], [/^csd_emails_v1$/, 'Modelos de e-mail'],
     [/^csd_email_v1$/, 'Assinatura e contatos do e-mail'], [/^csd_dados_banc_v1$/, 'Dados Bancários'], [/^csd_obs_itens_v1$/, 'Lista da Observação'],
@@ -4455,8 +4576,9 @@ const NUVEM = (() => {
       const v = lsGet(lk), ver = (lerBase().v[lk]) || 0;
       if (v === null && !ver) { tirarPend(lk); continue; }
       const r = await req('POST', '/rest/v1/rpc/csd_salvar', { p_chave: nuvemDe(lk, s.uid), p_valor: v, p_versao: ver, p_forcar: false }, { prazo: 90000 });
-      if (r && r.ok) { setBase(lk, r.versao); if (lsGet(lk) === v) tirarPend(lk); n++; continue; }
-      if (r && r.valor === v) { setBase(lk, r.versao); tirarPend(lk); continue; }
+      if (r && r.ok) { setBase(lk, r.versao); snapSet(lk, r.versao, v); if (lsGet(lk) === v) tirarPend(lk); n++; continue; }
+      if (r && r.valor === v) { setBase(lk, r.versao); snapSet(lk, r.versao, v); tirarPend(lk); continue; }
+      if (r && mesclavel(lk) && await juntarEnviar(lk, r)) { n++; continue; }      // v186
       if (r) conf.push({ lk, v, r });
     }
     if (conf.length) await resolverConflitos(conf);
@@ -4486,7 +4608,7 @@ const NUVEM = (() => {
     for (const r of rows) {
       const lk = localDe(r.chave, s.uid); if (!lk || !ehSync(lk)) continue;
       if (r.valor === null) lsDel(lk); else if (!lsSet(lk, r.valor)) throw new ErroNuvem('api', 'O navegador ficou sem espaço para guardar os dados da nuvem.');
-      b.v[lk] = r.versao; N.boot.delete(lk); n++;
+      b.v[lk] = r.versao; snapSet(lk, r.versao, r.valor); N.boot.delete(lk); n++;
     }
     gravJ(K.base, b); return n;
   }
@@ -4515,9 +4637,13 @@ const NUVEM = (() => {
       if (!s0 || N.recarregando || !N.eu || !b0 || b0.url !== CFG.url || b0.uid !== s0.uid) return 0;
       if (!op.boot) estado('sincronizando');
       await enviarPendentes();
-      const { mud } = await listar(), pend = new Set(lerPend());
-      const livres = mud.filter(m => !pend.has(m.lk));          // os pendentes ficam para o envio, que detecta o conflito
+      const { mud, todas } = await listar(), pend = new Set(lerPend());
+      snapsQueFaltam(todas, pend); presenca(todas);      // v186
+      const livres0 = mud.filter(m => !pend.has(m.lk));          // os pendentes ficam para o envio, que detecta o conflito (e junta)
       N.ultima = agora();
+      const mesc = op.boot ? [] : livres0.filter(m => mesclavel(m.lk));      // v186: marcações e conferidos entram já, sem recarregar
+      if (mesc.length) await trazerJunto(mesc);
+      const livres = livres0.filter(m => !mesc.includes(m));
       if (!livres.length) { N.remoto.clear(); aviso(null); estadoAtual(); return 0; }
       if (op.boot || op.forcar || seguro(op.auto)) {
         const n = aplicar(await valores(livres.map(m => m.chave)));
@@ -4543,7 +4669,7 @@ const NUVEM = (() => {
       const soNuvem = [], difer = [], soLocal = [];
       for (const [lk, r] of remV) {
         const v = lsGet(lk);
-        if (v === r.valor) base.v[lk] = r.versao;
+        if (v === r.valor) { base.v[lk] = r.versao; snapSet(lk, r.versao, r.valor); }
         else if (v === null) soNuvem.push(r);
         else difer.push({ lk, r });
       }
@@ -4555,7 +4681,7 @@ const NUVEM = (() => {
       if (difer.length) escolha = await perguntarVinculo(difer, remV.size);
       gravJ(K.base, base); N.boot.clear();
       const usar = soNuvem.concat(escolha === 'nuvem' ? difer.map(d => d.r) : []);
-      if (escolha === 'local') difer.forEach(d => { setBase(d.lk, d.r.versao); addPend(d.lk); });
+      if (escolha === 'local') difer.forEach(d => { setBase(d.lk, d.r.versao); snapSet(d.lk, d.r.versao, d.r.valor); addPend(d.lk); });
       soLocal.forEach(addPend);
       const n = usar.length ? aplicar(usar) : 0;
       const env = await enviarPendentes();
@@ -4674,7 +4800,7 @@ const NUVEM = (() => {
     const s = lerSessao();
     try {
       if (v === 'minha') {
-        for (const c of conf) { const r = await req('POST', '/rest/v1/rpc/csd_salvar', { p_chave: nuvemDe(c.lk, s.uid), p_valor: lsGet(c.lk), p_versao: c.r.versao, p_forcar: true }, { prazo: 90000 }); if (r && r.ok) { setBase(c.lk, r.versao); tirarPend(c.lk); } }
+        for (const c of conf) { const r = await req('POST', '/rest/v1/rpc/csd_salvar', { p_chave: nuvemDe(c.lk, s.uid), p_valor: lsGet(c.lk), p_versao: c.r.versao, p_forcar: true }, { prazo: 90000 }); if (r && r.ok) { setBase(c.lk, r.versao); snapSet(c.lk, r.versao, lsGet(c.lk)); tirarPend(c.lk); } }
         toastN('Mantida a sua versão. A anterior ficou no histórico da nuvem.');
       } else {
         conf.forEach(c => tirarPend(c.lk));
@@ -4812,7 +4938,8 @@ const NUVEM = (() => {
     if (N.ciclo) return;
     const pode = () => lerSessao() && N.pronto && !N.recarregando && !N.emConflito;
     const vez = op => { if (!pode()) return; if (!pronto()) { if (!$n('#nuvLogin')) ligar(true); return; } sincronizar(op).catch(tratarErro); };
-    N.ciclo = setInterval(() => vez({ auto: document.visibilityState === 'hidden' }), 60000);
+    let tic = 0;      // v186: 20 s com a página à vista (as marcações dos outros aparecem logo); 60 s em segundo plano
+    N.ciclo = setInterval(() => { const esc = document.visibilityState === 'hidden'; if (esc && ++tic % 3) return; vez({ auto: esc }); }, 20000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && agora() - N.ultima > 10000) vez({ auto: true }); });
     window.addEventListener('online', () => vez({}));
     window.addEventListener('storage', e => {
@@ -4850,7 +4977,7 @@ const NUVEM = (() => {
     const p = 'emp.' + id + '.'; gravJ(K.pend, lerPend().filter(k => !k.startsWith(p)));
     const b = lerBase(); if (b) { Object.keys(b.v).forEach(k => { if (k.startsWith(p)) delete b.v[k]; }); gravJ(K.base, b); }
   }
-  return { cfg: CFG, sincronizar, pronto, rpc, funcao, papelDe, papeis: () => ({ ...(N.papeis || {}) }), escopoDe, validadeDe, vencidos: () => ({ ...N.vencidos }), recarregarEquipe, esquecerEmpresa, empresasNuvem: () => lerJ(K.empresas, null), eu: () => N.eu, enviar: () => emFila(() => enviarPendentes()), estado: () => N.estado, pendentes: lerPend, sessao: lerSessao,
+  return { cfg: CFG, juntavel, juntar3, sincronizar, pronto, rpc, funcao, papelDe, papeis: () => ({ ...(N.papeis || {}) }), escopoDe, validadeDe, vencidos: () => ({ ...N.vencidos }), recarregarEquipe, esquecerEmpresa, empresasNuvem: () => lerJ(K.empresas, null), eu: () => N.eu, enviar: () => emFila(() => enviarPendentes()), estado: () => N.estado, pendentes: lerPend, sessao: lerSessao,
     ehSync, nuvemDe, rotulo, _n: N, _sair: sairLocal };
 })();
 
@@ -9050,6 +9177,43 @@ function cmpCopiarCelula(t) {
 // a Conferência Banco × ERP usa os conferidos: depois de marcar aqui, ela é refeita (sem pressa: só o selo da aba 5 aparece)
 let cmpConfT = 0;
 function cmpConfSync() { clearTimeout(cmpConfT); cmpConfT = setTimeout(() => { if (ST.vinculo && TAB !== 'conf') render(); }, 350); }
+/* v186 · trabalho ao mesmo tempo: quando a nuvem traz (ou junta) marcações, conferidos ou apagados de outra pessoa,
+   a memória da página é recarregada na hora (para não gravar por cima do que chegou) e a tela repinta quando não
+   atrapalha (sem janela aberta e sem estar digitando), mantendo a rolagem e o foco. Vale também entre abas do navegador. */
+let NUV_TOQUE = 0, NUV_REP = 0;
+['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, () => { NUV_TOQUE = Date.now(); }, true));
+function nuvRecarregar(chaves) {
+  const ks = new Set(chaves || []); let mud = false;
+  if (ks.has(chaveBanco(CPK.marcas))) { const m = store.get(CPK.marcas, {}); CP.marcas = m && typeof m === 'object' && !Array.isArray(m) ? m : {}; mud = true; }
+  if (ks.has(chaveBanco(ADK))) { const x = store.get(ADK, {}); CP.adiados = x && typeof x === 'object' && !Array.isArray(x) ? x : {}; mud = true; }
+  if (ks.has(chaveBanco(CPK.check))) mud = true;
+  if (mud) nuvRepintar(0);
+}
+function nuvOcupado() {
+  if ([...document.querySelectorAll('.modal-bg, .nuv-bg, [aria-modal="true"]')].some(e => e.getClientRects().length)) return true;
+  const a = document.activeElement, t = Date.now() - NUV_TOQUE;
+  if (a && (a.isContentEditable || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|file)$/.test(a.type)))) return t < 8000;   // digitando
+  if (a && a.tagName === 'SELECT') return t < 6000;                                  // a lista pode estar aberta
+  return t < 700;                                                                     // no meio de um clique
+}
+function nuvAlvo(a) {
+  if (!a || a === document.body) return '';
+  if (a.id) return '#' + CSS.escape(a.id);
+  for (const at of ['data-obs-sel', 'data-tipo', 'data-cmp-ck', 'data-cmp-sel', 'data-sel', 'data-k']) { const v = a.getAttribute(at); if (v != null) return `[${at}="${CSS.escape(v)}"]`; }
+  return '';
+}
+function nuvRepintar(n) {
+  clearTimeout(NUV_REP);
+  if (typeof temCP !== 'function' || !temCP()) return;
+  if (nuvOcupado() && n < 40) { NUV_REP = setTimeout(() => nuvRepintar(n + 1), 1500); return; }
+  const a = document.activeElement, alvo = nuvAlvo(a), sx = window.scrollX, sy = window.scrollY;
+  let ini = null; try { if (a && typeof a.selectionStart === 'number') ini = [a.selectionStart, a.selectionEnd]; } catch (e) {}
+  try { cpAtualizar(); } catch (e) { console.error(e); return; }
+  if (window.scrollX !== sx || window.scrollY !== sy) window.scrollTo(sx, sy);
+  if (alvo && document.activeElement !== a) { const b = document.querySelector(alvo); if (b) { b.focus({ preventScroll: true }); if (ini) try { b.setSelectionRange(ini[0], ini[1]); } catch (e) {} } }
+}
+window.addEventListener('nuvem:chegou', e => nuvRecarregar(e.detail && e.detail.chaves));
+window.addEventListener('storage', e => { if (e.key && [CPK.marcas, ADK, CPK.check].some(k => e.key === chaveBanco(k))) nuvRecarregar([e.key]); });
 const cmpQuando = c => c ? `em ${fd(String(c.em).slice(0, 10))} às ${String(c.em).slice(11, 16)}${c.por ? ' por ' + c.por : ''}` : '';
 const cmpLinhaTxt = a => `<p class="cmp-pq"><b>${esc(a.t.razao)}</b><span>${esc(a.t.tp || '')} ${esc(cmpTitulo(a.t))} · venc. ${fd(a.venc) || '—'} · ${esc(a.tipo || '')}</span><b class="num">${fmt(a.t.valor)}</b></p>`;
 // v134: clicar num título já conferido pergunta o que fazer (nada muda sem resposta)
@@ -16917,6 +17081,13 @@ function phNovo(a, b, mk, eu) {
 }
 const phDifere = (x, r) => !x.v || JSON.stringify(x.v) !== JSON.stringify(r.v) || JSON.stringify(x.aj || null) !== JSON.stringify(r.aj || null);
 let phTimer = 0, phTentou = 0;
+/* v186: o dia do histórico também se junta na nuvem (por lançamento e pelos excluídos), quando duas pessoas lançam ao mesmo tempo */
+try { if (typeof NUVEM !== 'undefined' && NUVEM.juntavel) NUVEM.juntavel({ re: /^csd_hist_pg_v2_\d{4}_\d{2}_\d{2}$/, calado: true,
+  ler: raw => JSON.parse(String(raw).startsWith(PH_Z) ? phUnzip(String(raw).slice(PH_Z.length)) : raw),
+  gravar: o => PH_Z + phZip(JSON.stringify({ v: 2, itens: o.itens || {}, apagados: o.apagados || {} })),
+  vazio: () => ({ v: 2, itens: {}, apagados: {} }), ok: o => !!o && typeof o === 'object' && !!o.itens && typeof o.itens === 'object',
+  juntar: (B, L, R) => { const a = NUVEM.juntar3(B.apagados || {}, L.apagados || {}, R.apagados || {}), i = NUVEM.juntar3(B.itens || {}, L.itens || {}, R.itens || {});
+    for (const id in a.v) delete i.v[id]; return { v: { v: 2, itens: i.v, apagados: a.v }, st: i.st }; } }); } catch (e) { console.error(e); }
 function phAgendar() { clearTimeout(phTimer); phTimer = setTimeout(() => { try { phSync(); } catch (e) { console.warn('Histórico de pagamentos:', e); } }, 1200); }
 function phSync(op = {}) {                 // grava no histórico o que está lançado no banco agora
   if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa' || phLeitor()) return { mudou: 0 };
