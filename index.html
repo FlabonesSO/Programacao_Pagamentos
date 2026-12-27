@@ -2917,6 +2917,12 @@ button.pn-kpi:hover{border-color:var(--brand-2)}
 @media (min-width:1440px){ #tab-cp .vl{flex-wrap:nowrap} #tab-cp table.cp :is(td.aprov,td.inc){white-space:nowrap} #tab-cp table.cp :is(td.aprov,td.inc) wbr{display:none} }
 /* a linha tem altura para o quadrinho de seleção e o × de excluir aparecerem inteiros */
 #tab-cp table.cp td.forn:has(.selx):has(.rmf){height:64px}
+/* v188 · coluna Excluir no fim */
+table.cp th.exc-th{text-align:center;width:56px;white-space:nowrap}
+table.cp td.exc{text-align:center;width:56px;padding:2px 2px!important;vertical-align:top}
+table.cp td.exc .rmx{width:30px;height:30px;font-size:19px;display:inline-grid;place-items:center;border:1px solid transparent}
+table.cp td.exc .rmx:hover{border-color:var(--bad-line)}
+table.cp td.exc .rmx:focus-visible{outline:2px solid var(--bad);outline-offset:1px}
 /* v109 · Lançamentos em banco: ordenar por valor */
 .pn-ord.on{color:var(--text)}
 .pn-ord:not(.on) span[aria-hidden]{opacity:.55}
@@ -9968,13 +9974,13 @@ let cpReidi = false;                 // coluna REIDI (S/N)? do FINR150: aparece 
 const cpTemReidi = () => !!(CP.meta && CP.meta.reidi) && (BANCO.id === 'beop' || (CP.titulos || []).some(t => t.reidi));
 const reidiHtml = t => (t.reidi ? `<span class="reidi-v${/^S/.test(t.reidi) ? ' s' : ''}">${esc(t.reidi)}</span>` : '<span class="meta">—</span>');
 const ORD_COLS = [['fornecedor', 'Fornecedor'], ['titulo', 'Título'], ['tp', 'Tipo'], ['venc', 'Vencimento'], ['valor', 'Valor a pagar', 'r'], ['aprov', 'Aprovador final'], ['inc', 'Incluído por'],
-  ['hist', 'Histórico'], ['nat', 'Natureza'], ['cc', 'C.Custo Deb.'], ['reidi', 'REIDI (S/N)?'], ['tipo', 'Tipo pgto'], ['', 'Observação'], ['bordero', 'Num Bordero']];
+  ['hist', 'Histórico'], ['nat', 'Natureza'], ['cc', 'C.Custo Deb.'], ['reidi', 'REIDI (S/N)?'], ['tipo', 'Tipo pgto'], ['', 'Observação'], ['bordero', 'Num Bordero'], ['', 'Excluir']];      // v188: Excluir no fim
 function cpCabecalho() {
   const o = CP.ord || { k: 'fornecedor', d: 1 };
   cpReidi = cpTemReidi();
   $('#cpHead').innerHTML = ORD_COLS.filter(c => c[0] !== 'reidi' || cpReidi).map(([k, t, c]) => k
     ? `<th class="${c || ''} srt ${o.k === k ? 'on' : ''}" data-ord="${k}" title="Ordenar por ${t.toLowerCase()}" aria-sort="${o.k === k ? (o.d > 0 ? 'ascending' : 'descending') : 'none'}">${k === 'fornecedor' ? '<input type="checkbox" class="selx" id="cpSelAll" title="Selecionar todos os títulos visíveis" aria-label="Selecionar todos">' : ''}${t}<span class="ar">${o.k === k ? (o.d > 0 ? '▲' : '▼') : '↕'}</span>${k === 'cc' ? `<button class="ccfun ${CP.cc.length ? 'on' : ''}" data-cc-abrir title="Filtrar C.Custo Deb. (todos ou selecionar)" aria-label="Filtrar C.Custo Deb.">${CP.cc.length ? '⏷ ' + CP.cc.length : '⏷'}</button>` : ''}</th>`
-    : `<th${t === 'Observação' ? ' class="obs-th"' : ''}>${t}${t === 'Observação' ? ' <button type="button" class="th-cfg" data-obs-lista title="Incluir novo item na lista suspensa da Observação (e editar a lista)">+ item</button>' : ''}</th>`).join('');
+    : `<th${t === 'Observação' ? ' class="obs-th"' : t === 'Excluir' ? ' class="exc-th" title="Tira o título da programação (dá para restaurar em “Títulos excluídos”, no fim da tela)"' : ''}>${t}${t === 'Observação' ? ' <button type="button" class="th-cfg" data-obs-lista title="Incluir novo item na lista suspensa da Observação (e editar a lista)">+ item</button>' : ''}</th>`).join('');
 }
 function cpLinhasHtml() {
   cpReidi = cpTemReidi();
@@ -10008,9 +10014,10 @@ function celFornecedor(a, sel, rm) {
   if (sel || rm) { const db = dbFlagCP(t); if (db) fl.push(db); }      // v142
   const cx = (sel === true ? `<input type="checkbox" class="selx" data-sel="${esc(t.key)}" ${CP.sel.has(t.key) ? 'checked' : ''} aria-label="Selecionar ${esc(t.razao)}">`
       : sel ? `<input type="checkbox" class="selx" data-gsel="${sel}" data-k="${esc(t.key)}" ${CP.gsel[sel].has(t.key) ? 'checked' : ''} aria-label="Selecionar ${esc(t.razao)}">` : '')
-    + (sel || rm ? `<button class="ic rm rmf" data-excluir="${esc(t.key)}" title="Excluir esta linha (dá para restaurar no fim da tela)" aria-label="Excluir linha">×</button>` : '');
-  return `<td class="forn${sel || rm ? ' comsel' : ''}">${cx}<div class="who">${pa ? paQ(t, pa) : ''}${esc(t.razao)}</div><div class="meta">${esc(t.cod)}-${esc(t.loja)}${d ? ' · ' + d.tipo + ' ' + esc(d.fmt) : ''}</div>${fl.join('')}</td>`;
+    ;
+  return `<td class="forn${cx ? ' comsel' : ''}">${cx}<div class="who">${pa ? paQ(t, pa) : ''}${esc(t.razao)}</div><div class="meta">${esc(t.cod)}-${esc(t.loja)}${d ? ' · ' + d.tipo + ' ' + esc(d.fmt) : ''}</div>${fl.join('')}</td>`;
 }
+const celExcluir = t => `<td class="exc"><button type="button" class="ic rm rmx" data-excluir="${esc(t.key)}" title="Excluir da programação: ${esc(t.razao)} · ${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''} (dá para restaurar em “Títulos excluídos”, no fim da tela)" aria-label="Excluir ${esc(t.razao)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''}">×</button></td>`;      // v188
 const celTitulo = t => `<td class="num" title="Emissão ${fd(t.emissao)}">${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''}</td>`;
 const celAprov = a => `<td class="aprov ${a.pend ? 'pend' : ''}" title="${a.t.dtLiber ? 'Liberado em ' + fd(a.t.dtLiber) : 'Sem liberação'}">${esc(a.t.aprov || '—').replace(/\./g, '.<wbr>')}</td>`;
 const portTag = a => a.portador ? `<div class="port ${a.viaPortador ? 'on' : ''}" title="Coluna Porta-dor do FINR150${a.viaPortador ? ': título já lançado no banco' : ''}">Portador ${esc(a.portador)}${a.viaPortador ? ' · lançado' : ''}</div>` : '';
@@ -10203,6 +10210,7 @@ function cpLinha(a) {
     <td><select class="tp ${sel}" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo, anaOpcoes(a))}</select>${portTag(a)}</td>
     <td class="obsc">${obsSelHtml(t.key, a.obs)}</td>
     <td class="num bord">${t.numBordero ? `<button type="button" class="bcp" data-bord-copiar="${esc(t.numBordero)}" title="Copiar o nº do borderô ${esc(t.numBordero)}">${esc(t.numBordero)}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="bfil${CP.bord === t.numBordero ? ' on' : ''}" data-bord="${esc(t.numBordero)}" title="${CP.bord === t.numBordero ? 'Mostrar todos os borderôs' : 'Mostrar só o borderô ' + esc(t.numBordero)}" aria-label="Filtrar pelo borderô ${esc(t.numBordero)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button>` : '<span class="meta">—</span>'}</td>
+    ${celExcluir(t)}
   </tr>`;
 }
 
@@ -10375,15 +10383,15 @@ function cpAguardHtml() {
   const head = `<div class="panel-h"><h3>Aguardando retorno · e-mail</h3><span class="bar">${p.length ? `<span class="n">${plural(p.length, 'título')} · ${fmt(RS.aguardando.v)} fora da programação</span>` : ''}
       <button class="btn sm" data-aguard-copiar ${p.length ? '' : 'disabled'}>Copiar p/ e-mail</button><button class="btn sm ghost" data-cp-x="aguard" ${p.length ? '' : 'disabled'}>Excel</button><button class="btn sm ghost" data-aguard-voltar-todos ${p.length ? '' : 'disabled'}>Voltar todos para a programação</button></span></div>`;
   if (!p.length) return head + '<div class="pempty">Nenhum título aguardando retorno. Para mover, escolha “Aguardando retorno” no Tipo pgto da linha, ou selecione as linhas e clique em “Aguardando retorno”.</div>';
-  return head + cobrarHtml(p, 'aguard') + gselBarra('aguard', p) + `<div class="pend-scroll"><table class="cp pend-t aguard-t"><thead><tr>${thOrd('aguard', 'fornecedor', 'Fornecedor', 'thsel', gselHead('aguard', p))}<th>Título</th>${thOrd('aguard', 'venc', 'Vencimento')}${thOrd('aguard', 'valor', 'Valor a pagar', 'r')}<th>Histórico</th><th>Natureza</th><th>Incluído por</th><th>Desde</th><th>O que falta (observação)</th><th></th></tr></thead><tbody>
+  return head + cobrarHtml(p, 'aguard') + gselBarra('aguard', p) + `<div class="pend-scroll"><table class="cp pend-t aguard-t"><thead><tr>${thOrd('aguard', 'fornecedor', 'Fornecedor', 'thsel', gselHead('aguard', p))}<th>Título</th>${thOrd('aguard', 'venc', 'Vencimento')}${thOrd('aguard', 'valor', 'Valor a pagar', 'r')}<th>Histórico</th><th>Natureza</th><th>Incluído por</th><th>Desde</th><th>O que falta (observação)</th><th></th><th class="exc-th">Excluir</th></tr></thead><tbody>
     ${p.map(a => { const t = a.t;
       return `<tr class="s-aguardando${CP.gsel.aguard.has(t.key) ? ' sel' : ''}">${celFornecedor(a, 'aguard', true)}${celTitulo(t)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span></td>
         <td class="num r cv">${fmt(t.valor)}</td><td class="hist">${histHtml(t.hist)}${a.pend ? '<span class="crit dev">pendência de aprovação</span>' : ''}</td>${celNat(t)}${celInc(t)}
         <td class="num">${desde(t.key)}</td>
         <td class="obsc">${obsSelHtml(t.key, a.obs, 'O que falta')}</td>
         <td><div class="aguard-acoes"><button class="btn sm" data-aguard-voltar="${esc(t.key)}" title="Volta para a programação (a lançar ou lançado pelo Porta-dor)">↩ Voltar</button>
-          <select class="tp np" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo)}</select></div></td></tr>`; }).join('')}
-    </tbody><tfoot><tr><td colspan="3"><b>${plural(p.length, 'título')}</b> aguardando retorno</td><td class="num r cv">${fmt(RS.aguardando.v)}</td><td colspan="6"></td></tr></tfoot></table></div>`;
+          <select class="tp np" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo)}</select></div></td>${celExcluir(t)}</tr>`; }).join('')}
+    </tbody><tfoot><tr><td colspan="3"><b>${plural(p.length, 'título')}</b> aguardando retorno</td><td class="num r cv">${fmt(RS.aguardando.v)}</td><td colspan="7"></td></tr></tfoot></table></div>`;
 }
 function cobrarHtml(itens, tipo) {
   const g = new Map(); for (const a of itens) { const k = incluidoPor(a.t) || '(sem nome)'; const y = g.get(k) || { k, n: 0, v: 0 }; y.n++; y.v += a.t.valor; g.set(k, y); }
@@ -10447,12 +10455,12 @@ function cpPendHtml(g = 'pend') {
       <button class="btn sm" data-cp-copiar="${g}" ${p.length ? '' : 'disabled'}>Copiar p/ e-mail</button><button class="btn sm ghost" data-cp-x="${g}" ${p.length ? '' : 'disabled'}>Excel</button></span></div>`;
   if (!p.length) return head + `<div class="pempty">${pr ? '✓ Nenhum título PR com pendência de aprovação.' : `✓ Nenhuma pendência de aprovação${nOutra ? ` fora os ${plural(nOutra, 'título PR')} (tabela abaixo)` : ''}.`}</div>`;
   return head + (!pr && nOutra ? `<div class="meta pend-nota">Os títulos PR (${plural(nOutra, 'título')}) estão na tabela “Pendências de aprovação · PR”, logo abaixo.</div>` : '')
-    + cobrarHtml(p, g) + gselBarra(g, p) + `<div class="pend-scroll"><table class="cp pend-t pend-ev-t${pr ? ' pend-pr-t' : ''}"><thead><tr>${thOrd(g, 'fornecedor', 'Fornecedor', 'thsel', gselHead(g, p))}<th>Título</th>${thOrd(g, 'emissao', 'Emissão')}${thOrd(g, 'ev', 'Emissão X Vencimento', 'ev-h')}${thOrd(g, 'venc', 'Vencimento')}${thOrd(g, 'valor', 'Valor a pagar', 'r')}<th>Aprovador final</th><th>Incluído por</th><th>Histórico</th><th>Natureza</th><th>Tipo pgto</th></tr></thead><tbody>
+    + cobrarHtml(p, g) + gselBarra(g, p) + `<div class="pend-scroll"><table class="cp pend-t pend-ev-t${pr ? ' pend-pr-t' : ''}"><thead><tr>${thOrd(g, 'fornecedor', 'Fornecedor', 'thsel', gselHead(g, p))}<th>Título</th>${thOrd(g, 'emissao', 'Emissão')}${thOrd(g, 'ev', 'Emissão X Vencimento', 'ev-h')}${thOrd(g, 'venc', 'Vencimento')}${thOrd(g, 'valor', 'Valor a pagar', 'r')}<th>Aprovador final</th><th>Incluído por</th><th>Histórico</th><th>Natureza</th><th>Tipo pgto</th><th class="exc-th">Excluir</th></tr></thead><tbody>
     ${p.map(a => { const t = a.t, sel = a.tipo ? (a.lancado ? 'set' : 'np') : '';
       return `<tr class="s-${a.situacao}${CP.gsel[g].has(t.key) ? ' sel' : ''}">${celFornecedor(a, g, true)}${celTitulo(t)}${celEmissao(t)}${celEv(a)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span></td>
         <td class="num r cv">${fmt(t.valor)}</td><td class="aprov pend">${esc(t.aprov || '—')}</td>${celInc(t)}<td class="hist">${histHtml(t.hist)}${a.lancado ? '<span class="crit dev">já lançado no banco</span>' : ''}</td>${celNat(t)}
-        <td><select class="tp ${sel}" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo)}</select>${portTag(a)}</td></tr>`; }).join('')}
-    </tbody><tfoot><tr><td colspan="5"><b>${plural(p.length, 'título')}${pr ? ' PR' : ''}</b> · cole no e-mail para os aprovadores</td><td class="num r cv">${fmt(tot)}</td><td colspan="5"></td></tr></tfoot></table></div>`;
+        <td><select class="tp ${sel}" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo)}</select>${portTag(a)}</td>${celExcluir(t)}</tr>`; }).join('')}
+    </tbody><tfoot><tr><td colspan="5"><b>${plural(p.length, 'título')}${pr ? ' PR' : ''}</b> · cole no e-mail para os aprovadores</td><td class="num r cv">${fmt(tot)}</td><td colspan="6"></td></tr></tfoot></table></div>`;
 }
 
 /* ======================= ABA 2 · PRESTAÇÃO DE CONTAS AD ======================= */
