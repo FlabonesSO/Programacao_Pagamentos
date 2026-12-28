@@ -3108,6 +3108,66 @@ button.ac-mc:focus-visible{outline:2px solid var(--brand-2)}
 .ac-mc small{font-size:11px;font-weight:700}
 .ac-mc.vazio{font-size:12px;font-weight:700;color:var(--brand);border:1px dashed var(--line)}
 .ac-mc.nada{color:var(--faint)}
+/* v194 · Perfil sob medida */
+.mn-pp.perfil{background:#e2f3ef;color:#0b6b5e;border-color:#b0ddd3}
+.pn-acesso.pf{background:#e2f3ef;color:#0b6b5e;border-color:#b0ddd3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mn-pp.perfil,:root:not([data-theme="light"]) .pn-acesso.pf{background:#10302b;color:#88d6c7;border-color:#245a51}}
+:root[data-theme="dark"] .mn-pp.perfil,:root[data-theme="dark"] .pn-acesso.pf{background:#10302b;color:#88d6c7;border-color:#245a51}
+.ac-f:not([data-nivel="perfil"]) .ac-pf{display:none}
+.mn-add .ac-pf{margin-top:14px}
+.ac-pfms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mn-add .ac-pfms{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.ac-pfm{appearance:none;font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.ac-pfm b{font-size:13px;line-height:1.25}
+.ac-pfm span{font-size:11.5px;color:var(--muted);line-height:1.35}
+.ac-pfm:hover:not(:disabled){border-color:var(--brand-2)}
+.ac-pfm[aria-pressed="true"]{border-color:var(--brand-2);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand-2)}
+.ac-pfm[aria-pressed="true"] b{color:var(--brand)}
+.ac-pfm:disabled{opacity:.45;cursor:not-allowed}
+.ac-pfm:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.ac-pft{width:100%;border-collapse:collapse;font-size:13px}
+.ac-pft th[scope="row"]{text-align:left;font-weight:600;padding:4px 10px 4px 0;vertical-align:middle}
+.ac-pft td{text-align:right;padding:3px 0;vertical-align:middle;white-space:nowrap}
+.ac-pft th small{margin-left:7px;font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap}
+.ac-pfgt th,.ac-pfgt td{padding:12px 0 5px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--muted)}
+.ac-pfgt th{text-align:left;font-weight:800;color:var(--text);font-size:12.5px}
+.ac-pft tbody:first-of-type .ac-pfgt th,.ac-pft tbody:first-of-type .ac-pfgt td{padding-top:2px}
+.ac-pft .ac-pfgt+tr th,.ac-pft .ac-pfgt+tr td{padding-top:7px}
+.ac-pfn{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-size:11px;font-weight:800;margin-right:8px;color:var(--muted);vertical-align:1px}
+.ac-lk{appearance:none;background:none;border:0;padding:0 1px;font:inherit;font-weight:700;color:var(--brand);cursor:pointer}
+.ac-lk:hover{text-decoration:underline;text-underline-offset:2px}
+.ac-lk:focus-visible{outline:2px solid var(--brand-2);border-radius:4px}
+.ac-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.ac-sg{position:relative;display:block;cursor:pointer;margin:0}
+.ac-sg+.ac-sg{border-left:1px solid var(--line)}
+.ac-sg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.ac-sg span{display:block;min-width:62px;padding:5px 10px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.ac-sg.sem input:checked+span{background:var(--surface-2);color:var(--text)}
+.ac-sg.ver input:checked+span{background:var(--info-bg);color:var(--info)}
+.ac-sg.editar input:checked+span{background:var(--ok-bg);color:var(--ok)}
+.ac-sg input:focus-visible+span{outline:2px solid var(--brand-2);outline-offset:-2px}
+.ac-sg input:disabled{cursor:not-allowed}
+.ac-sg input:disabled+span{opacity:.32}
+.ac-pfres{margin:0;padding:8px 10px;border-radius:9px;background:var(--surface-2);font-size:12.5px;color:var(--muted);line-height:1.45}
+.ac-pfres b{color:var(--text)}
+.ac-tb-c{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.ac-cp{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ac-cp-t{font-weight:800;font-size:13.5px;align-self:flex-end;padding-bottom:10px;margin-right:2px}
+.ac-cp .mn-fl{min-width:180px}
+.ac-cp .ac-op{align-self:flex-end;min-height:38px;box-sizing:border-box}
+.ac-cp-m{flex-basis:100%;margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.ac-cp-m:empty{display:none}
+.mn-abas-f{align-self:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+/* Programação: aba que o perfil só consulta */
+.pf-ro-b{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:9px 14px;border:1px solid var(--info-line);border-radius:12px;background:var(--info-bg);color:var(--info);font-size:13px;line-height:1.45}
+.pf-ro-b[hidden]{display:none}
+.pf-ro-b svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px}
+.pf-ro-b b{font-weight:800}
+body.pf-ro :is([data-imp],[data-apagar],#btnCpNova),body.pf-cp-ro :is([data-imp="inCp"],[data-apagar],#btnCpNova){display:none!important}
+body.emp-1aba .tabs-l .tab .n{display:none}
+.tab.pf-ver .tab-l::after{content:"";display:inline-block;width:13px;height:13px;margin-left:6px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:560px){.ac-pfms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ac-pft th[scope="row"]{font-size:12.5px}.ac-sg span{min-width:0;padding:5px 8px}.ac-cp .mn-fl{min-width:0;flex:1 1 140px}}
 /* histórico de acessos */
 .ac-hist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .ac-hist li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.45}
@@ -4255,6 +4315,7 @@ div.ph-iop{cursor:default}
     <button type="button" class="tabs-rec" data-abas-rec aria-pressed="false" title="Recolher as abas (só os números)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span class="tr-t">Recolher</span></button>
   </nav>
 
+  <div class="pf-ro-b" id="pfRo" role="note" hidden></div>
   <section class="tabpane" id="tab-cp" role="tabpanel"></section>
   <section class="tabpane" id="tab-lanc" role="tabpanel" aria-label="Lançados no banco"></section>
   <section class="tabpane" id="tab-prest" role="tabpanel"></section>
@@ -4314,6 +4375,89 @@ div.ph-iop{cursor:default}
    Aqui só ficam a URL do projeto e a chave publishable (pública por natureza: quem decide o
    acesso é o login + as regras RLS do banco). A chave secreta nunca vai para o navegador.
    ===================================================================================== */
+/* =====================================================================================
+   v194 · PERFIL SOB MEDIDA
+   Para cada pessoa, em cada empresa: cada aba da Programação, cada módulo e cada aba do Painel com
+   "Sem acesso", "Ver" ou "Editar", e as contas. O mesmo mapa está no banco (supabase_csd.sql versão 8:
+   app_chave_familia, app_familia_areas, app_chave_banco): a nuvem só entrega o que o perfil deixa ver e
+   só aceita gravar o que ele deixa editar. Aqui a página mostra só essas abas e não envia o resto.
+   ===================================================================================== */
+const PERFIL = (() => {
+  'use strict';
+  const AREAS = [
+    { k: 'cp', n: 'Contas a Pagar', c: 'Contas a Pagar', g: 'prog', num: '1' }, { k: 'lanc', n: 'Lançados no Banco', c: 'Lançados no Banco', g: 'prog', num: '2' },
+    { k: 'prest', n: 'Prestação de Contas', c: 'Prestação de Contas', g: 'prog', num: '3' }, { k: 'saldo', n: 'Saldo e Resgate', c: 'Saldo', g: 'prog', num: '4' },
+    { k: 'conf', n: 'Conferência Banco × ERP', c: 'Conferência', g: 'prog', num: '5' }, { k: 'pa', n: 'PA em Aberto', c: 'PA em Aberto', g: 'prog', num: '6' },
+    { k: 'dados', n: 'Dados Bancários', c: 'Dados Bancários', g: 'prog', num: '7' },
+    { k: 'conc', n: 'Conciliação Bancária', c: 'Conciliação', g: 'mod' }, { k: 'cal', n: 'Calendário', c: 'Calendário', g: 'mod' }, { k: 'email', n: 'E-mails', c: 'E-mails', g: 'mod' },
+    { k: 'pn.analise', n: 'Análise de Pagamentos', c: 'Painel › Análise', g: 'pn', so: true }, { k: 'pn.lancamentos', n: 'Lançamentos em Banco', c: 'Painel › Lançamentos', g: 'pn', so: true },
+    { k: 'pn.historico', n: 'Histórico de Pagamentos', c: 'Painel › Histórico', g: 'pn' }, { k: 'pn.comprovantes', n: 'Comprovantes', c: 'Painel › Comprovantes', g: 'pn' },
+    { k: 'pn.boletim', n: 'Boletim de Caixa', c: 'Painel › Boletim', g: 'pn' }, { k: 'pn.aprovacao', n: 'Aprovação Pendente', c: 'Painel › Aprovação', g: 'pn' }];
+  const GRUPOS = [['prog', 'Programação de Pagamentos', 'toda a Programação'], ['mod', 'Módulos', 'todos os módulos'], ['pn', 'Painel gerencial', 'todo o Painel']];
+  const area = k => AREAS.find(a => a.k === k) || null;
+  const EMP_RE = /^emp\.[a-z][a-z0-9]{1,19}\./;
+  const base = k => String(k).split('@')[0].replace(EMP_RE, '').replace(/^[a-z0-9]+__/, '');
+  function familia(k) {
+    const b = base(k);
+    if (b === 'csd_cp_marcas_v1') return 'marcas'; if (b === 'csd_cp_check_v1') return 'check'; if (b === 'csd_obs_itens_v1') return 'obs';
+    if (/^csd_cp_/.test(b) || b === 'csd_base_banco_v1') return 'cp';
+    if (/^csd_saldo_v\d+$/.test(b)) return 'saldo'; if (/^csd_conf_/.test(b)) return 'conf'; if (/^csd_pa_/.test(b)) return 'pa';
+    if (/^csd_dados_banc_/.test(b)) return 'dados'; if (/^csd_conc_/.test(b)) return 'conc'; if (/^csd_agenda_/.test(b)) return 'cal';
+    if (/^csd_emails_v\d+$/.test(b)) return 'email'; if (/^csd_hist_(pg|lanc)_v\d+_/.test(b)) return 'hist';
+    if (/^csd_boletim_/.test(b)) return 'bol'; if (/^csd_aprov_/.test(b)) return 'aprov';
+    return null;
+  }
+  const P = ['cp', 'lanc', 'prest', 'saldo', 'conf', 'pa', 'dados'], PN = ['pn.analise', 'pn.lancamentos', 'pn.historico', 'pn.comprovantes', 'pn.boletim', 'pn.aprovacao'];
+  const GRAVA = { cp: ['cp'], marcas: ['cp', 'lanc', 'prest'], check: ['lanc'], obs: ['cp', 'lanc'], saldo: ['saldo'], conf: ['conf'], pa: ['pa'], dados: ['dados'], conc: ['conc'],
+    cal: ['cal'], email: ['email'], hist: ['cp', 'lanc', 'prest', 'pn.historico'], bol: ['pn.boletim'], aprov: ['pn.aprovacao'] };
+  const LE = { cp: [...P, ...PN], marcas: [...P, ...PN], check: ['cp', 'lanc', 'prest', 'conf', 'pn.lancamentos'], obs: ['cp', 'lanc', 'prest', 'pn.lancamentos', 'pn.historico'],
+    saldo: ['saldo', 'cp', 'pn.analise', 'pn.boletim'], conf: ['conf'], pa: ['pa'], dados: ['dados', 'cp', 'lanc', 'prest', 'conf'], conc: ['conc'], cal: ['cal'], email: ['email'],
+    hist: ['cp', 'lanc', 'prest', 'pn.analise', 'pn.lancamentos', 'pn.historico', 'pn.comprovantes', 'pn.boletim'], bol: ['pn.boletim'], aprov: ['pn.aprovacao'] };
+  // a conta do item: o prefixo "<conta>__"; no CSD, sem prefixo = SANTANDER CSD (menos os itens da empresa toda)
+  const POR_CONTA = new Set(['cp', 'marcas', 'check', 'saldo', 'conf', 'pa', 'conc', 'email']);
+  const DA_EMPRESA = new Set(['csd_cp_criterios_v4', 'csd_cp_criterios_v3', 'csd_cp_regra_quarta_v1', 'csd_cp_excl_crit_v1', 'csd_pa_cfg_v1', 'csd_conc_regras_v1', 'csd_conf_ui_v1']);
+  function banco(k) {
+    const s = String(k).split('@')[0], m = /^([a-z0-9]+)__/.exec(s.replace(EMP_RE, ''));
+    if (m) return m[1];
+    return !EMP_RE.test(s) && POR_CONTA.has(familia(k)) && !DA_EMPRESA.has(base(k)) ? 'csd' : null;
+  }
+  const modo = (es, k) => { const v = es && es.areas && es.areas[k]; return v === 'editar' || v === 'ver' ? v : null; };
+  function deixa(es, k, gravar) {                       // o perfil deixa ler (ou gravar) este item?
+    const L = (gravar ? GRAVA : LE)[familia(k)];
+    if (!L || !L.some(a => modo(es, a) === 'editar' || (!gravar && modo(es, a) === 'ver'))) return false;
+    const b = banco(k), bs = es && es.bancos;
+    return !b || !Array.isArray(bs) || !bs.length || bs.includes(b);
+  }
+  // modelos prontos (o que a empresa não tem fica de fora)
+  const op = v => Object.fromEntries(['cp', 'lanc', 'prest', 'saldo', 'conf', 'pa', 'dados', 'conc', 'cal', 'email'].map(k => [k, v]));
+  const MODELOS = [
+    { id: 'operacional', n: 'Operacional', d: 'Toda a Programação e os módulos, editando. Sem o Painel.', a: op('editar') },
+    { id: 'operacional-ver', n: 'Operacional · consulta', d: 'Toda a Programação e os módulos, só vendo.', a: op('ver') },
+    { id: 'conferencia', n: 'Só Conferência Banco × ERP', d: 'A aba 5, editando. Nada mais.', a: { conf: 'editar' } },
+    { id: 'lancamentos', n: 'Lançamentos no banco', d: 'Lança e confere na aba 2; vê Contas a Pagar e Saldo.', a: { cp: 'ver', lanc: 'editar', saldo: 'ver' } },
+    { id: 'fornecedores', n: 'Cadastro de fornecedores', d: 'Dados Bancários, editando; vê Contas a Pagar.', a: { cp: 'ver', dados: 'editar' } },
+    { id: 'completo', n: 'Operacional + Painel', d: 'Programação, módulos e Painel, editando.', a: { ...op('editar'), 'pn.analise': 'ver', 'pn.lancamentos': 'ver', 'pn.historico': 'editar', 'pn.comprovantes': 'editar', 'pn.boletim': 'editar', 'pn.aprovacao': 'editar' } }];
+  const doModelo = (id, disp) => { const m = MODELOS.find(x => x.id === id), o = {}; if (m) for (const [k, v] of Object.entries(m.a)) if (!disp || disp.includes(k)) o[k] = v; return o; };
+  function qualModelo(A, disp) {                        // as áreas marcadas batem com algum modelo?
+    const lim = o => Object.entries(o || {}).filter(([k, v]) => (v === 'ver' || v === 'editar') && (!disp || disp.includes(k))).sort().join('|');
+    const a = lim(A); if (!a) return 'personalizado';
+    const m = MODELOS.filter(x => lim(doModelo(x.id, disp)) === a).sort((x, y) => Object.keys(x.a).length - Object.keys(y.a).length)[0];      // empata: o mais específico (empresa só com a Conferência: "Só Conferência")
+    return m ? m.id : 'personalizado';
+  }
+  const nomeModelo = es => { const m = MODELOS.find(x => x.id === (es && es.modelo)); return m ? m.n : 'Personalizado'; };
+  const lista = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join(''));
+  function resumo(es, disp) {                           // { edita: [...], ve: [...], pn } · um grupo inteiro vira "toda a Programação"
+    const D = disp ? new Set(disp) : null, r = { edita: [], ve: [], pn: false };
+    for (const [g, , tudo] of GRUPOS) {
+      const L = AREAS.filter(a => a.g === g && (!D || D.has(a.k))), ed = L.filter(a => modo(es, a.k) === 'editar'), ve = L.filter(a => modo(es, a.k) === 'ver');
+      if (g === 'pn' && (ed.length || ve.length)) r.pn = true;
+      if (D && L.length > 1 && ed.length === L.length) r.edita.push(tudo); else if (D && L.length > 1 && ve.length === L.length) r.ve.push(tudo);
+      else { ed.forEach(a => r.edita.push(a.c)); ve.forEach(a => r.ve.push(a.c)); }
+    }
+    return r;
+  }
+  return { AREAS, GRUPOS, area, base, familia, banco, modo, deixa, MODELOS, doModelo, qualModelo, nomeModelo, resumo, lista };
+})();
 const NUVEM = (() => {
   'use strict';
   const CFG = { url: 'https://ilqrytqdzpulwnuoatme.supabase.co', chave: 'sb_publishable_6oanrIT7a5xVgXvjo3Ep1g_fEFmHMuW' };
@@ -4348,7 +4492,8 @@ const NUVEM = (() => {
   const escopoDe = id => (N.escopos && N.escopos[id]) || {};
   const validadeDe = id => (N.validades && N.validades[id]) || null;
   const hojeL = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const podeGravar = k => { const p = papelDe(empDe(k)); return p === 'admin' || p === 'editor'; };
+  const podeGravar = k => { const p = papelDe(empDe(k)); return p === 'admin' || p === 'editor' || (p === 'perfil' && (PESSOAIS.has(semBanco(k)) || PERFIL.deixa(escopoDe(empDe(k)), k, true))); };      // v194: o perfil grava só as áreas com "Editar"
+  const naoEnvia = k => { const p = papelDe(empDe(k)); return soLe(p) || (p === 'perfil' && !podeGravar(k)); };      // v194: só vê (o nível ou a área do perfil)
   const nuvemDe = (lk, uid) => (PESSOAIS.has(semBanco(lk)) ? lk + '@' + uid : lk);
   const localDe = (ck, uid) => { const i = ck.indexOf('@'); if (i < 0) return ck; return ck.slice(i + 1) === uid ? ck.slice(0, i) : null; };
   function chavesLocais() { const r = []; try { for (let i = 0; i < LS.length; i++) { const k = oKey.call(LS, i); if (ehSync(k)) r.push(k); } } catch (e) {} return r; }
@@ -4486,9 +4631,12 @@ const NUVEM = (() => {
   }
 
   // ---------- acompanhar as gravações da página ----------
+  // v194: mudou algo numa área que o perfil só vê (logo depois de um clique ou tecla): a página avisa uma vez
+  let ultAcao = 0; ['pointerdown', 'keydown', 'change', 'drop'].forEach(t => { try { addEventListener(t, () => { ultAcao = Date.now(); }, true); } catch (e) {} });
+  function avisoConsulta(k) { if (Date.now() - ultAcao > 2500) return; try { window.dispatchEvent(new CustomEvent('nuvem:soconsulta', { detail: { chave: k, rotulo: rotulo(k) } })); } catch (e) {} }
   function marcar(k) {
     if (!N.ativa || !vinculado()) return;            // navegador nunca ligado à nuvem: a 1ª entrada compara tudo
-    if (N.eu && soLe(papelDe(empDe(k)))) return;                          // só vê esta empresa (ou só o Painel gerencial)
+    if (N.eu && naoEnvia(k)) { if (papelDe(empDe(k)) === 'perfil') avisoConsulta(k); return; }      // só vê esta empresa, esta área do perfil ou só o Painel gerencial
     if (!N.pronto && !lerPend().includes(k)) { N.boot.add(k); return; }   // gravado pela própria página ao abrir
     addPend(k); agendarEnvio();
   }
@@ -4620,7 +4768,7 @@ const NUVEM = (() => {
     const s = lerSessao(); if (!s || !vinculado()) return 0;
     let n = 0; const conf = [];
     for (const lk of lerPend()) {
-      if (!podeGravar(lk)) { if (soLe(papelDe(empDe(lk)))) tirarPend(lk); continue; }   // sem acesso a essa empresa (ainda): fica guardado
+      if (!podeGravar(lk)) { if (naoEnvia(lk)) tirarPend(lk); continue; }   // sem acesso a essa empresa (ainda): fica guardado
       const v = lsGet(lk), ver = (lerBase().v[lk]) || 0;
       if (v === null && !ver) { tirarPend(lk); continue; }
       const r = await req('POST', '/rest/v1/rpc/csd_salvar', { p_chave: nuvemDe(lk, s.uid), p_valor: v, p_versao: ver, p_forcar: false }, { prazo: 90000 });
@@ -4736,7 +4884,7 @@ const NUVEM = (() => {
       N.ultima = agora();
       if (n) recarregar(usar.map(r => ({ ...r, lk: localDe(r.chave, s.uid) })), remV.size && !soLocal.length && escolha === 'nuvem'
         ? 'Pronto: este computador está ligado à nuvem e já mostra os dados salvos lá.' : null);
-      else if (env || soLocal.length) aviso(null), toastN(`Pronto: os dados deste computador foram enviados para a nuvem (${soLocal.length + (escolha === 'local' ? difer.length : 0)} itens).`);
+      else if (env || soLocal.length) aviso(null), toastN(`Pronto: os dados deste computador foram enviados para a nuvem (${((n) => `${n} ${n === 1 ? 'item' : 'itens'}`)(soLocal.length + (escolha === 'local' ? difer.length : 0))}).`);
       return n;
     });
   }
@@ -4770,7 +4918,7 @@ const NUVEM = (() => {
   function abrirPop() {
     const pop = $n('#nuvPop'), s = lerSessao(), p = pendEnviaveis().length, eu0 = N.eu || (lerJ(K.info, {}) || {}).eu, pa = empAtiva() ? (eu0 && eu0.papeis || {})[empAtiva()] : null, eu = eu0 ? { ...eu0, papel: pa } : null;
     const soCalc0 = !!(eu0 && eu0.papeis && Object.values(eu0.papeis).length && Object.values(eu0.papeis).every(x => x === 'reidi'));      // v130
-    pop.innerHTML = s ? `<div class="nuv-quem"><b>${escH(eu ? eu.nome || eu.email : s.email)}</b><span>${escH(s.email || '')}${soCalc0 ? ' · Calculadora REIDI' : eu && eu.papel === 'leitor' ? ' · só leitura' : eu && eu.papel === 'gerencial' ? ' · Painel gerencial' : ''}</span></div>
+    pop.innerHTML = s ? `<div class="nuv-quem"><b>${escH(eu ? eu.nome || eu.email : s.email)}</b><span>${escH(s.email || '')}${soCalc0 ? ' · Calculadora REIDI' : eu && eu.papel === 'leitor' ? ' · só leitura' : eu && eu.papel === 'gerencial' ? ' · Painel gerencial' : eu && eu.papel === 'perfil' ? ' · Perfil: ' + PERFIL.nomeModelo(escopoDe(empAtiva())) : ''}</span></div>
       <p class="nuv-l">${N.estado === 'offline' ? 'Sem conexão com a nuvem agora.' : N.ultima ? 'Sincronizado ' + quando(new Date(N.ultima).toISOString()) + '.' : 'Ainda não sincronizou nesta abertura.'}</p>
       <p class="nuv-l ${p ? 'pend' : ''}">${p ? `${p} ${p > 1 ? 'alterações ainda não enviadas' : 'alteração ainda não enviada'} (vão assim que a conexão voltar).` : soCalc0 ? 'O que você digita na calculadora fica só neste computador.' : eu && (eu.papel === 'leitor' || eu.papel === 'gerencial') ? 'O que você alterar fica só neste computador.' : 'Tudo o que você alterou já está na nuvem.'}</p>
       <div class="nuv-acoes"><button type="button" class="btn sm" data-nuv="sync">Sincronizar agora</button><button type="button" class="btn sm" data-nuv="senha">Trocar senha</button><button type="button" class="btn sm nuv-sair" data-nuv="sair">Sair</button></div>`
@@ -4928,7 +5076,7 @@ const NUVEM = (() => {
   function fimBoot() {
     if (N.pronto) return; N.pronto = true;
     const b = [...N.boot]; N.boot.clear();
-    if (vinculado()) { b.filter(k => !(N.eu && soLe(papelDe(empDe(k))))).forEach(addPend); if (pendEnviaveis().length && lerSessao()) agendarEnvio(); }
+    if (vinculado()) { b.filter(k => !(N.eu && naoEnvia(k))).forEach(addPend); if (pendEnviaveis().length && lerSessao()) agendarEnvio(); }
   }
   async function sairLocal() {
     const s = lerSessao(); lsDel(K.sessao); N.eu = null; N.remoto.clear(); aviso(null);
@@ -5026,7 +5174,7 @@ const NUVEM = (() => {
     const b = lerBase(); if (b) { Object.keys(b.v).forEach(k => { if (k.startsWith(p)) delete b.v[k]; }); gravJ(K.base, b); }
   }
   return { cfg: CFG, juntavel, juntar3, sincronizar, pronto, rpc, funcao, papelDe, papeis: () => ({ ...(N.papeis || {}) }), escopoDe, validadeDe, vencidos: () => ({ ...N.vencidos }), recarregarEquipe, esquecerEmpresa, empresasNuvem: () => lerJ(K.empresas, null), eu: () => N.eu, enviar: () => emFila(() => enviarPendentes()), estado: () => N.estado, pendentes: lerPend, sessao: lerSessao,
-    ehSync, nuvemDe, rotulo, _n: N, _sair: sairLocal };
+    ehSync, nuvemDe, rotulo, podeGravar, _n: N, _sair: sairLocal };
 })();
 
 </script>
@@ -5128,6 +5276,9 @@ const EMPRESA = (() => {
   if (!idAtiva && podeUnica()) { idAtiva = empresaUnica(); pelaUnica = !!idAtiva; }
   // v127: só Painel gerencial em todas as empresas da pessoa: sem menu, sempre no Painel
   const papelNv = id => { try { return typeof NUVEM !== 'undefined' && NUVEM.papelDe ? NUVEM.papelDe(id) : null; } catch (e) { return null; } };
+  // v194: Perfil sob medida da pessoa na empresa aberta (null = outro nível)
+  const pfEsc = () => { try { return ATIVA && papelNv(ATIVA.id) === 'perfil' ? (NUVEM.escopoDe(ATIVA.id) || {}) : null; } catch (e) { return null; } };
+  const pfTem = k => { const es = pfEsc(); if (!es) return true; return k === 'painel' ? PERFIL.AREAS.some(a => a.g === 'pn' && PERFIL.modo(es, a.k)) : !!PERFIL.modo(es, k); };
   const minhas = () => (logado() ? lista().map(e => [e, papelNv(e.id)]).filter(x => x[1]) : []);
   // v130: nível "reidi" = só a Calculadora REIDI (sem menu e sem abrir a empresa)
   const papeisTodos = () => { try { return logado() && typeof NUVEM !== 'undefined' && NUVEM.papeis ? Object.values(NUVEM.papeis()).filter(Boolean) : []; } catch (e) { return []; } };
@@ -5263,7 +5414,8 @@ const EMPRESA = (() => {
     K, CSD, CORES, PAGTO, lista, achar, salvarLocal, tirarLocal, idNovo, abrir, irMenu, painel, lerDe, fisica, doBanco, norm, escH, mono,
     lerJ, gravar: ls, inicio: () => lg(K.inicio) || 'menu', definirInicio: v => ls(K.inicio, v === 'ultima' ? 'ultima' : null),
     unica: unicaLigada, definirUnica: v => ls(K.unica, v ? null : '0'), semMenu, empsPainel, soCalc, temCalc,
-    ABAS_EMP, temAba, tem: k => temAba(ATIVA, k),      // v174
+    ABAS_EMP, temAba, tem: k => temAba(ATIVA, k) && pfTem(k),      // v174 · v194: e o que o perfil da pessoa libera
+    perfil: () => pfEsc(), modoArea: k => { const es = pfEsc(); return es ? PERFIL.modo(es, k) : 'editar'; },
   };
 })();
 
@@ -5393,11 +5545,15 @@ const MENU = (() => {
       <span class="mn-cv"><b class="num">${fig}</b><span>${esc(sub)}</span></span>
       <span class="mn-cf">${jan}</span></button>`;
   }
+  // v194: empresa de uma função só (uma aba da Programação, sem Painel e sem módulos)
+  const funcaoEmp = e => { if (!Array.isArray(e.abas) || !e.abas.length) return ''; const pr = E.ABAS_EMP.prog.filter(([k]) => e.abas.includes(k)), ou = E.ABAS_EMP.outros.filter(([k]) => e.abas.includes(k));
+    return pr.length === 1 && !ou.length ? 'Só ' + pr[0][1].replace(/^\d+\s*·\s*/, '') : ''; };
   function empresaHtml(e, i) {
-    const pp = papelEm(e.id), rotPapel = { admin: 'Você administra', editor: 'Você edita', leitor: 'Você só vê', gerencial: 'Você vê o Painel gerencial' }[pp] || '';
-    const escG = pp === 'gerencial' && typeof NUVEM !== 'undefined' && NUVEM.escopoDe ? NUVEM.escopoDe(e.id) : {}, contasG = Array.isArray(escG.bancos) && escG.bancos.length ? e.bancos.filter(b => escG.bancos.includes(b.id)) : e.bancos;   // v125: só as contas liberadas
+    const pp = papelEm(e.id), escG = (pp === 'gerencial' || pp === 'perfil') && typeof NUVEM !== 'undefined' && NUVEM.escopoDe ? NUVEM.escopoDe(e.id) : {};
+    const rotPapel = pp === 'perfil' ? 'Seu perfil: ' + PERFIL.nomeModelo(escG) : { admin: 'Você administra', editor: 'Você edita', leitor: 'Você só vê', gerencial: 'Você vê o Painel gerencial' }[pp] || '';      // v194
+    const contasG = Array.isArray(escG.bancos) && escG.bancos.length ? e.bancos.filter(b => escG.bancos.includes(b.id)) : e.bancos;   // v125: só as contas liberadas
     const marca = e.logo ? `<img src="${esc(e.logo)}" alt="">` : esc(E.mono(e));
-    const meta = [e.cnpj ? 'CNPJ ' + cnpjFmt(e.cnpj) : '', contasG.length < e.bancos.length ? `${contasG.length} de ${e.bancos.length} contas` : `${e.bancos.length} ${e.bancos.length === 1 ? 'conta' : 'contas'}`, rotPapel, e.pendente ? 'só neste computador' : ''].filter(Boolean);
+    const meta = [e.cnpj ? 'CNPJ ' + cnpjFmt(e.cnpj) : '', funcaoEmp(e), contasG.length < e.bancos.length ? `${contasG.length} de ${e.bancos.length} contas` : `${e.bancos.length} ${e.bancos.length === 1 ? 'conta' : 'contas'}`, rotPapel, e.pendente ? 'só neste computador' : ''].filter(Boolean);
     return `<article class="mn-emp" style="--ec:${esc(e.cor)}" data-mn-emp="${esc(e.id)}" aria-labelledby="mnE-${esc(e.id)}">
       <div class="mn-id">
         <span class="mn-mono${e.logo ? ' img' : ''}" aria-hidden="true">${marca}</span>
@@ -5427,6 +5583,7 @@ const MENU = (() => {
   // exportação e data de fim. O banco da nuvem (supabase_csd.sql versão 3) é quem garante: não grava e não
   // entrega ao Painel gerencial os dados operacionais; acesso vencido não entra.
   const PAPEIS = [['admin', 'Administra', 'tudo, mais pessoas e o cadastro da empresa'], ['editor', 'Edita', 'trabalha na Programação e vê o Painel'],
+    ['perfil', 'Perfil sob medida', 'você escolhe aba por aba o que vê ou edita (ex.: só a parte operacional)'],      // v194
     ['leitor', 'Só vê', 'consulta a Programação e o Painel, sem alterar'], ['gerencial', 'Painel gerencial', 'só o Painel da empresa, sem a parte operacional e sem o menu'],
     ['reidi', 'Calculadora REIDI', 'só a Calculadora REIDI de Suprimentos: nenhum dado da empresa e sem o menu']];      // v130
   const papelNome = p => (PAPEIS.find(x => x[0] === p) || [, p || '—'])[1];
@@ -5435,7 +5592,7 @@ const MENU = (() => {
   const dmy = s => (s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '');
   const trabalhaEm = id => ['admin', 'editor', 'leitor'].includes(papelEm(id));      // quem vê a equipe
   const souAdmin = id => papelEm(id) === 'admin';
-  const SQL_V3 = 'Para usar os níveis "Painel gerencial" e "Calculadora REIDI" ou a data de fim, rode antes o arquivo supabase_csd.sql desta versão (4) no SQL Editor do Supabase (veja o LEIA-ME).';
+  const SQL_V3 = 'Para usar os níveis "Perfil sob medida", "Painel gerencial" e "Calculadora REIDI" ou a data de fim, rode antes o arquivo supabase_csd.sql desta versão (8) no SQL Editor do Supabase (veja o LEIA-ME).';      // v194
   const precisaSql = er => !!er && (er.tipo === 'banco' || /Acesso inválido|papel_check/i.test(er.message || ''));      // v130: banco sem o nível novo
   if (!M.pesVista) M.pesVista = 'lista';
   M.hist = M.hist || {};
@@ -5449,7 +5606,60 @@ const MENU = (() => {
     return { t: `Acesso até ${dmy(p.validade)}`, c: '' };
   }
   const nomeConta = (e, id) => ((e && e.bancos.find(b => b.id === id)) || { nome: String(id).toUpperCase() }).nome;
+  // ---------- v194 · Perfil sob medida ----------
+  const pfDisp = e => PERFIL.AREAS.filter(a => (a.g === 'pn' ? E.temAba(e, 'painel') : E.temAba(e, a.k))).map(a => a.k);      // as áreas que a empresa tem
+  const rotNivel = p => (p && p.papel === 'perfil' ? PERFIL.nomeModelo(p.escopo) : papelNome(p && p.papel));
+  function pfResumoHtml(A, disp, mod) {
+    const r = PERFIL.resumo({ areas: A }, disp);
+    if (!r.edita.length && !r.ve.length) return 'Nada liberado ainda: escolha um modelo ou marque Ver ou Editar.';
+    return `<b>${esc(mod === 'personalizado' ? 'Personalizado' : PERFIL.nomeModelo({ modelo: mod }))}</b>${r.edita.length ? ` · edita ${esc(PERFIL.lista(r.edita))}` : ''}${r.ve.length ? ` · vê ${esc(PERFIL.lista(r.ve))}` : ''}`;
+  }
+  function perfilCampos(e, es, novo) {
+    es = es || {}; const sx = novo ? 'n' : '', disp = pfDisp(e);
+    const A = es.areas && Object.keys(es.areas).length ? es.areas : PERFIL.doModelo('operacional', disp), mod = PERFIL.qualModelo(A, disp);
+    const bs = Array.isArray(es.bancos) && es.bancos.length ? es.bancos : e.bancos.map(b => b.id), exp = es.exportar !== false;
+    const linha = a => { const v = PERFIL.modo({ areas: A }, a.k) || ''; return `<tr><th scope="row">${a.num ? `<span class="ac-pfn" aria-hidden="true">${a.num}</span>` : ''}${esc(a.n)}${a.so ? '<small>só consulta</small>' : ''}</th>
+      <td><span class="ac-seg" role="radiogroup" aria-label="${esc(a.n)}">${[['', 'Sem acesso', 'sem'], ['ver', 'Ver', 'ver'], ['editar', 'Editar', 'editar']].map(([x, t, c]) => `<label class="ac-sg ${c}"><input type="radio" name="pf_${a.k.replace('.', '_')}${sx}" value="${x}" data-pf-area="${a.k}"${v === x ? ' checked' : ''}${a.so && x === 'editar' ? ' disabled' : ''}><span>${t}</span></label>`).join('')}</span></td></tr>`; };
+    const grupos = PERFIL.GRUPOS.map(([g, gn]) => { const L = PERFIL.AREAS.filter(a => a.g === g && disp.includes(a.k)); if (!L.length) return '';
+      return `<tbody><tr class="ac-pfgt"><th scope="rowgroup">${esc(gn)}</th><td><span class="ac-pfall">Tudo: ${[['', 'sem acesso'], ['ver', 'ver'], ['editar', 'editar']].map(([x, t]) => `<button type="button" class="ac-lk" data-pf-todos="${g}" data-v="${x}">${t}</button>`).join(' · ')}</span></td></tr>${L.map(linha).join('')}</tbody>`; }).join('');
+    return `<fieldset class="mn-gs ac-pf"><legend>Perfil sob medida</legend>
+        <div class="ac-gl"><span class="ac-gt" id="acPfM${sx}">Começar de um modelo</span><div class="ac-pfms" role="group" aria-labelledby="acPfM${sx}">${PERFIL.MODELOS.filter(m => { const a = PERFIL.doModelo(m.id, disp); return Object.keys(a).length && PERFIL.qualModelo(a, disp) === m.id; })      // só os modelos que fazem sentido nesta empresa (sem repetidos)
+          .map(m => `<button type="button" class="ac-pfm" data-pf-modelo="${m.id}" aria-pressed="${mod === m.id}"><b>${esc(m.n)}</b><span>${esc(m.d)}</span></button>`).join('')}</div></div>
+        <table class="ac-pft"><caption class="sr">O que a pessoa vê e edita em cada parte</caption>${grupos}</table>
+        <p class="ac-pfres" aria-live="polite">${pfResumoHtml(A, disp, mod)}</p>
+        <div class="ac-gl"><span class="ac-gt" id="acPfC${sx}">Contas</span><div class="ac-ops" role="group" aria-labelledby="acPfC${sx}">${e.bancos.map(b => `<label class="ac-op"><input type="checkbox" name="pfbanco" value="${esc(b.id)}"${bs.includes(b.id) ? ' checked' : ''}><span>${esc(b.nome)}</span></label>`).join('')}</div></div>
+        <label class="ac-op ac-exp"><input type="checkbox" name="pfexportar"${exp ? ' checked' : ''}><span>No Painel, pode baixar Excel e imprimir</span></label>
+      </fieldset>`;
+  }
+  function pfAtualizar(f) {                                   // modelo aceso e resumo ao mexer na grade
+    const e = E.achar(f && f.dataset.emp); if (!e) return;
+    const disp = pfDisp(e), A = {}; f.querySelectorAll('[data-pf-area]:checked').forEach(x => { if (x.value) A[x.dataset.pfArea] = x.value; });
+    const mod = PERFIL.qualModelo(A, disp);
+    f.querySelectorAll('[data-pf-modelo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pfModelo === mod)));
+    const r = f.querySelector('.ac-pfres'); if (r) r.innerHTML = pfResumoHtml(A, disp, mod);
+  }
+  function tambemHtml(e) {                                    // o mesmo acesso em outras empresas que você administra
+    const L = E.lista().filter(x => x.id !== e.id && souAdmin(x.id)); if (!L.length) return '';
+    return `<fieldset class="mn-gs ac-tb"><legend>Aplicar o mesmo acesso também em</legend><div class="ac-ops">${L.map(x => `<label class="ac-op"><input type="checkbox" name="tambem" value="${esc(x.id)}"><i class="ac-tb-c" style="background:${esc(x.cor)}" aria-hidden="true"></i><span>${esc(x.sigla)}</span></label>`).join('')}</div>
+      <p class="mn-dica">As abas que a outra empresa não tem ficam de fora; contas escolhidas uma a uma só valem onde existem.</p></fieldset>`;
+  }
+  function adaptar(x, de, para) {                             // o acesso de uma empresa levado para outra
+    const y = { papel: x.papel, escopo: x.escopo ? JSON.parse(JSON.stringify(x.escopo)) : null, validade: x.validade || null }, es = y.escopo;
+    if (y.validade && y.validade < hojeIso()) return { erro: 'o acesso já terminou' };
+    if (es && Array.isArray(es.bancos) && es.bancos.length) { es.bancos = es.bancos.filter(id => para.bancos.some(b => b.id === id)); if (!es.bancos.length) return { erro: 'as contas escolhidas não existem lá' }; }
+    if (y.papel === 'perfil') {
+      const disp = pfDisp(para); es.areas = Object.fromEntries(Object.entries(es.areas || {}).filter(([k]) => disp.includes(k)));
+      if (!PERFIL.AREAS.some(a => a.g === 'prog' && PERFIL.modo(es, a.k))) return { erro: 'a empresa não tem as abas do perfil' };
+      es.modelo = PERFIL.qualModelo(es.areas, disp);
+    }
+    return y;
+  }
   function escopoPartes(e, papel, es) {
+    if (papel === 'perfil') {      // v194
+      es = es || {}; const r = PERFIL.resumo(es, e ? pfDisp(e) : null);
+      return [r.edita.length ? 'Edita ' + PERFIL.lista(r.edita) : '', r.ve.length ? 'Vê ' + PERFIL.lista(r.ve) : '', Array.isArray(es.bancos) && es.bancos.length ? es.bancos.map(id => nomeConta(e, id)).join(', ') : 'Todas as contas',
+        es.exportar === false && r.pn ? 'Painel sem Excel e impressão' : ''].filter(Boolean);
+    }
     if (papel !== 'gerencial') return [{ admin: 'Tudo, mais pessoas e o cadastro', editor: 'Programação e Painel', leitor: 'Programação e Painel, só consulta', reidi: 'Só a Calculadora REIDI, sem dados da empresa' }[papel] || ''];
     es = es || {}; const ab = Array.isArray(es.abas) && es.abas.length ? es.abas : ABAS_PN.map(a => a[0]);
     return [ab.length === ABAS_PN.length ? 'Todas as abas do Painel' : ab.map(a => (ABAS_PN.find(x => x[0] === a) || [, , a])[2]).join(', '),
@@ -5460,13 +5670,14 @@ const MENU = (() => {
     const v = validadeInfo(p);
     return `<span class="ac-esc">${escopoPartes(e, p.papel, p.escopo).map(esc).join('<span class="ac-sep" aria-hidden="true"> · </span>')}</span>${v ? `<span class="ac-val ${v.c}">${esc(v.t)}</span>` : ''}`;
   }
-  const descreve = (e, x) => (x ? [papelNome(x.papel), ...(x.papel === 'gerencial' ? escopoPartes(e, 'gerencial', x.escopo) : []), x.validade ? 'até ' + dmy(x.validade) : ''].filter(Boolean).join(' · ') : '');
+  const descreve = (e, x) => (x ? [papelNome(x.papel), ...(x.papel === 'perfil' ? [PERFIL.nomeModelo(x.escopo)] : []), ...(x.papel === 'gerencial' || x.papel === 'perfil' ? escopoPartes(e, x.papel, x.escopo) : []), x.validade ? 'até ' + dmy(x.validade) : ''].filter(Boolean).join(' · ') : '');      // v194
 
   function pessoasHtml(emps) {
     if (!logado()) return `<div class="mn-aviso"><h2>Pessoas ficam na nuvem</h2><p>Cada pessoa entra com o próprio e-mail e senha, e só vê as empresas em que tem acesso. Entre na nuvem para cadastrar e ver a equipe.</p><button type="button" class="btn imp" data-nuv="entrar">Entrar na nuvem</button></div>`;
     const minhas = emps.filter(e => trabalhaEm(e.id));
     if (!minhas.length) {
-      const so = emps.filter(e => papelEm(e.id) === 'gerencial');
+      const so = emps.filter(e => papelEm(e.id) === 'gerencial'), pf = emps.filter(e => papelEm(e.id) === 'perfil');      // v194
+      if (pf.length) return `<div class="mn-aviso"><h2>Seu acesso é um perfil sob medida</h2><p>${pf.map(e => `${esc(e.sigla)}: ${esc(PERFIL.nomeModelo(NUVEM.escopoDe(e.id)))}`).join(' · ')}${so.length ? ` · Painel gerencial de ${so.map(e => esc(e.sigla)).join(', ')}` : ''}. Quem administra a empresa cuida das pessoas e dos acessos.</p></div>`;
       return so.length ? `<div class="mn-aviso"><h2>Seu acesso é o Painel gerencial</h2><p>Você consulta o Painel de ${so.map(e => esc(e.sigla)).join(', ')}. Quem administra a empresa cuida das pessoas e dos acessos.</p></div>`
         : '<div class="mn-aviso"><p>Você ainda não tem acesso a nenhuma empresa.</p></div>';
     }
@@ -5485,7 +5696,7 @@ const MENU = (() => {
   }
   function resumoHtml(l) {
     const n = k => l.filter(p => p.papel === k && !p.vencido).length, vence = l.filter(p => { const v = validadeInfo(p); return v && v.c === 'alerta'; }).length, venc = l.filter(p => p.vencido).length;
-    const it = [[n('admin'), 'administra', 'administram'], [n('editor'), 'edita', 'editam'], [n('leitor'), 'só vê', 'só veem'], [n('gerencial'), 'no Painel gerencial', 'no Painel gerencial'], [n('reidi'), 'na Calculadora REIDI', 'na Calculadora REIDI']]
+    const it = [[n('admin'), 'administra', 'administram'], [n('editor'), 'edita', 'editam'], [n('perfil'), 'com perfil sob medida', 'com perfil sob medida'], [n('leitor'), 'só vê', 'só veem'], [n('gerencial'), 'no Painel gerencial', 'no Painel gerencial'], [n('reidi'), 'na Calculadora REIDI', 'na Calculadora REIDI']]
       .filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[0] === 1 ? x[1] : x[2]}`);
     if (vence) it.push(`<span class="ac-val alerta">${vence} ${vence === 1 ? 'acesso termina' : 'acessos terminam'} em até 7 dias</span>`);
     if (venc) it.push(`<span class="ac-val ruim">${venc} ${venc === 1 ? 'acesso terminado' : 'acessos terminados'}</span>`);
@@ -5496,7 +5707,7 @@ const MENU = (() => {
     const linhas = !l ? `<tr><td colspan="5" class="mn-carr">${M.pesErro ? esc(M.pesErro) : 'Carregando a equipe…'}</td></tr>` : l.map(p => {
       const eu = p.user_id === s.uid, ult = p.ultimo_acesso ? quandoCurto(p.ultimo_acesso) : 'nunca entrou';
       return `<tr data-mn-pes="${esc(p.user_id)}"${p.vencido ? ' class="ac-vencido"' : ''}><td><span class="mn-av" aria-hidden="true">${esc(iniciais(p.nome || p.email))}</span><span class="mn-pn"><b>${esc(p.nome || p.email)}${eu ? ' <em>(você)</em>' : ''}</b><span>${esc(p.email || '')}</span></span></td>
-        <td><span class="mn-pp ${esc(p.papel)}">${esc(papelNome(p.papel))}</span></td>
+        <td><span class="mn-pp ${esc(p.papel)}"${p.papel === 'perfil' ? ' title="Perfil sob medida"' : ''}>${esc(rotNivel(p))}</span></td>
         <td class="ac-det">${detalheHtml(e, p)}</td>
         <td class="mn-ult">${esc(ult)}</td>
         <td class="mn-pa">${adm && !eu ? `<button type="button" class="btn sm" data-ac-config="${esc(p.user_id)}" data-ac-emp="${esc(e.id)}">Configurar</button><button type="button" class="btn sm" data-mn-senha="${esc(p.user_id)}">Nova senha</button><button type="button" class="btn sm mn-tirar" data-mn-tirar="${esc(p.user_id)}">Tirar acesso</button>` : ''}</td></tr>`; }).join('');
@@ -5515,7 +5726,7 @@ const MENU = (() => {
   const validadeCampos = val => `<div class="ac-valc"><label class="ac-op"><input type="checkbox" name="temfim"${val ? ' checked' : ''}><span>Acesso com data de fim</span></label>
       <label class="ac-dt"><span class="sr">Último dia do acesso</span><input type="date" name="validade" value="${esc(val || '')}" min="${hojeIso()}"${val ? '' : ' disabled'}></label></div>`;
   function formAddHtml(e) {
-    return `<form class="mn-add ac-f" id="acAdd" data-nivel="editor" novalidate>
+    return `<form class="mn-add ac-f" id="acAdd" data-nivel="editor" data-emp="${esc(e.id)}" novalidate>
         <h3>Dar acesso a uma pessoa na ${esc(e.sigla)}</h3>
         <p class="mn-dica">Se a pessoa ainda não tem login, ele é criado agora com uma senha temporária. Se já tem (de outra empresa), só ganha o acesso a esta.</p>
         <div class="mn-addg">
@@ -5525,6 +5736,7 @@ const MENU = (() => {
           <label class="mn-fl"><span>Senha temporária</span><span class="mn-pw"><input name="senha" autocomplete="new-password" minlength="8" required><button type="button" class="btn sm" data-ac-gerar>Gerar</button></span></label>
         </div>
         ${escopoCampos(e, null, true)}
+        ${perfilCampos(e, null, true)}
         ${validadeCampos(null)}
         <p class="mn-msg" role="alert" hidden></p>
         <div class="mn-addb"><button type="submit" class="btn imp">Dar acesso</button></div>
@@ -5539,13 +5751,47 @@ const MENU = (() => {
     const cel = (e, g) => {
       const p = g.em[e.id], adm = souAdmin(e.id) && g.user_id !== s.uid;
       if (!p) return adm ? `<td><button type="button" class="ac-mc vazio" data-ac-dar="${esc(g.user_id)}" data-ac-emp="${esc(e.id)}" title="Dar acesso à ${esc(e.sigla)}">+ dar acesso</button></td>` : '<td><span class="ac-mc nada">—</span></td>';
-      const v = validadeInfo(p), conteudo = `<span class="mn-pp ${esc(p.papel)}">${esc(papelNome(p.papel))}</span>${v ? `<small class="ac-val ${v.c}">${esc(v.t.replace('Acesso ', ''))}</small>` : ''}`;
+      const v = validadeInfo(p), conteudo = `<span class="mn-pp ${esc(p.papel)}">${esc(rotNivel(p))}</span>${v ? `<small class="ac-val ${v.c}">${esc(v.t.replace('Acesso ', ''))}</small>` : ''}`;
       return `<td${p.vencido ? ' class="ac-vencido"' : ''}>${adm ? `<button type="button" class="ac-mc" data-ac-config="${esc(g.user_id)}" data-ac-emp="${esc(e.id)}" title="${esc(descreve(e, p))}">${conteudo}</button>` : `<span class="ac-mc" title="${esc(descreve(e, p))}">${conteudo}</span>`}</td>`;
     };
-    return `<div class="ac-mw"><table class="mn-tab ac-mat"><thead><tr><th>Pessoa</th>${minhas.map(e => `<th style="--ec:${esc(e.cor)}"><span class="ac-mh"><span class="mn-mono sm" aria-hidden="true">${esc(E.mono(e))}</span><span>${esc(e.sigla)}</span></span></th>`).join('')}</tr></thead>
+    return `${copiaHtml(minhas)}<div class="ac-mw"><table class="mn-tab ac-mat"><thead><tr><th>Pessoa</th>${minhas.map(e => `<th style="--ec:${esc(e.cor)}"><span class="ac-mh"><span class="mn-mono sm" aria-hidden="true">${esc(E.mono(e))}</span><span>${esc(e.sigla)}</span></span></th>`).join('')}</tr></thead>
       <tbody>${l.map(g => `<tr><td><span class="mn-av" aria-hidden="true">${esc(iniciais(g.nome || g.email))}</span><span class="mn-pn"><b>${esc(g.nome || g.email)}${g.user_id === s.uid ? ' <em>(você)</em>' : ''}</b><span>${esc(g.email || '')}</span></span></td>${minhas.map(e => cel(e, g)).join('')}</tr>`).join('')
         || `<tr><td colspan="${minhas.length + 1}" class="mn-carr">Carregando as equipes…</td></tr>`}</tbody></table></div>
       ${falta.length && l.length ? `<p class="mn-dica">Carregando a equipe de ${esc(falta.join(', '))}…</p>` : ''}`;
+  }
+  function copiaHtml(minhas) {                               // v194: a equipe (e os acessos) de uma empresa para outra
+    const para = minhas.filter(e => souAdmin(e.id)); if (!para.length || minhas.length < 2) return '';
+    const de0 = minhas.some(e => e.id === M.cpDe) ? M.cpDe : (minhas.find(e => !para.includes(e)) || minhas[0]).id;
+    const pa0 = para.some(e => e.id === M.cpPara && e.id !== de0) ? M.cpPara : (para.find(e => e.id !== de0) || {}).id;
+    const op = (l, sel) => l.map(e => `<option value="${esc(e.id)}"${e.id === sel ? ' selected' : ''}>${esc(e.sigla)} · ${esc(e.nome)}</option>`).join('');
+    return `<form class="ac-cp" id="acCopia" novalidate><span class="ac-cp-t">Copiar acessos</span>
+        <label class="mn-fl"><span>De</span><select class="sel" name="de">${op(minhas, de0)}</select></label>
+        <label class="mn-fl"><span>Para</span><select class="sel" name="para">${op(para, pa0)}</select></label>
+        <label class="ac-op"><input type="checkbox" name="sonovos"${M.cpTodos ? '' : ' checked'}><span>Só quem ainda não acessa a de destino</span></label>
+        <button type="submit" class="btn imp">Copiar acessos</button>
+        <p class="ac-cp-m" role="status">${esc(M.cpMsg || '')}</p></form>`;
+  }
+  async function copiarEquipe(f) {
+    const de = E.achar(f.de.value), pa = E.achar(f.para.value), msg = f.querySelector('.ac-cp-m'), dizer = t => { M.cpMsg = t; msg.textContent = t; };
+    M.cpDe = f.de.value; M.cpPara = f.para.value; M.cpTodos = !f.sonovos.checked;
+    if (!de || !pa || de.id === pa.id) { dizer('Escolha duas empresas diferentes.'); return; }
+    if (!M.pes[de.id] || !M.pes[pa.id]) { dizer('Carregando as equipes… tente de novo em um instante.'); return; }
+    const s = (typeof NUVEM !== 'undefined' && NUVEM.sessao()) || {}, ja = new Map(M.pes[pa.id].map(p => [p.user_id, p]));
+    const L = M.pes[de.id].filter(p => p.user_id !== s.uid && !p.vencido && (!f.sonovos.checked || !ja.has(p.user_id)));
+    if (!L.length) { dizer(f.sonovos.checked ? `Todos da ${de.sigla} já acessam a ${pa.sigla}.` : `Ninguém para copiar da ${de.sigla}.`); return; }
+    const troca = L.filter(p => ja.has(p.user_id)).length;
+    if (!confirm(`Copiar o acesso de ${L.length} ${L.length === 1 ? 'pessoa' : 'pessoas'} da ${de.sigla} para a ${pa.sigla}?${troca ? `\n\n${troca} já ${troca === 1 ? 'acessa' : 'acessam'} a ${pa.sigla} e ${troca === 1 ? 'fica' : 'ficam'} com o acesso da ${de.sigla}.` : ''}`)) return;
+    const bt = f.querySelector('[type=submit]'); bt.disabled = true; dizer('Copiando…');
+    let ok = 0; const falhas = [];
+    for (const p of L) {
+      const y = adaptar({ papel: p.papel, escopo: p.escopo, validade: p.validade }, de, pa);
+      if (y.erro) { falhas.push(`${p.nome || p.email} (${y.erro})`); continue; }
+      try { const r = await NUVEM.rpc('app_membro_salvar', argsAcesso(pa.id, p, y)); if (r && r.ok) ok++; else falhas.push(`${p.nome || p.email} (sem login)`); }
+      catch (er) { falhas.push(`${p.nome || p.email} (${precisaSql(er) ? 'rode antes o supabase_csd.sql versão 8' : er.message || 'não deu certo'})`); }
+    }
+    M.cpMsg = `${ok} ${ok === 1 ? 'acesso copiado' : 'acessos copiados'} para a ${pa.sigla}.${falhas.length ? ` Não ${falhas.length === 1 ? 'foi' : 'foram'}: ${falhas.join('; ')}.` : ''}`;
+    await carregarPessoas(pa.id, true); bt.disabled = false; pintar();
+    toastM(M.cpMsg);
   }
   function histHtml(e) {
     const h = M.hist[e.id];
@@ -5585,7 +5831,8 @@ const MENU = (() => {
   }
   function mensagemAcesso(nome, email, senha, emp, criado, x) {
     const n = (nome || '').split(' ')[0], link = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '';   // v100: aberto pelo site, a mensagem leva o link
-    const nivel = x && x.papel === 'reidi' ? `\n\nSeu acesso é só a Calculadora REIDI (Suprimentos)${x.validade ? ', até ' + dmy(x.validade) : ''}. Ao entrar, a calculadora abre direto.` : x && x.papel === 'gerencial' ? `\n\nSeu acesso à ${emp.sigla} é o Painel gerencial (consulta)${x.validade ? ', até ' + dmy(x.validade) : ''}. Ao entrar, o Painel abre direto.` : x && x.validade ? `\n\nO acesso vale até ${dmy(x.validade)}.` : '';
+    const pfr = x && x.papel === 'perfil' ? PERFIL.resumo(x.escopo, pfDisp(emp)) : null;      // v194
+    const nivel = pfr ? `\n\nSeu acesso à ${emp.sigla} é o perfil "${PERFIL.nomeModelo(x.escopo)}"${pfr.edita.length ? ': edita ' + PERFIL.lista(pfr.edita) : ''}${pfr.ve.length ? `${pfr.edita.length ? ';' : ':'} vê ${PERFIL.lista(pfr.ve)}` : ''}${x.validade ? '. Vale até ' + dmy(x.validade) : ''}.` : x && x.papel === 'reidi' ? `\n\nSeu acesso é só a Calculadora REIDI (Suprimentos)${x.validade ? ', até ' + dmy(x.validade) : ''}. Ao entrar, a calculadora abre direto.` : x && x.papel === 'gerencial' ? `\n\nSeu acesso à ${emp.sigla} é o Painel gerencial (consulta)${x.validade ? ', até ' + dmy(x.validade) : ''}. Ao entrar, o Painel abre direto.` : x && x.validade ? `\n\nO acesso vale até ${dmy(x.validade)}.` : '';
     return (criado
       ? `Olá${n ? ', ' + n : ''}! Seu acesso à ${x && x.papel === 'reidi' ? 'Calculadora REIDI' : 'Programação de Pagamentos'} (${emp.nome}) está pronto.\n\n${link ? 'Link: ' + link + '\n' : ''}E-mail: ${email}\nSenha temporária: ${senha}\n\n${link ? 'Abra o link' : 'Abra o arquivo Programacao_Pagamentos_CSD.html'}, clique em "Entrar na nuvem" com esses dados e troque a senha no botão Nuvem › Trocar senha.`
       : x && x.papel === 'reidi' ? `Olá${n ? ', ' + n : ''}! Você agora tem acesso à Calculadora REIDI (${emp.nome})${link ? ' (' + link + ')' : ''}. Entre com o mesmo e-mail e senha de sempre (${email}).`
@@ -5602,11 +5849,13 @@ const MENU = (() => {
     A = { emp: empId, p, novo: !!novo };
     const bg = document.createElement('div'); bg.className = 'mn-gbg'; bg.id = 'acGaveta';
     bg.innerHTML = `<aside class="mn-gav ac-gav" role="dialog" aria-modal="true" aria-labelledby="acGT"><header class="mn-gh"><h2 id="acGT">${novo ? 'Dar acesso à ' + esc(e.sigla) : 'Acesso à ' + esc(e.sigla)}</h2><button type="button" class="nuv-x" data-ac-fechar aria-label="Fechar">×</button></header>
-      <form class="mn-gf ac-f" id="acF" data-nivel="${esc(p.papel)}" novalidate>
+      <form class="mn-gf ac-f" id="acF" data-nivel="${esc(p.papel)}" data-emp="${esc(e.id)}" novalidate>
         <div class="ac-quem"><span class="mn-av" aria-hidden="true">${esc(iniciais(p.nome || p.email))}</span><span class="mn-pn"><b>${esc(p.nome || p.email)}</b><span>${esc(p.email || '')}</span></span><span class="mn-mono sm" style="background:${esc(e.cor)}" aria-hidden="true">${esc(E.mono(e))}</span></div>
         <fieldset class="mn-gs"><legend>Nível de acesso</legend><div class="ac-niveis" role="radiogroup" aria-label="Nível de acesso">${PAPEIS.map(([v, t, d]) => `<label class="ac-nv"><input type="radio" name="papel" value="${v}"${p.papel === v ? ' checked' : ''}><span><b>${t}</b><em>${d}</em></span></label>`).join('')}</div></fieldset>
         ${escopoCampos(e, p.papel === 'gerencial' ? p.escopo : null, false)}
+        ${perfilCampos(e, p.papel === 'perfil' ? p.escopo : null, false)}
         <fieldset class="mn-gs ac-valf"><legend>Validade</legend>${validadeCampos(p.validade)}</fieldset>
+        ${tambemHtml(e)}
         <p class="mn-msg" id="acMsg" role="alert" hidden></p>
         <footer class="mn-gb"><span></span><button type="button" class="btn" data-ac-fechar>Cancelar</button><button type="submit" class="btn imp">${novo ? 'Dar acesso' : 'Salvar acesso'}</button></footer>
       </form></aside>`;
@@ -5621,12 +5870,19 @@ const MENU = (() => {
       const abas = [...f.querySelectorAll('[name=aba]:checked')].map(x => x.value), bs = [...f.querySelectorAll('[name=banco]:checked')].map(x => x.value);
       nBancos = bs.length; escopo = { abas, bancos: bs.length === e.bancos.length ? [] : bs, exportar: !!(f.exportar && f.exportar.checked) };
     }
+    if (papel === 'perfil') {      // v194
+      const areas = {}; f.querySelectorAll('[data-pf-area]:checked').forEach(x => { if (x.value) areas[x.dataset.pfArea] = x.value; });
+      const bs = [...f.querySelectorAll('[name=pfbanco]:checked')].map(x => x.value);
+      nBancos = bs.length; escopo = { areas, bancos: bs.length === e.bancos.length ? [] : bs, exportar: !!(f.pfexportar && f.pfexportar.checked), modelo: PERFIL.qualModelo(areas, pfDisp(e)) };
+    }
     const fim = papel !== 'admin' && f.temfim && f.temfim.checked;
     return { papel, escopo, nBancos, validade: fim ? f.validade.value || '' : null };
   }
   function validarAcesso(x) {
     if (x.papel === 'gerencial' && !x.escopo.abas.length) return ['aba', 'Marque pelo menos uma aba do Painel.'];
     if (x.papel === 'gerencial' && !x.nBancos) return ['banco', 'Marque pelo menos uma conta.'];
+    if (x.papel === 'perfil' && !PERFIL.AREAS.some(a => a.g === 'prog' && PERFIL.modo(x.escopo, a.k))) return ['pf_cp', 'Libere pelo menos uma aba da Programação (Ver ou Editar). Para só o Painel, use o nível Painel gerencial.'];      // v194
+    if (x.papel === 'perfil' && !x.nBancos) return ['pfbanco', 'Marque pelo menos uma conta.'];
     if (x.validade === '') return ['validade', 'Escolha o último dia do acesso (ou desmarque “Acesso com data de fim”).'];
     if (x.validade && x.validade < hojeIso()) return ['validade', 'A data de fim já passou: escolha hoje ou um dia depois.'];
     return null;
@@ -5636,16 +5892,23 @@ const MENU = (() => {
     const f = $m('#acF'), e = E.achar(A.emp), msg = $m('#acMsg'), dizer = t => { msg.textContent = t; msg.hidden = !t; };
     const x = lerAcesso(f, e), v = validarAcesso(x); if (v) { dizer(v[1]); const el = f.querySelector(`[name=${v[0]}]`); if (el) el.focus(); return; }
     const bt = f.querySelector('[type=submit]'); bt.disabled = true; dizer('');
-    const p = A.p, emp = A.emp, novo = A.novo, simples = x.papel !== 'gerencial' && x.papel !== 'reidi' && !x.validade;
+    const tb = [...f.querySelectorAll('[name=tambem]:checked')].map(i => E.achar(i.value)).filter(Boolean);      // v194: também nas outras empresas marcadas
+    const p = A.p, emp = A.emp, novo = A.novo, simples = x.papel !== 'gerencial' && x.papel !== 'reidi' && x.papel !== 'perfil' && !x.validade;
     try {
       let r;
       try { r = await NUVEM.rpc('app_membro_salvar', argsAcesso(emp, p, x)); }
       catch (er) { if (er.tipo !== 'banco' || !simples) throw er; r = await NUVEM.rpc('app_membro_salvar', { p_empresa: emp, p_email: p.email, p_papel: x.papel, p_nome: p.nome || null }); }   // banco ainda na versão 2
 
       if (!r || !r.ok) throw new Error(r && r.motivo === 'sem_login' ? 'Essa pessoa não tem login.' : 'Não foi possível salvar o acesso.');
+      const foi = [], falhas = [];
+      for (const o of tb) {
+        const y = adaptar(x, e, o); if (y.erro) { falhas.push(`${o.sigla} (${y.erro})`); continue; }
+        try { const r2 = await NUVEM.rpc('app_membro_salvar', argsAcesso(o.id, p, y)); if (r2 && r2.ok) { foi.push(o.sigla); delete M.pes[o.id]; } else falhas.push(`${o.sigla} (sem login)`); }
+        catch (er) { falhas.push(`${o.sigla} (${precisaSql(er) ? 'rode antes o supabase_csd.sql versão 8' : er.message || 'não deu certo'})`); }
+      }
       fecharAcesso(); await carregarPessoas(emp, true);
       if (novo) M.criado = { emp, nome: p.nome, email: p.email, titulo: `${p.nome || p.email} agora acessa a ${e.sigla}`, texto: mensagemAcesso(p.nome, p.email, '', e, false, x) };
-      pintar(); toastM(`${novo ? 'Acesso dado' : 'Acesso salvo'}: ${p.nome || p.email} · ${e.sigla} · ${papelNome(x.papel)}.`);
+      pintar(); toastM(`${novo ? 'Acesso dado' : 'Acesso salvo'}: ${p.nome || p.email} · ${[e.sigla, ...foi].join(', ')} · ${rotNivel(x)}.${falhas.length ? ' Não foi em ' + falhas.join('; ') + '.' : ''}`);
     } catch (er) { bt.disabled = false; dizer(precisaSql(er) ? SQL_V3 : er.message || 'Não foi possível salvar o acesso.'); }
   }
   async function adicionar(f) {
@@ -5657,11 +5920,11 @@ const MENU = (() => {
     if (senha.length < 8) { dizer('A senha temporária precisa de pelo menos 8 caracteres (use “Gerar”).'); f.senha.focus(); return; }
     const x = lerAcesso(f, e), v = validarAcesso(x); if (v) { dizer(v[1]); const el = f.querySelector(`[name=${v[0]}]`); if (el) el.focus(); return; }
     const bt = f.querySelector('[type=submit]'); bt.disabled = true; dizer('');
-    const simples = x.papel !== 'gerencial' && x.papel !== 'reidi' && !x.validade, p = { email, nome };
+    const simples = x.papel !== 'gerencial' && x.papel !== 'reidi' && x.papel !== 'perfil' && !x.validade, p = { email, nome };
     try {
       let criado = false, uid = null, semFuncao = null;
       // a função de criar login (admin-usuarios) só conhece Administra/Edita/Só vê: o Painel gerencial nasce "Só vê" e é ajustado logo abaixo
-      try { const r = await NUVEM.funcao(FN_USUARIOS, { acao: 'criar', empresa: e.id, email, nome, papel: x.papel === 'gerencial' || x.papel === 'reidi' ? 'leitor' : x.papel, senha }); criado = !!(r && r.criado); uid = (r && r.user_id) || null; }
+      try { const r = await NUVEM.funcao(FN_USUARIOS, { acao: 'criar', empresa: e.id, email, nome, papel: x.papel === 'gerencial' || x.papel === 'reidi' || x.papel === 'perfil' ? 'leitor' : x.papel, senha }); criado = !!(r && r.criado); uid = (r && r.user_id) || null; }
       catch (er) { if (er.tipo !== 'sem-funcao') throw er; semFuncao = er; }
       try {
         const r2 = await NUVEM.rpc('app_membro_salvar', argsAcesso(e.id, p, x));
@@ -5676,7 +5939,7 @@ const MENU = (() => {
       }
       M.criado = { emp: e.id, nome, email, texto: mensagemAcesso(nome, email, senha, e, criado, x) };
       await carregarPessoas(e.id, true);
-      toastM(criado ? `Login criado e acesso dado à ${e.sigla} (${papelNome(x.papel)}).` : `${nome} agora acessa a ${e.sigla} (${papelNome(x.papel)}).`);
+      toastM(criado ? `Login criado e acesso dado à ${e.sigla} (${rotNivel(x)}).` : `${nome} agora acessa a ${e.sigla} (${rotNivel(x)}).`);
     } catch (er) { bt.disabled = false; dizer(er.message || 'Não foi possível dar o acesso.'); }
   }
   document.addEventListener('click', ev => {
@@ -5686,15 +5949,24 @@ const MENU = (() => {
     const da = t.closest('[data-ac-dar]'); if (da) { abrirAcesso(da.dataset.acEmp, da.dataset.acDar, true); return; }
     if (t.closest('[data-ac-fechar]') || t.id === 'acGaveta') { fecharAcesso(); return; }
     if (t.closest('[data-ac-gerar]')) { const f = $m('#acAdd'); if (f) { f.senha.value = senhaNova(); f.senha.focus(); } }
+    const pm = t.closest('[data-pf-modelo]'); if (pm) {      // v194: começar de um modelo
+      const f = pm.closest('form'), e = E.achar(f && f.dataset.emp); if (!e) return; const a = PERFIL.doModelo(pm.dataset.pfModelo, pfDisp(e));
+      f.querySelectorAll('[data-pf-area]').forEach(x => { x.checked = (a[x.dataset.pfArea] || '') === x.value; }); pfAtualizar(f); return; }
+    const pt = t.closest('[data-pf-todos]'); if (pt) {
+      const f = pt.closest('form'), v = pt.dataset.v;
+      PERFIL.AREAS.filter(a => a.g === pt.dataset.pfTodos).forEach(a => { const r = f.querySelector(`[data-pf-area="${a.k}"][value="${a.so && v === 'editar' ? 'ver' : v}"]`); if (r) r.checked = true; });
+      pfAtualizar(f); return; }
   });
   document.addEventListener('change', ev => {
     const f = ev.target.closest('#acF, #acAdd'); if (!f) return;
     if (ev.target.name === 'papel') f.dataset.nivel = f.papel.value;
+    if (ev.target.dataset.pfArea !== undefined) pfAtualizar(f);      // v194
     if (ev.target.name === 'temfim') { const d = f.validade; d.disabled = !ev.target.checked; if (ev.target.checked) { if (!d.value) d.value = somaDias(hojeIso(), 30); d.focus(); } }
   });
   document.addEventListener('submit', ev => {
     if (ev.target.id === 'acF') { ev.preventDefault(); salvarAcesso(); return; }
     if (ev.target.id === 'acAdd') { ev.preventDefault(); adicionar(ev.target); }
+    if (ev.target.id === 'acCopia') { ev.preventDefault(); copiarEquipe(ev.target); }      // v194
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && A) { ev.preventDefault(); fecharAcesso(); } });
 
@@ -5731,7 +6003,8 @@ const MENU = (() => {
         <p class="mn-dica">Desmarque o que esta empresa não usa: some da navegação de todos que entram nela. Os dados não são apagados e voltam ao marcar de novo.</p>
         <div class="mn-fl"><span id="mnAbP">Programação</span><div class="mn-abas-g" role="group" aria-labelledby="mnAbP">${E.ABAS_EMP.prog.map(([k, n]) => `<label class="mn-ab"><input type="checkbox" name="aba" value="${k}"${E.temAba(e, k) ? ' checked' : ''}> <span>${esc(n)}</span></label>`).join('')}</div></div>
         <div class="mn-fl"><span id="mnAbO">Painel e módulos</span><div class="mn-abas-g" role="group" aria-labelledby="mnAbO">${E.ABAS_EMP.outros.map(([k, n]) => `<label class="mn-ab"><input type="checkbox" name="aba" value="${k}"${E.temAba(e, k) ? ' checked' : ''}> <span>${esc(n)}</span></label>`).join('')}</div></div>
-        <div class="mn-abas-at"><button type="button" class="btn sm" data-mn-abas="conf">Só a Conferência Banco × ERP</button><button type="button" class="btn sm" data-mn-abas="todas">Marcar todas</button></div>
+        <div class="mn-abas-at"><span class="mn-abas-f">Empresa de uma função:</span><button type="button" class="btn sm" data-mn-abas="conf">Só a Conferência Banco × ERP</button><button type="button" class="btn sm" data-mn-abas="op">Só a parte operacional (sem o Painel)</button><button type="button" class="btn sm" data-mn-abas="todas">Marcar todas</button></div>
+        <p class="mn-dica">Com uma aba só (sem Painel e sem módulos), a empresa abre direto nela, como uma ferramenta.</p>
       </fieldset>
       <fieldset class="mn-gs"><legend>Contas bancárias</legend>
         ${fixa ? `<p class="mn-dica">As contas do consórcio são as da página original:</p><ul class="mn-fixas">${e.bancos.map(b => `<li><b>${esc(b.nome)}</b> · Ag. ${esc(b.ag)} · C/C ${esc(b.cc)}</li>`).join('')}</ul>`
@@ -5875,8 +6148,8 @@ const MENU = (() => {
     const ed = t.closest('[data-mn-editar]'); if (ed) { abrirGaveta(ed.dataset.mnEditar); return; }
     if (t.closest('[data-mn-gfechar]') || t.classList.contains('mn-gbg')) { fecharGaveta(); return; }
     { const pa = t.closest('[data-mn-abas]'); if (pa) {      // v174: atalhos das abas
-      const so = pa.dataset.mnAbas === 'conf'; document.querySelectorAll('#mnGF [name=aba]').forEach(x => { x.checked = !so || x.value === 'conf'; });
-      const q = document.querySelector(`#mnGF [name=aba][value="${so ? 'conf' : 'cp'}"]`); if (q) q.focus(); return; } }
+      const v = pa.dataset.mnAbas, so = v === 'conf'; document.querySelectorAll('#mnGF [name=aba]').forEach(x => { x.checked = v === 'conf' ? x.value === 'conf' : v === 'op' ? x.value !== 'painel' : true; });      // v194: + só a parte operacional
+      const q = document.querySelector(`#mnGF [name=aba][value="${so ? 'conf' : 'cp'}"]`); if (q) q.focus(); pintarPrevia(); return; } }
     if (t.closest('[data-mn-ct-mais]')) { lerGaveta(); G.emp.bancos.push(contaVazia()); pintarGaveta(); const l = [...document.querySelectorAll('[data-mn-ct] [name=bco]')].pop(); if (l) l.focus(); return; }
     const cx = t.closest('[data-mn-ctx]'); if (cx) { lerGaveta(); G.emp.bancos.splice(+cx.dataset.mnCtx, 1); pintarGaveta(); return; }
     if (t.closest('[data-mn-semlogo]')) { lerGaveta(); G.emp.logo = ''; G.emp.logoW = G.emp.logoH = 0; pintarGaveta(); return; }
@@ -7091,7 +7364,11 @@ const BANCOS = (typeof EMPRESA !== 'undefined' && EMPRESA.bancosApp) || {      /
   fres: { id: 'fres', nome: 'SANTANDER F. RESERVA', cod: 'F_RESERVA', sigla: 'F. RESERVA', tokens: ['FRESERVA', 'FUNDO DE RESERVA', 'FUNDO RESERVA'], inst: 'Santander', bco: '033', pasta: 'SANTANDER F. RESERVA', conta: 'Agência: 3324  Conta: 13010587-7', logo: true }
 };
 const siglaDe = b => (b ? b.sigla || b.cod : '');
-const BANCO = BANCOS[(() => { try { return localStorage.getItem('csd_banco_ativo'); } catch (e) { return null; } })()] || BANCOS.csd || Object.values(BANCOS)[0];
+// v194: Perfil sob medida com contas escolhidas: só essas contas abrem (os dados das outras nem vêm da nuvem)
+const PF_CONTAS = (() => { try { const es = typeof EMPRESA !== 'undefined' && EMPRESA.perfil ? EMPRESA.perfil() : null, L = es && Array.isArray(es.bancos) ? es.bancos.filter(id => BANCOS[id]) : [];
+  return L.length ? new Set(L) : null; } catch (e) { return null; } })();
+const contaOk = id => !PF_CONTAS || PF_CONTAS.has(id);
+const BANCO = [BANCOS[(() => { try { return localStorage.getItem('csd_banco_ativo'); } catch (e) { return null; } })()], BANCOS.csd, ...Object.values(BANCOS)].find(b => b && contaOk(b.id)) || BANCOS.csd || Object.values(BANCOS)[0];
 const TB = (typeof EMPRESA !== 'undefined' && EMPRESA.textoBancos) || { os: 'os três bancos', nos: 'nos três bancos', dos: 'dos 3 bancos' };   // v98
 const COMPARTILHADAS = new Set(['csd_cp_criterios_v4', 'csd_cp_criterios_v3', 'csd_conf_ui_v1', 'csd_aba_v2', 'csd_cp_regra_quarta_v1', 'csd_cp_qtd_v1', 'csd_pa_cfg_v1', 'csd_ui_recolher_v1', 'csd_cp_excl_crit_v1', 'csd_pasta_caminho_v1', 'csd_pasta_export_v1', 'csd_conc_regras_v1', 'csd_agenda_v1', 'csd_dados_banc_v1', 'csd_dados_banc_copia_v1', 'csd_dados_banc_copia_meta_v1', 'csd_obs_itens_v1']);
 const chaveBanco = (k, b = BANCO.id) => (b === 'csd' || COMPARTILHADAS.has(k) ? k : `${b}__${k}`);
@@ -8893,7 +9170,7 @@ function setTab(t) {
   TAB = ABAS.includes(t) && EMPRESA.tem(t) ? t : (ABAS.find(a => EMPRESA.tem(a)) || 'cp'); store.set(CPK.aba, TAB); document.body.dataset.tab = TAB;      // v174: só as abas da empresa
   document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === TAB); b.setAttribute('aria-selected', b.dataset.tab === TAB); });
   if (TAB === 'conf') render(); else renderCP();
-  setPill(); window.scrollTo({ top: 0 });
+  setPill(); pfRoAplicar(); window.scrollTo({ top: 0 });      // v194
   { const tb = $('.tabs'), on = tb && tb.querySelector('.tab.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2; }   // v93: no celular, a aba aberta fica à vista
 }
 function setPill() {
@@ -8988,7 +9265,7 @@ function pintarBancos() {
   }
 }
 function trocarBanco(id) {
-  if (!BANCOS[id]) return;
+  if (!BANCOS[id] || !contaOk(id)) return;      // v194: conta fora do perfil
   if (id === BANCO.id) { toast(`Você já está no ${BANCO.nome}.`); return; }
   try { if (CP.titulos !== SEED_CP.titulos) salvarCP(); salvarMarcas(); salvarSd(); salvarSessao(); } catch (e) { console.error(e); }   // o exemplo do CSD não é gravado como relatório
   try { localStorage.setItem('csd_banco_ativo', id); } catch (e) { toast('Não consegui trocar de banco (armazenamento do navegador bloqueado).'); return; }
@@ -16785,7 +17062,25 @@ function empAbas() {
   [['cal', '#agBtn'], ['conc', '#cbBtn'], ['email', '#emmBtn']].forEach(([k, q]) => { const b = $(q); if (b) b.hidden = !EMPRESA.tem(k); });
   const mods = $('nav.mods'); if (mods) mods.hidden = !['cal', 'conc', 'email'].some(k => EMPRESA.tem(k));
   const so = ABAS.filter(a => EMPRESA.tem(a)); document.body.classList.toggle('emp-1aba', so.length === 1);
+  document.querySelectorAll('.bancos .bco[data-banco]').forEach(b => { b.hidden = !contaOk(b.dataset.banco); });      // v194: só as contas do perfil
+  document.querySelectorAll('.tab[data-tab]').forEach(b => { const ver = !!EMPRESA.modoArea && EMPRESA.modoArea(b.dataset.tab) === 'ver'; b.classList.toggle('pf-ver', ver);
+    if (ver && !/só consulta/.test(b.title)) b.title += ' · só consulta'; });
+  document.body.classList.toggle('pf-cp-ro', !!EMPRESA.perfil && !!EMPRESA.perfil() && EMPRESA.modoArea('cp') !== 'editar');      // importar e apagar o Contas a Pagar só com "Editar"
+  { const h = document.querySelector('header.top h1'), n = h && h.firstChild; if (n && n.nodeType === 3) {      // uma função só: o título é ela
+    if (!h.dataset.tit0) h.dataset.tit0 = n.nodeValue; const a = so.length === 1 && typeof PERFIL !== 'undefined' ? PERFIL.area(so[0]) : null; n.nodeValue = a ? a.n : h.dataset.tit0; } }
 }
+/* v194: aba que o perfil só deixa ver: faixa "Só consulta" no topo (o que mudar fica só neste computador) */
+function pfRoAplicar() {
+  const b = document.getElementById('pfRo'); if (!b) return;
+  const ro = !!EMPRESA.modoArea && EMPRESA.modoArea(TAB) === 'ver', a = typeof PERFIL !== 'undefined' ? PERFIL.area(TAB) : null;
+  document.body.classList.toggle('pf-ro', ro); b.hidden = !ro; if (!ro) return;
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Só consulta.</b> Seu perfil vê ${esc(a ? a.n : 'esta aba')} sem alterar: o que você mudar aqui fica só neste computador e não vai para a nuvem.</span>`;
+}
+addEventListener('nuvem:soconsulta', ev => {      // v194: mexeu numa área que o perfil só vê
+  const t = Date.now(); if (t - (pfRoAplicar.ult || 0) < 8000) return; pfRoAplicar.ult = t;
+  const r = (ev.detail && ev.detail.rotulo) || 'esta parte';
+  toast(`Seu perfil só consulta ${r}: essa alteração fica só neste computador e não vai para a nuvem.`);
+});
 /* ---------- início ---------- */
 function iniciar() {
   try {                                     // veio do "Ver no SANTANDER CSD": abre a aba PA em Aberto filtrada pelo fornecedor
@@ -16868,11 +17163,13 @@ function pnAcesso() {
 }
 const pnSoPainel = () => pnAcesso().papel === 'gerencial';
 function pnAbasOk() {
-  const a = pnAcesso(); if (a.papel !== 'gerencial' || !Array.isArray(a.escopo.abas) || !a.escopo.abas.length) return PN_ABAS;
+  const a = pnAcesso();
+  if (a.papel === 'perfil') { const l = PN_ABAS.filter(x => PERFIL.modo(a.escopo, 'pn.' + x[0])); return l.length ? l : PN_ABAS.slice(0, 1); }      // v194
+  if (a.papel !== 'gerencial' || !Array.isArray(a.escopo.abas) || !a.escopo.abas.length) return PN_ABAS;
   const l = PN_ABAS.filter(x => a.escopo.abas.includes(x[0])); return l.length ? l : PN_ABAS;
 }
-const pnBancoOk = id => { const a = pnAcesso(); return a.papel !== 'gerencial' || !Array.isArray(a.escopo.bancos) || !a.escopo.bancos.length || a.escopo.bancos.includes(id); };
-const pnExporta = () => { const a = pnAcesso(); return a.papel !== 'gerencial' || a.escopo.exportar !== false; };
+const pnBancoOk = id => { const a = pnAcesso(); return (a.papel !== 'gerencial' && a.papel !== 'perfil') || !Array.isArray(a.escopo.bancos) || !a.escopo.bancos.length || a.escopo.bancos.includes(id); };
+const pnExporta = () => { const a = pnAcesso(); return (a.papel !== 'gerencial' && a.papel !== 'perfil') || a.escopo.exportar !== false; };      // v194: + perfil
 /* v127: quem tem só o Painel gerencial (em todas as suas empresas) não usa o menu: no lugar do botão MENU, o botão
    EMPRESAS (só as empresas dele, quando são mais de uma); a conta da nuvem (Sincronizar, Trocar senha, Sair) fica no Painel */
 const pnSemMenu = () => { try { return typeof EMPRESA !== 'undefined' && !!EMPRESA.semMenu && EMPRESA.semMenu(); } catch (e) { return false; } };
@@ -16943,8 +17240,9 @@ function pnPintar() {
   pnNuvLugar(nb);      // v127
 }
 function pnSeloAcesso() {                 // v125: quem só consulta vê o próprio nível (e até quando vale)
-  const a = pnAcesso(); if (a.papel !== 'gerencial' && a.papel !== 'leitor') return '';
-  const ate = a.validade ? ` · até ${a.validade.split('-').reverse().join('/')}` : '';
+  const a = pnAcesso(), ate = a.validade ? ` · até ${a.validade.split('-').reverse().join('/')}` : '';
+  if (a.papel === 'perfil') { const r = PERFIL.resumo(a.escopo); return ` <span class="pn-acesso pf" title="${esc('Seu perfil nesta empresa' + (r.edita.length ? ' · edita ' + PERFIL.lista(r.edita) : '') + (r.ve.length ? ' · vê ' + PERFIL.lista(r.ve) : ''))}">Perfil: ${esc(PERFIL.nomeModelo(a.escopo))}${ate}</span>`; }      // v194
+  if (a.papel !== 'gerencial' && a.papel !== 'leitor') return '';
   return ` <span class="pn-acesso${a.papel === 'gerencial' ? ' ger' : ''}" title="${a.papel === 'gerencial' ? 'Seu acesso a esta empresa é só o Painel gerencial, para consulta' : 'Seu acesso a esta empresa é só para consulta'}">${a.papel === 'gerencial' ? 'Acesso: Painel gerencial' : 'Acesso: só consulta'}${esc(ate)}</span>`;
 }
 function pnRepintar() { if (!PN.aberto) return; const y = ($('#pnMod') || {}).scrollTop || 0; pnPintar(); const m = $('#pnMod'); if (m) m.scrollTop = y; }
@@ -17235,7 +17533,14 @@ function phUnzip(z) {
 }
 const phPfx = () => (typeof EMPRESA !== 'undefined' && EMPRESA.id && EMPRESA.id !== 'csd' ? `emp.${EMPRESA.id}.` : '');
 const phEu = () => { try { return ((typeof NUVEM !== 'undefined' && NUVEM.eu && NUVEM.eu()) || {}).email || ''; } catch (e) { return ''; } };
-const phLeitor = () => { try { if (typeof NUVEM === 'undefined' || !NUVEM.papelDe || typeof EMPRESA === 'undefined') return false; const p = NUVEM.papelDe(EMPRESA.id); return p === 'leitor' || p === 'gerencial'; } catch (e) { return false; } };      // v125: Painel gerencial também só consulta
+const phLeitor = () => !pnEdita('historico');      // v125: Painel gerencial também só consulta · v194: perfil sem "Editar" no Histórico
+/* v194: a aba do Painel deixa editar? (Só vê e Painel gerencial: não; perfil: só com "Editar" nela) */
+function pnEdita(aba) {
+  try { if (typeof NUVEM === 'undefined' || !NUVEM.papelDe || typeof EMPRESA === 'undefined') return true; const p = NUVEM.papelDe(EMPRESA.id);
+    return p === 'perfil' ? PERFIL.modo(NUVEM.escopoDe(EMPRESA.id), 'pn.' + aba) === 'editar' : p !== 'leitor' && p !== 'gerencial'; } catch (e) { return true; }
+}
+// v194: o que está lançado entra no histórico também para o perfil que edita a Programação (a nuvem aceita)
+const phGrava = () => { try { const p = NUVEM.papelDe(EMPRESA.id); return p === 'perfil' ? PERFIL.deixa(NUVEM.escopoDe(EMPRESA.id), PH_PRE + '2026_01_01', true) : !phLeitor(); } catch (e) { return !phLeitor(); } };
 const phCache = new Map();                  // chave → { raw, txt, obj }: só descomprime o que mudou
 function phLerChave(pf, k) {
   let raw; try { raw = localStorage.getItem(k); } catch (e) { return null; } if (!raw) return null;
@@ -17304,7 +17609,7 @@ try { if (typeof NUVEM !== 'undefined' && NUVEM.juntavel) NUVEM.juntavel({ re: /
     for (const id in a.v) delete i.v[id]; return { v: { v: 2, itens: i.v, apagados: a.v }, st: i.st }; } }); } catch (e) { console.error(e); }
 function phAgendar() { clearTimeout(phTimer); phTimer = setTimeout(() => { try { phSync(); } catch (e) { console.warn('Histórico de pagamentos:', e); } }, 1200); }
 function phSync(op = {}) {                 // grava no histórico o que está lançado no banco agora
-  if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa' || phLeitor()) return { mudou: 0 };
+  if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa' || !phGrava()) return { mudou: 0 };      // v194
   const nv = typeof NUVEM !== 'undefined' ? NUVEM._n : null;
   if (nv && !nv.pronto && !op.forcar) { if (phTentou++ < 20) phTimer = setTimeout(() => phSync(), 3000); return { mudou: 0, esperando: true }; }   // espera os dados da nuvem chegarem
   const hoje = op.hoje || hojeISO(), eu = phEu(), atuais = new Map(), presentes = new Set();
@@ -17848,6 +18153,16 @@ function pnFecharModulos() {              // v125: Conciliação, Calendário e 
   try { if (typeof AGM !== 'undefined' && AGM.aberto) agSair(true); } catch (e) {}
   try { if (typeof EMM !== 'undefined' && EMM.aberto) emmSair(); } catch (e) {}
 }
+// v194: quem administra mudou o perfil desta pessoa agora: a página se refaz com as abas e as contas novas
+const pfAssin = () => { try { const id = EMPRESA.id, p = NUVEM.papelDe(id); return p === 'perfil' ? '{' + JSON.stringify(NUVEM.escopoDe(id) || {}) : p || ''; } catch (e) { return ''; } };
+const PF_ASSIN0 = pfAssin();
+addEventListener('nuvem:equipe', () => {
+  if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa') return;
+  const a = pfAssin(); if (a === PF_ASSIN0 || (a[0] !== '{' && PF_ASSIN0[0] !== '{')) return;
+  let t = 0; try { t = +sessionStorage.getItem('csd_pf_recarga') || 0; sessionStorage.setItem('csd_pf_recarga', String(Date.now())); } catch (e) {}
+  if (Date.now() - t < 15000) return;
+  toast('Seu acesso a esta empresa mudou: atualizando a página…'); setTimeout(() => location.reload(), 900);
+});
 // v125: a nuvem confirmou (ou mudou) o nível da pessoa: aplica na hora
 addEventListener('nuvem:equipe', () => {
   if (typeof EMPRESA === 'undefined' || EMPRESA.modo !== 'empresa') return;
@@ -18035,7 +18350,7 @@ function bolGravar(k, v, zip) {
   try { const t = JSON.stringify(v); localStorage.setItem(k, zip ? PH_Z + phZip(t) : t); return true; }
   catch (e) { toast('O navegador ficou sem espaço: o Boletim de Caixa não foi salvo.'); return false; }
 }
-const bolPode = () => { try { return typeof EMPRESA !== 'undefined' && EMPRESA.modo === 'empresa' && !phLeitor(); } catch (e) { return false; } };
+const bolPode = () => { try { return typeof EMPRESA !== 'undefined' && EMPRESA.modo === 'empresa' && pnEdita('boletim'); } catch (e) { return false; } };      // v194
 const bolSoEmitidos = () => pnSoPainel();          // Painel gerencial: só os boletins emitidos
 const bolEu = () => { try { const u = (typeof NUVEM !== 'undefined' && NUVEM.eu && NUVEM.eu()) || {}; return u.nome || u.email || ''; } catch (e) { return ''; } };
 const bolN = v => { if (typeof v === 'number') return isFinite(v) ? v : 0; const x = phNum(v); return isFinite(x) ? x : 0; };
@@ -19340,7 +19655,7 @@ function apGravar(k, v) {
   try { localStorage.setItem(k, JSON.stringify(v)); return true; }
   catch (e) { toast('O navegador ficou sem espaço: a Aprovação pendente não foi salva.'); return false; }
 }
-const apPode = () => { try { return bolPode() && !pnSoPainel(); } catch (e) { return false; } };      // muda o cadastro: quem edita na empresa
+const apPode = () => { try { return typeof EMPRESA !== 'undefined' && EMPRESA.modo === 'empresa' && pnEdita('aprovacao') && !pnSoPainel(); } catch (e) { return false; } };      // v194      // muda o cadastro: quem edita na empresa
 function apCad() {
   const c = apLer(AP_K.cad, null), o = c && typeof c === 'object' && !Array.isArray(c) ? c : {};
   if (!Array.isArray(o.pessoas)) o.pessoas = []; if (typeof o.msg !== 'string') o.msg = '';
