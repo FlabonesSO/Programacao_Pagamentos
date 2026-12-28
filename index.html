@@ -11579,21 +11579,24 @@ const XB = (() => {
   const L = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
   const serial = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 864e5 : null; };
   const bruto = (t, k) => (t.raw && t.raw[k] != null ? t.raw[k] : t[k]);
-  // colunas da Tabela1 (A..Y como o modelo + Num Bordero no fim) · estilos = índices do styles.xml do modelo
+  // colunas da Tabela1 · estilos = índices do styles.xml do modelo
+  // v192: sem Banco, Parcela, Tp, FILIAL, Primeiro Aprovador, Status, Dt Liber, REB (S/N)? e Porta-dor
+  // (largura = a da coluna; nas letras dos quadros de baixo — resumo e natureza em C..F, forma de pagamento e gráfico em I..L — vale a maior)
   const COLS = [
-    ['FORNECEDOR', t => t.cod], ['Loja', t => t.loja], ['Razao Social', t => bruto(t, 'razao')], ['Banco', t => t.banco], ['No. Titulo', t => t.titulo],
-    ['Parcela', t => bruto(t, 'parc')], ['Tp', t => bruto(t, 'tp')], ['FILIAL', t => t.filial], ['Data de Emissao', t => t.emissao, 'd'], ['Vencto Real', t => t.venc, 'd'],
-    ['Valor Original', t => (t.orig != null ? t.orig : t.valor), 'n'], ['VALOR PAGAR', t => t.valor, 'n'], ['Primeiro Aprovador', t => bruto(t, 'aprov1')], ['Status', t => bruto(t, 'status')],
-    ['Aprovador Final', t => bruto(t, 'aprov')], ['Dt Liber', t => t.dtLiber, 'd'], ['Incluido por', t => bruto(t, 'inc')], ['C.Custo Deb.', t => t.cc], ['REB (S/N)?', t => bruto(t, 'reb')],
-    ['Historico', t => bruto(t, 'hist')], ['Natureza', t => t.natCod], ['Desc Natureza', t => bruto(t, 'nat')], ['Porta-dor', t => bruto(t, 'portador')], ['C. de Custo', t => bruto(t, 'ccusto')],
-    ['CNPJ/CPF', t => t.doc], ['Num Bordero', t => t.numBordero], ['Forma de Pagamento', t => t.forma || 'A LANÇAR'], ['Observação', t => t.obs || '']];      // v182: Observação no fim
-  const NC = COLS.length, ULT = L(NC - 1), iVal = 11, iNat = 21, iForma = COLS.findIndex(c => c[0] === 'Forma de Pagamento');
+    ['FORNECEDOR', t => t.cod, '', 13.21875], ['Loja', t => t.loja, '', 7.21875], ['Razao Social', t => bruto(t, 'razao'), '', 63.6640625], ['No. Titulo', t => t.titulo, '', 13.21875],
+    ['Data de Emissao', t => t.emissao, 'd', 14.88671875], ['Vencto Real', t => t.venc, 'd', 14.88671875], ['Valor Original', t => (t.orig != null ? t.orig : t.valor), 'n', 14.88671875],
+    ['VALOR PAGAR', t => t.valor, 'n', 14.88671875], ['Aprovador Final', t => bruto(t, 'aprov'), '', 18.33203125], ['Incluido por', t => bruto(t, 'inc'), '', 15.33203125],
+    ['C.Custo Deb.', t => t.cc, '', 15.33203125], ['Historico', t => bruto(t, 'hist'), '', 34.6640625], ['Natureza', t => t.natCod, '', 11.21875], ['Desc Natureza', t => bruto(t, 'nat'), '', 33.77734375],
+    ['C. de Custo', t => bruto(t, 'ccusto'), '', 14.21875], ['CNPJ/CPF', t => t.doc, '', 18.6640625], ['Num Bordero', t => t.numBordero, '', 13.21875],
+    ['Forma de Pagamento', t => t.forma || 'A LANÇAR', '', 21.6640625], ['Observação', t => t.obs || '', '', 40]];      // v182: Observação no fim
+  const iCol = n => { const i = COLS.findIndex(c => c[0] === n); if (i < 0) throw new Error('coluna ' + n); return i; };
+  const NC = COLS.length, ULT = L(NC - 1), iVal = iCol('VALOR PAGAR'), iNat = iCol('Desc Natureza'), iForma = iCol('Forma de Pagamento');
   // v144: borda fina preta em todas as células do cabeçalho e dos títulos; a linha TOTAL só com a borda externa
   const S_HDR = COLS.map(() => 34);
   const S_DAT = COLS.map(c => (c[2] === 'd' ? 33 : c[2] === 'n' ? 32 : 31));
   const S_TOT = COLS.map((c, i) => (i === 0 ? 35 : i === NC - 1 ? 38 : i === iVal ? 37 : 36));
-  const LARG = [13.21875, 7.21875, 63.6640625, 14.88671875, 13.21875, 10.21875, 5.21875, 9.21875, 61.21875, 14.88671875, 10.77734375, 10.77734375, 23.6640625, 23.6640625,
-    18.33203125, 18.109375, 15.33203125, 15.33203125, 13.21875, 34.6640625, 11.21875, 33.77734375, 12.21875, 14.21875, 14.88671875, 13.21875, 21.6640625, 40];
+  const LARG_QUADRO = { 2: 63.6640625, 3: 14.88671875, 4: 13.21875, 5: 10.21875, 8: 30, 9: 14.88671875, 10: 10.77734375, 11: 10.77734375 };      // C..F e I..L
+  const LARG = COLS.map((c, i) => Math.max(c[3] || 12, LARG_QUADRO[i] || 0));
   const fd2 = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
   // itens: títulos (na ordem do relatório) · o: { data (ISO), conta, saldo, resgate, aplicacao }
@@ -11629,7 +11632,7 @@ const XB = (() => {
     row(r0, [cel(`C${r0}`, 24, `PROGRAMAÇÃO DE PAGAMENTOS - ${o.cod || 'CSD'}`), `<c r="D${r0}" s="24"/>`, `<c r="E${r0}" s="24"/>`]);
     row(r0 + 1, [cel(`C${r0 + 1}`, 25, 'RESUMO PAGAMENTOS'), `<c r="D${r0 + 1}" s="25"/>`, `<c r="E${r0 + 1}" s="25"/>`]);
     row(r0 + 2, [cel(`C${r0 + 2}`, 20, 'SANTANDER SALDO C/C'), `<c r="D${r0 + 2}" s="20"/>`, cel(`E${r0 + 2}`, 7, saldo, 'n')]);
-    row(r0 + 3, [cel(`C${r0 + 3}`, 20, 'TOTAL PAGAMENTOS'), `<c r="D${r0 + 3}" s="20"/>`, form(`E${r0 + 3}`, 7, `L${rT}`, total)]);
+    row(r0 + 3, [cel(`C${r0 + 3}`, 20, 'TOTAL PAGAMENTOS'), `<c r="D${r0 + 3}" s="20"/>`, form(`E${r0 + 3}`, 7, `${L(iVal)}${rT}`, total)]);      // v192: a coluna do VALOR PAGAR
     row(r0 + 4, [cel(`C${r0 + 4}`, 21, 'RESGATE SOLICITADO'), `<c r="D${r0 + 4}" s="21"/>`, cel(`E${r0 + 4}`, 7, resg, 'n')]);
     // v85: com aplicação, a linha vazia vira APLICAÇÃO SOLICITADA e entra no saldo final
     if (apl > 0.005) { row(r0 + 5, [cel(`C${r0 + 5}`, 21, 'APLICAÇÃO SOLICITADA'), `<c r="D${r0 + 5}" s="21"/>`, cel(`E${r0 + 5}`, 7, apl, 'n')]); merges.push(`C${r0 + 5}:D${r0 + 5}`); }
@@ -11637,7 +11640,7 @@ const XB = (() => {
     row(r0 + 6, [cel(`C${r0 + 6}`, 22, 'SALDO FINAL C/C'), `<c r="D${r0 + 6}" s="22"/>`, form(`E${r0 + 6}`, 9, `SUM(E${r0 + 4},E${r0 + 2})-E${r0 + 3}${apl > 0.005 ? `-E${r0 + 5}` : ''}`, saldo + resg - apl - total)]);
     merges.push(`C${r0}:E${r0}`, `C${r0 + 1}:E${r0 + 1}`, `C${r0 + 2}:D${r0 + 2}`, `C${r0 + 3}:D${r0 + 3}`, `C${r0 + 4}:D${r0 + 4}`, `C${r0 + 6}:D${r0 + 6}`);
     // TABELA DINÂMICA: Desc Natureza nas linhas (recolhida) com a Razão Social dentro · VALOR A PAGAR, PERCENTUAL e TÍTULOS
-    const iRaz = 2, iTit = 4, cmpTxt = (p, q) => p.localeCompare(q, 'pt-BR');
+    const iRaz = iCol('Razao Social'), iTit = iCol('No. Titulo'), cmpTxt = (p, q) => p.localeCompare(q, 'pt-BR');
     const valsCol = COLS.map(c => titulos.map(t => { const v = c[1](t); return v == null || v === '' ? null : v; }));
     const eixo = i => { const sh = [], pos = new Map(); valsCol[i].forEach(v => { const k = v == null ? null : String(v); if (!pos.has(k)) { pos.set(k, sh.length); sh.push(k); } }); return { sh, pos }; };
     const EX = { [iNat]: eixo(iNat), [iRaz]: eixo(iRaz) };
@@ -18699,6 +18702,16 @@ async function bolEmExcluir(k) {
 const BOL_ALIAS = { 'FORNECEDOR': ['FORNECEDOR', 'COD FORNECEDOR'], 'NO. TITULO': ['NO TITULO', 'N TITULO', 'TITULO'], 'TIPO': ['TIPO', 'TP'], 'VENCIMENTO': ['VENCIMENTO', 'VENCTO REAL'],
   'VALOR A PAGAR': ['VALOR A PAGAR', 'VALOR PAGAR', 'SALDO'], 'PORTADOR': ['PORTADOR', 'PORTA DOR'], 'NUM BORDERO': ['NUM BORDERO', 'NO BORDERO', 'N BORDERO', 'BORDERO'], 'C.CUSTO DEB.': ['C CUSTO DEB', 'CCUSTO DEB'],
   'DT LIBER': ['DT LIBER', 'DT LIBERACAO'] };
+function bolProjCompletar(rows) {          // v192: Parcela, Tipo e Filial pelo mesmo fornecedor + loja + número + valor (Contas a Pagar e Histórico)
+  const z = s => String(s ?? '').trim().toUpperCase().replace(/^0+(?=\d)/, ''), k = (cod, loja, tit, v) => [z(cod), z(loja), z(tit), cent(+v || 0).toFixed(2)].join('|'), M = new Map();
+  const add = (key, o) => { const L = M.get(key); if (L) { if (!L.some(x => x.parc === o.parc && x.tp === o.tp && x.fil === o.fil)) L.push(o); } else M.set(key, [o]); };
+  try { for (const t of (typeof CP !== 'undefined' && CP.titulos) || []) add(k(t.cod, t.loja, t.titulo, t.valor), { parc: t.parc || '', tp: t.tp || '', fil: t.filial || '' }); } catch (e) {}
+  try { for (const r of phTodos()) add(k(r.cod, r.loja, r.tit, r.valor), { parc: r.parc || '', tp: r.tp || '', fil: (r._r && Array.isArray(r._r.v) ? r._r.v[BI['FILIAL']] : '') || '' }); } catch (e) {}
+  let n = 0;
+  for (const v of rows) { const L = M.get(k(v[BI['FORNECEDOR']], v[BI['LOJA']], v[BI['NO. TITULO']], v[BI['VALOR A PAGAR']])); if (!L || L.length !== 1) continue;
+    v[BI['PARCELA']] = L[0].parc; v[BI['TIPO']] = L[0].tp; v[BI['FILIAL']] = L[0].fil; n++; }
+  return n;
+}
 async function bolProjLer(f) {
   const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
   for (const aba of wb.SheetNames) {
@@ -18721,6 +18734,7 @@ async function bolProjLer(f) {
         return String(v).trim(); }));
     }
     if (!out.length) continue;
+    if (ix['PARCELA'] < 0 && ix['TIPO'] < 0 && ix['FILIAL'] < 0) bolProjCompletar(out);      // v192: a base exportada sem essas colunas
     return { nome: f.name, aba, rows: out, lidos: ts.length };
   }
   return { nome: f.name, erro: 'não é o relatório do Contas a Pagar do Protheus' };
