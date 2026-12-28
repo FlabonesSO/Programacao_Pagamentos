@@ -10075,8 +10075,8 @@ function obsSelHtml(k, val, rot = 'Observação', o = {}) {
   const v = String(val || '').trim(), it = obsItem(v), auto = !!(o.auto && v), reg = String(o.reg || '').trim();
   const cls = 'obs-sel' + (v ? ' on' : '') + (v && obsAnexo(v) ? ' anx' : '') + (auto ? ' auto' : '');
   const r0 = String(rot).split(':')[0];      // v185: "Observação: FORNECEDOR" no leitor de tela; na lista, só "Observação"
-  const tit = auto ? `${v}: regime tributário do cadastro (aba Dados Bancários), porque a Observação estava em branco. Escolha outro item para trocar, ou “— sem observação” para deixar em branco.` : (v || r0);
-  const regGrupo = reg && !obsItem(reg) ? `<optgroup label="Do cadastro · regime tributário"><option value="${esc(reg)}"${v === reg ? ' selected' : ''}>${esc(reg)}</option></optgroup>` : '';      // v190
+  const tit = auto ? `${v}\n\nDa Observação do cadastro do fornecedor (aba Dados Bancários), porque a Observação estava em branco. Escolha outro item para trocar, ou “— sem observação” para deixar em branco.` : (v || r0);
+  const regGrupo = reg && !obsItem(reg) ? `<optgroup label="Do cadastro do fornecedor"><option value="${esc(reg)}"${v === reg ? ' selected' : ''}>${esc(reg)}</option></optgroup>` : '';      // v190
   return `<select class="${cls}" data-obs-sel="${esc(k)}" aria-label="${esc(rot)}${auto ? ' (do cadastro)' : ''}" title="${esc(tit)}"><option value=""${v ? '' : ' selected'}>${v ? '— sem observação' : esc(r0)}</option>`
     + regGrupo + (v && !it && v !== reg ? `<optgroup label="Texto anterior (fora da lista)"><option value="${esc(v)}" selected>${esc(v)}</option></optgroup>` : '') + obsOpcoes(it) + OBS_LISTA_OPS + '</select>';
 }
@@ -16042,9 +16042,13 @@ const DB_APELIDOS = [['BANCO DO BRASIL', '001'], ['BB', '001'], ['BANCO DO NORDE
   ['INTER', '077'], ['CAIXA', '104'], ['CEF', '104'], ['CRESOL', '133'], ['UNICRED', '136'], ['STONE', '197'], ['BTG', '208'], ['ORIGINAL', '212'], ['BRADESCO', '237'],
   ['NUBANK', '260'], ['NU PAGAMENTOS', '260'], ['PAGBANK', '290'], ['PAGSEGURO', '290'], ['MERCADO PAGO', '323'], ['C6', '336'], ['ITAU', '341'], ['PICPAY', '380'],
   ['SAFRA', '422'], ['PAN', '623'], ['BV', '655'], ['VOTORANTIM', '655'], ['DAYCOVAL', '707'], ['SICREDI', '748'], ['SICOOB', '756'], ['BANCOOB', '756']];
-const DB_CAMPOS = ['forn', 'doc', 'tipo', 'banco', 'ag', 'conta', 'tpc', 'pix', 'titular', 'obs'];
-const DB_NOME_CAMPO = { reg: 'Regime tributário', cat: 'Categoria', forn: 'Fornecedor', doc: 'CNPJ/CPF', tipo: 'Tipo pgto', banco: 'Banco', ag: 'Agência', conta: 'Conta', tpc: 'Tipo de conta', pix: 'Chave PIX', titular: 'Titular', obs: 'Observação', dados: 'Dados bancários' };
+const DB_CAMPOS = ['forn', 'cod', 'doc', 'tipo', 'banco', 'ag', 'conta', 'tpc', 'pix', 'titular', 'obs'];      // v191: cod = Código TOTVS
+const DB_NOME_CAMPO = { reg: 'Regime tributário', cod: 'Código TOTVS', cat: 'Categoria', forn: 'Fornecedor', doc: 'CNPJ/CPF', tipo: 'Tipo pgto', banco: 'Banco', ag: 'Agência', conta: 'Conta', tpc: 'Tipo de conta', pix: 'Chave PIX', titular: 'Titular', obs: 'Observação', dados: 'Dados bancários' };
 const dbDig = s => String(s ?? '').replace(/\D/g, '');
+/* v191 · Código TOTVS do fornecedor: "000123", "123" ou com a loja "000123-01" / "000123/01" */
+const dbCodK = s => { const c = String(s ?? '').trim().toUpperCase().replace(/\s+/g, ''); return /^\d+$/.test(c) ? String(+c) : c; };   // 000123 = 123
+function dbCodPartes(s) { const t = String(s ?? '').trim().toUpperCase().replace(/\s+/g, ''); if (!t) return null; const [cod, loja] = t.split(/[-\/.]/); return cod ? { cod, loja: loja || '' } : null; }
+const dbCodLimpo = s => { const p = dbCodPartes(s); return p ? p.cod + (p.loja ? '-' + p.loja : '') : ''; };
 /* v189 · Regime tributário: fica no começo da Observação do cadastro ("Regime tributário: Simples Nacional · …") */
 const DB_REGIMES = ['Simples Nacional', 'MEI', 'Lucro Presumido', 'Lucro Real', 'Imune ou isento', 'Pessoa física'];
 const DB_REG_RE = /^\s*Regime tribut[áa]rio:\s*([^·]*?)\s*(?:·\s*|$)/i;
@@ -16091,7 +16095,7 @@ const dbTpc = s => { const t = String(s ?? '').trim(), n = Core.norm(t); return 
 const naNuvem = () => { try { return typeof NUVEM !== 'undefined' && !!NUVEM.sessao(); } catch (e) { return false; } };   // v96
 function dbLinhaLimpa(o) {                // texto aparado, tipo em maiúsculas, banco com código e nome, CNPJ/CPF formatado
   const l = {}; for (const k of DB_CAMPOS) l[k] = String(o[k] ?? '').replace(/\s+/g, ' ').trim().slice(0, k === 'obs' ? 400 : 160);
-  l.tipo = l.tipo.toUpperCase(); l.banco = dbBancoCanon(l.banco); l.tpc = dbTpc(l.tpc);
+  l.tipo = l.tipo.toUpperCase(); l.banco = dbBancoCanon(l.banco); l.tpc = dbTpc(l.tpc); l.cod = dbCodLimpo(l.cod).slice(0, 24);
   l.forn = l.forn.toLocaleUpperCase('pt-BR'); l.titular = l.titular.toLocaleUpperCase('pt-BR');   // v95: nomes em maiúsculas, como no ERP
   if (/^\d{1,3}$/.test(l.ag)) l.ag = l.ag.padStart(4, '0');            // agência que o Excel guardou como número
   const d = dbDoc(l.doc); if (d && d.ok) l.doc = d.fmt;
@@ -16153,15 +16157,15 @@ function dbAchar(id) { for (const c of DB.cats) { const l = c.linhas.find(x => x
 function dbCasa(l, c, q) {
   if (!q) return true;
   const n = Core.norm(q), dq = dbDig(q);
-  if (n && Core.norm([l.forn, l.titular, l.doc, l.tipo, l.banco, l.ag, l.conta, l.pix, l.obs, c.nome].join(' ')).includes(n)) return true;
-  return dq.length >= 3 && [l.doc, l.ag, l.conta, l.pix].some(v => dbDig(v).includes(dq));
+  if (n && Core.norm([l.forn, l.cod, l.titular, l.doc, l.tipo, l.banco, l.ag, l.conta, l.pix, l.obs, c.nome].join(' ')).includes(n)) return true;
+  return dq.length >= 3 && [l.doc, l.ag, l.conta, l.pix, l.cod].some(v => dbDig(v).includes(dq));
 }
 const dbMascara = s => { const t = String(s ?? ''); return t.length > 4 ? '•••' + t.slice(-4) : t; };
 const dbTpcAbrev = t => t === 'Corrente' ? 'C/C' : t === 'Poupança' ? 'Poup.' : t === 'Pagamento' ? 'Conta pgto' : t ? esc(t) : 'Conta';
 const dbBancoCod = b => { const s = String(b || '').trim(), m = /^(\d{1,4})(?!\d)/.exec(s); return m ? m[1] : s; };      // v152: "341 · Itaú Unibanco" → "341"
 function dbTextoLinha(l) {                // tudo do fornecedor, uma informação por linha (para colar no e-mail ou no banco)
   const px = l.pix ? dbPix(l.pix) : null, d = l.doc ? dbDoc(l.doc) : null;
-  return [`Fornecedor: ${l.forn}`, l.doc && `${d && d.tipo === 'CPF' ? 'CPF' : 'CNPJ'}: ${d && d.ok ? d.fmt : l.doc}`, l.tipo && `Pagamento: ${l.tipo}`, l.banco && `Banco: ${dbBancoCod(l.banco)}`, l.ag && `Agência: ${l.ag}`,
+  return [`Fornecedor: ${l.forn}`, l.cod && `Código TOTVS: ${l.cod}`, l.doc && `${d && d.tipo === 'CPF' ? 'CPF' : 'CNPJ'}: ${d && d.ok ? d.fmt : l.doc}`, l.tipo && `Pagamento: ${l.tipo}`, l.banco && `Banco: ${dbBancoCod(l.banco)}`, l.ag && `Agência: ${l.ag}`,
     l.conta && `${l.tpc === 'Corrente' ? 'Conta corrente' : l.tpc === 'Poupança' ? 'Conta poupança' : l.tpc === 'Pagamento' ? 'Conta pagamento' : 'Conta'}: ${l.conta}`,
     px && `Chave PIX (${px.tipo}): ${l.pix}`, l.titular && `Titular: ${l.titular}`, l.obs && `Obs.: ${l.obs}`].filter(Boolean).join('\n');
 }
@@ -16189,24 +16193,28 @@ const dbNomeChave = s => Core.norm(s).replace(/\b(LTDA|ME|EPP|EIRELI|SLU|MEI|S A
 function dbIndice() {
   if (typeof DB === 'undefined' || !DB || !Array.isArray(DB.cats)) return null;
   if (DBIX && DBIX_REF === DB && DBIX_VER === DB_VER) return DBIX;
-  const doc = new Map(), nome = new Map(), nomeSemDoc = new Map(), add = (m, k, x) => { if (!k) return; const L = m.get(k); if (L) L.push(x); else m.set(k, [x]); };
+  const doc = new Map(), nome = new Map(), nomeSemDoc = new Map(), cod = new Map(), add = (m, k, x) => { if (!k) return; const L = m.get(k); if (L) L.push(x); else m.set(k, [x]); };
   for (const c of DB.cats) for (const l of c.linhas) {
-    const d = Core.docInfo(l.doc), k = dbNomeChave(l.forn), x = { c, l };
+    const d = Core.docInfo(l.doc), k = dbNomeChave(l.forn), x = { c, l }, cp = dbCodPartes(l.cod);
     if (d && d.num) add(doc, d.num, x); else add(nomeSemDoc, k, x);
     add(nome, k, x);
+    if (cp) add(cod, dbCodK(cp.cod), { ...x, loja: dbCodK(cp.loja) });      // v191
   }
-  DBIX = { doc, nome, nomeSemDoc }; DBIX_REF = DB; DBIX_VER = DB_VER; return DBIX;
+  DBIX = { doc, nome, nomeSemDoc, cod }; DBIX_REF = DB; DBIX_VER = DB_VER; return DBIX;
 }
-function dbObsPadraoCP(t) {               // v190: o regime tributário do cadastro do fornecedor (prefere o achado pelo CNPJ/CPF)
-  try { const m = dbDoTitulo(t); if (!m) return ''; const x = m.find(y => y.por === 'doc' && dbRegDe(y.l.obs)) || m.find(y => dbRegDe(y.l.obs)); return x ? dbRegDe(x.l.obs) : ''; }
+function dbObsPadraoCP(t) {               // v190/v191: a Observação do cadastro do fornecedor — o regime e o que foi escrito à mão
+  try { const m = dbDoTitulo(t); if (!m) return '';      // ordem: pelo CNPJ/CPF, pelo código TOTVS, pelo nome
+    const x = m.find(y => String(y.l.obs || '').trim()); if (!x) return '';
+    return [dbRegDe(x.l.obs), dbObsSemReg(x.l.obs)].filter(Boolean).join(' · ').slice(0, 400); }
   catch (e) { return ''; }                  // a aba Dados Bancários ainda não carregou
 }
 function dbDoTitulo(t) {                  // cadastros deste título na aba Dados Bancários: [{ c, l, por: 'doc' | 'nome' }] ou null
   const ix = dbIndice(); if (!ix || !t) return null;
   const d = Core.docInfo(t.doc), k = dbNomeChave(t.razao), vistos = new Set(), r = [];
   const pega = (L, por) => (L || []).forEach(x => { if (!vistos.has(x.l.id)) { vistos.add(x.l.id); r.push({ c: x.c, l: x.l, por }); } });
-  if (d && d.num) { pega(ix.doc.get(d.num), 'doc'); pega(ix.nomeSemDoc.get(k), 'nome'); }
-  else pega(ix.nome.get(k), 'nome');
+  const porCod = () => { const lj = dbCodK(t.loja); pega((ix.cod && ix.cod.get(dbCodK(t.cod)) || []).filter(x => !x.loja || x.loja === lj), 'cod'); };      // v191
+  if (d && d.num) { pega(ix.doc.get(d.num), 'doc'); porCod(); pega(ix.nomeSemDoc.get(k), 'nome'); }
+  else { porCod(); pega(ix.nome.get(k), 'nome'); }
   return r.length ? r : null;
 }
 const DB_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg>';
@@ -16240,7 +16248,7 @@ function dbVerDados(k, grupo) {
     const l = x.l, d = l.doc ? dbDoc(l.doc) : null, px = l.pix ? dbPix(l.pix) : null, al = dbAlertas(l), tk = Core.norm(l.tipo).split(' ')[0].toLowerCase();
     const rc = l.tpc === 'Corrente' ? 'Conta corrente' : l.tpc === 'Poupança' ? 'Conta poupança' : l.tpc === 'Pagamento' ? 'Conta pagamento' : 'Conta';
     return `<section class="dbv-b${al.length ? ' conf' : ''}" aria-label="Cadastro: ${esc(x.c.nome)}">
-      <div class="dbv-cat"><span>${esc(x.c.nome)}</span><span class="meta">${x.por === 'doc' ? 'pelo CNPJ/CPF' : 'pelo nome'}</span></div>
+      <div class="dbv-cat"><span>${esc(x.c.nome)}</span><span class="meta">${x.por === 'doc' ? 'pelo CNPJ/CPF' : x.por === 'cod' ? 'pelo código TOTVS' : 'pelo nome'}</span></div>
       ${x.por === 'nome' ? '<p class="dbv-aviso">Relacionado pelo nome (o título ou o cadastro está sem CNPJ/CPF): confira antes de pagar.</p>' : ''}
       ${al.length ? `<div class="db-als">${al.map(z => `<span>⚠ ${esc(z)}</span>`).join('')}</div>` : ''}
       <dl class="dbv-dl">
@@ -16318,7 +16326,7 @@ function dbLinhaHtml(l, al) {
     l.titular ? `<div class="meta">Titular: ${esc(l.titular)}</div>` : ''].join('') || '<span class="meta">—</span>';
   const tk = Core.norm(l.tipo).split(' ')[0].toLowerCase();
   return `<tr data-db-l="${esc(l.id)}"${al.length ? ' class="db-x"' : ''}>
-    <td class="forn"><div class="who">${esc(l.forn)}</div>${al.length ? `<div class="db-als">${al.map(x => `<span>⚠ ${esc(x)}</span>`).join('')}</div>` : ''}</td>
+    <td class="forn"><div class="who">${esc(l.forn)}</div>${l.cod ? `<div class="meta db-cod">Cód. TOTVS ${v(l.cod, 'código TOTVS')}</div>` : ''}${al.length ? `<div class="db-als">${al.map(x => `<span>⚠ ${esc(x)}</span>`).join('')}</div>` : ''}</td>
     <td class="db-doc">${d ? v(l.doc, d.tipo === 'CPF' ? 'CPF' : 'CNPJ', d.ok ? d.fmt : l.doc) : '<span class="meta">—</span>'}</td>
     <td>${l.tipo ? `<span class="db-tp t-${esc(tk)}">${esc(l.tipo)}</span>` : '<span class="meta">—</span>'}</td>
     <td class="db-dd">${dados}</td>
@@ -16414,8 +16422,9 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
         <label class="fl db-s2">Categoria de negócio<select class="sel" name="cat">${DB.cats.map(c => `<option value="${esc(c.id)}"${c.id === cat0 ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}<option value="__nova"${cat0 === '__nova' ? ' selected' : ''}>+ Nova categoria…</option></select></label>
         <label class="fl db-s2" data-db-nova${cat0 === '__nova' ? '' : ' hidden'}>Nome da nova categoria<input class="search" name="catNova" maxlength="80" placeholder="Ex.: Aluguel de Apartamento"></label>
         ${inp('forn', 'Fornecedor', l.forn, 'maxlength="160" placeholder="Razão social ou nome"', ' db-s2')}
+        <label class="fl">Código TOTVS<input class="search" name="cod" value="${esc(l.cod || '')}" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ex.: 000123 ou 000123-01 (com a loja)"><span class="db-hint" data-db-hint="cod" aria-live="polite"></span></label>
         <label class="fl">CNPJ/CPF<input class="search" name="doc" value="${esc(l.doc || '')}" maxlength="20" inputmode="numeric" placeholder="00.000.000/0000-00"><span class="db-hint" data-db-hint="doc" aria-live="polite"></span></label>
-        ${inp('tipo', 'Tipo de pagamento', l.tipo, 'list="dbTiposDl" maxlength="40" placeholder="PIX, TED, BOLETO…"')}
+        ${inp('tipo', 'Tipo de pagamento', l.tipo, 'list="dbTiposDl" maxlength="40" placeholder="PIX, TED, BOLETO…"', ' db-s2')}
       </div>
       <fieldset class="db-fs"><legend>Conta bancária</legend><div class="db-grid">
         <label class="fl db-s2">Banco<input class="search" name="banco" value="${esc(l.banco || '')}" list="dbBancosDl" maxlength="80" placeholder="Código ou nome: 341, Itaú…"><span class="db-hint" data-db-hint="banco" aria-live="polite"></span></label>
@@ -16450,10 +16459,24 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
   const pixDica = () => { const p = dbPix(el.pix.value); if (!p) return dica('pix', '');
     dica('pix', p.ok ? `✓ Chave ${esc(p.tipo)}: ${esc(p.fmt)}${p.tipo === 'CNPJ' || p.tipo === 'CPF' ? (dbDig(el.pix.value) === dbDig(el.doc.value) ? ' (mesmo do fornecedor)' : '') : ''}` : (p.tipo === 'chave' ? '⚠ Formato não reconhecido: confira a chave' : `⚠ ${esc(p.tipo)} inválido`), p.ok ? 'ok' : 'bad'); };
   const bancoDica = () => { const b = dbBancoCanon(el.banco.value); dica('banco', b && b !== el.banco.value.trim() ? `→ ${esc(b)}` : ''); };
-  docDica(); pixDica();
+  const codAchar = () => { const p = dbCodPartes(el.cod.value); if (!p) return null; const k = dbCodK(p.cod), lj = dbCodK(p.loja);
+    return (typeof CP !== 'undefined' && CP.titulos || []).find(t => dbCodK(t.cod) === k && (!lj || dbCodK(t.loja) === lj)) || null; };
+  const codDica = () => {                 // v191: o fornecedor do Contas a Pagar com este código (e se outro cadastro já usa)
+    const p = dbCodPartes(el.cod.value); if (!p) return dica('cod', '');
+    const k = dbCodK(p.cod), lj = dbCodK(p.loja), T = codAchar();
+    const outros = []; for (const c of DB.cats) for (const x of c.linhas) { const q = dbCodPartes(x.cod); if ((!ach || x.id !== ach.l.id) && q && dbCodK(q.cod) === k && (!q.loja || !lj || dbCodK(q.loja) === lj)) outros.push(`${c.nome}: ${x.forn}`); }
+    const di = T ? Core.docInfo(T.doc) : null, falta = T && (Core.norm(T.razao) !== Core.norm(el.forn.value) || (di && dbDig(el.doc.value) !== di.num));
+    dica('cod', (T ? `✓ No Contas a Pagar: ${esc(T.razao)}${di ? ' · ' + esc(di.fmt) : ''}${falta ? ` <button type="button" class="lk" data-db-cod-usar>usar nome${di ? ' e CNPJ/CPF' : ''}</button>` : ''}` : 'Não está no Contas a Pagar importado agora.')
+      + (outros.length ? `<br>Já cadastrado em ${esc(outros.slice(0, 2).join(' · '))}${outros.length > 2 ? '…' : ''}` : ''), outros.length ? 'warn' : T ? 'ok' : '');
+    return T;
+  };
+  docDica(); pixDica(); codDica();
   const novaCat = () => { const nv = el.cat.value === '__nova'; form.querySelector('[data-db-nova]').hidden = !nv; return nv; };
   el.cat.addEventListener('change', () => { if (novaCat()) el.catNova.focus(); });
   el.doc.addEventListener('input', docDica); el.forn.addEventListener('input', docDica); el.pix.addEventListener('input', pixDica); el.banco.addEventListener('input', bancoDica);
+  el.cod.addEventListener('input', codDica);
+  el.cod.addEventListener('blur', () => {      // v191: "4" vira "000004" quando o Contas a Pagar tem o código (fica como no TOTVS)
+    const p = dbCodPartes(el.cod.value), T = p && codAchar(); el.cod.value = T ? T.cod + (p.loja ? '-' + (dbCodK(p.loja) === dbCodK(T.loja) ? T.loja : p.loja) : '') : dbCodLimpo(el.cod.value); });
   el.reg.addEventListener('change', () => { el.obs.value = dbObsComReg(el.obs.value, el.reg.value).slice(0, 400); });      // v189: o regime vai para a Observação
   el.obs.addEventListener('input', () => { const r = dbRegDe(el.obs.value); if (r !== el.reg.value) { el.reg.innerHTML = dbRegOps(r); } });
   el.doc.addEventListener('blur', () => { const d = dbDoc(el.doc.value); if (d && d.ok) el.doc.value = d.fmt; });
@@ -16466,6 +16489,7 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
     if (e.target.closest('[data-db-x]')) { fundo._fechar(); return; }
     if (e.target.closest('[data-db-outro]')) { outroPedido = true; form.requestSubmit(); return; }
     const u = e.target.closest('[data-db-usar]'); if (u) { el.forn.value = u.dataset.dbUsar; docDica(); el.forn.focus(); return; }
+    if (e.target.closest('[data-db-cod-usar]')) { const T = codAchar(); if (T) { el.forn.value = String(T.razao || '').toLocaleUpperCase('pt-BR'); const di = Core.docInfo(T.doc); if (di) el.doc.value = di.fmt; docDica(); codDica(); el.forn.focus(); } return; }      // v191
     if (e.target.closest('[data-db-ed-del]')) { fundo._fechar(); dbExcluir(ach.l.id); }
   });
   form.addEventListener('submit', e => {
@@ -16546,11 +16570,11 @@ function dbExportar() {
   for (const c of DB.cats) {
     if (!c.linhas.length) rows.push({ 'CATEGORIA': c.nome });
     for (const l of c.linhas.slice().sort((a, b) => a.forn.localeCompare(b.forn, 'pt-BR'))) { const px = l.pix ? dbPix(l.pix) : null, quando = l.alt || l.em;
-      rows.push({ 'CATEGORIA': c.nome, 'FORNECEDOR': l.forn, 'CNPJ/CPF': l.doc, 'TIPO PGTO': l.tipo, 'BANCO': l.banco, 'AGENCIA': l.ag, 'CONTA': l.conta, 'TIPO DE CONTA': l.tpc,
+      rows.push({ 'CATEGORIA': c.nome, 'FORNECEDOR': l.forn, 'CODIGO TOTVS': l.cod || '', 'CNPJ/CPF': l.doc, 'TIPO PGTO': l.tipo, 'BANCO': l.banco, 'AGENCIA': l.ag, 'CONTA': l.conta, 'TIPO DE CONTA': l.tpc,
         'CHAVE PIX': l.pix, 'TIPO DA CHAVE PIX': px ? px.tipo : '', 'TITULAR': l.titular, 'OBSERVACAO': l.obs, 'ATUALIZADO EM': quando ? fd(String(quando).slice(0, 10)) : '' }); }
   }
   const wb = XW.utils.book_new();
-  XW.utils.book_append_sheet(wb, Object.assign(folhaF(rows, [26, 40, 20, 18, 26, 9, 16, 13, 36, 12, 30, 40, 13], 'Sem dados bancários'), { item: ['fornecedor', 'fornecedores'] }), 'DADOS_BANCARIOS');
+  XW.utils.book_append_sheet(wb, Object.assign(folhaF(rows, [26, 40, 14, 20, 18, 26, 9, 16, 13, 36, 12, 30, 40, 13], 'Sem dados bancários'), { item: ['fornecedor', 'fornecedores'] }), 'DADOS_BANCARIOS');
   const nome = `DADOS_BANCARIOS_${hojeISO().replace(/-/g, '')}.xlsx`; XW.writeFile(wb, nome, { sub: [xfEmpresa(), 'todos os bancos'].filter(Boolean).join(' · ') });
   const n = dbConta(DB); toast(`Exportado: ${nome} (${plural(n.lin, 'fornecedor', 'fornecedores')} em ${plural(n.cats, 'categoria')})`);
 }
@@ -16559,7 +16583,8 @@ const DB_CAB = [['cat', /^(CATEGORIA|CATEGORIA DE NEGOCIO|CATEGORIA NEGOCIO|GRUP
   ['banco', /^(BANCO|BCO|COD BANCO|CODIGO DO BANCO|CODIGO BANCO|INSTITUICAO|INSTITUICAO FINANCEIRA)$/], ['ag', /^(AGENCIA|AG|AGENCIA DV|AGENCIA COM DIGITO)$/],
   ['conta', /^(CONTA|CONTA CORRENTE|CONTA DV|CONTA COM DIGITO|C C|CC|NUMERO DA CONTA|N CONTA|NO CONTA|N DA CONTA)$/], ['tpc', /^(TIPO DE CONTA|TIPO CONTA)$/],
   ['pix', /^(PIX|CHAVE PIX|CHAVE|CHAVE DO PIX)$/], ['tpix', /^(TIPO DA CHAVE PIX|TIPO CHAVE PIX|TIPO DA CHAVE)$/], ['titular', /^(TITULAR|FAVORECIDO|TITULAR DA CONTA|NOME DO TITULAR)$/],
-  ['obs', /^(OBSERVACAO|OBSERVACOES|OBS|NOTA|NOTAS)$/], ['reg', /^(REGIME|REGIME TRIBUTARIO|REGIME DE TRIBUTACAO|TRIBUTACAO|ENQUADRAMENTO|ENQUADRAMENTO TRIBUTARIO)$/], ['dados', /^(DADOS|DADOS BANCARIOS|DADOS DA CONTA|CONTA BANCARIA|DADOS PARA PAGAMENTO)$/], ['alt', /^(ATUALIZADO EM|ALTERADO EM)$/]];
+  ['obs', /^(OBSERVACAO|OBSERVACOES|OBS|NOTA|NOTAS)$/], ['reg', /^(REGIME|REGIME TRIBUTARIO|REGIME DE TRIBUTACAO|TRIBUTACAO|ENQUADRAMENTO|ENQUADRAMENTO TRIBUTARIO)$/],
+  ['cod', /^(CODIGO TOTVS|COD TOTVS|CODIGO PROTHEUS|COD PROTHEUS|CODIGO DO FORNECEDOR|COD FORNECEDOR|CODIGO FORNECEDOR|COD DO FORNECEDOR|CODIGO ERP|COD ERP|CODIGO|COD)$/], ['dados', /^(DADOS|DADOS BANCARIOS|DADOS DA CONTA|CONTA BANCARIA|DADOS PARA PAGAMENTO)$/], ['alt', /^(ATUALIZADO EM|ALTERADO EM)$/]];
 const DB_ORDEM = ['forn', 'doc', 'tipo', 'banco', 'ag', 'conta', 'pix', 'obs'];
 function dbSplit(l, sep) {                // separa as colunas respeitando aspas ("a;b")
   const out = []; let cur = '', q = false;
