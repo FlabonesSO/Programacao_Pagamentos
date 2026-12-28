@@ -2919,6 +2919,8 @@ button.pn-kpi:hover{border-color:var(--brand-2)}
 #tab-cp table.cp td.forn:has(.selx):has(.rmf){height:64px}
 /* v188 · coluna Excluir no fim */
 table.cp th.exc-th{text-align:center;width:56px;white-space:nowrap}
+#tab-cp .selbar select.obs-sel{width:auto;min-width:200px;max-width:none}
+.db-reg{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:11.5px;font-weight:650;color:var(--text);white-space:nowrap;margin:0 4px 2px 0}
 table.cp td.exc{text-align:center;width:56px;padding:2px 2px!important;vertical-align:top}
 table.cp td.exc .rmx{width:30px;height:30px;font-size:19px;display:inline-grid;place-items:center;border:1px solid transparent}
 table.cp td.exc .rmx:hover{border-color:var(--bad-line)}
@@ -9474,6 +9476,7 @@ function cpSelAtualizar() {
   const n = CP.sel.size; bar.hidden = !n; if (!n) { bar.innerHTML = ''; return; }
   const v = AN.filter(a => CP.sel.has(a.t.key)).reduce((s, a) => s + a.t.valor, 0);
   bar.innerHTML = `<b>${plural(n, 'título selecionado', 'títulos selecionados')}</b><span class="num">${fmt(v)}</span>
+    <button type="button" class="btn sm imp" data-sel-copiar title="Copia os títulos selecionados numa tabela (com o total) para colar no e-mail com Ctrl+V">Copiar p/ e-mail</button>
     <select class="tp" id="cpSelTipo" aria-label="Tipo pgto para os selecionados"><option value="">Tipo pgto para todos…</option>${cpOpcoes('__').replace('<option value="">—</option>', '<option value="__limpar">— limpar Tipo pgto</option>')}</select>
     <select class="obs-sel" id="cpSelObs" aria-label="Observação para os selecionados"><option value="">Observação para todos…</option>${obsOpcoes(null)}<option value="__limpar">— limpar Observação</option><optgroup label="Lista"><option value="__novo">+ Incluir novo item…</option></optgroup></select>
     <button class="btn sm ana-b" data-sel-ana title="Separa os selecionados na tabela Em análise (agrupados por fornecedor)">Em análise</button><button class="btn sm aguard-b" data-sel-aguard>Aguardando retorno</button><button class="btn sm danger-o" data-excl-sel>Excluir selecionados</button><button class="btn sm ghost" data-sel-limpar>Limpar seleção</button>`;
@@ -10370,6 +10373,15 @@ function gselIndeterminado() {
     all.indeterminate = n > 0 && n < itens.length; }
   anaIndeterminado();
 }
+// v189: os títulos marcados na tabela da programação, na ordem da tela
+function selItens() { const ord = new Map(CP.vis.map((k, i) => [k, i])); return AN.filter(a => CP.sel.has(a.t.key) && naTabela(a)).sort((x, y) => (ord.has(x.t.key) ? ord.get(x.t.key) : 1e9) - (ord.has(y.t.key) ? ord.get(y.t.key) : 1e9)); }
+async function copiarSelecionados() {
+  const p = selItens(); if (!p.length) return toast('Marque os títulos no quadradinho para copiar.');
+  const tot = p.reduce((s, a) => s + a.t.valor, 0), comObs = p.some(a => a.obs);
+  const { html, texto } = comObs ? tabelaEmail(p, tot, COLS_EMAIL.concat(['OBSERVACAO']), a => linhaEmail(a).concat([a.obs || ''])) : tabelaEmail(p, tot);
+  const ok = await copiarHtml(html, texto); if (ok === null) return;   // foi para o Outlook
+  toast(ok ? `${plural(p.length, 'título copiado', 'títulos copiados')} (${fmt(tot)}): cole no e-mail com Ctrl+V` : 'Não consegui copiar aqui.');
+}
 async function gselCopiar(g) {
   const base = g === 'aguard' ? aguardOrdem() : pendDe(g);
   const p = base.filter(a => CP.gsel[g].has(a.t.key)); if (!p.length) return;
@@ -11043,6 +11055,7 @@ async function copiarHtml(html, texto) {
    (X-Unsent: 1): aberto com dois cliques, o Outlook mostra o e-mail pronto, com a tabela, para revisar e enviar. */
 let EM_ALVO = null;
 const EM_TIPOS = {
+  sel: { nome: 'Títulos selecionados', assunto: 'Títulos da programação de pagamentos', abre: 'Prezados,\n\nSeguem os títulos abaixo.' },      // v189
   pend: { nome: 'Pendências de aprovação', assunto: 'Pendências de aprovação', abre: 'Prezados,\n\nSeguem os títulos com pendência de aprovação no ERP TOTVS. Peço, por gentileza, a aprovação para seguirmos com a programação de pagamento.' },
   pendpr: { nome: 'Pendências de aprovação · PR', assunto: 'Pendências de aprovação - PR', abre: 'Prezados,\n\nSeguem os títulos PR com pendência de aprovação no ERP TOTVS. Peço, por gentileza, a aprovação para seguirmos com a programação de pagamento.' },
   aguard: { nome: 'Aguardando retorno', assunto: 'Títulos aguardando retorno', abre: 'Prezados,\n\nSeguem os títulos que estão aguardando retorno para entrar na programação de pagamento. Peço, por gentileza, o retorno.' },
@@ -11105,9 +11118,10 @@ function emComNome(lista) {              // e-mail do contato sai com o nome: "N
     const n = emNome(c); return (/^[\x20-\x7e]*$/.test(n) ? `"${n.replace(/"/g, '')}"` : emCabecalho(n)) + ` <${c.email}>`; }).join(', ');
 }
 const EM_ICO = '<svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>';
-const EM_SEL = '[data-reidi-copiar],[data-cp-copiar],[data-anx-copiar],[data-gsel-copiar],[data-aguard-copiar],[data-pr-copiar],[data-sd-pedido],[data-qt-copiar],[data-pa-copiar],[data-pa-cobranca],[data-fx-copiar="pa"],[data-pa-pop-mail],[data-cobrar]';
+const EM_SEL = '[data-sel-copiar],[data-reidi-copiar],[data-cp-copiar],[data-anx-copiar],[data-gsel-copiar],[data-aguard-copiar],[data-pr-copiar],[data-sd-pedido],[data-qt-copiar],[data-pa-copiar],[data-pa-cobranca],[data-fx-copiar="pa"],[data-pa-pop-mail],[data-cobrar]';
 function emTipoDe(b) {
   const d = b.dataset;
+  if ('selCopiar' in d) return 'sel';      // v189
   if ('cpCopiar' in d) return d.cpCopiar === 'pendpr' ? 'pendpr' : 'pend';
   if (d.gselCopiar) return d.gselCopiar === 'aguard' ? 'aguard' : d.gselCopiar === 'pendpr' ? 'pendpr' : 'pend';
   if ('reidiCopiar' in d) return 'reidi';
@@ -15280,6 +15294,7 @@ document.addEventListener('click', e => {
   if (e.target.matches && e.target.matches('input.selx')) return;   // o 'change' trata; não ordena a coluna
   const xr = e.target.closest('[data-excluir]'); if (xr) { excluirTitulos([xr.dataset.excluir]); return; }
   if (e.target.closest('[data-excl-sel]')) { excluirTitulos([...CP.sel]); return; }
+  if (e.target.closest('[data-sel-copiar]')) { copiarSelecionados(); return; }      // v189
   if (e.target.closest('[data-sel-limpar]')) { CP.sel.clear(); $('#cpTbody').innerHTML = cpLinhasHtml(); cpSelAtualizar(); return; }
   const rst = e.target.closest('[data-restaurar]'); if (rst) { restaurarTitulos([rst.dataset.restaurar]); return; }
   if (e.target.closest('[data-restaurar-todos]')) { restaurarTitulos((CP.titulos || []).filter(t => excluido(t) && !exclMotivo(t)).map(t => t.key)); return; }
@@ -16021,8 +16036,24 @@ const DB_APELIDOS = [['BANCO DO BRASIL', '001'], ['BB', '001'], ['BANCO DO NORDE
   ['NUBANK', '260'], ['NU PAGAMENTOS', '260'], ['PAGBANK', '290'], ['PAGSEGURO', '290'], ['MERCADO PAGO', '323'], ['C6', '336'], ['ITAU', '341'], ['PICPAY', '380'],
   ['SAFRA', '422'], ['PAN', '623'], ['BV', '655'], ['VOTORANTIM', '655'], ['DAYCOVAL', '707'], ['SICREDI', '748'], ['SICOOB', '756'], ['BANCOOB', '756']];
 const DB_CAMPOS = ['forn', 'doc', 'tipo', 'banco', 'ag', 'conta', 'tpc', 'pix', 'titular', 'obs'];
-const DB_NOME_CAMPO = { cat: 'Categoria', forn: 'Fornecedor', doc: 'CNPJ/CPF', tipo: 'Tipo pgto', banco: 'Banco', ag: 'Agência', conta: 'Conta', tpc: 'Tipo de conta', pix: 'Chave PIX', titular: 'Titular', obs: 'Observação', dados: 'Dados bancários' };
+const DB_NOME_CAMPO = { reg: 'Regime tributário', cat: 'Categoria', forn: 'Fornecedor', doc: 'CNPJ/CPF', tipo: 'Tipo pgto', banco: 'Banco', ag: 'Agência', conta: 'Conta', tpc: 'Tipo de conta', pix: 'Chave PIX', titular: 'Titular', obs: 'Observação', dados: 'Dados bancários' };
 const dbDig = s => String(s ?? '').replace(/\D/g, '');
+/* v189 · Regime tributário: fica no começo da Observação do cadastro ("Regime tributário: Simples Nacional · …") */
+const DB_REGIMES = ['Simples Nacional', 'MEI', 'Lucro Presumido', 'Lucro Real', 'Imune ou isento', 'Pessoa física'];
+const DB_REG_RE = /^\s*Regime tribut[áa]rio:\s*([^·]*?)\s*(?:·\s*|$)/i;
+function dbRegCanon(t) {                  // "simples", "SN", "lucro presumido", "MEI"… → o nome da lista; outro texto fica como veio
+  const v = String(t ?? '').replace(/\s+/g, ' ').trim(), n = Core.norm(v); if (!n) return '';
+  if (/^SN$|\bSIMPLES\b/.test(n)) return 'Simples Nacional';
+  if (/\bMEI\b|MICRO ?EMPREENDEDOR/.test(n)) return 'MEI';
+  if (/PRESUMIDO/.test(n)) return 'Lucro Presumido';
+  if (/^(LUCRO )?REAL$/.test(n)) return 'Lucro Real';
+  if (/IMUNE|ISENT/.test(n)) return 'Imune ou isento';
+  if (/^(PF|PESSOA FISICA)$/.test(n)) return 'Pessoa física';
+  return v.slice(0, 40);
+}
+const dbRegDe = obs => { const m = DB_REG_RE.exec(String(obs || '')); return m ? m[1].trim() : ''; };
+const dbObsSemReg = obs => String(obs || '').replace(DB_REG_RE, '').trim();
+const dbObsComReg = (obs, reg) => { const r = String(reg || '').trim(), resto = dbObsSemReg(obs); return r ? `Regime tributário: ${r}${resto ? ' · ' + resto : ''}` : resto; };
 const dbNovoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function dbBancoCanon(txt) {              // "341", "341 - ITAU", "Itaú" → "341 · Itaú Unibanco"; banco que não está na lista fica como foi digitado
   const t = String(txt ?? '').trim(); if (!t) return '';
@@ -16279,7 +16310,7 @@ function dbLinhaHtml(l, al) {
     <td class="db-doc">${d ? v(l.doc, d.tipo === 'CPF' ? 'CPF' : 'CNPJ', d.ok ? d.fmt : l.doc) : '<span class="meta">—</span>'}</td>
     <td>${l.tipo ? `<span class="db-tp t-${esc(tk)}">${esc(l.tipo)}</span>` : '<span class="meta">—</span>'}</td>
     <td class="db-dd">${dados}</td>
-    <td class="db-obs">${esc(l.obs)}</td>
+    <td class="db-obs">${dbRegDe(l.obs) ? `<span class="db-reg" title="Regime tributário">${esc(dbRegDe(l.obs))}</span>${dbObsSemReg(l.obs) ? ' ' + esc(dbObsSemReg(l.obs)) : ''}` : esc(l.obs)}</td>
     <td class="r db-ac"><button type="button" class="btn sm" data-db-copiar="${esc(l.id)}" title="Copiar todos os dados deste fornecedor">Copiar</button><button type="button" class="btn sm" data-db-editar="${esc(l.id)}">Editar</button><button type="button" class="btn sm ghost db-del" data-db-del="${esc(l.id)}" aria-label="Excluir ${esc(l.forn)}" title="Excluir">×</button></td></tr>`;
 }
 function dbTabelaHtml(an) {
@@ -16355,6 +16386,11 @@ function dbCatJanela(id) {                // nova categoria ou renomear
     const b = document.querySelector(`[data-db-cat="${CSS.escape(alvo.id)}"] [data-db-novo]`); if (b) { b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); }
   });
 }
+function dbRegOps(atual) {               // v189: as opções do Regime tributário (um texto fora da lista aparece também)
+  const a = String(atual || ''), fora = a && !DB_REGIMES.includes(a);
+  return `<option value=""${a ? '' : ' selected'}>— não informado</option>` + DB_REGIMES.map(r => `<option${r === a ? ' selected' : ''}>${esc(r)}</option>`).join('')
+    + (fora ? `<option value="${esc(a)}" selected>${esc(a)} (como está na Observação)</option>` : '');
+}
 function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou editar
   const ach = lid ? dbAchar(lid) : null; if (lid && !ach) return;
   const l = ach ? ach.l : {}, cat0 = ach ? ach.c.id : ((catId && DB.cats.some(c => c.id === catId) && catId) || (DB.cats[0] && DB.cats[0].id) || '__nova');
@@ -16380,6 +16416,7 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
       </fieldset>
       <div class="db-grid">
         ${inp('titular', 'Titular da conta (se não for o fornecedor)', l.titular, 'maxlength="160"', ' db-s2')}
+        <label class="fl db-s2">Regime tributário<select class="sel" name="reg" aria-describedby="dbRegH">${dbRegOps(dbRegDe(l.obs))}</select><span class="db-hint" id="dbRegH">Vai para o começo da Observação.</span></label>
         <label class="fl db-s2">Observação<textarea class="search" name="obs" rows="2" maxlength="400">${esc(l.obs || '')}</textarea></label>
       </div>
       <p class="db-err" role="alert" hidden></p>
@@ -16405,6 +16442,8 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
   const novaCat = () => { const nv = el.cat.value === '__nova'; form.querySelector('[data-db-nova]').hidden = !nv; return nv; };
   el.cat.addEventListener('change', () => { if (novaCat()) el.catNova.focus(); });
   el.doc.addEventListener('input', docDica); el.forn.addEventListener('input', docDica); el.pix.addEventListener('input', pixDica); el.banco.addEventListener('input', bancoDica);
+  el.reg.addEventListener('change', () => { el.obs.value = dbObsComReg(el.obs.value, el.reg.value).slice(0, 400); });      // v189: o regime vai para a Observação
+  el.obs.addEventListener('input', () => { const r = dbRegDe(el.obs.value); if (r !== el.reg.value) { el.reg.innerHTML = dbRegOps(r); } });
   el.doc.addEventListener('blur', () => { const d = dbDoc(el.doc.value); if (d && d.ok) el.doc.value = d.fmt; });
   el.tipo.addEventListener('blur', () => { el.tipo.value = el.tipo.value.replace(/\s+/g, ' ').trim().toUpperCase(); });
   for (const n of ['forn', 'titular']) el[n].addEventListener('blur', () => { el[n].value = el[n].value.toLocaleUpperCase('pt-BR'); });
@@ -16508,7 +16547,7 @@ const DB_CAB = [['cat', /^(CATEGORIA|CATEGORIA DE NEGOCIO|CATEGORIA NEGOCIO|GRUP
   ['banco', /^(BANCO|BCO|COD BANCO|CODIGO DO BANCO|CODIGO BANCO|INSTITUICAO|INSTITUICAO FINANCEIRA)$/], ['ag', /^(AGENCIA|AG|AGENCIA DV|AGENCIA COM DIGITO)$/],
   ['conta', /^(CONTA|CONTA CORRENTE|CONTA DV|CONTA COM DIGITO|C C|CC|NUMERO DA CONTA|N CONTA|NO CONTA|N DA CONTA)$/], ['tpc', /^(TIPO DE CONTA|TIPO CONTA)$/],
   ['pix', /^(PIX|CHAVE PIX|CHAVE|CHAVE DO PIX)$/], ['tpix', /^(TIPO DA CHAVE PIX|TIPO CHAVE PIX|TIPO DA CHAVE)$/], ['titular', /^(TITULAR|FAVORECIDO|TITULAR DA CONTA|NOME DO TITULAR)$/],
-  ['obs', /^(OBSERVACAO|OBSERVACOES|OBS|NOTA|NOTAS)$/], ['dados', /^(DADOS|DADOS BANCARIOS|DADOS DA CONTA|CONTA BANCARIA|DADOS PARA PAGAMENTO)$/], ['alt', /^(ATUALIZADO EM|ALTERADO EM)$/]];
+  ['obs', /^(OBSERVACAO|OBSERVACOES|OBS|NOTA|NOTAS)$/], ['reg', /^(REGIME|REGIME TRIBUTARIO|REGIME DE TRIBUTACAO|TRIBUTACAO|ENQUADRAMENTO|ENQUADRAMENTO TRIBUTARIO)$/], ['dados', /^(DADOS|DADOS BANCARIOS|DADOS DA CONTA|CONTA BANCARIA|DADOS PARA PAGAMENTO)$/], ['alt', /^(ATUALIZADO EM|ALTERADO EM)$/]];
 const DB_ORDEM = ['forn', 'doc', 'tipo', 'banco', 'ag', 'conta', 'pix', 'obs'];
 function dbSplit(l, sep) {                // separa as colunas respeitando aspas ("a;b")
   const out = []; let cur = '', q = false;
@@ -16539,7 +16578,9 @@ function dbLinhasDe(aoa) {                // tabela (linhas × colunas) → { li
   const m0 = L[0].map(h => { const n = Core.norm(h), f = DB_CAB.find(([, re]) => re.test(n)); return f ? f[0] : null; });
   const cab = new Set(m0.filter(Boolean)).size >= 2 || (m0.includes('forn') && L.length > 1 && new Set(m0.filter(Boolean)).size >= 1 && L[0].length === 1);
   const mapa = cab ? m0 : L[0].map((_, i) => DB_ORDEM[i] || null), corpo = cab ? L.slice(1) : L;
-  const linhas = corpo.map(r => { const o = {}; mapa.forEach((k, i) => { if (k && r[i] && !o[k]) o[k] = r[i]; }); if (o.dados) { Object.assign(o, dbParseDados(o.dados, o)); delete o.dados; } return o; });
+  const linhas = corpo.map(r => { const o = {}; mapa.forEach((k, i) => { if (k && r[i] && !o[k]) o[k] = r[i]; }); if (o.dados) { Object.assign(o, dbParseDados(o.dados, o)); delete o.dados; }
+    if (o.reg) { o.obs = dbObsComReg(o.obs || '', dbRegCanon(o.reg)); delete o.reg; }      // v189
+    return o; });
   return { linhas, cols: [...new Set(mapa.filter(k => k && DB_NOME_CAMPO[k]))], cab };
 }
 function dbPlano(linhas, catPadrao) {     // o que a importação vai fazer
