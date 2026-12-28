@@ -3769,6 +3769,28 @@ tr:hover .aj-e,.aj-e.on,.aj-e:focus-visible{opacity:1}
 .aj-e.on{border-color:var(--brand-2);background:color-mix(in srgb,var(--brand-2) 8%,var(--surface))}
 /* v159b: Editar ao lado de Excluir no Histórico */
 .ph-ac{white-space:nowrap}.ph-ac .btn+.btn{margin-left:6px}
+/* v193 · Lançamentos em banco e Histórico cabem na tela: letra menor, texto em até 2 linhas, números numa linha */
+.pn-lt-w .pn-lt.pn-fit{font-size:11.5px;width:100%;table-layout:auto}
+.pn-lt-w .pn-lt.pn-fit :is(th,td){padding:5px 5px;white-space:normal}
+.pn-lt-w .pn-lt.pn-fit th{font-size:9.5px;letter-spacing:.03em;line-height:1.25;vertical-align:bottom}
+.pn-lt-w .pn-lt.pn-fit .pn-ord{white-space:normal;text-align:left;line-height:1.25}
+.pn-lt-w .pn-lt.pn-fit th.r .pn-ord{text-align:right}
+.pn-lt-w .pn-lt.pn-fit td:is(.num,.r,.tpc,.ph-ckc,.ph-ac){white-space:nowrap}
+.pn-lt-w .pn-lt.pn-fit td:is(.pn-forn,.pn-nat,.pn-h,.pn-obs,.pn-ap,.pn-fm){min-width:0;max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+.pn-lt-w .pn-lt.pn-fit td.pn-forn{min-width:84px}
+.pn-lt-w .pn-lt.pn-fit td:is(.pn-h,.pn-obs){min-width:68px}
+.pn-lt-w .pn-lt.pn-fit td.pn-nat{min-width:66px}
+.pn-lt-w .pn-lt.pn-fit td.pn-fm{min-width:70px}
+.pn-lt-w .pn-lt.pn-fit td.pn-ap{overflow-wrap:break-word;min-width:64px}
+.pn-fit .pn-c2{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pn-lt-w .pn-lt.pn-fit td small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-lt-w .pn-lt.pn-fit td.pn-val{font-size:11.5px}
+.pn-lt-w .pn-lt.pn-fit .tpb{font-size:10px;padding:1px 5px;min-width:26px}
+.pn-lt-w .pn-lt.pn-fit td.ph-ac .btn.sm{padding:2px 6px;font-size:11px;min-height:0}
+.pn-lt-w .pn-lt.pn-fit td.ph-ac .btn+.btn{margin-left:4px}
+.pn-lt-w .pn-lt.pn-fit td.pn-obs.pn-obsa{font-style:italic;color:var(--muted)}
+.pn-lt-w .ph-t.pn-fit tr.ph-g th{font-size:12px;padding:7px 8px}
+.pn-lt-w .ph-t.pn-fit th.ph-ckc,.pn-lt-w .ph-t.pn-fit td.ph-ckc{width:24px;padding-left:6px;padding-right:2px}
 .ph-ed{color:var(--brand-2)}.ph-ed:hover{border-color:var(--brand-2)}
 .ph-t .pn-val .aj-b{justify-content:flex-end}
 /* v159d: pagamento parcial no ajuste do valor */
@@ -16960,7 +16982,12 @@ function pnLancTodos() {
 const PN_LCOLS = [['data', 'Pagamento', x => x.a.venc || ''], ['banco', 'Banco', x => pnSigla(x.b)], ['forn', 'Fornecedor', x => x.a.t.razao || ''],
   ['tit', 'Título', x => String(x.a.t.titulo || '') + (x.a.t.parc ? '/' + x.a.t.parc : '')], ['valor', 'Valor', x => +x.a.t.valor || 0, 'r'], ['tp', 'Tipo', x => x.a.t.tp || ''],
   ['forma', 'Forma pgto', x => (x.a.tipo ? pnForma(x.a.tipo) : '')], ['bord', 'Borderô', x => String(x.a.t.numBordero || '')], ['aprov', 'Aprovador final', x => x.a.t.aprov || ''],
-  ['hist', 'Histórico', x => x.a.t.hist || ''], ['nat', 'Natureza', x => x.a.t.nat || ''], ['cc', 'C. Custos', x => String(x.a.t.cc ?? '').trim()]];
+  ['hist', 'Histórico', x => x.a.t.hist || ''], ['nat', 'Natureza', x => x.a.t.nat || ''], ['cc', 'C. Custos', x => String(x.a.t.cc ?? '').trim()], ['obs', 'Observação', x => x.a.obs || '']];      // v193: + Observação
+/* v193: texto de célula em até 2 linhas (o inteiro fica no title da célula); as colunas de texto dividem o espaço que sobra */
+const pnC2 = t => `<span class="pn-c2">${t}</span>`;
+const pnQb = t => t.replace(/([._/])(?=\S)/g, '$1<wbr>');      // quebra no ponto, sublinhado e barra (HUMBERTO.<wbr>FILHO)
+const pnCg = L => '<colgroup>' + L.map(w => `<col${w ? ` style="width:${w}%"` : ''}>`).join('') + '</colgroup>';
+const PN_LCG = pnCg([0, 0, 16, 0, 0, 0, 6.5, 0, 8, 13, 12, 0, 13]);
 const PN_LCOL = Object.fromEntries(PN_LCOLS.map(c => [c[0], c]));
 const pnCol = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
 function pnLancOrdenar(R, f) {
@@ -16975,7 +17002,7 @@ function pnLancHtml() {
   if (!PN_LCOL[f.campo]) f.campo = 'data';
   const formas = [...new Set(T.map(x => x.a.tipo || ''))].sort();
   const R = T.filter(x => (!f.de || (x.a.venc && x.a.venc >= f.de)) && (!f.ate || (x.a.venc && x.a.venc <= f.ate)) && (!f.banco || x.b.id === f.banco) && (!f.forma || (x.a.tipo || '') === f.forma)
-    && (!qn || Core.norm([x.a.t.razao, x.a.t.titulo, x.a.t.hist, x.a.t.numBordero, x.a.t.cod, x.a.t.aprov, x.a.t.nat, x.a.t.natCod, x.a.t.cc].join(' ')).includes(qn)));
+    && (!qn || Core.norm([x.a.t.razao, x.a.t.titulo, x.a.t.hist, x.a.t.numBordero, x.a.t.cod, x.a.t.aprov, x.a.t.nat, x.a.t.natCod, x.a.t.cc, x.a.obs].join(' ')).includes(qn)));
   pnLancOrdenar(R, f);      // v147: qualquer coluna (v109: data ou valor)
   const tot = pnSoma(R.map(x => x.a)), porForma = formas.map(k => { const X = R.filter(x => (x.a.tipo || '') === k); return { k, n: X.length, v: pnSoma(X.map(x => x.a)) }; }).filter(x => x.n);
   const POR = f.por || Math.max(1, R.length), pags = Math.max(1, Math.ceil(R.length / POR)); f.pag = Math.min(Math.max(1, f.pag), pags);
@@ -16988,7 +17015,7 @@ function pnLancHtml() {
       ${bancos}
       <label>Pagamento de<input type="date" data-pn-lf="de" value="${esc(f.de)}"></label><label>até<input type="date" data-pn-lf="ate" value="${esc(f.ate)}"></label>
       <label>Forma de pagamento<select data-pn-lf="forma"><option value="">Todas</option>${formas.map(k => `<option value="${esc(k)}"${f.forma === k ? ' selected' : ''}>${esc(pnForma(k))}</option>`).join('')}</select></label>
-      <label class="pn-fq">Buscar<input type="search" data-pn-lf="q" value="${esc(f.q)}" placeholder="Fornecedor, título, aprovador, natureza, C. custos…" autocomplete="off"></label>
+      <label class="pn-fq">Buscar<input type="search" data-pn-lf="q" value="${esc(f.q)}" placeholder="Fornecedor, título, aprovador, natureza, observação…" autocomplete="off"></label>
       ${pnQf('data-pn-lf-limpar', (f.de || f.ate ? 1 : 0) + pnTem(f.banco) + pnTem(f.forma) + pnTem(f.q))}
     </div>`;
   const kpis = `<section class="pn-tots" aria-label="Totais dos títulos filtrados">
@@ -17000,12 +17027,13 @@ function pnLancHtml() {
       <div class="pn-fb pn-fb-l"><span id="pnPorRot">Mostrar por página</span><div class="pn-seg" role="group" aria-labelledby="pnPorRot">${PN_PORES.map(n => `<button type="button" class="pn-chip${f.por === n ? ' on' : ''}" data-pn-por="${n}" aria-pressed="${f.por === n}">${n ? n : 'Todos'}</button>`).join('')}</div></div></div>`;
   const thOrd = ([k, t, , cls]) => { const on = f.campo === k, dir = f.ordem === 'asc' ? 'ascending' : 'descending';      // v147: todas as colunas ordenam
     return `<th scope="col"${cls ? ` class="${cls}"` : ''} aria-sort="${on ? dir : 'none'}"><button type="button" class="pn-ord${on ? ' on' : ''}" data-pn-ord="${k}" title="Ordenar por ${t.toLowerCase()}${on ? ` (agora ${f.ordem === 'asc' ? 'crescente' : 'decrescente'}; clique para inverter)` : ''}">${t} <span aria-hidden="true">${on ? (f.ordem === 'asc' ? '↑' : '↓') : '↕'}</span><span class="pn-sr">(ordenar por ${t.toLowerCase()})</span></button></th>`; };
-  const tabela = `${mostra}<div class="pn-tw pn-lt-w"><table class="pn-lt"><caption class="pn-sr">Títulos lançados no banco</caption><thead><tr>
+  const tabela = `${mostra}<div class="pn-tw pn-lt-w"><table class="pn-lt pn-fit pn-lfit"><caption class="pn-sr">Títulos lançados no banco</caption>${PN_LCG}<thead><tr>
       ${PN_LCOLS.map(thOrd).join('')}</tr></thead>
-    <tbody>${V.length ? V.map(({ a, b }) => `<tr><td class="num">${a.venc ? fd(a.venc) : '—'}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(a.t.razao || '')}">${esc(a.t.razao || '')}</td><td class="num">${esc(a.t.titulo || '')}${a.t.parc ? '/' + esc(a.t.parc) : ''}</td><td class="r num pn-val">${fmt(a.t.valor)}</td><td>${esc(a.t.tp || '')}</td>
-      <td>${esc(pnForma(a.tipo))}</td><td class="num">${esc(a.t.numBordero || '')}</td><td class="pn-ap">${esc(a.t.aprov || '')}</td><td class="pn-h" title="${esc(a.t.hist || '')}">${esc(a.t.hist || '')}</td>
-      <td class="pn-nat" title="${esc([a.t.nat, a.t.natCod].filter(Boolean).join(' · '))}">${esc(a.t.nat || '')}${a.t.natCod ? ` <small class="num">${esc(a.t.natCod)}</small>` : ''}</td><td class="num">${esc(String(a.t.cc ?? '').trim())}</td></tr>`).join('')
-      : '<tr><td colspan="12" class="pn-vazio">Nenhum título com esses filtros.</td></tr>'}</tbody></table></div>
+    <tbody>${V.length ? V.map(({ a, b }) => `<tr><td class="num">${a.venc ? fd(a.venc) : '—'}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(a.t.razao || '')}">${pnC2(esc(a.t.razao || ''))}</td><td class="num">${esc(a.t.titulo || '')}${a.t.parc ? '/' + esc(a.t.parc) : ''}</td><td class="r num pn-val">${fmt(a.t.valor)}</td><td>${esc(a.t.tp || '')}</td>
+      <td class="pn-fm">${esc(pnForma(a.tipo))}</td><td class="num">${esc(a.t.numBordero || '')}</td><td class="pn-ap" title="${esc(a.t.aprov || '')}">${pnC2(pnQb(esc(a.t.aprov || '')))}</td><td class="pn-h" title="${esc(a.t.hist || '')}">${pnC2(pnQb(esc(a.t.hist || '')))}</td>
+      <td class="pn-nat" title="${esc([a.t.nat, a.t.natCod].filter(Boolean).join(' · '))}">${pnC2(esc(a.t.nat || ''))}${a.t.natCod ? `<small class="num">${esc(a.t.natCod)}</small>` : ''}</td><td class="num">${esc(String(a.t.cc ?? '').trim())}</td>
+      <td class="pn-obs${a.obsAuto ? ' pn-obsa' : ''}" title="${esc(a.obs || '')}${a.obsAuto ? esc(' (do cadastro do fornecedor)') : ''}">${a.obs ? pnC2(esc(a.obs)) : '<span class="meta">—</span>'}</td></tr>`).join('')
+      : '<tr><td colspan="13" class="pn-vazio">Nenhum título com esses filtros.</td></tr>'}</tbody></table></div>
     ${pags > 1 ? `<nav class="pn-pag" aria-label="Páginas"><span>${R.length ? `${(f.pag - 1) * POR + 1}–${Math.min(f.pag * POR, R.length)} de ${R.length}` : '0 títulos'}</span>
       <button type="button" class="btn sm" data-pn-pag="-1"${f.pag <= 1 ? ' disabled' : ''}>Anterior</button><span>Página ${f.pag} de ${pags}</span><button type="button" class="btn sm" data-pn-pag="1"${f.pag >= pags ? ' disabled' : ''}>Próxima</button></nav>` : ''}`;
   return `<div class="pn-lanc">${cab}${filtros}${kpis}${tabela}</div>`;
@@ -17175,7 +17203,7 @@ function phV(r) {                           // registro guardado → campos da t
   const g = c => r.v[PH_I[c]] ?? '';
   return { id: r.id, b: r.b, k: r.k, pag: r.pag, exc: r.exc, reg: r.reg, por: r.por, marcado: r.marcado, aj: r.aj, _r: r, razao: g('RAZAO SOCIAL'), cod: String(g('FORNECEDOR')), loja: String(g('LOJA')), doc: g('CNPJ/CPF'),
     tp: g('TIPO'), tit: String(g('NO. TITULO')), parc: String(g('PARCELA')), valor: +g('VALOR A PAGAR') || 0, venc: g('VENCTO ORIGINAL'), forma: g('TIPO PGTO'), bord: String(g('NUM BORDERO')), nat: g('DESC NATUREZA'),
-    natCod: String(g('NATUREZA')), cc: String(g('C.CUSTO DEB.')), aprov: g('APROVADOR FINAL'), hist: g('HISTORICO') };
+    natCod: String(g('NATUREZA')), cc: String(g('C.CUSTO DEB.')), aprov: g('APROVADOR FINAL'), hist: g('HISTORICO'), obs: String(g('OBSERVAÇÃO') || '') };      // v193: + obs
 }
 function phLinhaXls(r) {                    // a linha do Excel, com as colunas da exportação do Contas a Pagar
   const v = r.v || PH_COLS.map(c => ({ FORNECEDOR: r.cod, LOJA: r.loja, 'RAZAO SOCIAL': r.razao, 'NO. TITULO': r.tit, PARCELA: r.parc, TIPO: r.tp, VENCIMENTO: r.pag, 'VENCTO ORIGINAL': r.venc, 'VALOR A PAGAR': r.valor,
@@ -17321,7 +17349,7 @@ function phPeriodo(f) {
 const PH_TCOLS = [['pag', 'Pagamento', r => r.pag || ''], ['banco', 'Banco', r => pnSigla(phBanco(r.b))], ['forn', 'Fornecedor', r => r.razao || ''],
   ['tit', 'Título', r => String(r.tit || '') + (r.parc ? '/' + r.parc : '')], ['tp', 'Tipo', r => String(r.tp || '')], ['valor', 'Valor', r => +r.valor || 0, 'r'], ['venc', 'Vencimento', r => r.venc || ''],
   ['forma', 'Forma pgto', r => (r.forma ? pnForma(r.forma) : '')], ['bord', 'Borderô', r => String(r.bord || '')], ['nat', 'Natureza', r => r.nat || ''],
-  ['cc', 'C. Custos', r => String(r.cc ?? '').trim()], ['hist', 'Histórico', r => r.hist || '']];
+  ['cc', 'C. Custos', r => String(r.cc ?? '').trim()], ['hist', 'Histórico', r => r.hist || ''], ['obs', 'Observação', r => r.obs || '']];      // v193: + Observação
 const PH_TCOL = Object.fromEntries(PH_TCOLS.map(c => [c[0], c]));
 const PH_VOPS = [['eq', 'iguais a'], ['entre', 'entre'], ['ge', 'a partir de'], ['le', 'até']];
 const phNum = s => { let x = String(s ?? '').replace(/R\$|\s/g, ''); if (!x) return NaN;            // 2.682,17 · 2682,17 · 2682.17 · 2.682 (mil)
@@ -17350,7 +17378,7 @@ function phFiltrar(f) {
   const [de, ate] = phPeriodo(f), q = Core.norm(f.q || '');
   return phOrdenar(phTodos().filter(r => (!f.banco || r.b === f.banco) && (!de || r.pag >= de) && (!ate || r.pag <= ate)
     && (!f.tp || String(r.tp || '').trim().toUpperCase() === f.tp)
-    && (!q || Core.norm([r.razao, r.doc, r.cod, r.tit, r.tp, r.bord, r.nat, r.natCod, r.cc, r.aprov, r.hist, r.forma].join(' ')).includes(q))
+    && (!q || Core.norm([r.razao, r.doc, r.cod, r.tit, r.tp, r.bord, r.nat, r.natCod, r.cc, r.aprov, r.hist, r.forma, r.obs].join(' ')).includes(q))
     && phVPassa(f, r.valor)), f);
 }
 const phBanco = id => cbmBancos().find(b => b.id === id) || { id, nome: id, cod: id };
@@ -17373,7 +17401,7 @@ function pnHistHtml() {
         return `<span class="ph-dt"><button type="button" class="ph-dtb${v ? ' on' : ''}" data-ph-abre="${k}" aria-label="${rot}: ${v ? fd(v) : 'escolher a data'}">${PH_IC}<span>${rot}${v ? ' ' + fd(v) : ''}</span></button><input type="date" class="ph-dti" data-ph-f="${k}" value="${esc(v)}" tabindex="-1" aria-hidden="true"></span>`; }).join('')}
         ${f.per === 'livre' && (f.de || f.ate) ? '<button type="button" class="ph-dtx" data-ph-limpa aria-label="Tirar o período">×</button>' : ''}</div></div>
       <label>Tipo<select data-ph-tp><option value="">Todos os tipos</option>${tipos.map(t => `<option value="${esc(t)}"${f.tp === t ? ' selected' : ''}>${esc(t)} · ${todos.filter(r => String(r.tp || '').trim().toUpperCase() === t).length}</option>`).join('')}</select></label>
-      <label class="pn-fq">Buscar<input type="search" data-ph-f="q" value="${esc(f.q)}" placeholder="Fornecedor, CNPJ, título, tipo, borderô, natureza…" autocomplete="off"></label>
+      <label class="pn-fq">Buscar<input type="search" data-ph-f="q" value="${esc(f.q)}" placeholder="Fornecedor, CNPJ, título, tipo, natureza, observação…" autocomplete="off"></label>
       ${pnQf('data-ph-limpar-tudo', pnTem(f.banco) + (f.per !== '90' ? 1 : 0) + pnTem(f.q) + pnTem(f.tp) + (phVAtivo(f) ? 1 : 0))}
       ${phVAtivo(f) ? `<div class="pn-fb ph-vf"><span id="phVRot">Valor</span><div class="pn-seg" role="group" aria-labelledby="phVRot"><button type="button" class="pn-chip on" data-phv-abre>${esc(phVTxt(f))}</button><button type="button" class="pn-chip ph-vx" data-phv-tira aria-label="Tirar o filtro de valor">×</button></div></div>` : ''}
     </div>`;      // v149
@@ -17381,7 +17409,7 @@ function pnHistHtml() {
   const tots = `<section class="pn-tots" aria-label="Totais do histórico filtrado"><div><span>Lançado no banco</span><b class="num">${fmt(tot)}</b></div><div><span>Títulos</span><b class="num">${R.length}</b></div><div><span>Datas de pagamento</span><b class="num">${new Set(R.map(r => r.pag)).size}</b></div>${phSelTile(todos)}</section>`;
   if (!todos.length) return `<div class="pn-an ph">${cab}<div class="pn-vazio-g"><p>O histórico começa agora: cada título marcado como lançado no banco na Programação (Tipo pgto Boleto, TED, Pix, Guia, Folha ou Lançado no banco) entra aqui e fica guardado, mesmo depois de importar o relatório da semana seguinte.</p><button type="button" class="btn imp" data-pn-prog>Acessar Programação Operacional de Pagamentos</button>${leitor ? '' : '<button type="button" class="btn" data-ph-imp>Importar programações anteriores</button><input type="file" id="phArq" accept=".xlsx,.xlsm,.xls" multiple hidden>'}</div></div>`;
   if (!PH_TCOL[f.campo]) f.campo = 'pag';
-  const ncol = 14, grupo = f.campo === 'pag';      // v149: + coluna Pagamento; agrupa por dia só na ordem de Pagamento
+  const ncol = 15, grupo = f.campo === 'pag';      // v193: + Observação      // v149: + coluna Pagamento; agrupa por dia só na ordem de Pagamento
   const linhas = [];
   let dAtual = null;
   for (const r of V) {
@@ -17390,9 +17418,10 @@ function pnHistHtml() {
       linhas.push(`<tr class="ph-g"><th scope="rowgroup" colspan="${ncol}"><input type="checkbox" class="ph-ck" data-ph-gsel="${esc(dAtual)}"${gTodos ? ' checked' : ''}${gAlg && !gTodos ? ' aria-checked="mixed" data-meio' : ''} aria-label="Marcar os ${GV.length} pagamentos de ${esc(pnDataTxt(dAtual))}"><span class="ph-gd">${esc(pnDataTxt(dAtual))}</span><span class="ph-gt num">${plural(G.length, 'título')} · ${fmt(cent(G.reduce((s, x) => s + x.valor, 0)))}</span>${dAtual > hojeISO() ? '<span class="pill ph-ab">a pagar</span>' : ''}</th></tr>`); }
     const b = phBanco(r.b), ac = leitor ? '' : `<button type="button" class="btn sm ghost ph-ed" data-ph-ed="${esc(r.id)}" aria-label="${esc(`Editar o pagamento: ${r.razao} título ${r.tit}`)}" title="Editar o pagamento: valor pago (acréscimo, decréscimo ou parcial) e natureza">Editar</button><button type="button" class="btn sm ghost ph-x" data-ph-exc="${esc(r.id)}" aria-label="${esc(`Excluir do histórico: ${r.razao} título ${r.tit}`)}">Excluir</button>`;      // v159b: Editar ao lado de Excluir
     const on = PN.hsel.has(r.id), tp = String(r.tp || '').trim();
-    linhas.push(`<tr${on ? ' class="sel"' : ''}><td class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel="${esc(r.id)}"${on ? ' checked' : ''} aria-label="${esc(`Marcar para somar: ${r.razao} título ${r.tit} ${fmt(r.valor)}`)}"></td><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${esc(r.razao)}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
-      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="tpc">${tp ? `<span class="tpb" data-tp="${esc(tp)}">${esc(tp)}</span>` : '<span class="meta">—</span>'}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td>${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
-      <td class="pn-nat" title="${esc(r.natCod ? r.natCod + ' · ' : '')}${esc(r.nat)}${r._r && r._r.natTr ? esc(` (trocada no Histórico; no Protheus: ${r._r.natTr.orig || 'em branco'})`) : ''}">${esc(r.nat || '—')}${r._r && r._r.natTr ? ' <span class="ph-ntr" aria-label="natureza trocada no Histórico">trocada</span>' : ''}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${esc(r.hist || '—')}</td>
+    linhas.push(`<tr${on ? ' class="sel"' : ''}><td class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel="${esc(r.id)}"${on ? ' checked' : ''} aria-label="${esc(`Marcar para somar: ${r.razao} título ${r.tit} ${fmt(r.valor)}`)}"></td><td class="num ph-pg${r.pag > hojeISO() ? ' ph-pgab" title="A pagar' : ''}">${fd(r.pag)}</td><td>${esc(pnSigla(b))}</td><td class="pn-forn" title="${esc(r.razao)}">${pnC2(esc(r.razao))}<small class="num">${esc([r.cod + (r.loja ? '-' + r.loja : ''), r.doc].filter(Boolean).join(' · '))}</small></td>
+      <td class="num">${esc(r.tit)}${r.parc ? '/' + esc(r.parc) : ''}</td><td class="tpc">${tp ? `<span class="tpb" data-tp="${esc(tp)}">${esc(tp)}</span>` : '<span class="meta">—</span>'}</td><td class="r num pn-val">${fmt(r.valor)}${phAjTag(r)}</td><td class="num">${r.venc ? fd(r.venc) : '—'}</td><td class="pn-fm">${esc(pnForma(r.forma))}</td><td class="num">${esc(r.bord || '—')}</td>
+      <td class="pn-nat" title="${esc(r.natCod ? r.natCod + ' · ' : '')}${esc(r.nat)}${r._r && r._r.natTr ? esc(` (trocada no Histórico; no Protheus: ${r._r.natTr.orig || 'em branco'})`) : ''}">${pnC2(esc(r.nat || '—'))}${r._r && r._r.natTr ? ' <span class="ph-ntr" aria-label="natureza trocada no Histórico">trocada</span>' : ''}</td><td class="num">${esc(r.cc || '—')}</td><td class="pn-h" title="${esc(r.hist)}">${pnC2(pnQb(esc(r.hist || '—')))}</td>
+      <td class="pn-obs" title="${esc(r.obs)}">${r.obs ? pnC2(esc(r.obs)) : '<span class="meta">—</span>'}</td>
       <td class="ph-ac">${ac}</td></tr>`);
   }
   const va = phVAtivo(f);
@@ -17401,7 +17430,7 @@ function pnHistHtml() {
     const fil = k === 'valor' ? `<button type="button" class="ph-vfb${va ? ' on' : ''}" data-phv-abre aria-haspopup="dialog" aria-expanded="false" aria-label="Filtrar pelo valor${va ? ': ' + esc(phVTxt(f)) : ''}" title="${va ? 'Filtro de valor: ' + esc(phVTxt(f)) : 'Filtrar pelo valor'}">${PH_FUNIL}</button>` : '';
     return `<th scope="col"${cls ? ` class="${cls}"` : ''} aria-sort="${on ? dir : 'none'}">${fil}${ord}</th>`; };
   const vTodos = V.length && V.every(r => PN.hsel.has(r.id)), vAlg = V.some(r => PN.hsel.has(r.id));
-  const tabela = R.length ? `<div class="pn-tw pn-lt-w ph-w"><table class="pn-lt ph-t"><caption class="pn-sr">Histórico de pagamentos lançados no banco</caption><thead><tr>
+  const tabela = R.length ? `<div class="pn-tw pn-lt-w ph-w"><table class="pn-lt ph-t pn-fit pn-hfit"><caption class="pn-sr">Histórico de pagamentos lançados no banco</caption>${pnCg([0, 0, 0, 15, 0, 0, 0, 0, 6.5, 0, 11, 0, 13, 13, 0])}<thead><tr>
       <th scope="col" class="ph-ckc"><input type="checkbox" class="ph-ck" data-ph-sel-todos${vTodos ? ' checked' : ''}${vAlg && !vTodos ? ' aria-checked="mixed" data-meio' : ''} aria-label="Marcar todos os ${V.length} pagamentos da lista" title="Marcar todos da lista"></th>${PH_TCOLS.map(th).join('')}<th scope="col"><span class="pn-sr">Ação</span></th></tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>${R.length > PH_MAX ? `<p class="ph-cap">Mostrando ${grupo && f.ordem === 'desc' ? `os ${PH_MAX} mais recentes` : `os primeiros ${PH_MAX}, na ordem escolhida,`} de ${R.length}. Use o período, o valor ou a busca para ver os outros.</p>` : ''}`
     : `<div class="pn-vazio-g"><p>Nenhum pagamento lançado neste filtro.</p>${va ? '<button type="button" class="btn sm" data-phv-tira>Tirar o filtro de valor</button>' : ''}</div>`;
