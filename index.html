@@ -2376,6 +2376,7 @@ table.cp.db-t tr.db-x td:first-child{box-shadow:inset 3px 0 0 var(--warn),1px 0 
 select.obs-sel{font:inherit;font-size:12px;padding:5px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);width:100%;min-width:150px;max-width:210px;cursor:pointer}
 select.obs-sel.on{color:var(--text);font-weight:600}
 select.obs-sel.anx{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn);font-weight:700}
+select.obs-sel.auto{border-style:dashed;border-color:color-mix(in srgb,var(--brand-2) 55%,var(--line));color:var(--text);font-weight:500;font-style:italic;background:color-mix(in srgb,var(--brand-2) 5%,var(--surface))}
 select.obs-sel:focus{outline:2px solid var(--brand-2);outline-offset:0}
 select.obs-sel option,select.obs-sel optgroup{color:var(--text);background:var(--surface);font-weight:500}
 .selbar select.obs-sel{width:auto;min-width:200px;max-width:none}
@@ -6941,11 +6942,14 @@ const Core = (() => {
       let tipo = mk.tipo !== undefined ? tipoCanon(mk.tipo) : (t.tipoPgto ? normTipoPgto(t.tipoPgto) : viaPortador ? LANC_PORTADOR : '');
       let manual = mk.prest;                                   // 'sim' = movido à mão · 'nao' = devolvido à mão
       if (tipo === PREST_AD) { tipo = ''; if (!manual) manual = 'sim'; }
-      const obs = mk.obs !== undefined ? mk.obs : (t.obs || '');
+      const obs0 = mk.obs !== undefined ? mk.obs : (t.obs || '');
       const auto = !!m && !exc;                                    // critério que bate e nenhuma exceção
       const prestacao = manual === 'sim' || (auto && manual !== 'nao');
       const lancado = !prestacao && TIPOS_LANCADO.includes(tipo), naoPagar = !prestacao && tipo === NAO_PAGAR, aguardando = !prestacao && tipo === AGUARDANDO;
       const situacao = prestacao ? 'prestacao' : lancado ? 'lancado' : naoPagar ? 'naopagar' : aguardando ? 'aguardando' : pend ? 'pendencia' : 'livre';
+      // v190: Observação em branco (nem no relatório, nem escolhida na tela) → a padrão (regime tributário do cadastro)
+      let obs = obs0, obsAuto = false;
+      if (mk.obs === undefined && !String(obs0).trim() && !prestacao && !aguardando && typeof crit.obsPadrao === 'function') { const op = crit.obsPadrao(t); if (op) { obs = op; obsAuto = true; } }
       const manualAD = prestacao && !auto;
       // Sugestão: histórico parecido com algum critério, mas que não entrou (revisar à mão)
       let sug = null;
@@ -6970,7 +6974,7 @@ const Core = (() => {
         expr: m ? m.rg.texto : '', extra: '', regra: m ? m.rg : null, hit, excecao: exc ? exc.rg : null, hitExc, sug,
         manualAD, devolvido: auto && manual === 'nao',
         pinta: prestacao ? (auto ? 'expr' : 'manual') : '',
-        pend, tipo, obs, portador, viaPortador: viaPortador && !prestacao, lancado, naoPagar, aguardando, prestacao, situacao, programado: situacao === 'lancado' || situacao === 'livre',
+        pend, tipo, obs, obsAuto, portador, viaPortador: viaPortador && !prestacao, lancado, naoPagar, aguardando, prestacao, situacao, programado: situacao === 'lancado' || situacao === 'livre',
         dup: grupo[chaveDup(t)].filter(o => o !== t), parcial: !!(t.orig && t.orig - (t.vRel ?? t.valor) > TOL),
         docInvalido: !!(d && !d.valido), semDoc: !d };
     });
@@ -8369,7 +8373,7 @@ function ccResumo() {      // todos os centros de custo do relatório (sem os ex
 function ccNormalizar() { if (!CP.cc.length) return; const pres = new Set((CP.titulos || []).map(ccDe)), f = CP.cc.filter(c => pres.has(c)); if (f.length !== CP.cc.length) { CP.cc = f; salvarCc(); } }
 CP.sel = new Set(); CP.vis = [];
 CP.gsel = { pend: new Set(), pendpr: new Set(), aguard: new Set() };       // seleção nas tabelas Pendências e Aguardando retorno
-const cpAnalise = () => temCP() ? Core.analisarContasPagar(titulosAtivos(), CP.marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado }) : [];
+const cpAnalise = () => temCP() ? Core.analisarContasPagar(titulosAtivos(), CP.marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado, obsPadrao: dbObsPadraoCP }) : [];
 const nomeDia = iso => Core.DIAS[Core.diaSemana(iso)] || '';
 const janelaDoFeriado = iso => agJanelaDoFeriado(iso);   // feriado com resposta no Calendário: a janela foi para outro dia
 const naJanela = iso => agEhJanela(iso);          // janela de pagamento: segunda e quarta sem feriado, mais as datas marcadas no Calendário
@@ -8557,7 +8561,7 @@ const imSit = s => `<span class="nv-sit"><i style="background:${SIT[s] ? SIT[s].
 const imTit = t => `${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''}`;
 const imBusca = (t, q) => Core.norm([t.razao, t.cod, t.tp, t.titulo, t.hist || '', t.nat || '', incluidoPor(t), fmt(t.valor), Number(t.valor).toFixed(2).replace('.', ',')].join(' ')).includes(q);
 const imTipoPassa = (t, f) => !f || (f === '__sem' ? !t.tp : t.tp === f);
-const imAnalise = lista => new Map(Core.analisarContasPagar(lista.filter(t => !excluido(t)), CP.marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado }).map(a => [a.t.key, a]));
+const imAnalise = lista => new Map(Core.analisarContasPagar(lista.filter(t => !excluido(t)), CP.marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado, obsPadrao: dbObsPadraoCP }).map(a => [a.t.key, a]));
 const imFeito = a => { if (!a) return ''; const p = []; if (a.viaPortador) p.push(`<span class="meta">Portador ${esc(a.portador)} · lançado</span>`); else if (a.tipo) p.push(`<b>${esc(a.tipo)}</b>`); if (a.obs) p.push(`<div class="meta">${esc(a.obs)}</div>`); if (a.vencOrigem === 'manual') p.push('<div class="meta">vencimento alterado à mão</div>'); if (a.situacao === 'livre' && anaMarcado(a.t.key)) p.push('<div class="meta">em análise</div>'); return p.join(''); };
 const imNoPer = x => !CP.tl || !x.a || noPeriodo(x.a);
 const imOrdVenc = (x, y) => (imNoPer(y) - imNoPer(x)) || String(x.venc || '').localeCompare(String(y.venc || '')) || x.t.razao.localeCompare(y.t.razao);
@@ -9065,7 +9069,7 @@ function cmpLinhaHtml(a, C, i) {
     <td class="c-v"${cp(fd(a.venc) || '')}>${fd(a.venc) || '—'}<span class="meta">${cmpDia(a.venc)}</span></td>
     <td class="c-tipo"${cp(a.tipo || '')}><select class="tp cmp-tp-s" data-tipo="${esc(t.key)}" aria-label="Tipo pgto: ${esc(t.razao)}" title="Trocar o Tipo pgto (— volta o título para o Contas a Pagar)">${cpOpcoes(a.tipo)}</select></td>
     <td class="c-b"${cp(t.numBordero || '')}>${esc(t.numBordero || '—')}</td>
-    <td class="c-o"${cp(a.obs || '')}>${obsSelHtml(t.key, a.obs, 'Observação: ' + t.razao)}</td>
+    <td class="c-o"${cp(a.obs || '')}>${obsSelHtml(t.key, a.obs, 'Observação: ' + t.razao, { auto: a.obsAuto, reg: dbObsPadraoCP(t) })}</td>
     <td class="c-val num"${cp(cmpValorTxt(t.valor))}><b>${fmt(t.valor)}</b>${cpAjTag(t)}</td>
     <td class="c-q"${cp(c ? `${fd(String(c.em).slice(0, 10))} ${String(c.em).slice(11, 16)}${c.por ? ' · ' + c.por : ''}` : '')}>${c ? `<span class="cmp-q">✓ ${esc(quando)}</span>` : `<button type="button" class="cmp-vcp" data-cmp-cp="${esc(t.key)}" title="Voltar este título para o Contas a Pagar (desfaz o lançamento: fica a lançar)" aria-label="Voltar para o Contas a Pagar: ${esc(t.razao)}, ${esc(fmt(t.valor))}">↩ Contas a Pagar</button>`}</td></tr>`;
 }
@@ -10067,11 +10071,14 @@ function obsOpcoes(it) {                  // os grupos de itens da lista (pendê
   return (A.length ? `<optgroup label="Pendência de anexo">${A.map(op).join('')}</optgroup>` : '') + (O.length ? `<optgroup label="Outras">${O.map(op).join('')}</optgroup>` : '');
 }
 const OBS_LISTA_OPS = '<optgroup label="Lista"><option value="__novo">+ Incluir novo item…</option><option value="__lista">Editar a lista…</option></optgroup>';
-function obsSelHtml(k, val, rot = 'Observação') {
-  const v = String(val || '').trim(), it = obsItem(v), cls = 'obs-sel' + (v ? ' on' : '') + (v && obsAnexo(v) ? ' anx' : '');
+function obsSelHtml(k, val, rot = 'Observação', o = {}) {
+  const v = String(val || '').trim(), it = obsItem(v), auto = !!(o.auto && v), reg = String(o.reg || '').trim();
+  const cls = 'obs-sel' + (v ? ' on' : '') + (v && obsAnexo(v) ? ' anx' : '') + (auto ? ' auto' : '');
   const r0 = String(rot).split(':')[0];      // v185: "Observação: FORNECEDOR" no leitor de tela; na lista, só "Observação"
-  return `<select class="${cls}" data-obs-sel="${esc(k)}" aria-label="${esc(rot)}" title="${esc(v || r0)}"><option value=""${v ? '' : ' selected'}>${v ? '— sem observação' : esc(r0)}</option>`
-    + (v && !it ? `<optgroup label="Texto anterior (fora da lista)"><option value="${esc(v)}" selected>${esc(v)}</option></optgroup>` : '') + obsOpcoes(it) + OBS_LISTA_OPS + '</select>';
+  const tit = auto ? `${v}: regime tributário do cadastro (aba Dados Bancários), porque a Observação estava em branco. Escolha outro item para trocar, ou “— sem observação” para deixar em branco.` : (v || r0);
+  const regGrupo = reg && !obsItem(reg) ? `<optgroup label="Do cadastro · regime tributário"><option value="${esc(reg)}"${v === reg ? ' selected' : ''}>${esc(reg)}</option></optgroup>` : '';      // v190
+  return `<select class="${cls}" data-obs-sel="${esc(k)}" aria-label="${esc(rot)}${auto ? ' (do cadastro)' : ''}" title="${esc(tit)}"><option value=""${v ? '' : ' selected'}>${v ? '— sem observação' : esc(r0)}</option>`
+    + regGrupo + (v && !it && v !== reg ? `<optgroup label="Texto anterior (fora da lista)"><option value="${esc(v)}" selected>${esc(v)}</option></optgroup>` : '') + obsOpcoes(it) + OBS_LISTA_OPS + '</select>';
 }
 function obsDefinir(keys, v) {            // grava a Observação dos títulos ('' = sem observação, por cima da do relatório)
   for (const k of keys) { CP.marcas[k] = { ...(CP.marcas[k] || {}), obs: v }; const an = AN.find(x => x.t.key === k); if (an) an.obs = v; }
@@ -10211,7 +10218,7 @@ function cpLinha(a) {
     ${celNat(t)}
     <td class="num ccc">${esc(ccDe(t))}</td>${cpReidi ? `<td class="reidi">${reidiHtml(t)}</td>` : ''}
     <td><select class="tp ${sel}" data-tipo="${esc(t.key)}" aria-label="Tipo pgto">${cpOpcoes(a.tipo, anaOpcoes(a))}</select>${portTag(a)}</td>
-    <td class="obsc">${obsSelHtml(t.key, a.obs)}</td>
+    <td class="obsc">${obsSelHtml(t.key, a.obs, 'Observação', { auto: a.obsAuto, reg: dbObsPadraoCP(t) })}</td>
     <td class="num bord">${t.numBordero ? `<button type="button" class="bcp" data-bord-copiar="${esc(t.numBordero)}" title="Copiar o nº do borderô ${esc(t.numBordero)}">${esc(t.numBordero)}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="bfil${CP.bord === t.numBordero ? ' on' : ''}" data-bord="${esc(t.numBordero)}" title="${CP.bord === t.numBordero ? 'Mostrar todos os borderôs' : 'Mostrar só o borderô ' + esc(t.numBordero)}" aria-label="Filtrar pelo borderô ${esc(t.numBordero)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button>` : '<span class="meta">—</span>'}</td>
     ${celExcluir(t)}
   </tr>`;
@@ -10316,7 +10323,7 @@ function anaLinha(a) {
     ${celTitulo(t)}<td class="num">${fd(a.venc)} <span class="meta">${nomeDia(a.venc)}</span>${a.foraJanela ? '<div><span class="flag jan">fora da janela</span></div>' : ''}</td>
     ${celValorCP(a, true, a.parcial ? `<div class="meta">parcial · original ${fmt(t.orig)}</div>` : '')}
     <td class="hist">${histHtml(t.hist)}${a.dup.length ? `<span class="crit dev">mesmo valor: ${esc(a.dup.map(o => o.tp + ' ' + o.titulo).join(', '))}</span>` : ''}</td>${celNat(t)}${celInc(t)}
-    <td class="obsc">${obsSelHtml(t.key, a.obs)}</td>
+    <td class="obsc">${obsSelHtml(t.key, a.obs, 'Observação', { auto: a.obsAuto, reg: dbObsPadraoCP(t) })}</td>
     <td><select class="tp" data-tipo="${esc(t.key)}" aria-label="Tipo pgto (lança só este título)" title="Lança só este título">${cpOpcoes(a.tipo)}</select></td>
     <td><button class="btn sm ghost" data-ana-volta="${esc(t.key)}" title="Devolver para a tabela de cima" aria-label="Devolver para a tabela de cima">↩</button></td></tr>`;
 }
@@ -10640,7 +10647,7 @@ function atualizarPrev() {
   const validas = rgs.filter((rg, i) => porItem[i].n >= 0);
   if (!validas.length) { el.innerHTML = `<div class="berr">${esc(erros[0])}</div>`; return; }
   const regras = (CP.crit.regras || []).filter(x => x.id !== CP.ed.editId).concat(validas);
-  const sim = Core.analisarContasPagar(base, CP.marcas, { ...CP.crit, regras, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado });
+  const sim = Core.analisarContasPagar(base, CP.marcas, { ...CP.crit, regras, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado, obsPadrao: dbObsPadraoCP });
   const antes = new Map(AN.map(a => [a.t.id, a])), depois = new Map(sim.map(a => [a.t.id, a]));
   const entram = sim.filter(a => a.prestacao && !antes.get(a.t.id).prestacao), saem = AN.filter(a => a.prestacao && !depois.get(a.t.id).prestacao);
   const acao = CP.ed.acao;
@@ -11377,7 +11384,7 @@ function qtAnalise(id) {
       const cc = ((partes[2] && JSON.parse(partes[2])) || []).filter(k => pres.has(k)), f = cc.length ? new Set(cc) : null;
       cpAjAplicar(d.titulos, marcas);      // v159b: valor a pagar com o ajuste (acréscimo/decréscimo) da marca
       const ativos = d.titulos.filter(t => !excluidoEm(t, marcas, id) && (!f || f.has(ccDe(t))));
-      const tl = partes[3] ? JSON.parse(partes[3]) : null, an0 = Core.analisarContasPagar(ativos, marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado });   // com o período do outro banco
+      const tl = partes[3] ? JSON.parse(partes[3]) : null, an0 = Core.analisarContasPagar(ativos, marcas, { ...CP.crit, regraQuarta: CP.regraQuarta, ehJanela: naJanela, janelaMovida: janelaDoFeriado, obsPadrao: dbObsPadraoCP });   // com o período do outro banco
       r = { an: tlValido(tl) ? an0.filter(a => a.venc && a.venc >= tl.de && a.venc <= tl.ate) : an0, cc, arquivo: d.arquivo || '', ativo: false, tl: tlValido(tl) ? tl : null };
     }
   } catch (e) { console.error(e); r = null; }
@@ -16111,6 +16118,7 @@ function dbSalvar() {
   DB_VER = (DB_VER || 0) + 1;              // v142: refaz o sinal "dados bancários" do Contas a Pagar
   if (!store.set(DBK, DB)) toast('Não consegui gravar os dados bancários neste navegador.');
   dbBadge();
+  try { if (typeof temCP === 'function' && temCP()) cpAtualizar(); } catch (e) { console.error(e); }      // v190: regime tributário na Observação
 }
 function dbCopiaMeta() { const m = store.get(DBK_COPIA_META, null); try { return m && localStorage.getItem(DBK_COPIA) ? m : null; } catch (e) { return null; } }
 const dbDesfazerMarca = txt => { DB_DESF = { snap: JSON.stringify(DB), txt }; };
@@ -16188,6 +16196,10 @@ function dbIndice() {
     add(nome, k, x);
   }
   DBIX = { doc, nome, nomeSemDoc }; DBIX_REF = DB; DBIX_VER = DB_VER; return DBIX;
+}
+function dbObsPadraoCP(t) {               // v190: o regime tributário do cadastro do fornecedor (prefere o achado pelo CNPJ/CPF)
+  try { const m = dbDoTitulo(t); if (!m) return ''; const x = m.find(y => y.por === 'doc' && dbRegDe(y.l.obs)) || m.find(y => dbRegDe(y.l.obs)); return x ? dbRegDe(x.l.obs) : ''; }
+  catch (e) { return ''; }                  // a aba Dados Bancários ainda não carregou
 }
 function dbDoTitulo(t) {                  // cadastros deste título na aba Dados Bancários: [{ c, l, por: 'doc' | 'nome' }] ou null
   const ix = dbIndice(); if (!ix || !t) return null;
