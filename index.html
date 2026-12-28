@@ -1649,6 +1649,83 @@ table.cp.nv-t tbody tr:last-child td{border-bottom:0}
 .check.novo::before{content:"+ ";font-weight:800}
 .check .lk{font-size:12px;margin-left:2px}
 @media (max-width:700px){.modal.nv{padding:16px 14px}.nv-tot b{font-size:18px}}
+/* v195 · Configurar importação */
+.modal.imc{max-width:1180px;min-width:0;height:min(calc(100vh - 32px),920px);display:flex;flex-direction:column;padding:18px 20px 14px}
+.imc-corpo{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:0 -6px;padding:2px 6px 6px}
+.imc-corpo>*{flex:none}
+.imc-sub{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.imc-sub b{color:var(--text)}
+.imc-l{font-size:12px;font-weight:800;color:var(--muted)}
+.imc-tipos{border:0;margin:0;padding:0;min-width:0}
+.imc-tipos legend{padding:0;margin-bottom:6px}
+.imc-tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.imc-t{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);cursor:pointer}
+.imc-t:has(input:checked){border-color:var(--brand-2);background:var(--brand-soft)}
+.imc-t input{margin:3px 0 0;accent-color:var(--brand)}
+.imc-t span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.imc-t b{font-size:13.5px}
+.imc-t em{font-style:normal;font-size:12px;color:var(--muted);line-height:1.35}
+.imc-t:focus-within{outline:2px solid var(--brand-2);outline-offset:1px}
+.imc-fs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.imc-fs .mn-fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.imc-fs .sel{min-width:200px}
+.imc-hi input{width:90px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px}
+.imc-dois{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:14px;align-items:start}
+.imc-dois h4,.imc-prev h4{margin:0 0 8px;font-size:13.5px}
+.imc-dois h4 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:6px}
+.imc-map{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.imc-c{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:8px;font-size:12.5px;font-weight:600;line-height:1.25}
+.imc-c i{font-style:normal;color:var(--bad)}
+.imc-c .sel{width:100%;min-width:0;font-size:12.5px;padding-top:5px;padding-bottom:5px}
+.imc-c.ob:not(.ok) .sel{border-color:var(--warn-line);background:var(--warn-bg)}
+.imc-c.ok .sel{border-color:var(--ok-line)}
+.imc-op{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.imc-op .imc-l{flex-basis:100%}
+.imc-dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.imc-plan{min-width:0}
+.imc-gw{overflow:auto;max-height:330px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.imc-g{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.imc-g th,.imc-g td{padding:5px 8px;border-bottom:1px solid var(--line-2);border-right:1px solid var(--line-2);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.imc-g thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);font-weight:800;color:var(--muted);vertical-align:bottom}
+.imc-g thead th small{display:block;font-size:10.5px;font-weight:800;color:var(--brand);letter-spacing:0;text-transform:none;white-space:nowrap}
+.imc-g .imc-rn{position:sticky;left:0;z-index:2;background:var(--surface-2);padding:0;width:38px;min-width:38px;text-align:center}
+.imc-g thead .imc-rn{z-index:3}
+.imc-rn button{appearance:none;border:0;background:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);width:100%;padding:5px 4px;cursor:pointer}
+.imc-rn button:hover{color:var(--brand)}
+.imc-rn button:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px}
+.imc-g tr.cab td,.imc-g tr.cab .imc-rn{background:var(--brand-soft);font-weight:800;color:var(--text)}
+.imc-g tr.cab .imc-rn button{color:var(--brand)}
+.imc-g tr.antes td{color:var(--faint)}
+.imc-g td.usada{background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+.imc-prev{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.imc-res{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.45}
+.imc-res b{color:var(--text);font-size:14px}
+.imc-falta{margin:0;font-size:13px;color:var(--warn)}
+.imc-pw{overflow:auto;border:1px solid var(--line-2);border-radius:10px}
+.imc-p{border-collapse:collapse;width:100%;font-size:12.5px}
+.imc-p th,.imc-p td{padding:6px 9px;border-bottom:1px solid var(--line-2);text-align:left;white-space:nowrap}
+.imc-p td:nth-child(2){white-space:normal;min-width:180px}
+.imc-p th{background:var(--surface-2);font-size:11.5px;color:var(--muted);font-weight:800}
+.imc-p .num{text-align:right;font-variant-numeric:tabular-nums}
+.imc-p td.neg{color:var(--bad)}
+.imc-p tbody tr:last-child td{border-bottom:0}
+.imc-mods{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}
+.imc-mods summary{cursor:pointer;font-weight:700;font-size:13px}
+.imc-mods ul{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-direction:column;gap:6px}
+.imc-mods li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid var(--line-2);border-radius:9px}
+.imc-mn{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:12px;color:var(--muted)}
+.imc-mn b{font-size:13px;color:var(--text)}
+.imc-mods .meta{margin:0;font-size:12px}
+.imc-esc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:22px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+.imc-pe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line-2)}
+.imc-nome input{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px;width:220px}
+.imc-nome input:disabled{opacity:.5}
+.imc-dica{flex:1 1 200px;font-size:12px;color:var(--muted)}
+.cf-cfg{margin:8px 0 0}
+.lk-btn{appearance:none;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lk-btn:focus-visible{outline:2px solid var(--brand-2);border-radius:4px}
+@media (max-width:900px){.imc-dois{grid-template-columns:1fr}.imc-c{grid-template-columns:120px minmax(0,1fr)}}
+@media (max-width:600px){.modal.imc{padding:14px 12px 10px}.imc-nome input{width:100%}.imc-nome{flex:1 1 100%}}
 /* v22 · janela de importação: o que já tem, o que é novo e o que sai */
 .modal.im{max-width:1140px;height:min(calc(100vh - 32px),880px)}
 .im-sub{margin:0 0 12px}
@@ -3163,7 +3240,7 @@ button.ac-mc:focus-visible{outline:2px solid var(--brand-2)}
 .pf-ro-b[hidden]{display:none}
 .pf-ro-b svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px}
 .pf-ro-b b{font-weight:800}
-body.pf-ro :is([data-imp],[data-apagar],#btnCpNova),body.pf-cp-ro :is([data-imp="inCp"],[data-apagar],#btnCpNova){display:none!important}
+body.pf-ro :is([data-imp],[data-imp-cfg],[data-apagar],#btnCpNova),body.pf-cp-ro :is([data-imp="inCp"],[data-apagar],#btnCpNova){display:none!important}
 body.emp-1aba .tabs-l .tab .n{display:none}
 .tab.pf-ver .tab-l::after{content:"";display:inline-block;width:13px;height:13px;margin-left:6px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:560px){.ac-pfms{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -6372,7 +6449,7 @@ const Core = (() => {
     if (acharCabecalho(rows, [/^DATA$/, /^HISTORICO$/, /^VALOR/, /^SALDO/])) return 'extrato';
     if (acharCabecalho(rows, [/^RAZAO SOCIAL$/, /^VALOR (A )?PAGAR$|^SALDO$/])) return 'protheus';
     if (acharCabecalho(rows, [/^PERGUNTA$/, /^RESPOSTA$/])) return 'parametros';
-    if (acharCabecalho(rows, [/CNPJ|CPF|CGC/, /CODIGO|^COD|A2 COD|FORNECEDOR/])) return 'cadastro';
+    if (acharCabecalho(rows, [/CNPJ|CPF|CGC/, /CODIGO|^COD|A2 COD|FORNECEDOR/]) && !acharCabecalho(rows, [/VENC/, /^VALOR|^SALDO|^VLR/])) return 'cadastro';      // v195: com vencimento e valor é relatório de títulos
     return '';
   }
 
@@ -6528,12 +6605,9 @@ const Core = (() => {
 
   /* ---------- extrato PJ do Internet Banking (conciliação bancária) ----------
      linha 1: AGENCIA | 3324 | CONTA | 130105846 · cabeçalho (linha 3): Data | Histórico | Documento | Valor (R$) | Saldo (R$) */
-  function parseExtratoRows(rows) {
-    const h = acharCabecalho(rows, [/^DATA$/, /^HISTORICO$/, /^VALOR/, /^SALDO/]);
-    if (!h) throw new Error('Extrato sem as colunas Data, Histórico, Valor e Saldo.');
-    const c = colDe(h.H), ix = { data: c(/^DATA$/), hist: c(/^HISTORICO$/), doc: c(/^DOCUMENTO$/, /DOCUMENTO/), valor: c(/^VALOR/), saldo: c(/^SALDO/) };
+  function agContaAcima(rows, ate) {            // agência e conta escritas nas linhas acima do cabeçalho
     let ag = '', cc = '';
-    for (let r = 0; r < h.i; r++) {
+    for (let r = 0; r < ate; r++) {
       const x = (rows[r] || []).map(v => (v == null ? '' : String(v).trim()));
       const txt = norm(x.join(' ')), m = /AG(?:ENCIA)?\D*?(\d[\d.\- ]*)\s+(?:CONTA(?: CORRENTE)?|C C)\D*?(\d[\d.\- ]*)/.exec(txt);
       if (m && !cc) { ag = digits(m[1]); cc = digits(m[2]); continue; }
@@ -6541,6 +6615,13 @@ const Core = (() => {
         if (!ag && /^AG(ENCIA)?$/.test(k)) ag = digits(prox());
         if (!cc && /^(CONTA( CORRENTE)?|C C)$/.test(k)) cc = digits(prox()); });
     }
+    return { ag, cc };
+  }
+  function parseExtratoRows(rows) {
+    const h = acharCabecalho(rows, [/^DATA$/, /^HISTORICO$/, /^VALOR/, /^SALDO/]);
+    if (!h) throw new Error('Extrato sem as colunas Data, Histórico, Valor e Saldo.');
+    const c = colDe(h.H), ix = { data: c(/^DATA$/), hist: c(/^HISTORICO$/), doc: c(/^DOCUMENTO$/, /DOCUMENTO/), valor: c(/^VALOR/), saldo: c(/^SALDO/) };
+    const { ag, cc } = agContaAcima(rows, h.i);
     const linhas = [];
     for (let r = h.i + 1; r < rows.length; r++) {
       const x = rows[r] || [], g = k => (ix[k] >= 0 && x[ix[k]] != null ? x[ix[k]] : '');
@@ -6571,6 +6652,162 @@ const Core = (() => {
   }
   // base do histórico para achar os parecidos: sem números, datas e documentos
   const baseHistorico = h => norm(h).replace(/\b\d[\d ]*\b/g, ' ').replace(/\s+/g, ' ').trim();
+
+  /* ---------- v195 · importação configurada: o layout que a pessoa escolheu ---------- */
+  // valor do jeito que vier: 1.234,56 · -1.234,56 · 1.234,56- · 1.234,56 D (ou C) · (1.234,56) · 1,234.56 · R$ 1.234 · número
+  function valorLivre(s) {
+    if (s == null || s === '') return NaN;
+    if (typeof s === 'number') return isFinite(s) ? s : NaN;
+    let t = String(s).replace(/R\$/gi, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase(), neg = false;
+    if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).trim(); }
+    const m = /^(.*?\d)\s*([DC])$/.exec(t); if (m) { if (m[2] === 'D') neg = !neg; t = m[1].trim(); }
+    if (/-$/.test(t)) { neg = !neg; t = t.slice(0, -1).trim(); }
+    if (/^-/.test(t)) { neg = !neg; t = t.slice(1).trim(); } else if (/^\+/.test(t)) t = t.slice(1).trim();
+    t = t.replace(/\s/g, '');
+    let v = NaN;
+    if (/^\d{1,3}(\.\d{3})*,\d{1,2}$|^\d+,\d{1,2}$|^\d{1,3}(\.\d{3})+$/.test(t)) v = parseFloat(t.replace(/\./g, '').replace(',', '.'));
+    else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(t)) v = parseFloat(t.replace(/,/g, ''));
+    else if (/^\d+(\.\d+)?$/.test(t)) v = parseFloat(t);
+    return isFinite(v) ? (neg ? -v : v) : NaN;
+  }
+  const CAMPOS_IMP = {
+    banco: ['data', 'valor', 'favorecido', 'doc', 'numero', 'tipo', 'situacao'],
+    erp: ['razao', 'valor', 'venc', 'titulo', 'cod', 'loja', 'parc', 'tp', 'filial', 'doc', 'emissao', 'hist', 'nat', 'aprov', 'status'],
+    extrato: ['data', 'hist', 'valor', 'debito', 'doc', 'saldo'] };
+  const OBRIG_IMP = { banco: ['data', 'valor', 'favorecido'], erp: ['razao', 'valor'], extrato: ['data', 'hist', 'valor'] };
+  // palpite das colunas pelo título (na ordem) e pelo que tem dentro
+  const PALPITE_IMP = {
+    banco: { data: [/^DATA (DE |DO |DA )?(PAGAMENTO|PAGTO|EFETIVACAO|LANCAMENTO|MOVIMENTO|OPERACAO|TRANSACAO)/, /^DATA$/, /^DT\b/, /^DATA/, /DATA/],
+      valor: [/^VALOR (PAGO|DO PAGAMENTO|LIQUIDO|EFETIVADO)/, /^VALOR/, /^VLR/, /^DEBITO/, /^SAIDA/, /^MONTANTE/, /VALOR/],
+      favorecido: [/FAVORECIDO/, /BENEFICIARIO/, /DESTINATARIO/, /RECEBEDOR/, /^NOME/, /RAZAO/, /^LANCAMENTO/, /HISTORICO/, /DESCRICAO/, /^DESCR/, /CREDOR/],
+      doc: [/CPF|CNPJ|CGC|INSCRICAO/], numero: [/^N(UM|O|UMERO)?( DO| DE| DA)? ?(PAGAMENTO|DOCUMENTO|COMPROVANTE|AUTENTICACAO|CONTROLE|TRANSACAO|OPERACAO)/, /^DOCUMENTO$/, /^DOC$/, /AUTENTICACAO/, /^IDENTIFICA/],
+      tipo: [/^TIPO/, /^FORMA/, /MODALIDADE/, /^PRODUTO/], situacao: [/SITUACAO/, /^STATUS/] },
+    erp: { razao: [/^RAZAO SOCIAL/, /RAZAO/, /NOME (DO )?FORNEC/, /^NOME$/, /^FORNECEDOR$/, /FAVORECIDO|CREDOR|BENEFICIARIO/, /^NOME/, /FORNEC/],
+      valor: [/^(VALOR|VLR) (A )?PAGAR/, /^SALDO/, /^VALOR LIQUIDO/, /^(VALOR|VLR)( DO)? TITULO$/, /^VALOR$/, /^VALOR/, /^VLR/],
+      venc: [/VENCTO REAL|VENCIMENTO REAL/, /^VENC/, /VENC/], titulo: [/^N(O|UM|UMERO)? ?(DO )?TITULO/, /TITULO$/, /^DOCUMENTO$/, /^NOTA|^NF\b|^N F\b/, /^NUMERO$/],
+      cod: [/^COD(IGO)?( DO)? FORNEC/, /^FORNECEDOR$/, /^CODIGO$/, /^COD\b/], loja: [/^LOJA/], parc: [/^PARC/], tp: [/^TP$/, /^TIPO( DO TITULO)?$/],
+      filial: [/^FILIAL/], doc: [/CNPJ|CPF|CGC/], emissao: [/EMISSAO/], hist: [/HISTORICO/], nat: [/NATUREZA/], aprov: [/APROVADOR FINAL/, /APROVADOR/], status: [/^STATUS/, /SITUACAO/] },
+    extrato: { data: [/^DATA (DO |DA )?(LANCAMENTO|MOVIMENTO|OPERACAO)/, /^DATA$/, /^DT\b/, /DATA/],
+      hist: [/^HISTORICO/, /^LANCAMENTO/, /DESCRICAO/, /^DESCR/, /^MOVIMENTACAO/, /^MOVIMENTO$/, /^TRANSACAO/],
+      valor: [/^VALOR/, /^VLR/, /^CREDITO/, /^ENTRADA/, /^MONTANTE/], debito: [/^DEBITO/, /^SAIDA/], doc: [/^DOC(UMENTO)?$/, /^N(UM|O)? ?DOC/, /DOCUMENTO/], saldo: [/^SALDO/] } };
+  const TIPO_COL_IMP = { data: 'data', venc: 'data', emissao: 'data', valor: 'num', saldo: 'num', debito: 'num', favorecido: 'txt', razao: 'txt', hist: 'txt', cod: 'cod', doc: 'doc' };
+  function perfilColunas(rows, hi) {               // o que cada coluna tem nas linhas de baixo
+    const n = Math.max(0, ...rows.slice(hi, hi + 40).map(r => (r || []).length)), P = [];
+    for (let j = 0; j < n; j++) {
+      let tot = 0, dt = 0, nu = 0, tx = 0, dg = 0, dc = 0, neg = 0;
+      for (let r = hi + 1; r < Math.min(rows.length, hi + 41); r++) {
+        const v = (rows[r] || [])[j]; if (v == null || String(v).trim() === '') continue; tot++;
+        const s = String(v).trim();
+        if (typeof v === 'number' ? v >= 20000 && v <= 80000 && Number.isInteger(v) : /^\d{1,2}\/\d{1,2}\/\d{2,4}|^\d{4}-\d{2}-\d{2}/.test(s)) dt++;
+        const vl = valorLivre(v); if (isFinite(vl)) { nu++; if (vl < 0) neg++; }
+        if (/[A-Za-zÀ-ú]{3}/.test(s)) tx++;
+        if (/^\d+$/.test(s)) dg++;
+        const d = docInfo(s); if (d && d.valido && /[.\/-]|^\d{11}$|^\d{14}$/.test(s)) dc++;
+      }
+      P.push({ tot, data: tot ? dt / tot : 0, num: tot ? nu / tot : 0, txt: tot ? tx / tot : 0, cod: tot ? dg / tot : 0, doc: tot ? dc / tot : 0, neg });
+    }
+    return P;
+  }
+  function palpiteColunas(tipo, rows, hi) {
+    const H = (rows[hi] || []).map(hnorm), P = perfilColunas(rows, hi), ix = {}, usada = new Set(), R = PALPITE_IMP[tipo] || {};
+    const serve = (k, j) => { const t = TIPO_COL_IMP[k], p = P[j]; if (!t || !p || !p.tot) return true;
+      if (t === 'data') return p.data >= 0.5; if (t === 'num') return p.num >= 0.5 && p.data < 0.5; if (t === 'txt') return p.txt >= 0.5; if (t === 'cod') return p.txt < 0.5; if (t === 'doc') return p.doc >= 0.3 || p.tot < 3; return true; };
+    for (const k of CAMPOS_IMP[tipo] || []) {
+      if (k === 'debito' && !(ix.valor >= 0 && /^(CREDITO|ENTRADA)/.test(H[ix.valor] || ''))) continue;      // débito separado só quando o valor é a coluna de crédito
+      let achou = -1;
+      for (const re of R[k] || []) { const j = H.findIndex((h, jj) => h && !usada.has(jj) && re.test(h) && serve(k, jj)); if (j >= 0) { achou = j; break; } }
+      if (achou >= 0) { ix[k] = achou; usada.add(achou); }
+    }
+    if (tipo === 'erp' && ix.razao >= 0 && ix.cod == null && P[ix.razao] && P[ix.razao].txt < 0.5) { ix.cod = ix.razao; delete ix.razao; }
+    return ix;
+  }
+  function linhaCabecalho(rows) {                    // a linha com mais títulos (texto) antes dos dados
+    const CONHECIDOS = /^(DATA|VALOR|VLR|HISTORICO|LANCAMENTO|FAVORECIDO|BENEFICIARIO|RAZAO|FORNECEDOR|NOME|VENC|SALDO|DOCUMENTO|CPF|CNPJ|TITULO|PARCELA|EMISSAO|TIPO|STATUS|SITUACAO|DESCRICAO|CREDITO|DEBITO|LOJA|FILIAL)/;
+    let melhor = 0, nota = -1;
+    for (let i = 0; i < Math.min(rows.length, 60); i++) {
+      const x = rows[i] || [], txt = x.filter(v => typeof v === 'string' && /[A-Za-zÀ-ú]/.test(v) && !/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(v.trim()));
+      if (txt.length < 2) continue;
+      const conh = txt.filter(v => CONHECIDOS.test(hnorm(v))).length, prox = (rows[i + 1] || []).filter(v => v != null && String(v).trim() !== '').length;
+      const n = txt.length + 3 * conh + (prox >= 2 ? 2 : 0);
+      if (n > nota) { nota = n; melhor = i; }
+    }
+    return melhor;
+  }
+  function tipoProvavel(rows, hi) {
+    const H = (rows[hi] || []).map(hnorm).join(' | ');
+    if (/VENC|RAZAO|FORNEC|TITULO|PARCELA/.test(H)) return 'erp';
+    if (/SALDO/.test(H) && /HISTORICO|LANCAMENTO|DESCRICAO/.test(H)) return 'extrato';
+    return 'banco';
+  }
+  // o modelo guardado serve nesta planilha? (o cabeçalho tem os títulos das colunas escolhidas)
+  function casarLayout(l, rows) {
+    const cols = (l && l.cols) || {}, ks = Object.keys(cols), ob = OBRIG_IMP[l && l.tipo] || [], comH = ks.filter(k => cols[k].h);
+    if (comH.length < 2 || !ob.every(k => cols[k])) return null;
+    for (let i = 0; i < Math.min(rows.length, 60); i++) {
+      const H = (rows[i] || []).map(hnorm), ix = {}; let ok = true, falta = 0;
+      for (const k of ks) {
+        const c = cols[k];
+        if (!c.h) { ix[k] = c.i; continue; }
+        const j = H[c.i] === c.h ? c.i : H.indexOf(c.h);
+        if (j < 0) { if (ob.includes(k)) { ok = false; break; } falta++; continue; }
+        ix[k] = j;
+      }
+      if (ok && falta <= 1) return { hi: i, ix };
+    }
+    return null;
+  }
+  const RE_LINHA_SALDO = /^(SALDO|SDO|S A L D O|TOTAL)\b/;
+  function lerMapeado(tipo, rows, hi, ix, op = {}) {
+    const cel = (x, k) => (ix[k] != null && ix[k] >= 0 ? x[ix[k]] : null);
+    const txt = (x, k) => { const v = cel(x, k); return v == null ? '' : String(v).replace(/_x000D_/gi, ' ').replace(/\s+/g, ' ').trim(); };
+    let ign = 0, fora = 0;
+    if (tipo === 'banco') {
+      const ativos = [], inativos = [];
+      for (let r = hi + 1; r < rows.length; r++) {
+        const x = rows[r] || [], fav = txt(x, 'favorecido'), dIso = isoData(cel(x, 'data')); let v = valorLivre(cel(x, 'valor'));
+        if (!fav && !isFinite(v)) continue;
+        if (!fav || !isFinite(v) || !v || !dIso || RE_LINHA_SALDO.test(norm(fav))) { ign++; continue; }
+        if (op.sinal === 'saidas') { if (v > 0) { fora++; continue; } v = -v; } else v = Math.abs(v);
+        const p = { id: 'B' + (ativos.length + inativos.length + 1), data: fmtData(dIso), favorecido: fav, doc: txt(x, 'doc'), numero: txt(x, 'numero'), cliente: '',
+          valor: r2(v), tipo: txt(x, 'tipo'), situacao: txt(x, 'situacao'), canal: '', origem: 'xlsx' };
+        (SIT_INATIVA.test(p.situacao) ? inativos : ativos).push(p);
+      }
+      const ds = [...new Set(ativos.concat(inativos).map(p => isoData(p.data)))].sort();
+      return { pagamentos: ativos, inativos, ignoradas: ign, fora, meta: { periodo: ds.length ? (ds.length === 1 ? fmtData(ds[0]) : fmtData(ds[0]) + ' a ' + fmtData(ds[ds.length - 1])) : '',
+        conta: '', totalQtd: null, totalValor: null, origem: 'Excel do banco' + (op.nome ? ' · modelo ' + op.nome : '') } };
+    }
+    if (tipo === 'erp') {
+      const out = [], up = v => String(v ?? '').trim().toUpperCase(), vistas = new Map();
+      for (let r = hi + 1; r < rows.length; r++) {
+        const x = rows[r] || [], razao = txt(x, 'razao'), v = valorLivre(cel(x, 'valor'));
+        if (!razao && !isFinite(v)) continue;
+        if (!razao || !isFinite(v) || RE_LINHA_SALDO.test(norm(razao)) || /^TOTAL/.test(norm(txt(x, 'cod')))) { ign++; continue; }
+        const nat = txt(x, 'nat'), natEhCod = /^[\d.\-\s]+$/.test(nat);
+        const t = { id: 'P' + (out.length + 1), cod: txt(x, 'cod'), loja: txt(x, 'loja'), razao: up(razao), banco: '', titulo: txt(x, 'titulo'), parc: up(txt(x, 'parc')), tp: up(txt(x, 'tp')),
+          filial: txt(x, 'filial'), emissao: isoData(cel(x, 'emissao')), venc: isoData(cel(x, 'venc')), orig: null, valor: r2(v), aprov1: '', status: up(txt(x, 'status')), aprov: up(txt(x, 'aprov')),
+          dtLiber: '', cc: '', inc: '', reb: '', hist: up(txt(x, 'hist')), natCod: natEhCod ? nat : '', nat: natEhCod ? '' : up(nat), portador: '', ccusto: '', doc: docCorrigido(txt(x, 'doc')),
+          tipoPgto: '', obs: '', numBordero: '', reidi: '', forma: '' };
+        let k = [t.cod || t.razao, t.loja, t.tp, t.titulo || 'L' + (r + 1), t.parc].join('|');
+        const n = (vistas.get(k) || 0) + 1; vistas.set(k, n); if (n > 1) k += '#' + n;
+        t.key = k; if (razao !== t.razao) t.raw = { razao };
+        out.push(t);
+      }
+      out.foraDaLista = ign; out.ignoradas = ign; out.bordero = ''; out.colValor = String((rows[hi] || [])[ix.valor] ?? '').trim(); out.trocadas = false; out.temReidi = false;
+      return out;
+    }
+    const linhas = [];
+    for (let r = hi + 1; r < rows.length; r++) {
+      const x = rows[r] || [], hist = txt(x, 'hist'), dIso = isoData(cel(x, 'data'));
+      let v = valorLivre(cel(x, 'valor'));
+      if (ix.debito != null && ix.debito >= 0) { const d = valorLivre(cel(x, 'debito')); v = isFinite(v) || isFinite(d) ? (isFinite(v) ? Math.abs(v) : 0) - (isFinite(d) ? Math.abs(d) : 0) : NaN; }
+      if (!dIso && !isFinite(v) && !hist) continue;
+      if (!dIso || !isFinite(v) || !v || RE_LINHA_SALDO.test(norm(hist))) { ign++; continue; }
+      const sd = valorLivre(cel(x, 'saldo'));
+      linhas.push({ data: dIso, hist, doc: txt(x, 'doc'), valor: r2(v), saldo: isFinite(sd) ? r2(sd) : null });
+    }
+    const { ag, cc } = agContaAcima(rows, hi);
+    return { ag, cc, linhas, ignoradas: ign };
+  }
 
   /* ---------- cadastro de fornecedores (opcional, ex.: SA2) ---------- */
   function parseCadastroRows(rows) {
@@ -7344,7 +7581,8 @@ const Core = (() => {
       totalPag: tot('pag'), totalEnt: tot('ent'), totalSai: tot('sai'), totalResgate: acum, faltaAplicacao: r2(linhas.reduce((a, l) => Math.max(a, l.falta), 0)),
       saldoFinal: s, folga: r2(s - minimo), limite };
   }
-  return { parseExtratoRows, categoriaExtrato, CAT_EXTRATO, CATS_EXTRATO, baseHistorico, pagChave, subconjuntos, parseBancoRows, parseBancoItems, parseProtheusRows, folhaNivel, parseCadastroRows, parseParametrosRows, tipoPlanilha, conferir, juntarPags, juntaChave, analisarInativos,
+  return { valorLivre, CAMPOS_IMP, OBRIG_IMP, palpiteColunas, perfilColunas, linhaCabecalho, tipoProvavel, casarLayout, lerMapeado, agContaAcima, hnorm,      // v195
+    parseExtratoRows, categoriaExtrato, CAT_EXTRATO, CATS_EXTRATO, baseHistorico, pagChave, subconjuntos, parseBancoRows, parseBancoItems, parseProtheusRows, folhaNivel, parseCadastroRows, parseParametrosRows, tipoPlanilha, conferir, juntarPags, juntaChave, analisarInativos,
     lacunasSequencia, docInfo, classeBanco, norm, fmt, money, sim, isoData, fmtData, normHist,
     EXPRESSOES_PADRAO, EXTRAS_PADRAO, LANC_PORTADOR, LANC_FOLHA, TIPOS_LANCADO, TIPO_ANTIGO, tipoCanon, TIPOS_PGTO, PREST_AD, NAO_PAGAR, AGUARDANDO, normTipoPgto, tipoPgtoDoBanco, analisarContasPagar, resumoContasPagar,
     JANELAS, DIAS, diaSemana, somaDias, vencimentoPagamento,
@@ -7560,19 +7798,19 @@ function cfVista(v, foco = true) {
 function scaleHtml(c) {
   const b = ST.banco, e = ST.titulos;
   const srcB = b && b.pagamentos ? `<div class="src">
-      <div class="h"><span class="k">Banco · Santander</span><button class="btn sm ghost" data-imp="inBanco">Trocar</button></div>
+      <div class="h"><span class="k">Banco · ${esc(BANCO.inst || 'Santander')}</span><span class="bar"><button class="btn sm ghost" data-imp-cfg="banco" title="Planilha de outro layout: diga qual coluna é cada informação">Configurar</button><button class="btn sm ghost" data-imp="inBanco">Trocar</button></span></div>
       <div class="tot num">${fmt(c ? c.totB : b.pagamentos.reduce((s, p) => s + p.valor, 0))}</div>
       <div class="sub">${plural(b.pagamentos.length, 'pagamento ativo', 'pagamentos ativos')}${(b.inativos || []).length ? ' · ' + plural(b.inativos.length, 'cancelado') : ''}${confFolhasAtivas().length ? ' · + folha informada ' + fmt(confFolhasAtivas().reduce((s, x) => s + x.valor, 0)) : ''}</div>
       <div class="file" title="${esc(ST.arquivos.banco)}">${esc(ST.arquivos.banco)}</div></div>`
-    : `<div class="src empty"><span class="k">Banco</span><div class="sub">Excel exportado do Internet Banking (ou PDF)</div><button class="btn imp" data-imp="inBanco" style="margin-top:6px">Importar Banco</button></div>`;
+    : `<div class="src empty"><span class="k">Banco</span><div class="sub">Excel exportado do Internet Banking (ou PDF)</div><div class="bar" style="margin-top:6px"><button class="btn imp" data-imp="inBanco">Importar Banco</button><button class="btn" data-imp-cfg="banco">Configurar importação</button></div></div>`;      // v195
   const ret = ST.vinculo ? cpRetidos() : null, eProg = e && e.length ? (ret ? e.filter(t => !ret.has(t.id)) : e) : [];
-  const botoesE = (ST.vinculo ? '<button class="btn sm ghost" data-desvincular>Desvincular</button>' : (temCP() ? '<button class="btn sm ghost" data-vincular>Usar conferidos da aba 2</button>' : '')) + '<button class="btn sm ghost" data-imp="inErp">Trocar</button>';
+  const botoesE = (ST.vinculo ? '<button class="btn sm ghost" data-desvincular>Desvincular</button>' : (temCP() ? '<button class="btn sm ghost" data-vincular>Usar conferidos da aba 2</button>' : '')) + '<button class="btn sm ghost" data-imp-cfg="erp" title="Relatório de outro layout: diga qual coluna é cada informação">Configurar</button><button class="btn sm ghost" data-imp="inErp">Trocar</button>';
   const srcE = e && e.length ? `<div class="src">
       <div class="h"><span class="k">ERP · ${ST.vinculo ? 'conferidos da aba 2' : 'Protheus'}</span><span class="bar">${botoesE}</span></div>
       <div class="tot num">${fmt(c ? c.totE : eProg.reduce((s, t) => s + t.valor, 0))}</div>
       <div class="sub">${ST.vinculo ? confErpSub(eProg.length) : plural(e.length, 'título') + ' a pagar'}${ST.cadastro.linhas.length ? ' · cadastro com ' + ST.cadastro.linhas.length + ' fornecedores' : ''}</div>
       <div class="file" title="${esc(ST.arquivos.protheus)}">${esc(ST.arquivos.protheus)}</div></div>`
-    : `<div class="src empty"><span class="k">ERP</span><div class="sub">Planilha com a aba “Titulos a pagar”, de preferência com a coluna CNPJ/CPF no final</div><div class="bar" style="margin-top:6px"><button class="btn imp" data-imp="inErp">Importar ERP</button>${temCP() ? '<button class="btn" data-vincular>Usar conferidos da aba 2</button>' : ''}</div></div>`;
+    : `<div class="src empty"><span class="k">ERP</span><div class="sub">Planilha com a aba “Titulos a pagar”, de preferência com a coluna CNPJ/CPF no final</div><div class="bar" style="margin-top:6px"><button class="btn imp" data-imp="inErp">Importar ERP</button><button class="btn" data-imp-cfg="erp">Configurar importação</button>${temCP() ? '<button class="btn" data-vincular>Usar conferidos da aba 2</button>' : ''}</div></div>`;      // v195
   let mid = '<div class="mid"><div class="eqc" style="background:var(--surface-2);color:var(--faint);border:1px dashed var(--line)">⇄</div></div>';
   if (c) { const okT = Math.abs(c.diff) < .005;
     mid = `<div class="mid"><div class="eqc ${okT ? 'ok' : 'bad'}">${okT ? '=' : '≠'}</div><div class="l">Diferença</div><div class="v num" style="color:${okT ? 'var(--ok)' : 'var(--bad)'}">${fmt(c.diff)}</div></div>`; }
@@ -7583,7 +7821,8 @@ function inicioHtml(temB, temE) {
   return `<div class="start"><h2>Importe os dois arquivos para conferir</h2><p>Os pagamentos do banco são confrontados com os títulos a pagar do ERP por CPF/CNPJ, nome e valor.</p>
     <div class="bar"><button class="btn imp" data-imp="inBanco">Importar Banco</button><button class="btn imp" data-imp="inErp">Importar ERP</button>${temCP() && !ST.vinculo ? '<button class="btn" data-vincular>Usar os conferidos da aba 2 como ERP</button>' : ''}</div>
     <div class="steps"><span class="${temB ? 'done' : ''}">${temB ? '✓' : '1.'} Banco</span><span>→</span><span class="${temE ? 'done' : ''}">${temE ? '✓' : '2.'} ERP</span><span>→</span><span>3. Conferência</span></div>
-    <div class="meta" style="margin-top:14px">Também dá para arrastar os arquivos para qualquer lugar da página.</div></div>`;
+    <div class="meta" style="margin-top:14px">Também dá para arrastar os arquivos para qualquer lugar da página.</div>
+    <p class="meta cf-cfg">Planilha de outro banco ou relatório diferente do TOTVS? <button type="button" class="lk-btn" data-imp-cfg="">Configurar importação</button>: você diz qual coluna é cada informação e a página guarda o modelo.</p></div>`;      // v195
 }
 
 function verdictHtml(c) {
@@ -8224,6 +8463,7 @@ async function processar(file, destino) {
   if (/\.pdf$/i.test(file.name)) { ST.banco = await lerPdf(file); ST.arquivos.banco = file.name + ' (PDF)'; return 'banco'; }
   if (!window.XLSX) throw new Error('Leitor de Excel não carregou (verifique a internet).');
   const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: false });
+  { const m = impReconhecer(wb, ['banco', 'erp', 'extrato']); if (m) return impAplicar(m, file, destino); }      // v195: modelo guardado (Configurar importação)
   const pref = n => (/titulos a pagar|contas.a.pagar|protheus/i.test(n) ? 1 : 0);
   const abas = wb.SheetNames.slice().sort((a, b) => pref(b) - pref(a));
   let achou = null, params = {};
@@ -8245,9 +8485,234 @@ async function processar(file, destino) {
     }
     ST.titulos = achou.t; ST.vinculo = false; ST.arquivos.protheus = nomeArq; return 'erp';
   }
-  throw new Error(`Não reconheci "${file.name}". Use o relatório de Contas a Pagar (FINR150 ou a planilha da macro), o Excel do banco ou o cadastro de fornecedores.`);
+  throw Object.assign(new Error(`Não reconheci "${file.name}". Use o relatório de Contas a Pagar (FINR150 ou a planilha da macro), o Excel do banco ou o cadastro de fornecedores, ou configure a importação.`), { mapear: { wb } });      // v195
 }
 const NOME = { banco: 'Banco', erp: 'ERP', cadastro: 'Cadastro', cp: 'Contas a Pagar' };
+/* =====================================================================================
+   v195 · CONFIGURAR IMPORTAÇÃO · arquivo do banco, relatório do ERP e extrato de qualquer layout
+   A pessoa escolhe a aba, a linha do cabeçalho e qual coluna é cada informação (a página sugere pelo título e pelo
+   conteúdo); a prévia mostra na hora o que vai entrar. "Guardar este modelo" faz a planilha com o mesmo cabeçalho
+   entrar sozinha da próxima vez: o modelo fica com a conta (e vai para a nuvem como o resto) e vale para todas as
+   contas da empresa. Modelos de banco e ERP ficam na Conferência; de extrato, na Conciliação.
+   ===================================================================================== */
+const IMP_K = { banco: 'csd_conf_layouts_v1', erp: 'csd_conf_layouts_v1', extrato: 'csd_conc_layouts_v1' };
+const IMP_TIPOS = [['banco', 'Arquivo do banco', 'Pagamentos para a Conferência Banco × ERP: data, favorecido e valor.'],
+  ['erp', 'Relatório do ERP (TOTVS)', 'Títulos a pagar: fornecedor e valor; vencimento, título e CNPJ se tiver.'],
+  ['extrato', 'Extrato da conta', 'Para a Conciliação Bancária: data, histórico, valor e saldo.']];
+const IMP_ROT = { data: 'Data', valor: 'Valor', favorecido: 'Favorecido ou histórico', doc: 'CPF/CNPJ', numero: 'Nº do documento', tipo: 'Tipo ou forma', situacao: 'Situação',
+  razao: 'Fornecedor (razão social)', venc: 'Vencimento', titulo: 'Nº do título', cod: 'Código do fornecedor', loja: 'Loja', parc: 'Parcela', tp: 'Tipo do título', filial: 'Filial', emissao: 'Emissão',
+  hist: 'Histórico', nat: 'Natureza', aprov: 'Aprovador final', status: 'Status', debito: 'Débito (coluna separada)', saldo: 'Saldo' };
+const impRot = (tipo, k) => (tipo === 'erp' && k === 'valor' ? 'Valor a pagar' : tipo === 'banco' && k === 'data' ? 'Data do pagamento' : tipo === 'extrato' && k === 'doc' ? 'Documento' : IMP_ROT[k] || k);
+const impLetra = j => { let s = ''; j++; while (j > 0) { const r = (j - 1) % 26; s = String.fromCharCode(65 + r) + s; j = Math.floor((j - 1) / 26); } return s; };
+const impLinhas = (wb, aba) => XLSX.utils.sheet_to_json(wb.Sheets[aba], { header: 1, raw: true, defval: null });
+function impLayouts(tipo) {                       // os modelos de todas as contas da empresa (a conta aberta primeiro)
+  const ids = new Set(), out = [];
+  for (const b of [BANCO.id, ...Object.keys(BANCOS).filter(x => x !== BANCO.id)]) {
+    const l = store.getDe(b, IMP_K[tipo], []); (Array.isArray(l) ? l : []).forEach(x => { if (x && x.id && x.tipo === tipo && !ids.has(x.id)) { ids.add(x.id); out.push({ ...x, _b: b }); } });
+  }
+  return out;
+}
+function impGuardar(l) {
+  const k = IMP_K[l.tipo], L = (store.get(k, []) || []).filter(x => x && x.id !== l.id);
+  const sem = { ...l }; delete sem._b; L.push(sem); return store.set(k, L);
+}
+function impApagar(l) {
+  const b = l._b || BANCO.id, k = IMP_K[l.tipo], L = (store.getDe(b, k, []) || []).filter(x => x && x.id !== l.id);
+  try { localStorage.setItem(chaveBanco(k, b), JSON.stringify(L)); } catch (e) {}
+}
+const impPodeGuardar = tipo => { try { return typeof NUVEM === 'undefined' || !NUVEM.podeGravar || !NUVEM.sessao() || NUVEM.podeGravar((EMPRESA.prefixo || '') + chaveBanco(IMP_K[tipo])); } catch (e) { return true; } };
+function impReconhecer(wb, tipos) {               // algum modelo guardado serve neste arquivo?
+  const cache = {}, linhas = a => cache[a] || (cache[a] = impLinhas(wb, a));
+  for (const tipo of tipos) for (const l of impLayouts(tipo)) {
+    const abas = wb.SheetNames.slice().sort((a, b) => (b === l.aba) - (a === l.aba));
+    for (const aba of abas) {
+      const rows = linhas(aba), c = Core.casarLayout(l, rows); if (!c) continue;
+      const dados = Core.lerMapeado(tipo, rows, c.hi, c.ix, { ...(l.op || {}), nome: l.nome });
+      const n = tipo === 'banco' ? dados.pagamentos.length + dados.inativos.length : tipo === 'erp' ? dados.length : dados.linhas.length;
+      if (n) return { tipo, dados, layout: l, aba };
+    }
+  }
+  return null;
+}
+function impAplicar(m, file, destino) {           // o que o modelo leu entra como se fosse o arquivo de sempre
+  const nm = file.name + (m.layout ? ' · modelo ' + m.layout.nome : '');
+  if (m.tipo === 'banco') { ST.banco = m.dados; ST.arquivos.banco = nm; return 'banco'; }
+  if (m.tipo === 'extrato') return { extrato: m.dados, nome: file.name };
+  if (destino === 'cp') {
+    const imp = { t: m.dados, meta: { bordero: '', colValor: m.dados.colValor || '', trocadas: false, reidi: false, modelo: m.layout ? m.layout.nome : '' }, arquivo: nm };
+    if (cpTemBaseReal()) return { revisar: imp };
+    cpAplicarImportacao(imp, null, null); return 'cp';
+  }
+  ST.titulos = m.dados; ST.vinculo = false; ST.arquivos.protheus = nm; return 'erp';
+}
+const impNomePadrao = tipo => (tipo === 'erp' ? 'TOTVS · títulos a pagar' : `${BANCO.inst || BANCO.nome} · ${tipo === 'extrato' ? 'extrato' : 'pagamentos'}`);
+const impN = (tipo, d) => (tipo === 'banco' ? d.pagamentos.length : tipo === 'erp' ? d.length : d.linhas.length);
+function impConfigurar(o = {}) {
+  return new Promise(res => {
+    const tipos = o.tipos || ['banco', 'erp', 'extrato'];
+    const S = { file: o.file || null, wb: o.wb || null, tipo: o.tipo && tipos.includes(o.tipo) ? o.tipo : (tipos.length === 1 ? tipos[0] : null), aba: '', rows: [], hi: 0, ix: {}, op: {}, base: null, nome: '', guardar: true, motivo: o.motivo || '' };
+    S.auto = !S.tipo;                                // o tipo sai do conteúdo do arquivo até a pessoa escolher
+    const fundo = document.createElement('div'); fundo.className = 'modal-bg imc-bg';
+    fundo.innerHTML = `<div class="modal imc" role="dialog" aria-modal="true" aria-labelledby="imcT"><h3 id="imcT">Configurar importação</h3><div class="imc-corpo" id="imcCorpo"></div>
+      <footer class="imc-pe" id="imcPe"></footer><input type="file" id="imcArq" accept=".xlsx,.xls,.xlsm,.csv" hidden></div>`;
+    const $c = q => fundo.querySelector(q);
+    const fim = v => { document.removeEventListener('keydown', tecla, true); fundo.remove(); res(v); };
+    const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); fim(null); } };
+    function abrirAba(aba, manter) {
+      S.aba = aba; S.rows = impLinhas(S.wb, aba);
+      const casou = (S.tipo ? [S.tipo] : tipos).flatMap(t => impLayouts(t)).map(l => ({ l, c: Core.casarLayout(l, S.rows) })).find(x => x.c);
+      if (casou && !manter) { S.base = casou.l; S.tipo = casou.l.tipo; S.hi = casou.c.hi; S.ix = { ...casou.c.ix }; S.op = { ...(casou.l.op || {}) }; S.nome = casou.l.nome; return; }
+      if (!manter) S.hi = Core.linhaCabecalho(S.rows);
+      if (!S.tipo) S.tipo = Core.tipoProvavel(S.rows, S.hi);
+      S.ix = Core.palpiteColunas(S.tipo, S.rows, S.hi); S.op = {}; S.base = null; impSinal();
+      if (!S.nome) S.nome = impNomePadrao(S.tipo);
+    }
+    function impSinal() {                           // valores negativos no arquivo do banco: entram só as saídas
+      if (S.tipo !== 'banco' || S.op.sinal) return;
+      const j = S.ix.valor; if (j == null) return;
+      const neg = S.rows.slice(S.hi + 1).some(x => { const v = Core.valorLivre((x || [])[j]); return isFinite(v) && v < 0; });
+      S.op.sinal = neg ? 'saidas' : 'todos';
+    }
+    function escolherAba() {                        // a aba com mais colunas reconhecidas
+      let melhor = S.wb.SheetNames[0], nota = -1;
+      for (const a of S.wb.SheetNames) {
+        const rows = impLinhas(S.wb, a); if ((S.tipo ? [S.tipo] : tipos).some(t => impLayouts(t).some(l => Core.casarLayout(l, rows)))) return a;
+        const hi = Core.linhaCabecalho(rows), t = S.tipo || Core.tipoProvavel(rows, hi), n = Object.keys(Core.palpiteColunas(t, rows, hi)).length + Math.min(rows.length, 50) / 100;
+        if (n > nota) { nota = n; melhor = a; }
+      }
+      return melhor;
+    }
+    const preview = () => { const ob = Core.OBRIG_IMP[S.tipo], falta = ob.filter(k => S.ix[k] == null || S.ix[k] < 0);
+      return { falta, d: falta.length ? null : Core.lerMapeado(S.tipo, S.rows, S.hi, S.ix, S.op) }; };
+    const cel = (v, j) => {
+      if (v == null || v === '') return '';
+      const campo = Object.keys(S.ix).find(k => S.ix[k] === j), ehData = ['data', 'venc', 'emissao'].includes(campo);
+      if (typeof v === 'number') { if (ehData) return Core.fmtData(Core.isoData(v)) || String(v); return Number.isInteger(v) && Math.abs(v) < 1e7 && !['valor', 'saldo', 'debito'].includes(campo) ? String(v) : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      return String(v).replace(/_x000D_/gi, ' ').replace(/\s+/g, ' ').trim();
+    };
+    function htmlTipos() {
+      return `<fieldset class="imc-tipos"><legend class="imc-l">O que é este arquivo</legend><div class="imc-tg" role="radiogroup">${IMP_TIPOS.filter(t => tipos.includes(t[0])).map(([k, n, d]) => `<label class="imc-t"><input type="radio" name="imcTipo" value="${k}"${S.tipo === k ? ' checked' : ''}><span><b>${n}</b><em>${d}</em></span></label>`).join('')}</div></fieldset>`;
+    }
+    function htmlModelos() {
+      const L = tipos.flatMap(t => impLayouts(t)); if (!L.length) return '';
+      const nb = b => (BANCOS[b] ? BANCOS[b].nome : b);
+      return `<details class="imc-mods"${S.file ? '' : ' open'}><summary>Modelos guardados (${L.length})</summary><ul>${L.map(l => `<li><span class="imc-mn"><b>${esc(l.nome)}</b><span>${esc((IMP_TIPOS.find(t => t[0] === l.tipo) || [, l.tipo])[1])} · ${esc(Object.keys(l.cols || {}).map(k => impRot(l.tipo, k)).join(', '))}${l.em ? ' · desde ' + esc(Core.fmtData(l.em)) : ''} · guardado no ${esc(nb(l._b))}</span></span><button type="button" class="btn sm ghost" data-imc-apagar="${esc(l.id)}">Apagar</button></li>`).join('')}</ul>
+        <p class="meta">Um modelo vale para todas as contas da empresa: a planilha com os mesmos títulos de coluna entra sozinha.</p></details>`;
+    }
+    function pintar() {
+      const corpo = $c('#imcCorpo'), pe = $c('#imcPe');
+      if (!S.wb) {
+        corpo.innerHTML = `<p class="imc-sub">Para uma planilha que a página não reconhece sozinha: você diz qual coluna é cada informação, confere a prévia e, se quiser, guarda o modelo para as próximas vezes.</p>
+          ${htmlTipos()}<div class="imc-esc"><button type="button" class="btn imp" data-imc-arq>Escolher o arquivo</button><span class="meta">Excel (.xlsx, .xls) ou CSV. Também dá para soltar o arquivo aqui.</span></div>${htmlModelos()}`;
+        pe.innerHTML = '<span></span><button type="button" class="btn" data-imc-fim>Fechar</button>'; return;
+      }
+      const H = S.rows[S.hi] || [], nc = Math.min(40, Math.max(H.length, ...S.rows.slice(S.hi, S.hi + 12).map(r => (r || []).length))), cols = [...Array(nc).keys()];
+      const usoDe = j => Object.keys(S.ix).filter(k => S.ix[k] === j);
+      const opc = k => `<option value="">— não tem —</option>${cols.map(j => { const h = cel(H[j], -1), ex = cel((S.rows.slice(S.hi + 1).find(r => r && r[j] != null && String(r[j]).trim() !== '') || [])[j], j);
+        return `<option value="${j}"${S.ix[k] === j ? ' selected' : ''}>${impLetra(j)} · ${h ? esc(h.slice(0, 34)) : '(sem título)' + (ex ? ' ex.: ' + esc(String(ex).slice(0, 20)) : '')}</option>`; }).join('')}`;
+      const ob = Core.OBRIG_IMP[S.tipo];
+      const mapa = Core.CAMPOS_IMP[S.tipo].map(k => `<label class="imc-c${ob.includes(k) ? ' ob' : ''}${S.ix[k] != null && S.ix[k] >= 0 ? ' ok' : ''}"><span>${esc(impRot(S.tipo, k))}${ob.includes(k) ? ' <i aria-label="obrigatório">*</i>' : ''}</span><select class="sel" data-imc-col="${k}">${opc(k)}</select></label>`).join('');
+      const sinal = S.tipo === 'banco' && S.ix.valor != null ? `<div class="imc-op" role="radiogroup" aria-label="Quais valores entram"><span class="imc-l">Valores</span>
+          <label class="ac-op"><input type="radio" name="imcSinal" value="saidas"${S.op.sinal === 'saidas' ? ' checked' : ''}><span>Só as saídas (negativos), sem o sinal</span></label>
+          <label class="ac-op"><input type="radio" name="imcSinal" value="todos"${S.op.sinal !== 'saidas' ? ' checked' : ''}><span>Todos, sem o sinal</span></label></div>` : '';
+      const ini = Math.max(0, S.hi - 2), fimL = Math.min(S.rows.length, S.hi + 11);
+      const grade = `<div class="imc-gw"><table class="imc-g"><thead><tr><th class="imc-rn"></th>${cols.map(j => `<th>${impLetra(j)}${usoDe(j).length ? `<small>${esc(usoDe(j).map(k => impRot(S.tipo, k)).join(' · '))}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${S.rows.slice(ini, fimL).map((r, d) => { const i = ini + d;
+          return `<tr class="${i === S.hi ? 'cab' : i < S.hi ? 'antes' : ''}"><th class="imc-rn"><button type="button" data-imc-cab="${i}" title="${i === S.hi ? 'Linha do cabeçalho' : 'Usar a linha ' + (i + 1) + ' como cabeçalho'}" aria-pressed="${i === S.hi}">${i + 1}</button></th>${cols.map(j => { const t = cel((r || [])[j], j); return `<td${usoDe(j).length && i > S.hi ? ' class="usada"' : ''} title="${esc(t)}">${esc(t.slice(0, 40))}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+      const { falta, d } = preview();
+      let prev;
+      if (falta.length) prev = `<p class="imc-falta">Escolha a coluna de: <b>${esc(falta.map(k => impRot(S.tipo, k)).join(', '))}</b>.</p>`;
+      else {
+        const n = impN(S.tipo, d), ign = d.ignoradas || 0;
+        const tab = (cab, L, f) => `<div class="imc-pw"><table class="imc-p"><thead><tr>${cab.map(c => `<th${c[1] ? ' class="num"' : ''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${L.slice(0, 8).map(f).join('') || `<tr><td colspan="${cab.length}" class="meta">Nenhuma linha com esses dados.</td></tr>`}</tbody></table></div>`;
+        if (S.tipo === 'banco') {
+          const tot = d.pagamentos.reduce((s, p) => s + p.valor, 0);
+          prev = `<p class="imc-res"><b>${plural(n, 'pagamento')}</b> · ${fmt(tot)}${d.meta.periodo ? ' · ' + esc(d.meta.periodo) : ''}${d.inativos.length ? ' · ' + plural(d.inativos.length, 'cancelado') : ''}${d.fora ? ` · ${plural(d.fora, 'entrada')} de fora` : ''}${ign ? ` · ${plural(ign, 'linha')} sem data, favorecido ou valor (saldos, totais) de fora` : ''}</p>`
+            + tab([['Data'], ['Favorecido'], ['CPF/CNPJ'], ['Nº'], ['Valor', 1]], d.pagamentos, p => `<tr><td class="num">${esc(p.data)}</td><td>${esc(p.favorecido)}</td><td>${esc(p.doc)}</td><td>${esc(p.numero)}</td><td class="num">${fmt(p.valor)}</td></tr>`);
+        } else if (S.tipo === 'erp') {
+          const tot = d.reduce((s, t) => s + t.valor, 0), vs = d.map(t => t.venc).filter(Boolean).sort();
+          prev = `<p class="imc-res"><b>${plural(n, 'título')}</b> · ${fmt(tot)}${vs.length ? ' · vencimento ' + (vs[0] === vs[vs.length - 1] ? Core.fmtData(vs[0]) : Core.fmtData(vs[0]) + ' a ' + Core.fmtData(vs[vs.length - 1])) : ''}${d.some(t => t.doc) ? '' : ' · sem CPF/CNPJ: a conferência usa o nome e o valor'}${ign ? ` · ${plural(ign, 'linha')} sem fornecedor ou valor (totais) de fora` : ''}</p>`
+            + tab([['Fornecedor'], ['Título'], ['Vencimento'], ['CPF/CNPJ'], ['Valor', 1]], d, t => `<tr><td>${esc(t.razao)}</td><td>${esc([t.titulo, t.parc].filter(Boolean).join('/'))}</td><td class="num">${esc(Core.fmtData(t.venc))}</td><td>${esc(t.doc)}</td><td class="num">${fmt(t.valor)}</td></tr>`);
+        } else {
+          const ent = d.linhas.filter(l => l.valor > 0).reduce((s, l) => s + l.valor, 0), sai = d.linhas.filter(l => l.valor < 0).reduce((s, l) => s + l.valor, 0);
+          prev = `<p class="imc-res"><b>${plural(n, 'lançamento')}</b> · entradas ${fmt(ent)} · saídas ${fmt(-sai)}${d.cc ? ` · conta ${esc(d.cc)}` : ' · sem a conta no arquivo: a página pergunta de qual banco é'}${ign ? ` · ${plural(ign, 'linha')} de saldo ou sem data/valor de fora` : ''}</p>`
+            + tab([['Data'], ['Histórico'], ['Documento'], ['Valor', 1], ['Saldo', 1]], d.linhas, l => `<tr><td class="num">${esc(Core.fmtData(l.data))}</td><td>${esc(l.hist)}</td><td>${esc(l.doc)}</td><td class="num${l.valor < 0 ? ' neg' : ''}">${fmt(l.valor)}</td><td class="num">${l.saldo == null ? '' : fmt(l.saldo)}</td></tr>`);
+        }
+      }
+      const pode = impPodeGuardar(S.tipo);
+      corpo.innerHTML = `<p class="imc-sub"><b>${esc(S.file ? S.file.name : '')}</b>${S.motivo === 'naoreconheceu' && !S.base ? ' · a página não reconheceu este layout. Confira qual coluna é cada informação (já vem sugerido) e veja a prévia.' : S.base ? ` · reconhecido pelo modelo <b>${esc(S.base.nome)}</b>: dá para ajustar.` : ''}</p>
+        ${htmlTipos()}
+        <div class="imc-fs"><label class="mn-fl"><span>Aba</span><select class="sel" data-imc-aba>${S.wb.SheetNames.map(a => `<option${a === S.aba ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+          <label class="mn-fl imc-hi"><span>Cabeçalho na linha</span><input type="number" min="1" max="${S.rows.length}" value="${S.hi + 1}" data-imc-hi></label>
+          <button type="button" class="btn sm" data-imc-arq>Trocar o arquivo</button><button type="button" class="btn sm ghost" data-imc-sugerir>Sugerir de novo</button></div>
+        <div class="imc-dois"><section class="imc-map" aria-labelledby="imcMapT"><h4 id="imcMapT">Qual coluna é cada informação</h4>${mapa}${sinal}</section>
+          <div class="imc-dir"><section class="imc-prev" aria-labelledby="imcPvT" aria-live="polite"><h4 id="imcPvT">Prévia do que vai entrar</h4>${prev}</section>
+          <section class="imc-plan" aria-labelledby="imcPlT"><h4 id="imcPlT">Planilha <small>clique no número da linha para usá-la como cabeçalho</small></h4>${grade}</section></div></div>
+        ${htmlModelos()}`;
+      const n = d ? impN(S.tipo, d) : 0;
+      pe.innerHTML = `<label class="ac-op imc-gd"><input type="checkbox" data-imc-guardar${S.guardar && pode ? ' checked' : ''}${pode ? '' : ' disabled'}><span>${S.base ? 'Atualizar o modelo' : 'Guardar este modelo'}</span></label>
+        <label class="imc-nome"><span class="sr">Nome do modelo</span><input type="text" maxlength="40" value="${esc(S.nome)}" data-imc-nome placeholder="Nome do modelo"${S.guardar && pode ? '' : ' disabled'}></label>
+        <span class="imc-dica">${pode ? 'Da próxima vez, a planilha com estas colunas entra sozinha.' : 'Seu perfil não edita esta parte: o modelo não fica guardado, só vale para esta importação.'}</span>
+        <button type="button" class="btn" data-imc-fim>Cancelar</button><button type="button" class="btn imp" data-imc-ok${n ? '' : ' disabled'}>${n ? `Importar ${plural(n, S.tipo === 'banco' ? 'pagamento' : S.tipo === 'erp' ? 'título' : 'lançamento')}` : 'Importar'}</button>`;
+    }
+    async function lerArquivo(f) {
+      try { S.file = f; S.wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: false }); S.base = null; S.nome = ''; if (S.auto) S.tipo = null; abrirAba(escolherAba()); if (!S.tipo) S.tipo = tipos[0]; pintar(); }
+      catch (e) { console.error(e); toast('Não consegui abrir "' + f.name + '": use Excel (.xlsx, .xls) ou CSV.'); }
+    }
+    function concluir() {
+      const { falta, d } = preview(); if (falta.length || !d || !impN(S.tipo, d)) return;
+      let layout = null;
+      if (S.guardar && impPodeGuardar(S.tipo)) {
+        const H = S.rows[S.hi] || [], cols = {};
+        for (const k of Object.keys(S.ix)) if (S.ix[k] != null && S.ix[k] >= 0) cols[k] = { h: Core.hnorm(H[S.ix[k]]), i: S.ix[k] };
+        layout = { id: S.base ? S.base.id : 'L' + Date.now().toString(36), tipo: S.tipo, nome: (S.nome || impNomePadrao(S.tipo)).trim().slice(0, 40), aba: S.aba, cols, op: { ...S.op }, em: new Date().toISOString().slice(0, 10), conta: BANCO.id, _b: S.base ? S.base._b : BANCO.id };
+        if (S.base && S.base._b && S.base._b !== BANCO.id) impApagar(S.base);      // atualizado: passa a ficar na conta aberta
+        if (!impGuardar(layout)) toast('Não consegui guardar o modelo neste navegador; a importação segue.');
+        if (S.tipo === 'banco') d.meta.origem = 'Excel do banco · modelo ' + layout.nome;
+      }
+      fim({ tipo: S.tipo, dados: d, layout, file: S.file });
+    }
+    fundo.addEventListener('click', e => {
+      const t = e.target;
+      if (t === fundo || t.closest('[data-imc-fim]')) { fim(null); return; }
+      if (t.closest('[data-imc-arq]')) { $c('#imcArq').click(); return; }
+      if (t.closest('[data-imc-ok]')) { concluir(); return; }
+      if (t.closest('[data-imc-sugerir]')) { S.hi = Core.linhaCabecalho(S.rows); S.ix = Core.palpiteColunas(S.tipo, S.rows, S.hi); S.op = {}; impSinal(); pintar(); return; }
+      const cb = t.closest('[data-imc-cab]'); if (cb) { S.hi = +cb.dataset.imcCab; S.ix = Core.palpiteColunas(S.tipo, S.rows, S.hi); S.op = {}; impSinal(); pintar(); const b = $c(`[data-imc-cab="${S.hi}"]`); if (b) b.focus(); return; }
+      const ap = t.closest('[data-imc-apagar]'); if (ap) { const l = tipos.flatMap(x => impLayouts(x)).find(x => x.id === ap.dataset.imcApagar); if (l) { impApagar(l); if (S.base && S.base.id === l.id) S.base = null; toast(`Modelo "${l.nome}" apagado.`); pintar(); } return; }
+    });
+    fundo.addEventListener('change', e => {
+      const t = e.target;
+      if (t.name === 'imcTipo') { S.tipo = t.value; S.auto = false; if (S.wb) { S.nome = ''; S.base = null; abrirAba(S.aba, true); } pintar(); const r = $c(`[name=imcTipo][value="${S.tipo}"]`); if (r) r.focus(); return; }
+      if (t.matches('[data-imc-aba]')) { abrirAba(t.value); pintar(); const s2 = $c('[data-imc-aba]'); if (s2) s2.focus(); return; }
+      if (t.matches('[data-imc-hi]')) { const v = Math.max(1, Math.min(S.rows.length, parseInt(t.value, 10) || 1)) - 1; S.hi = v; S.ix = Core.palpiteColunas(S.tipo, S.rows, S.hi); S.op = {}; impSinal(); pintar(); const i2 = $c('[data-imc-hi]'); if (i2) i2.focus(); return; }
+      if (t.matches('[data-imc-col]')) { const k = t.dataset.imcCol; if (t.value === '') delete S.ix[k]; else { const j = +t.value; for (const o of Object.keys(S.ix)) if (S.ix[o] === j && o !== k) delete S.ix[o]; S.ix[k] = j; } if (k === 'valor') { delete S.op.sinal; impSinal(); } pintar(); const s3 = $c(`[data-imc-col="${k}"]`); if (s3) s3.focus(); return; }
+      if (t.name === 'imcSinal') { S.op.sinal = t.value; pintar(); const r2 = $c(`[name=imcSinal][value="${t.value}"]`); if (r2) r2.focus(); return; }
+      if (t.matches('[data-imc-guardar]')) { S.guardar = t.checked; const n = $c('[data-imc-nome]'); if (n) n.disabled = !t.checked; return; }
+      if (t.id === 'imcArq') { const f = t.files && t.files[0]; t.value = ''; if (f) lerArquivo(f); }
+    });
+    fundo.addEventListener('input', e => { if (e.target.matches('[data-imc-nome]')) S.nome = e.target.value; });
+    fundo.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); });
+    fundo.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); try { dragN = 0; document.getElementById('pageDrop').classList.remove('on'); } catch (er) {}
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) lerArquivo(f); });
+    document.addEventListener('keydown', tecla, true);
+    document.body.appendChild(fundo);
+    if (S.wb) { abrirAba(escolherAba()); }
+    if (!S.tipo) S.tipo = tipos[0];
+    pintar();
+    setTimeout(() => { const f = $c('[data-imc-ok]:not([disabled])') || $c('[data-imc-arq]') || $c('select'); if (f) f.focus(); }, 30);
+  });
+}
+// botão "Configurar importação": escolhe o arquivo na janela e segue a importação de sempre
+async function impManual(tipo) {
+  if (document.querySelector('.modal-bg.nv-bg, .modal-bg.imc-bg')) return;
+  if (typeof XLSX === 'undefined' || !XLSX.read) { toast('Leitor de Excel não carregou (verifique a internet).'); return; }
+  const noConc = typeof CBM !== 'undefined' && CBM.aberto;
+  const m = await impConfigurar({ tipo, tipos: noConc ? ['extrato'] : ['banco', 'erp', 'extrato'] }); if (!m) return;
+  const f = m.file; f.__imp = m;
+  if (noConc) { concImportar([f]); return; }
+  carregar([f], m.tipo === 'banco' || m.tipo === 'erp' ? m.tipo : undefined);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-imp-cfg]'); if (!b) return; e.preventDefault(); try { fecharMenus(); } catch (er) {} impManual(b.dataset.impCfg || null); });
 function bancoDoArquivo(files) {
   for (const f of files) {
     const nm = ' ' + String(f.name || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ') + ' ';
@@ -8259,7 +8724,7 @@ function bancoDoArquivo(files) {
 }
 async function carregar(files, esperado) {
   files = [...files]; if (!files.length) return;
-  if (document.querySelector('.modal-bg.nv-bg')) { toast('Termine a janela que está aberta antes de importar outro arquivo.'); return; }
+  if (document.querySelector('.modal-bg.nv-bg, .modal-bg.imc-bg')) { toast('Termine a janela que está aberta antes de importar outro arquivo.'); return; }      // v195: + Configurar importação
   if (CBM.aberto) { concImportar(files); return; }                    // módulo Conciliação Bancária aberto: o arquivo é o extrato
   const outro = bancoDoArquivo(files);
   if (outro && typeof perguntar === 'function') {
@@ -8270,7 +8735,19 @@ async function carregar(files, esperado) {
   const destino = esperado === 'cp' || esperado === 'erp' ? esperado : (TAB === 'conf' ? 'erp' : 'cp');
   const app = $('#app'); app.classList.add('loading'); const ok = [], rev = [];
   const exts = [];
-  for (const f of files) { try { const r = await processar(f, destino); if (r && r.extrato) exts.push(r); else if (r && r.revisar) rev.push(r.revisar); else ok.push(r); } catch (e) { console.error(e); toast(e.message || 'Erro ao ler ' + f.name); } }
+  for (const f of files) {
+    try { const r = f.__imp ? impAplicar(f.__imp, f, destino) : await processar(f, destino); if (r && r.extrato) exts.push(r); else if (r && r.revisar) rev.push(r.revisar); else ok.push(r); }
+    catch (e) {
+      if (e.mapear) {      // v195: não reconheceu: a pessoa diz qual coluna é cada informação (e pode guardar o modelo)
+        app.classList.remove('loading');
+        const m = await impConfigurar({ file: f, wb: e.mapear.wb, tipo: esperado === 'banco' || esperado === 'erp' ? esperado : null, motivo: 'naoreconheceu' });
+        app.classList.add('loading');
+        if (m) { const r = impAplicar(m, f, destino); if (r && r.extrato) exts.push(r); else if (r && r.revisar) rev.push(r.revisar); else ok.push(r); }
+        continue;
+      }
+      console.error(e); toast(e.message || 'Erro ao ler ' + f.name);
+    }
+  }
   app.classList.remove('loading');
   for (const x of exts) await concReceber(x.extrato, x.nome);                // extrato do banco: vai para a Conciliação Bancária
   if (exts.length && !ok.length && !rev.length) return;
@@ -13414,8 +13891,9 @@ const cbCats = A => { const s = new Set(Core.CATS_EXTRATO); CB.regras.forEach(r 
 // ---------- importar ----------
 async function concLer(f) {               // arquivo → extrato (a mesma leitura serve ao Importar e à pasta CONCILIACAO_BANCO)
   const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
+  { const m = impReconhecer(wb, ['extrato']); if (m) return m.dados; }      // v195: modelo guardado (Configurar importação)
   for (const a of wb.SheetNames) { const rows = XLSX.utils.sheet_to_json(wb.Sheets[a], { header: 1, raw: true, defval: null }); if (Core.tipoPlanilha(rows) === 'extrato') return Core.parseExtratoRows(rows); }
-  throw new Error(`"${f.name}" não parece um extrato (esperado: linha 1 com AGENCIA e CONTA e o cabeçalho Data, Histórico, Documento, Valor, Saldo).`);
+  throw Object.assign(new Error(`"${f.name}" não parece um extrato (esperado: linha 1 com AGENCIA e CONTA e o cabeçalho Data, Histórico, Documento, Valor, Saldo). Use "Configurar importação" para outro layout.`), { mapear: { wb } });
 }
 async function concImportar(files) {
   files = [...(files || [])]; if (!files.length) return;
@@ -13423,7 +13901,13 @@ async function concImportar(files) {
   const app = $('#app'); if (app) app.classList.add('loading');
   try {
     for (const f of files) {
-      const ext = await concLer(f);
+      let ext;
+      try { ext = f.__imp ? f.__imp.dados : await concLer(f); }
+      catch (e) {
+        if (!e.mapear) throw e;      // v195: extrato de outro layout: a janela de configuração, já em "Extrato da conta"
+        if (app) app.classList.remove('loading');
+        const m = await impConfigurar({ file: f, wb: e.mapear.wb, tipo: 'extrato', tipos: ['extrato'], motivo: 'naoreconheceu' }); if (!m) continue; ext = m.dados;
+      }
       if (app) app.classList.remove('loading');
       await concReceber(ext, f.name);
     }
@@ -13494,7 +13978,7 @@ function concVazio() {
     <p class="cbm-ct">Agência <b>${esc(c.ag || '—')}</b>, conta <b>${esc(cbCcFmt(c.cc) || '—')}</b></p>
     <p class="cbm-vt">Nenhum extrato deste banco ainda.</p>
     <p class="cbm-vp">Importe o extrato PJ do Internet Banking (.xlsx) do jeito que vem, ou solte o arquivo aqui. A linha 1 traz a agência e a conta (a página confere se é deste banco) e o cabeçalho fica na linha 3: Data, Histórico, Documento, Valor e Saldo.</p>
-    <div class="bar"><button class="btn imp" data-imp="inConc">Importar extrato</button></div>
+    <div class="bar"><button class="btn imp" data-imp="inConc">Importar extrato</button><button class="btn" data-imp-cfg="extrato">Configurar importação</button></div>      <!-- v195 -->
     <ul class="cbm-vl"><li><b>Só o que falta.</b> Ao importar de novo, entram só os lançamentos que ainda não estão aqui; os que já estavam mantêm tipo, status e observação.</li>
       <li><b>Tipo automático.</b> A varredura do histórico identifica CONTAMAX, COMPROMISSADA, FORNECEDORES, DESPESA BANCARIA, TRIBUTOS e outros; dá para trocar e criar regras.</li>
       <li><b>Status.</b> Todo lançamento novo entra PENDENTE; clique para marcar FEITO, um a um ou em lote.</li></ul></section>`;
@@ -14152,7 +14636,7 @@ function cbmBarra() {
   nav.hidden = !emBanco;
   nav.innerHTML = emBanco ? cbmBancos().map(b => { const r = cbResumoDe(b.id), on = b.id === CBB.id;
     return `<button type="button" class="cbm-bt${on ? ' on' : ''}" data-cbm-banco="${b.id}" aria-pressed="${on}" title="${esc(b.nome)}: ${r.n ? (r.pend ? plural(r.pend, 'pendente') : 'tudo feito') : 'sem extrato'}"><span>${esc(siglaDe(b))}</span><em class="${r.n ? (r.pend ? 'p' : 'f') : ''}">${r.n ? (r.pend ? r.pend : '✓') : '—'}</em></button>`; }).join('') : '';
-  const menu = `<div class="menu"><button type="button" class="btn" data-menu aria-label="Mais opções">⋯</button><div class="menu-pop">${emBanco ? '<button data-cbm-escolha>Escolher outro banco</button>' : ''}<button data-agm-abrir>Calendário de atividades</button><button data-cbm-tema>Alternar tema claro/escuro</button>${emBanco && CB.linhas.length ? `<hr><button data-cb-rep>Procurar lançamentos repetidos</button>${CB.desfazer && CB.desfazer.banco === CBB.id ? `<button data-cb-rep-desfazer>Desfazer: voltar os ${CB.desfazer.n} repetidos tirados</button>` : ''}<button data-cb-limpar-tudo>Limpar a conciliação deste banco…</button>` : ''}</div></div>`;
+  const menu = `<div class="menu"><button type="button" class="btn" data-menu aria-label="Mais opções">⋯</button><div class="menu-pop">${emBanco ? '<button data-cbm-escolha>Escolher outro banco</button>' : ''}<button data-agm-abrir>Calendário de atividades</button><button data-cbm-tema>Alternar tema claro/escuro</button>${emBanco ? '<button data-imp-cfg="extrato">Configurar importação do extrato</button>' : ''}${emBanco && CB.linhas.length ? `<hr><button data-cb-rep>Procurar lançamentos repetidos</button>${CB.desfazer && CB.desfazer.banco === CBB.id ? `<button data-cb-rep-desfazer>Desfazer: voltar os ${CB.desfazer.n} repetidos tirados</button>` : ''}<button data-cb-limpar-tudo>Limpar a conciliação deste banco…</button>` : ''}</div></div>`;
   const np = emBanco ? cbpNovos(CBB.id) : 0, sp = np && CBP.bancos[CBB.id].subs[0];
   const bp = np ? `<button type="button" class="btn imp" data-cbp-imp="${CBB.id}" title="${esc(`Extratos da pasta ${CBP.nome}${sp ? '/' + sp : ''}: ${plural(np, 'lançamento que ainda não está', 'lançamentos que ainda não estão')} nesta conciliação`)}">${cbpSvg('cbp-bi')}Importar ${plural(np, 'novo', 'novos')} da pasta</button>` : '';
   acts.innerHTML = emBanco
