@@ -17223,8 +17223,8 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
       </fieldset>
       <div class="db-grid">
         ${inp('titular', 'Titular da conta (se não for o fornecedor)', l.titular, 'maxlength="160"', ' db-s2')}
-        <label class="fl db-s2">Regime tributário<select class="sel" name="reg" aria-describedby="dbRegH">${dbRegOps(dbRegDe(l.obs))}</select><span class="db-hint" id="dbRegH">Vai para o começo da Observação.</span></label>
-        <label class="fl db-s2">Observação<textarea class="search" name="obs" rows="2" maxlength="400">${esc(l.obs || '')}</textarea></label>
+        <label class="fl db-s2">Regime tributário<select class="sel" name="reg" aria-describedby="dbRegH">${dbRegOps(dbRegDe(l.obs))}</select><span class="db-hint" id="dbRegH">Fica guardado junto com a Observação (no começo dela), mesmo que você escreva ou apague o texto.</span></label>
+        <label class="fl db-s2">Observação<textarea class="search" name="obs" rows="2" maxlength="360">${esc(dbObsSemReg(l.obs))}</textarea></label>
       </div>
       <p class="db-err" role="alert" hidden></p>
       <datalist id="dbTiposDl">${DB_TIPOS.map(t => `<option value="${esc(t)}"></option>`).join('')}</datalist>
@@ -17263,8 +17263,8 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
   el.cod.addEventListener('input', codDica);
   el.cod.addEventListener('blur', () => {      // v191: "4" vira "000004" quando o Contas a Pagar tem o código (fica como no TOTVS)
     const p = dbCodPartes(el.cod.value), T = p && codAchar(); el.cod.value = T ? T.cod + (p.loja ? '-' + (dbCodK(p.loja) === dbCodK(T.loja) ? T.loja : p.loja) : '') : dbCodLimpo(el.cod.value); });
-  el.reg.addEventListener('change', () => { el.obs.value = dbObsComReg(el.obs.value, el.reg.value).slice(0, 400); });      // v189: o regime vai para a Observação
-  el.obs.addEventListener('input', () => { const r = dbRegDe(el.obs.value); if (r !== el.reg.value) { el.reg.innerHTML = dbRegOps(r); } });
+  // v196: o regime e a Observação são campos separados (juntam ao salvar); colou "Regime tributário: …" na Observação → vai para a lista
+  el.obs.addEventListener('blur', () => { const r = dbRegDe(el.obs.value); if (!r) return; el.reg.innerHTML = dbRegOps(dbRegCanon(r)); el.obs.value = dbObsSemReg(el.obs.value); });
   el.doc.addEventListener('blur', () => { const d = dbDoc(el.doc.value); if (d && d.ok) el.doc.value = d.fmt; });
   el.tipo.addEventListener('blur', () => { el.tipo.value = el.tipo.value.replace(/\s+/g, ' ').trim().toUpperCase(); });
   for (const n of ['forn', 'titular']) el[n].addEventListener('blur', () => { el[n].value = el[n].value.toLocaleUpperCase('pt-BR'); });
@@ -17285,7 +17285,7 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
     if (novaCat()) { const nome = el.catNova.value.replace(/\s+/g, ' ').trim(), er = dbCatNomeErro(nome);
       if (er) { const ja = nome && DB.cats.find(c => Core.norm(c.nome) === Core.norm(nome)); if (!ja) { err.textContent = er; err.hidden = false; el.catNova.focus(); return; } cat = ja; } }
     if (!el.forn.value.trim()) { err.textContent = 'Escreva o nome do fornecedor.'; err.hidden = false; el.forn.focus(); return; }
-    const dados = dbLinhaLimpa(Object.fromEntries(DB_CAMPOS.map(k => [k, el[k].value]))), agora = new Date().toISOString();
+    const dados = dbLinhaLimpa(Object.fromEntries(DB_CAMPOS.map(k => [k, k === 'obs' ? dbObsComReg(dbObsSemReg(el.obs.value), dbRegDe(el.obs.value) ? dbRegCanon(dbRegDe(el.obs.value)) : el.reg.value) : el[k].value]))), agora = new Date().toISOString();      // v196: regime + Observação
     if (!cat) cat = dbCatCriar(el.catNova.value.replace(/\s+/g, ' ').trim());
     let id;
     if (ach) { Object.assign(ach.l, dados, { alt: agora }); id = ach.l.id; if (ach.c !== cat) { ach.c.linhas = ach.c.linhas.filter(x => x !== ach.l); cat.linhas.push(ach.l); } }
@@ -17297,6 +17297,7 @@ function dbEditar(catId, lid) {           // novo fornecedor (lid vazio) ou edit
     toast(`${ach ? 'Salvo' : 'Incluído'}: ${dados.forn} em ${cat.nome}${al.length ? ` · confira: ${al.join(', ')}` : ''}`);
     if (outro) {                          // mantém categoria e tipo; limpa o resto para o próximo
       for (const k of DB_CAMPOS) if (k !== 'tipo' && el[k]) el[k].value = '';
+      el.reg.innerHTML = dbRegOps('');      // v196: o próximo começa sem regime
       el.cat.innerHTML = DB.cats.map(c => `<option value="${esc(c.id)}"${c.id === cat.id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('') + '<option value="__nova">+ Nova categoria…</option>';
       el.catNova.value = ''; novaCat(); docDica(); pixDica(); bancoDica(); el.forn.focus();
       const tr = document.querySelector(`[data-db-l="${CSS.escape(id)}"]`); if (tr) { tr.scrollIntoView({ block: 'nearest' }); tr.classList.add('db-flash'); }
