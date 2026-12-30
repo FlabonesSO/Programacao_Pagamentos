@@ -4306,6 +4306,16 @@ div.ph-iop{cursor:default}
 .cf-pdt{justify-content:flex-start}
 .cf-pdt .search{margin-left:auto}
 .cf-nota{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.cf-pe-s{margin:0 0 18px}
+.cf-pe-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px}
+.cf-pe-h h3,.cf-pe-h2{margin:0;font-size:15px;font-weight:800}
+.cf-pe-h h3 .n{font-size:12.5px;font-weight:650;color:var(--bad);margin-left:4px}
+.cf-pe-h2{margin:4px 0 10px}
+.cf-pe-n{color:var(--bad)}
+.cf-b.cf-b-erp{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.cf-b.cf-b-erp.pri{background:var(--bad);border-color:var(--bad);color:var(--on-brand)}
+.cf-vazio.cf-vazio-at{background:var(--warn-bg);border-color:var(--warn-line)}
+.cf-vazio.cf-vazio-at b{color:var(--warn)}
 .cf-vazio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
 .cf-vazio b{color:var(--ok);font-size:15px}
 .cf-flm{margin-top:18px}
@@ -4327,7 +4337,7 @@ div.ph-iop{cursor:default}
 .cf-tr .ev-fechar,.cf-tr .ev-reabrir{color:var(--info)}
 .cf-tr .ev-depara,.cf-tr .ev-tarifa,.cf-tr .ev-aceito{color:var(--cf-mao)}
 @media (max-width:640px){.cf-tr li{grid-template-columns:1fr;gap:2px}}
-body.pf-ro #body :is([data-dp],[data-sb-dp],[data-cf-ligar],[data-cf-tarifa],[data-cf-aceitar],[data-cf-desf],[data-cf-dprm],[data-cf-resolver],[data-cf-foco]){display:none!important}
+body.pf-ro #body :is([data-dp],[data-sb-dp],[data-cf-ligar],[data-cf-tarifa],[data-cf-aceitar],[data-cf-desf],[data-cf-dprm],[data-cf-resolver],[data-cf-foco],[data-cf-ciente]){display:none!important}
 .modal.cff{max-width:1000px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 24px}
 .cff-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .cff-h h3{margin:0;font-size:17px}
@@ -6991,6 +7001,7 @@ const Core = (() => {
   function folhaNivel(t, sx) {
     const tipo = norm((sx && sx.tipo) || t.forma || t.tipoPgto || '');
     if (/FOLHA/.test(tipo)) return 2;
+    if (/\b(TED|PIX|BOLETO|GUIA|DOC|TRANSFERENCIA|CHEQUE|DEBITO)\b/.test(tipo)) return 0;      // v199: forma de banco escolhida → vem no arquivo do banco
     const txt = [t.nat, t.hist, t.razao].map(norm).join(' | ');
     return FOLHA_RE.test(txt) && !FOLHA_NAO.test(txt) ? 1 : 0;
   }
@@ -7202,16 +7213,19 @@ const Core = (() => {
         // situação no Contas a Pagar, forma na base e data
         const sx = opts.situacao ? opts.situacao(t) : null, sit = sx ? sx.sit : '', forma = tipoCanon(String(t.forma || '').toUpperCase());
         const venc = (sx && sx.venc) || t.venc || '', foraData = !!(venc && datas.length && !datas.includes(venc));
-        const lanc = sit === 'lancado' || (!sx || sit === 'fora') && TIPOS_LANCADO.includes(forma);
+        const ck = sx && sx.conf && typeof sx.conf === 'object' ? sx.conf : (sx && sx.conf ? {} : null);      // v199: conferido na aba 2
+        const ckTxt = ck && ck.em ? ` em ${String(ck.em).slice(8, 10)}/${String(ck.em).slice(5, 7)} às ${String(ck.em).slice(11, 16)}${ck.por ? ' por ' + ck.por : ''}` : '';
+        const lanc = !!ck || sit === 'lancado' || (!sx || sit === 'fora') && TIPOS_LANCADO.includes(forma);
         const aLancar = sit === 'livre' || (!sx || sit === 'fora') && forma === 'A LANÇAR';
         const tipoTxt = (sx && sx.tipo) || forma, textos = [];
-        if (lanc) textos.push(`${sit === 'lancado' ? 'No Contas a Pagar' : 'Na base programada'} está lançado (${tipoTxt === LANC_PORTADOR ? 'LANÇADO NO BANCO pelo Porta-dor' : tipoTxt})${venc ? ` para ${fmtData(venc)}` : ''}, mas não está neste arquivo do banco.`);
+        if (ck) textos.push(`Conferido na aba 2 como lançado no banco${ckTxt}${tipoTxt ? ' (' + tipoTxt + ')' : ''}, mas não está neste arquivo do banco: confira no banco se o pagamento foi mesmo lançado e se o arquivo exportado é desta data e desta conta.`);
+        else if (lanc) textos.push(`${sit === 'lancado' ? 'No Contas a Pagar' : 'Na base programada'} está lançado (${tipoTxt === LANC_PORTADOR ? 'LANÇADO NO BANCO pelo Porta-dor' : tipoTxt})${venc ? ` para ${fmtData(venc)}` : ''}, mas não está neste arquivo do banco.`);
         else if (aLancar) textos.push(`${sit === 'livre' ? 'No Contas a Pagar' : 'Na base programada'} ainda está A LANÇAR${venc ? ` (pagamento ${fmtData(venc)})` : ''}: não foi lançado no banco.`);
         else if (SEP[sit]) textos.push(`No Contas a Pagar está em “${SEP[sit]}”: não deveria ir para o banco agora.`);
         else if (sit === 'fora') textos.push('Não está no relatório aberto na aba Contas a Pagar (base de outro dia ou de outro banco?).');
         if (foraData && !aLancar && !SEP[sit]) textos.push(`Vencimento ${fmtData(venc)} e o arquivo do banco é de ${datas.map(fmtData).join(', ')}: pode estar programado em outro dia ou outro lote.`);
         if (t.orig && t.orig - t.valor > TOL) textos.push(`Pagamento parcial: original ${fmt(t.orig)}, a pagar ${fmt(t.valor)}.`);
-        const fN = folhaNivel(t, sx), ehF = fN === 2 || (fN === 1 && !P.some(x => x.forte));
+        const fN = folhaNivel(t, sx), ehF = fN === 2 || (fN === 1 && !P.some(x => x.forte) && !ck);      // v199: conferido na aba 2 sem Tipo FOLHA = lançado
         if (ehF) textos.unshift(nFolhaInf ? 'Título de folha de pagamento que não entrou na folha informada: confira o valor informado (soma da autorização no banco) e o Tipo pgto FOLHA.'
           : 'Título de folha de pagamento: a folha não vem no arquivo do banco (fica só na tela de autorização). Informe o valor da folha em “Folha de pagamento”, logo abaixo dos totais, para conferir.');
         const forte = P.filter(x => x.forte);
@@ -7829,6 +7843,9 @@ const cfResolvido = l => ['ok', 'agrupado', 'tarifa', 'aceito'].includes(l.statu
 const cfMao = l => cfResolvido(l) && ['depara', 'tarifa', 'aceito'].includes(l.via);
 const CF_TARIFA = /\b(TAR|TARIFAS?|IOF|CESTA|PACOTE|MANUT\w*|ANUIDADE)\b/;
 const cfEhTarifa = p => p.origem !== 'folha' && CF_TARIFA.test(Core.norm([p.favorecido, p.tipo].join(' ')));
+const cfTk = t => 'T:' + (t.key || t.id);      // v199: chave do título do ERP nas resoluções da programação
+function cfAplicarCiente(sb) { const rv = cfRv(); for (const x of sb || []) x.ciente = rv[cfTk(x.t)] && rv[cfTk(x.t)].tipo === 'ciente' ? rv[cfTk(x.t)] : null; }
+const cfPendErp = () => (R && R.semBanco ? R.semBanco.filter(x => x.sev !== 'info' && !x.ciente).sort((a, b) => SB_ORD[a.sev] - SB_ORD[b.sev] || b.t.valor - a.t.valor) : []);
 const cfPid = p => (p.partes ? p.partes[0] : p).id;
 // base CPF/CNPJ × fornecedor que vale na conferência: só o que o banco ensinou sozinho (o "Está certo" antigo também gravava ali: não casa mais)
 function cfBaseAuto() { const o = {}; for (const r in ST.base) { const m = ST.base[r]; let x = null; for (const c in m) if (m[c] && !m[c].manual) (x = x || {})[c] = m[c]; if (x) o[r] = x; } return o; }
@@ -7909,21 +7926,51 @@ function cfMaisHtml(l, g) {
   if (!['retido', 'naoconf'].includes(s)) b.push(`<button type="button" class="btn sm" data-cf-foco="${esc(Core.pagChave(p))}">Escolher outro título (modo foco)</button>`);
   return `<div class="cf-pd-xb">${b.join('')}</div>${itemHtml(l, { cf: true })}`;
 }
+function cfErpPdHtml(x) {      // v199: título da programação que não está no arquivo do banco
+  const t = x.t, ck = x.situacao && x.situacao.conf, fora = ['lancado', 'nada', 'cancelado'].includes(x.classe);
+  const linhas = x.textos.concat(x.pistas.map(p => p.txt)).slice(0, 3);
+  const bt = sbAcoes(x).replace(/class="btn sm imp"/g, 'class="cf-b pri"').replace(/class="btn sm"/g, 'class="cf-b"');
+  return `<article class="cf-pd cf-pe" style="--c:${x.sev === 'bad' ? 'var(--bad)' : 'var(--warn)'}" data-cf-tk="${esc(cfTk(t))}">
+    <div class="cf-pd-h"><span class="cf-pd-s">${esc(x.rot)}</span><span class="cf-pd-v num">${fmt(t.valor)}</span></div>
+    <div class="cf-pd-q"><span><span class="k">ERP</span> <b>${esc(t.razao)}</b> <span class="mt">cód. ${esc(t.cod)}${t.loja ? '-' + esc(t.loja) : ''} · ${esc(t.tp || '')} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''} · ${x.venc ? 'venc. ' + fdata(x.venc) : 'sem vencimento'}</span></span><span class="seta" aria-hidden="true">→</span><span><span class="k">Banco</span> <b class="cf-pe-n">não está no arquivo</b></span></div>
+    ${linhas.map(z => `<p class="cf-pd-o">${esc(z)}</p>`).join('')}
+    <div class="cf-pd-a"><span class="cf-sug"><span>${ck ? 'Conferido na aba 2 como lançado' : x.classe === 'folha' ? 'Folha: informe o valor da autorização' : 'Deveria ter um pagamento neste arquivo'}</span></span>
+      <span class="cf-pd-b"><button type="button" class="cf-b" data-cf-ciente="${esc(cfTk(t))}">Ciente: fica fora</button>${bt}${fora ? '<button type="button" class="cf-b pri" data-imp="inBanco" title="Depois de lançar no banco, exporte de novo e importe aqui">Importar o banco de novo</button>' : ''}</span></div></article>`;
+}
+function cfErpBlocoHtml(E, q, qd) {
+  if (!E.length) return '';
+  const L = q || qd.length >= 3 ? E.filter(x => Core.norm([x.t.razao, x.t.titulo, x.t.cod, x.t.valor.toFixed(2).replace('.', ',')].join(' ')).includes(q) || (qd.length >= 3 && String(x.t.doc || '').replace(/\D/g, '').includes(qd))) : E;
+  return `<section class="cf-pe-s" id="cfErpPend" aria-labelledby="cfErpT"><div class="cf-pe-h"><h3 id="cfErpT">Na programação e fora do arquivo do banco <span class="n">${E.length} · ${fmt(E.reduce((s, x) => s + x.t.valor, 0))}</span></h3>
+      <span class="meta">Títulos do ERP que deviam ter um pagamento neste arquivo do banco e não têm.</span></div>
+    ${L.length ? `<div class="cf-pds">${L.map(cfErpPdHtml).join('')}</div>` : '<div class="empty-list">Nenhum título nesta busca.</div>'}</section>`;
+}
+async function cfCientePergunta(k) {
+  const x = (R && R.semBanco || []).find(y => cfTk(y.t) === k); if (!x) return;
+  const r = await perguntar({ titulo: 'Deixar este título fora desta programação?', texto: `<p><b>${esc(x.t.razao)}</b> · ${esc(x.t.tp || '')} ${esc(x.t.titulo)} · ${fmt(x.t.valor)}</p><p class="meta">Sai das pendências e fica registrado, com o motivo, na trilha e na aba ERP sem pagamento. Vale só nesta programação e dá para desfazer.</p>`,
+    botoes: [{ id: 'Vai em outro lote ou outro dia', txt: 'Vai em outro lote ou dia' }, { id: 'Pago por fora deste arquivo', txt: 'Pago por fora deste arquivo' }, { id: 'Não vai ser pago agora', txt: 'Não vai ser pago agora' }, { id: 'cancelar', txt: 'Cancelar', cls: 'ghost' }] });
+  if (!r || r === 'cancelar') return;
+  const prog = cfProg(); if (!prog) return; const m = CF.resolv[prog] = CF.resolv[prog] || {};
+  m[k] = { tipo: 'ciente', motivo: r, em: new Date().toISOString(), por: cfQuem(), fav: x.t.razao, valor: x.t.valor, num: x.t.titulo };
+  cfSalvar('resolv'); cfLog('ciente', `${x.t.razao} · ${x.t.tp || ''} ${x.t.titulo} · ${fmt(x.t.valor)} · ${r}`); render();
+  toast(`${x.t.razao}: fica fora desta programação (${r.toLowerCase()}).`);
+}
+function cfIrErp() { if (ST.vista !== 'conf' || ST.sub !== 'pend') cfSub('pend', false); const el = $('#cfErpPend'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); const b = el.querySelector('button'); if (b) b.focus({ preventScroll: true }); } }
 function cfPendHtml(c) {
-  const P = cfPend(), q = Core.norm(ST.q), qd = ST.q.replace(/\D/g, '');
+  const P = cfPend(), E = cfPendErp(), q = Core.norm(ST.q), qd = ST.q.replace(/\D/g, '');
   const L = q || qd.length >= 3 ? P.filter(l => cfBusca(l, q, qd)) : P;
   const fl = folhaHtml(c), flVer = /class="cf-folha pede"/.test(fl) || confFolhasAtivas().length > 0;
-  const tool = `<div class="toolbar cf-pdt"><span class="meta">${plural(P.length, 'pendência')} · ${fmt(P.reduce((s, l) => s + l.pag.valor, 0))}</span><input class="search" id="q" placeholder="Buscar fornecedor, CPF/CNPJ, título ou valor" value="${esc(ST.q)}" aria-label="Buscar nas pendências">${qfBtn('conf')}</div>`;
+  const tool = `<div class="toolbar cf-pdt"><span class="meta">${P.length ? `${plural(P.length, 'pagamento')} do banco · ${fmt(P.reduce((s, l) => s + l.pag.valor, 0))}` : ''}${P.length && E.length ? ' · ' : ''}${E.length ? `${plural(E.length, 'título')} fora do banco · ${fmt(E.reduce((s, x) => s + x.t.valor, 0))}` : ''}</span><input class="search" id="q" placeholder="Buscar fornecedor, CPF/CNPJ, título ou valor" value="${esc(ST.q)}" aria-label="Buscar nas pendências">${qfBtn('conf')}</div>`;
   const vazio = `<div class="cf-vazio"><div><b>✓ Nenhuma pendência</b><div class="meta">Todos os ${plural(confPagsDe(c.L).length, 'pagamento')} do banco estão conferidos.</div></div></div>`;
-  const lista = !P.length ? vazio : L.length ? `<div class="cf-pds">${L.map(cfPdHtml).join('')}</div>` : '<div class="empty-list">Nenhuma pendência nesta busca.</div>';
+  const lista = !P.length ? (E.length ? '' : vazio) : (E.length ? '<h3 class="cf-pe-h2">Pagamentos do banco com pendência</h3>' : '') + (L.length ? `<div class="cf-pds">${L.map(cfPdHtml).join('')}</div>` : '<div class="empty-list">Nenhuma pendência nesta busca.</div>');
   const nota = P.length ? '<p class="cf-nota">Aprovar um pagamento com nome diferente no ERP cria um de-para que vale só para esta programação.</p>' : '';
   const folha = flVer ? fl : `<details class="cf-flm"${CF.flmAberto ? ' open' : ''}><summary>Folha de pagamento · informar o valor da autorização</summary>${fl}</details>`;
-  return (flVer ? folha : '') + (P.length ? tool : '') + lista + nota + (flVer ? '' : folha);
+  return (P.length || E.length ? tool : '') + cfErpBlocoHtml(E, q, qd) + (flVer ? folha : '') + lista + nota + (flVer ? '' : folha);
 }
 
 function cfDifTxt(c) {
   if (Math.abs(c.diff) < .005) return { ok: true, t: 'Banco e ERP batem', c: 'Banco e ERP batem' };      // t = frase completa · c = curta (no resumo)
   const dp = difPartes(c); if (Math.abs(dp.resto) >= .005) return { ok: false, t: `falta explicar ${fmt(dp.resto)}`, c: `falta explicar ${fmt(dp.resto)}` };
+  const E = cfPendErp(); if (E.length) return { ok: false, t: `${plural(E.length, 'título')} da programação fora do arquivo do banco (${fmt(E.reduce((s, x) => s + x.t.valor, 0))})`, c: `${plural(E.length, 'título')} da programação não ${E.length > 1 ? 'estão' : 'está'} no banco` };      // v199: não é ✓
   const P = dp.partes.slice().sort((a, b) => Math.abs(b[3]) - Math.abs(a[3])), min = x => x.charAt(0).toLowerCase() + x.slice(1);
   return { ok: true, t: (P.length === 1 ? 'é ' : 'explicada: ') + P.map(p => `${min(p[1])} (${p[3] > 0 ? '+' : ''}${fmt(p[3])})`).join(' · '),
     c: P.length === 1 ? 'é ' + min(P[0][1]).replace(/ \(fora do ERP\)$/, '') : `explicada em ${P.length} partes` };
@@ -7936,11 +7983,11 @@ function cfDifHtml(c) {
     <div class="sbx-ok ${Math.abs(dp.resto) < .005 ? 'ok' : 'bad'}">${Math.abs(dp.resto) < .005 ? '✓ Diferença explicada por completo' : `Falta explicar ${fmt(dp.resto)}`}</div></div>`;
 }
 function cfTopoHtml(c) {
-  const n = cfPend().length;
-  const bot = n ? `<button type="button" class="cf-b lg pri" data-cf-resolver>Resolver ${plural(n, 'pendência')}</button>` : '';
+  const n = cfPend().length, nE = cfPendErp().length;      // v199: títulos fora do banco também são pendência
+  const bot = (nE ? `<button type="button" class="cf-b lg cf-b-erp${n ? '' : ' pri'}" data-cf-erp>${plural(nE, 'título', 'títulos')} fora do banco</button>` : '') + (n ? `<button type="button" class="cf-b lg pri" data-cf-resolver>Resolver ${plural(n, 'pendência')}</button>` : '');
   const et = (txt, st, i) => `<li class="${st}"${st === 'at' ? ' aria-current="step"' : ''}>${st === 'ok' ? '<span aria-hidden="true">✓</span>' : `<span class="bo" aria-hidden="true">${i}</span>`}${txt}</li>`, ln = '<li class="ln" aria-hidden="true"></li>';
   return `<header class="cf-cab"><div><h2>Conferência Banco × ERP</h2><p>Programação de <b>${esc(cfProgRot())}</b> · ${esc(BANCO.nome)}</p></div><div class="bar">${bot}</div></header>
-    <ol class="cf-et" aria-label="Etapas da conferência">${et('Importar', 'ok', 1)}${ln}${et('Casar', 'ok', 2)}${ln}${et('Resolver', n ? 'at' : 'ok', 3)}</ol>`;
+    <ol class="cf-et" aria-label="Etapas da conferência">${et('Importar', 'ok', 1)}${ln}${et('Casar', 'ok', 2)}${ln}${et('Resolver', n || nE ? 'at' : 'ok', 3)}</ol>`;
 }
 function cfResumoHtml(c) {
   const L = c.L, nT = confPagsDe(L).length, nR = confPagsDe(L.filter(cfResolvido)).length, nMao = L.filter(cfMao).length;
@@ -7964,11 +8011,11 @@ function cfResumoHtml(c) {
       <span class="cf-arq"><b>ERP · ${ST.vinculo ? 'conferidos da aba 2' : 'Protheus'}</b><span class="f" title="${esc(ST.arquivos.protheus)}">${esc(ST.arquivos.protheus || '')}</span><span>· ${ST.vinculo ? confErpSub(eProg.length) : plural(e.length, 'título')}${ST.cadastro.linhas.length ? ' · cadastro com ' + ST.cadastro.linhas.length + ' fornecedores' : ''}</span>${botE}</span></div></section>`;
 }
 function cfAbasHtml(c) {
-  const P = cfPend(), sb = R.semBanco || [], nDp = Object.keys(cfDp()).length, b = ST.banco, nB = b.pagamentos.length + (b.inativos || []).length, v = ST.vista === 'banco';
+  const P = cfPend(), E = cfPendErp(), sb = R.semBanco || [], nDp = Object.keys(cfDp()).length, b = ST.banco, nB = b.pagamentos.length + (b.inativos || []).length, v = ST.vista === 'banco';
   if (ST.sub === 'sem' && !sb.length) ST.sub = 'pend';
   const tab = (id, sub, txt, n, cls = '') => { const on = !v && ST.sub === sub;
     return `<button type="button" role="tab" id="${id}" class="cf-vb${on ? ' on' : ''}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-controls="cfPainel" data-cf-sub="${sub}">${txt}${n != null ? ` <span class="n${cls}">${n}</span>` : ''}</button>`; };
-  return `<div class="cf-vistas cf-abas" role="tablist" aria-label="Conferência">${tab('cfVtConf', 'pend', 'Pendências', P.length, P.length ? ' pe' : '')}${tab('cfVt-conf', 'conf', 'Conferidos', c.L.filter(cfResolvido).length)}${sb.length ? tab('cfVt-sem', 'sem', 'ERP sem pagamento', sb.length, sb.some(x => x.sev === 'bad') ? ' at' : sb.some(x => x.sev === 'warn') ? ' pe' : '') : ''}${tab('cfVt-dp', 'dp', 'De-para desta programação', nDp)}${tab('cfVt-trilha', 'trilha', 'Trilha', null)}
+  return `<div class="cf-vistas cf-abas" role="tablist" aria-label="Conferência">${tab('cfVtConf', 'pend', 'Pendências', P.length + E.length, E.some(x => x.sev === 'bad') ? ' at' : P.length + E.length ? ' pe' : '')}${tab('cfVt-conf', 'conf', 'Conferidos', c.L.filter(cfResolvido).length)}${sb.length ? tab('cfVt-sem', 'sem', 'ERP sem pagamento', sb.length, E.some(x => x.sev === 'bad') ? ' at' : E.length ? ' pe' : '') : ''}${tab('cfVt-dp', 'dp', 'De-para desta programação', nDp)}${tab('cfVt-trilha', 'trilha', 'Trilha', null)}
     <button type="button" role="tab" id="cfVtBanco" class="cf-vb${v ? ' on' : ''}" aria-selected="${v}" tabindex="${v ? 0 : -1}" data-cf-vista="banco">Arquivo do banco <span class="n">${nB}</span></button></div>`;
 }
 function cfCanceladosHtml(c) {
@@ -7988,7 +8035,7 @@ function cfDpHtml(c) {
       <div class="stat"><div><b>${nBase}</b>CPF/CNPJ aprendidos</div><div><b>${nCad}</b>no cadastro (SA2)</div></div>
       <div class="ptext">Continua valendo em todas as programações: é o que o banco ensina sozinho pelo documento (CPF/CNPJ), não depende de nome digitado nem de aprovação à mão. Se um CPF/CNPJ da base receber o título de outro fornecedor, o pagamento vira pendência.</div></section></div>`;
 }
-const CF_EV = { casar: 'Conferência montada', banco: 'Arquivo do banco', erp: 'Relatório do ERP', depara: 'Pagamento aprovado', 'depara-x': 'De-para desfeito', tarifa: 'Tarifa bancária', aceito: 'Diferença aprovada', desf: 'Resolução desfeita', aglut: 'Aglutinação', folha: 'Folha', fechar: 'Programação fechada', reabrir: 'Programação reaberta' };
+const CF_EV = { ciente: 'Título fora do banco (ciente)', casar: 'Conferência montada', banco: 'Arquivo do banco', erp: 'Relatório do ERP', depara: 'Pagamento aprovado', 'depara-x': 'De-para desfeito', tarifa: 'Tarifa bancária', aceito: 'Diferença aprovada', desf: 'Resolução desfeita', aglut: 'Aglutinação', folha: 'Folha', fechar: 'Programação fechada', reabrir: 'Programação reaberta' };
 function cfTrilhaHtml() {
   const L = (CF.trilha[cfProg()] || []).slice().reverse();
   return `<section class="panel"><div class="panel-h"><h3>Trilha desta programação</h3><span class="meta">o que foi feito, por quem e quando · ${esc(cfProgRot())}</span></div>
@@ -8037,8 +8084,8 @@ function cfMarcar(l, tipo, motivo = '') {
 }
 function cfDesfazer(k) {
   const prog = cfProg(), m = CF.resolv[prog], x = m && m[k]; if (!x) return;
-  delete m[k]; cfSalvar('resolv'); cfLog('desf', `${x.fav} · ${x.tipo === 'tarifa' ? 'tarifa' : 'diferença aprovada'} desfeita`); render();
-  toast('Desfeito: o pagamento voltou para as pendências.');
+  delete m[k]; cfSalvar('resolv'); cfLog('desf', `${x.fav} · ${x.tipo === 'tarifa' ? 'tarifa' : x.tipo === 'ciente' ? 'ciente (título fora do banco)' : 'diferença aprovada'} desfeito`); render();
+  toast(x.tipo === 'ciente' ? 'Desfeito: o título voltou para as pendências.' : 'Desfeito: o pagamento voltou para as pendências.');
 }
 async function cfAceitarPergunta(l) {
   const vE = l.titulos.reduce((s, t) => s + t.valor, 0);
@@ -8062,7 +8109,7 @@ function cfFocoOpcoes(l) {
 }
 function cfFocoAbrir(k) {
   if (!R) return;
-  const P = cfPend(); if (!P.length) { toast('Nenhuma pendência: todos os pagamentos do banco estão conferidos.'); return; }
+  const P = cfPend(); if (!P.length) { if (cfPendErp().length) { cfIrErp(); toast('Os pagamentos do banco estão conferidos: falta ver os títulos fora do banco.'); } else toast('Nenhuma pendência: todos os pagamentos do banco estão conferidos.'); return; }
   CF.foco = { k: k && P.some(l => Core.pagChave(l.pag) === k) ? k : Core.pagChave(P[0].pag), i: 0, sel: null, volta: document.activeElement }; cfFocoPintar();
 }
 function cfFocoFechar() {
@@ -8078,8 +8125,9 @@ function cfFocoPintar() {
     document.body.appendChild(bg); document.addEventListener('keydown', cfFocoTecla, true); }
   const P = cfPend();
   if (!P.length) { bg.innerHTML = `<div class="modal cff" role="dialog" aria-modal="true" aria-labelledby="cffT"><div class="cff-h"><h3 id="cffT">Modo foco</h3><button type="button" class="btn ghost" data-cff="sair">Sair <span class="k">Esc</span></button></div>
-      <div class="cf-vazio" style="margin:0"><div><b>✓ Todas as pendências resolvidas</b><div class="meta">Todos os pagamentos do banco estão conferidos.</div></div><button type="button" class="cf-b pri" data-cff="sair">Voltar para a conferência</button></div></div>`;
-    bg.querySelector('.cf-vazio [data-cff="sair"]').focus(); return; }
+      ${cfPendErp().length ? `<div class="cf-vazio cf-vazio-at" style="margin:0"><div><b>✓ Pagamentos do banco resolvidos</b><div class="meta">Falta ver ${plural(cfPendErp().length, 'título')} da programação fora do arquivo do banco.</div></div><button type="button" class="cf-b pri" data-cff="erp">Ver os títulos</button></div></div>`
+        : '<div class="cf-vazio" style="margin:0"><div><b>✓ Todas as pendências resolvidas</b><div class="meta">Todos os pagamentos do banco estão conferidos.</div></div><button type="button" class="cf-b pri" data-cff="sair">Voltar para a conferência</button></div></div>'}`;
+    bg.querySelector('.cf-vazio [data-cff]').focus(); return; }
   let i = P.findIndex(l => Core.pagChave(l.pag) === F.k); if (i < 0) i = Math.max(0, Math.min(F.i || 0, P.length - 1));
   const l = P[i], p = l.pag, k = Core.pagChave(p); if (k !== F.k) F.sel = null; F.i = i; F.k = k;
   const O = cfFocoOpcoes(l); if (!O.some(o => o.id === F.sel)) F.sel = O[0] ? O[0].id : null;
@@ -8120,7 +8168,7 @@ function cfFocoOk() {
 function cfFocoClique(e) {
   if (e.target === e.currentTarget) { cfFocoFechar(); return; }
   const b = e.target.closest('[data-cff]'); if (!b || b.disabled) return; const a = b.dataset.cff;
-  if (a === 'sair') cfFocoFechar();
+  if (a === 'sair') cfFocoFechar(); else if (a === 'erp') { cfFocoFechar(); cfIrErp(); }
   else if (a === 'ant' || a === 'pular') cfFocoMover(a === 'ant' ? -1 : 1); else if (a === 'banco') cfFocoBanco(); else if (a === 'ok') cfFocoOk();
 }
 function cfFocoTecla(e) {
@@ -8178,7 +8226,7 @@ function render() {
   CONF_SIT = confSituacaoFn();
   R = Core.conferir(confPagamentos(), ST.titulos, { depara: d, cadastro: ST.cadastro.linhas, aprendido: cfBaseAuto(), retidos: ret, motivoRetido: ST.vinculo ? cpMotivo : null, statusRetido: ST.vinculo ? confStatusRetido : null, textoRetido: ST.vinculo ? confTextoRetido : null,
     inativos: ST.banco.inativos || [], situacao: CONF_SIT, aglut: ST.aglut, juntar: ST.juntar, separar: ST.separar });
-  aprender(R.aprender); CF.base = cfBaseAuto(); cfAplicarResolv(R.linhas);      // v197: tarifa e diferença aprovada (só nesta programação)
+  aprender(R.aprender); CF.base = cfBaseAuto(); cfAplicarResolv(R.linhas); cfAplicarCiente(R.semBanco);      // v199      // v197: tarifa e diferença aprovada (só nesta programação)
   const L = R.linhas, inat = Core.analisarInativos(ST.banco.inativos, ST.banco.pagamentos);
   const cnt = s => L.filter(l => l.status === s).length;
   const totB = L.reduce((s, l) => s + (l.pag.valor || 0), 0), totE = ST.titulos.filter(t => !(ret && ret.has(t.id))).reduce((s, t) => s + t.valor, 0);
@@ -8319,7 +8367,7 @@ function confSituacaoFn() {
   const m = new Map(); for (const a of (CP.anTodos || [])) m.set(a.t.key, a);
   const ex = new Set((CP.titulos || []).filter(t => typeof excluido === 'function' && excluido(t)).map(t => t.key));
   const CK = typeof cmpChecks === 'function' ? cmpChecks() : {};      // v136: conferido na aba 2
-  return t => { const a = m.get(t.key); if (a) return { sit: a.situacao, tipo: a.tipo, venc: a.venc, conf: !!CK[t.key] }; return { sit: ex.has(t.key) ? 'excluido' : 'fora' }; };
+  return t => { const a = m.get(t.key); if (a) return { sit: a.situacao, tipo: a.tipo, venc: a.venc, conf: CK[t.key] || null }; return { sit: ex.has(t.key) ? 'excluido' : 'fora' }; };      // v199: conf = { em, por }
 }
 const SB_ORD = { bad: 0, warn: 1, info: 2 };
 function semResumo(sb) {
@@ -8338,6 +8386,12 @@ function difPartes(c) {
   return { partes: [['−', 'Títulos do ERP sem pagamento no banco', nao.length, -vD], ['+', 'Pagamentos do banco sem título no ERP', A.length, vA], ['+', 'Tarifas bancárias (fora do ERP)', T.length, vT],
     ['±', 'Diferença de valor nos pagamentos ligados a títulos', nB, vB], ['+', 'Títulos fora dos conferidos da aba 2 que estão no banco', nC, vC]].filter(p => Math.abs(p[3]) >= .005), resto };
 }
+function sbAcoes(x) {      // v199: as ações de um título do ERP sem pagamento (aba ERP sem pagamento e Pendências)
+  const t = x.t, sx = x.situacao;
+  return [x.classe === 'folha' ? '<button class="btn sm imp" data-fl-ir>Informar a folha</button>' : '', sx && sx.sit && sx.sit !== 'fora' ? `<button class="btn sm" data-sb-cp="${esc(t.key)}">Ver no Contas a Pagar</button>` : '',
+      x.depara ? `<button class="btn sm" data-sb-dp="${esc(x.depara.id)}|${esc(t.id)}" title="Cria um de-para que vale só nesta programação">Aprovar pagamento (é este fornecedor)</button>` : '',
+      (() => { const pg = x.pistas.find(y => ['aglut', 'agrupar', 'valor', 'solto', 'parcelado'].includes(y.k) && y.pag && R.linhas.some(l => l.pag === y.pag)); return !pg ? '' : pg.k === 'parcelado' && pg.pags ? `<button class="btn sm imp" data-jn-montar="${esc(pg.pags.map(y => y.id).join(','))}|${esc(t.id)}">Juntar os ${pg.pags.length} pagamentos neste título</button>` : `<button class="btn sm" data-ag-montar="${esc(pg.pag.id)}">Montar aglutinação no pagamento Nº ${esc(pg.pag.numero)}</button>`; })()].join('');
+}
 function semBancoHtml(c) {
   const sb = (R.semBanco || []).slice().sort((a, b) => SB_ORD[a.sev] - SB_ORD[b.sev] || b.t.valor - a.t.valor);
   const temDif = Math.abs(c.diff) >= .005;
@@ -8352,18 +8406,16 @@ function semBancoHtml(c) {
   const g = new Map(); for (const x of sb) { const y = g.get(x.classe) || { rot: x.rot, sev: x.sev, n: 0, v: 0 }; y.n++; y.v += x.t.valor; g.set(x.classe, y); }
   const chips = [...g.values()].sort((a, b) => SB_ORD[a.sev] - SB_ORD[b.sev]).map(y => `<span class="check ${y.sev}">${esc(y.rot)} · ${y.n} · ${fmt(y.v)}</span>`).join('');
   // o que pede ação fica aberto; o esperado (ainda a lançar, separado na análise, outra data) fica recolhido
-  const crit = sb.filter(x => x.sev !== 'info'), info = sb.filter(x => x.sev === 'info');
+  const crit = sb.filter(x => x.sev !== 'info' && !x.ciente), info = sb.filter(x => x.sev === 'info' || x.ciente);      // v199: ciente vai para os recolhidos
   const linha = x => { const t = x.t, d = Core.docInfo(t.doc), sx = x.situacao;
-    const acoes = [x.classe === 'folha' ? '<button class="btn sm imp" data-fl-ir>Informar a folha</button>' : '', sx && sx.sit && sx.sit !== 'fora' ? `<button class="btn sm" data-sb-cp="${esc(t.key)}">Ver no Contas a Pagar</button>` : '',
-      x.depara ? `<button class="btn sm" data-sb-dp="${esc(x.depara.id)}|${esc(t.id)}" title="Cria um de-para que vale só nesta programação">Aprovar pagamento (é este fornecedor)</button>` : '',
-      (() => { const pg = x.pistas.find(y => ['aglut', 'agrupar', 'valor', 'solto', 'parcelado'].includes(y.k) && y.pag && R.linhas.some(l => l.pag === y.pag)); return !pg ? '' : pg.k === 'parcelado' && pg.pags ? `<button class="btn sm imp" data-jn-montar="${esc(pg.pags.map(y => y.id).join(','))}|${esc(t.id)}">Juntar os ${pg.pags.length} pagamentos neste título</button>` : `<button class="btn sm" data-ag-montar="${esc(pg.pag.id)}">Montar aglutinação no pagamento Nº ${esc(pg.pag.numero)}</button>`; })()].join('');
+    const acoes = sbAcoes(x) + (x.ciente ? `<button class="btn sm" data-cf-desf="${esc(cfTk(t))}">Desfazer o ciente</button>` : x.sev !== 'info' ? `<button class="btn sm" data-cf-ciente="${esc(cfTk(t))}">Ciente: fica fora desta programação</button>` : '');
     return `<div class="sbx-r ${x.sev}">
       <div class="sbx-f"><div class="who">${esc(t.razao)}</div><div class="meta">${d ? `${d.tipo} ${esc(d.fmt)} · ` : ''}Cód. ${esc(t.cod)}${t.loja ? '-' + esc(t.loja) : ''}${t.nat ? ' · ' + esc(t.nat) : ''}</div></div>
       <div class="sbx-t"><b>${esc(t.tp)} ${esc(t.titulo)}${t.parc ? '/' + esc(t.parc) : ''}</b><div class="meta">${x.venc ? 'venc. ' + fdata(x.venc) : 'sem vencimento'}${t.hist ? ' · ' + esc(t.hist) : ''}</div></div>
       <div class="sbx-v num">${fmt(t.valor)}</div>
-      <div class="sbx-d"><span class="check ${x.sev}">${esc(x.rot)}</span><ul>${x.textos.concat(x.pistas.map(p => p.txt)).map(s => `<li>${esc(s)}</li>`).join('')}</ul>${acoes ? `<div class="sbx-a">${acoes}</div>` : ''}</div></div>`; };
+      <div class="sbx-d"><span class="check ${x.sev}">${esc(x.rot)}</span>${x.ciente ? ` <span class="check info">Ciente · ${esc(x.ciente.motivo || '')}${x.ciente.por ? ' · ' + esc(x.ciente.por) : ''}${x.ciente.em ? ' · ' + cfQuando(x.ciente.em) : ''}</span>` : ''}<ul>${x.textos.concat(x.pistas.map(p => p.txt)).map(s => `<li>${esc(s)}</li>`).join('')}</ul>${acoes ? `<div class="sbx-a">${acoes}</div>` : ''}</div></div>`; };
   const maisHtml = !info.length ? '' : crit.length
-    ? `<details class="sbx-mais"><summary><b>${semResumo(info)}</b> · ${fmt(info.reduce((s, x) => s + x.t.valor, 0))} <span class="meta">sem erro: ainda não foram para o banco ou ficaram separados na análise · clique para ver</span></summary>${info.map(linha).join('')}</details>`
+    ? `<details class="sbx-mais"><summary><b>${semResumo(info)}</b> · ${fmt(info.reduce((s, x) => s + x.t.valor, 0))} <span class="meta">sem erro: ainda não foram para o banco, ficaram separados na análise ou fora com ciente · clique para ver</span></summary>${info.map(linha).join('')}</details>`
     : info.map(linha).join('');
   return `<section class="sbx" id="confSem"><div class="sbx-h"><div><h3>Títulos do ERP sem pagamento no banco <span class="n">${sb.length} · ${fmt(sb.reduce((s, x) => s + x.t.valor, 0))}</span></h3>
       <div class="meta">Cada título foi procurado no arquivo do banco (mesmo fornecedor, mesmo valor, soma de pagamentos, cancelados e data) e cruzado com a situação na aba Contas a Pagar.</div></div>
@@ -8845,6 +8897,8 @@ document.addEventListener('click', e => {
   { const t = e.target;      // v197: abas, pendências e modo foco
     const sb = t.closest('[data-cf-sub]'); if (sb) { cfSub(sb.dataset.cfSub); return; }
     if (t.closest('[data-cf-resolver]')) { cfFocoAbrir(); return; }
+    if (t.closest('[data-cf-erp]')) { cfIrErp(); return; }      // v199
+    const ci = t.closest('[data-cf-ciente]'); if (ci && R) { cfCientePergunta(ci.dataset.cfCiente); return; }
     const fo = t.closest('[data-cf-foco]'); if (fo) { cfFocoAbrir(fo.dataset.cfFoco); return; }
     const mm = t.closest('[data-cf-mais]'); if (mm) { const k = mm.dataset.cfMais; if (CF.mais.has(k)) CF.mais.delete(k); else CF.mais.add(k); render(); const b = document.querySelector(`[data-cf-mais="${CSS.escape(k)}"]`); if (b) b.focus(); return; }
     const lg = t.closest('[data-cf-ligar]'); if (lg && R) { const [pid, tid] = lg.dataset.cfLigar.split('|'), l = R.linhas.find(x => x.pag.id === pid), tt = (ST.titulos || []).find(x => x.id === tid); if (l && tt) cfAprovar(l.pag, tt); return; }
@@ -9252,6 +9306,8 @@ async function carregar(files, esperado) {
     const n = cpMarcaveisPeloBanco().length;
     msg += n ? ` · ${plural(n, 'título')} da programação ${n > 1 ? 'foram encontrados' : 'foi encontrado'} no banco` : ' · veja a aba Conferência';
   }
+  if (R && ok.some(t => t === 'banco' || t === 'erp')) { const E = cfPendErp();      // v199: avisa já na importação
+    if (E.length) msg += ` · ⚠ ${plural(E.length, 'título')} da programação ${E.length > 1 ? 'estão' : 'está'} fora do arquivo do banco (${fmt(E.reduce((s, x) => s + x.t.valor, 0))}): veja em Pendências na aba 5`; }
   if (notaCP) msg += notaCP;
   toast(msg);
 }
@@ -10166,7 +10222,8 @@ function atualizarAbas() {
     bpa.className = 'tb ' + (np ? 'bad' : n ? 'info' : ''); bpa.textContent = np ? plural(np, 'NF com PA', 'NFs com PA') : n ? n + ' em aberto' : ''; }
   if (R) {
     const nd = R.linhas.filter(l => l.status === 'divergente').length, na = R.linhas.filter(l => !['ok', 'agrupado', 'divergente', 'tarifa', 'aceito'].includes(l.status)).length;
-    b2.className = 'tb ' + (nd ? 'bad' : na ? 'warn' : 'ok'); b2.textContent = nd ? plural(nd, 'divergente') : na ? na + ' a revisar' : '✓ conferido';
+    const E = cfPendErp();      // v199: título da programação fora do banco
+    b2.className = 'tb ' + (nd || E.some(x => x.sev === 'bad') ? 'bad' : na || E.length ? 'warn' : 'ok'); b2.textContent = nd ? plural(nd, 'divergente') : na ? na + ' a revisar' : E.length ? E.length + ' fora do banco' : '✓ conferido';
   } else if (ST.vinculo && ST.banco && ST.banco.pagamentos && temCP()) { b2.className = 'tb warn'; b2.textContent = 'conferir na aba 2'; }      // v136
   else { b2.className = 'tb'; b2.textContent = ''; }
 }
@@ -14007,7 +14064,9 @@ function fxStatus() {
   if (typeof R !== 'undefined' && R) {
     const nd = R.linhas.filter(l => l.status === 'divergente').length, na = R.linhas.filter(l => !['ok', 'agrupado', 'divergente', 'tarifa', 'aceito'].includes(l.status)).length;
     s.conf = nd ? { b: plural(nd, 'divergente'), c: 'bad', t: `${plural(nd, 'pagamento divergente', 'pagamentos divergentes')} na conferência: fornecedor ou dados bancários diferentes. Corrija no banco antes de aprovar.` }
-      : na ? { b: `${na} a revisar`, c: 'warn', t: `${plural(na, 'ponto')} para revisar na Conferência Banco × ERP.` } : { b: '✓ conferido', c: 'ok', t: 'Conferência Banco × ERP sem divergências.' };
+      : na ? { b: `${na} a revisar`, c: 'warn', t: `${plural(na, 'ponto')} para revisar na Conferência Banco × ERP.` }
+      : cfPendErp().length ? { b: `${cfPendErp().length} fora do banco`, c: 'bad', t: `${plural(cfPendErp().length, 'título')} da programação fora do arquivo do banco: veja em Pendências na Conferência Banco × ERP.` }      // v199
+      : { b: '✓ conferido', c: 'ok', t: 'Conferência Banco × ERP sem divergências.' };
   } else if (ST.vinculo && ST.banco && ST.banco.pagamentos && temCP()) s.conf = { b: 'conferir na aba 2', c: 'warn', t: 'Banco importado: confira os lançados com o anexo na aba 2 · Lançados no Banco. A Conferência Banco × ERP usa só os conferidos.' };      // v136
   else s.conf = { b: 'importar banco', c: 'warn', t: 'Importe o Excel do banco na aba Conferência Banco × ERP para conferir fornecedor e dados bancários.' };
   const vPA = cent(PA.itens.reduce((x, y) => x + y.saldo, 0));
