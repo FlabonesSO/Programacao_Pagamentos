@@ -12898,21 +12898,22 @@ const XB = (() => {
   const bruto = (t, k) => (t.raw && t.raw[k] != null ? t.raw[k] : t[k]);
   // colunas da Tabela1 · estilos = índices do styles.xml do modelo
   // v192: sem Banco, Parcela, Tp, FILIAL, Primeiro Aprovador, Status, Dt Liber, REB (S/N)? e Porta-dor
-  // (largura = a da coluna; nas letras dos quadros de baixo — resumo e natureza em C..F, forma de pagamento e gráfico em I..L — vale a maior)
+  // v200: Observação na coluna A (as outras andam uma para a direita)
+  // (largura = a da coluna; nas letras dos quadros de baixo — resumo e natureza em D..G, forma de pagamento e gráfico em J..M — vale a maior)
   const COLS = [
-    ['FORNECEDOR', t => t.cod, '', 13.21875], ['Loja', t => t.loja, '', 7.21875], ['Razao Social', t => bruto(t, 'razao'), '', 63.6640625], ['No. Titulo', t => t.titulo, '', 13.21875],
+    ['Observação', t => t.obs || '', '', 40], ['FORNECEDOR', t => t.cod, '', 13.21875], ['Loja', t => t.loja, '', 7.21875], ['Razao Social', t => bruto(t, 'razao'), '', 63.6640625], ['No. Titulo', t => t.titulo, '', 13.21875],
     ['Data de Emissao', t => t.emissao, 'd', 14.88671875], ['Vencto Real', t => t.venc, 'd', 14.88671875], ['Valor Original', t => (t.orig != null ? t.orig : t.valor), 'n', 14.88671875],
     ['VALOR PAGAR', t => t.valor, 'n', 14.88671875], ['Aprovador Final', t => bruto(t, 'aprov'), '', 18.33203125], ['Incluido por', t => bruto(t, 'inc'), '', 15.33203125],
     ['C.Custo Deb.', t => t.cc, '', 15.33203125], ['Historico', t => bruto(t, 'hist'), '', 34.6640625], ['Natureza', t => t.natCod, '', 11.21875], ['Desc Natureza', t => bruto(t, 'nat'), '', 33.77734375],
     ['C. de Custo', t => bruto(t, 'ccusto'), '', 14.21875], ['CNPJ/CPF', t => t.doc, '', 18.6640625], ['Num Bordero', t => t.numBordero, '', 13.21875],
-    ['Forma de Pagamento', t => t.forma || 'A LANÇAR', '', 21.6640625], ['Observação', t => t.obs || '', '', 40]];      // v182: Observação no fim
+    ['Forma de Pagamento', t => t.forma || 'A LANÇAR', '', 21.6640625]];
   const iCol = n => { const i = COLS.findIndex(c => c[0] === n); if (i < 0) throw new Error('coluna ' + n); return i; };
   const NC = COLS.length, ULT = L(NC - 1), iVal = iCol('VALOR PAGAR'), iNat = iCol('Desc Natureza'), iForma = iCol('Forma de Pagamento');
   // v144: borda fina preta em todas as células do cabeçalho e dos títulos; a linha TOTAL só com a borda externa
   const S_HDR = COLS.map(() => 34);
   const S_DAT = COLS.map(c => (c[2] === 'd' ? 33 : c[2] === 'n' ? 32 : 31));
   const S_TOT = COLS.map((c, i) => (i === 0 ? 35 : i === NC - 1 ? 38 : i === iVal ? 37 : 36));
-  const LARG_QUADRO = { 2: 63.6640625, 3: 14.88671875, 4: 13.21875, 5: 10.21875, 8: 30, 9: 14.88671875, 10: 10.77734375, 11: 10.77734375 };      // C..F e I..L
+  const LARG_QUADRO = { 3: 63.6640625, 4: 14.88671875, 5: 13.21875, 6: 10.21875, 9: 30, 10: 14.88671875, 11: 10.77734375, 12: 10.77734375 };      // D..G e J..M (v200)
   const LARG = COLS.map((c, i) => Math.max(c[3] || 12, LARG_QUADRO[i] || 0));
   const fd2 = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
@@ -12932,9 +12933,9 @@ const XB = (() => {
     const linhasXml = () => [...linhas.keys()].sort((p, q) => p - q).map(r => { const y = linhas.get(r);
       return `<row r="${r}"${y.alto ? ' ht="14.4" customHeight="1"' : ''}>${y.c.sort((p, q) => colDe(p) - colDe(q)).join('')}</row>`; }).join('');
     // 1-4: título e agência/conta (logo fica no desenho, em A1)
-    const faixa = (r, txt) => row(r, 'CDEFGHIJKLM'.split('').map(c => (c === 'C' && txt ? cel(`C${r}`, 23, txt) : `<c r="${c}${r}" s="23"/>`)), true);
+    const faixa = (r, txt) => row(r, 'BCDEFGHIJKLM'.split('').map(c => (c === 'B' && txt ? cel(`B${r}`, 23, txt) : `<c r="${c}${r}" s="23"/>`)), true);      // v200: começa em B
     faixa(1, `CONTAS A PAGAR - PAGAMENTOS ${o.cod || 'CSD'} | DATA ${fd2(o.data)}`); faixa(2, ''); faixa(3, o.conta || ''); faixa(4, '');
-    merges.push('C1:M2', 'C3:M4');
+    merges.push('B1:M2', 'B3:M4');
     // 5: cabeçalho da tabela · 6..: títulos · total
     row(5, COLS.map((c, i) => cel(`${L(i)}5`, S_HDR[i], c[0])), true);
     const r1 = 6, rL = 5 + titulos.length, rT = rL + 1;
@@ -12946,16 +12947,16 @@ const XB = (() => {
     row(rT, COLS.map((c, i) => (i === 0 ? cel(`A${rT}`, S_TOT[0], 'TOTAL') : i === iVal ? form(`${L(i)}${rT}`, S_TOT[i], 'SUBTOTAL(109,Tabela1[VALOR PAGAR])', total) : `<c r="${L(i)}${rT}" s="${S_TOT[i]}"/>`)));
     // resumo de pagamentos
     const r0 = rT + 2, saldo = +o.saldo || 0, resg = +o.resgate || 0, apl = +o.aplicacao || 0;
-    row(r0, [cel(`C${r0}`, 24, `PROGRAMAÇÃO DE PAGAMENTOS - ${o.cod || 'CSD'}`), `<c r="D${r0}" s="24"/>`, `<c r="E${r0}" s="24"/>`]);
-    row(r0 + 1, [cel(`C${r0 + 1}`, 25, 'RESUMO PAGAMENTOS'), `<c r="D${r0 + 1}" s="25"/>`, `<c r="E${r0 + 1}" s="25"/>`]);
-    row(r0 + 2, [cel(`C${r0 + 2}`, 20, 'SANTANDER SALDO C/C'), `<c r="D${r0 + 2}" s="20"/>`, cel(`E${r0 + 2}`, 7, saldo, 'n')]);
-    row(r0 + 3, [cel(`C${r0 + 3}`, 20, 'TOTAL PAGAMENTOS'), `<c r="D${r0 + 3}" s="20"/>`, form(`E${r0 + 3}`, 7, `${L(iVal)}${rT}`, total)]);      // v192: a coluna do VALOR PAGAR
-    row(r0 + 4, [cel(`C${r0 + 4}`, 21, 'RESGATE SOLICITADO'), `<c r="D${r0 + 4}" s="21"/>`, cel(`E${r0 + 4}`, 7, resg, 'n')]);
+    row(r0, [cel(`D${r0}`, 24, `PROGRAMAÇÃO DE PAGAMENTOS - ${o.cod || 'CSD'}`), `<c r="E${r0}" s="24"/>`, `<c r="F${r0}" s="24"/>`]);
+    row(r0 + 1, [cel(`D${r0 + 1}`, 25, 'RESUMO PAGAMENTOS'), `<c r="E${r0 + 1}" s="25"/>`, `<c r="F${r0 + 1}" s="25"/>`]);
+    row(r0 + 2, [cel(`D${r0 + 2}`, 20, 'SANTANDER SALDO C/C'), `<c r="E${r0 + 2}" s="20"/>`, cel(`F${r0 + 2}`, 7, saldo, 'n')]);
+    row(r0 + 3, [cel(`D${r0 + 3}`, 20, 'TOTAL PAGAMENTOS'), `<c r="E${r0 + 3}" s="20"/>`, form(`F${r0 + 3}`, 7, `${L(iVal)}${rT}`, total)]);      // v192: a coluna do VALOR PAGAR
+    row(r0 + 4, [cel(`D${r0 + 4}`, 21, 'RESGATE SOLICITADO'), `<c r="E${r0 + 4}" s="21"/>`, cel(`F${r0 + 4}`, 7, resg, 'n')]);
     // v85: com aplicação, a linha vazia vira APLICAÇÃO SOLICITADA e entra no saldo final
-    if (apl > 0.005) { row(r0 + 5, [cel(`C${r0 + 5}`, 21, 'APLICAÇÃO SOLICITADA'), `<c r="D${r0 + 5}" s="21"/>`, cel(`E${r0 + 5}`, 7, apl, 'n')]); merges.push(`C${r0 + 5}:D${r0 + 5}`); }
-    else row(r0 + 5, [`<c r="D${r0 + 5}" s="8"/>`, `<c r="E${r0 + 5}" s="8"/>`]);
-    row(r0 + 6, [cel(`C${r0 + 6}`, 22, 'SALDO FINAL C/C'), `<c r="D${r0 + 6}" s="22"/>`, form(`E${r0 + 6}`, 9, `SUM(E${r0 + 4},E${r0 + 2})-E${r0 + 3}${apl > 0.005 ? `-E${r0 + 5}` : ''}`, saldo + resg - apl - total)]);
-    merges.push(`C${r0}:E${r0}`, `C${r0 + 1}:E${r0 + 1}`, `C${r0 + 2}:D${r0 + 2}`, `C${r0 + 3}:D${r0 + 3}`, `C${r0 + 4}:D${r0 + 4}`, `C${r0 + 6}:D${r0 + 6}`);
+    if (apl > 0.005) { row(r0 + 5, [cel(`D${r0 + 5}`, 21, 'APLICAÇÃO SOLICITADA'), `<c r="E${r0 + 5}" s="21"/>`, cel(`F${r0 + 5}`, 7, apl, 'n')]); merges.push(`D${r0 + 5}:E${r0 + 5}`); }
+    else row(r0 + 5, [`<c r="E${r0 + 5}" s="8"/>`, `<c r="F${r0 + 5}" s="8"/>`]);
+    row(r0 + 6, [cel(`D${r0 + 6}`, 22, 'SALDO FINAL C/C'), `<c r="E${r0 + 6}" s="22"/>`, form(`F${r0 + 6}`, 9, `SUM(F${r0 + 4},F${r0 + 2})-F${r0 + 3}${apl > 0.005 ? `-F${r0 + 5}` : ''}`, saldo + resg - apl - total)]);
+    merges.push(`D${r0}:F${r0}`, `D${r0 + 1}:F${r0 + 1}`, `D${r0 + 2}:E${r0 + 2}`, `D${r0 + 3}:E${r0 + 3}`, `D${r0 + 4}:E${r0 + 4}`, `D${r0 + 6}:E${r0 + 6}`);
     // TABELA DINÂMICA: Desc Natureza nas linhas (recolhida) com a Razão Social dentro · VALOR A PAGAR, PERCENTUAL e TÍTULOS
     const iRaz = iCol('Razao Social'), iTit = iCol('No. Titulo'), cmpTxt = (p, q) => p.localeCompare(q, 'pt-BR');
     const valsCol = COLS.map(c => titulos.map(t => { const v = c[1](t); return v == null || v === '' ? null : v; }));
@@ -12967,10 +12968,10 @@ const XB = (() => {
     titulos.forEach((t, k) => { const y = somaNat[EX[iNat].pos.get(valsCol[iNat][k] == null ? null : String(valsCol[iNat][k]))]; y.v += t.valor; y.n++; });
     const vis = itensNat.map((ix, pos) => ({ ix, pos })).sort((p, q) => somaNat[q.ix].v - somaNat[p.ix].v || cmpTxt(EX[iNat].sh[p.ix] || '', EX[iNat].sh[q.ix] || ''));
     const n0 = r0 + 8, nT = n0 + vis.length + 1;
-    row(n0, [cel(`C${n0}`, 18, 'NATUREZA'), cel(`D${n0}`, 0, 'VALOR A PAGAR'), cel(`E${n0}`, 11, 'PERCENTUAL'), cel(`F${n0}`, 0, 'TÍTULOS')]);
+    row(n0, [cel(`D${n0}`, 18, 'NATUREZA'), cel(`E${n0}`, 0, 'VALOR A PAGAR'), cel(`F${n0}`, 11, 'PERCENTUAL'), cel(`G${n0}`, 0, 'TÍTULOS')]);
     vis.forEach((o, j2) => { const r = n0 + 1 + j2, y = somaNat[o.ix];
-      row(r, [cel(`C${r}`, 3, EX[iNat].sh[o.ix] == null ? '(vazio)' : EX[iNat].sh[o.ix]), cel(`D${r}`, 19, Math.round(y.v * 100) / 100, 'n'), cel(`E${r}`, 10, total ? y.v / total : 0, 'n'), cel(`F${r}`, 0, y.n, 'n')]); });
-    row(nT, [cel(`C${nT}`, 3, 'Total Geral'), cel(`D${nT}`, 19, total, 'n'), cel(`E${nT}`, 10, total ? 1 : 0, 'n'), cel(`F${nT}`, 0, titulos.length, 'n')]);
+      row(r, [cel(`D${r}`, 3, EX[iNat].sh[o.ix] == null ? '(vazio)' : EX[iNat].sh[o.ix]), cel(`E${r}`, 19, Math.round(y.v * 100) / 100, 'n'), cel(`F${r}`, 10, total ? y.v / total : 0, 'n'), cel(`G${r}`, 0, y.n, 'n')]); });
+    row(nT, [cel(`D${nT}`, 3, 'Total Geral'), cel(`E${nT}`, 19, total, 'n'), cel(`F${nT}`, 10, total ? 1 : 0, 'n'), cel(`G${nT}`, 0, titulos.length, 'n')]);
     // FORMA DE PAGAMENTO ao lado da natureza: gráfico de barras (I..L, topo alinhado com a natureza) e, embaixo dele, o resumo
     // com fórmulas na Tabela1 (mudou a forma de um título no Excel, o resumo e o gráfico acompanham)
     const nmForma = COLS[iForma][0], LANC = Core.TIPOS_LANCADO;
@@ -12979,11 +12980,11 @@ const XB = (() => {
     const classe = k => (LANC.includes(k) ? 0 : k === 'A LANÇAR' ? 1 : 2), COR = ['254061', 'EB6834', 'A6A49B'];   // v76: barras na cor dos quadros RESUMO PAGAMENTOS e FORMA DE PAGAMENTO (#254061)
     const FF = [...gF.values()].sort((p, q) => classe(p.k) - classe(q.k) || q.v - p.v || cmpTxt(p.k, q.k));
     const gLin = Math.max(13, 7 + 2 * FF.length), f0 = n0 + gLin + 1, fA = f0 + 1, fB = f0 + FF.length, fT = fB + 1;
-    row(f0, [cel(`I${f0}`, 26, 'FORMA DE PAGAMENTO'), cel(`J${f0}`, 25, 'VALOR A PAGAR'), cel(`K${f0}`, 25, 'PERCENTUAL'), cel(`L${f0}`, 25, 'TÍTULOS')]);
+    row(f0, [cel(`J${f0}`, 26, 'FORMA DE PAGAMENTO'), cel(`K${f0}`, 25, 'VALOR A PAGAR'), cel(`L${f0}`, 25, 'PERCENTUAL'), cel(`M${f0}`, 25, 'TÍTULOS')]);
     FF.forEach((y, j) => { const r = fA + j;
-      row(r, [cel(`I${r}`, 3, y.k), form(`J${r}`, 19, `SUMIFS(Tabela1[VALOR PAGAR],Tabela1[${nmForma}],I${r})`, r2x(y.v)),
-        form(`K${r}`, 10, `IF($J$${fT}=0,0,J${r}/$J$${fT})`, total ? y.v / total : 0), form(`L${r}`, 11, `COUNTIFS(Tabela1[${nmForma}],I${r})`, y.n)]); });
-    row(fT, [cel(`I${fT}`, 27, 'Total Geral'), form(`J${fT}`, 28, `SUM(J${fA}:J${fB})`, total), form(`K${fT}`, 29, `SUM(K${fA}:K${fB})`, total ? 1 : 0), form(`L${fT}`, 30, `SUM(L${fA}:L${fB})`, titulos.length)]);
+      row(r, [cel(`J${r}`, 3, y.k), form(`K${r}`, 19, `SUMIFS(Tabela1[VALOR PAGAR],Tabela1[${nmForma}],J${r})`, r2x(y.v)),
+        form(`L${r}`, 10, `IF($K$${fT}=0,0,K${r}/$K$${fT})`, total ? y.v / total : 0), form(`M${r}`, 11, `COUNTIFS(Tabela1[${nmForma}],J${r})`, y.n)]); });
+    row(fT, [cel(`J${fT}`, 27, 'Total Geral'), form(`K${fT}`, 28, `SUM(K${fA}:K${fB})`, total), form(`L${fT}`, 29, `SUM(L${fA}:L${fB})`, total ? 1 : 0), form(`M${fT}`, 30, `SUM(M${fA}:M${fB})`, titulos.length)]);
     const ultLinha = Math.max(nT, fT);
     // gráfico: barras deitadas, maior em cima · azul = já lançado no banco, laranja = a lançar, cinza = fora da programação
     const SH = `'Titulos a pagar (Protheus)'`, altPx = gLin * 19.2, semLn = '<a:ln><a:noFill/></a:ln>';
@@ -13005,8 +13006,8 @@ const XB = (() => {
       + FF.map((y, i) => (classe(y.k) ? `<c:dPt><c:idx val="${i}"/><c:invertIfNegative val="0"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="${COR[classe(y.k)]}"/></a:solidFill>${semLn}</c:spPr></c:dPt>` : '')).join('')
       + `<c:dLbls><c:numFmt formatCode="${x('"R$ "#,##0.00')}" sourceLinked="0"/><c:spPr><a:noFill/>${semLn}</c:spPr>${txPr(1000, '262626', 1)}<c:dLblPos val="outEnd"/>`
       + `<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>`
-      + `<c:cat><c:strRef><c:f>${x(`${SH}!$I$${fA}:$I$${fB}`)}</c:f><c:strCache><c:ptCount val="${FF.length}"/>${FF.map((y, i) => `<c:pt idx="${i}"><c:v>${x(y.k)}</c:v></c:pt>`).join('')}</c:strCache></c:strRef></c:cat>`
-      + `<c:val><c:numRef><c:f>${x(`${SH}!$J$${fA}:$J$${fB}`)}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${FF.length}"/>${FF.map((y, i) => `<c:pt idx="${i}"><c:v>${r2x(y.v)}</c:v></c:pt>`).join('')}</c:numCache></c:numRef></c:val></c:ser>`
+      + `<c:cat><c:strRef><c:f>${x(`${SH}!$J$${fA}:$J$${fB}`)}</c:f><c:strCache><c:ptCount val="${FF.length}"/>${FF.map((y, i) => `<c:pt idx="${i}"><c:v>${x(y.k)}</c:v></c:pt>`).join('')}</c:strCache></c:strRef></c:cat>`
+      + `<c:val><c:numRef><c:f>${x(`${SH}!$K$${fA}:$K$${fB}`)}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${FF.length}"/>${FF.map((y, i) => `<c:pt idx="${i}"><c:v>${r2x(y.v)}</c:v></c:pt>`).join('')}</c:numCache></c:numRef></c:val></c:ser>`
       + `<c:gapWidth val="${gap}"/><c:axId val="50010001"/><c:axId val="50010002"/></c:barChart>`
       + `<c:catAx><c:axId val="50010001"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="General" sourceLinked="1"/>`
       + `<c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:noFill/><a:ln w="9525"><a:solidFill><a:srgbClr val="BFBFBF"/></a:solidFill></a:ln></c:spPr>${txPr(1000, '404040', 0)}`
@@ -13045,7 +13046,7 @@ const XB = (() => {
       return `<pivotField${df}${nf} showAll="0"/>`;
     });
     const pivTab = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<pivotTableDefinition xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" name="Tabela dinâmica1" cacheId="1" applyNumberFormats="0" applyBorderFormats="0" applyFontFormats="0" applyPatternFormats="0" applyAlignmentFormats="0" applyWidthHeightFormats="1" dataCaption="Valores" grandTotalCaption="Total Geral" updatedVersion="6" minRefreshableVersion="3" useAutoFormatting="1" itemPrintTitles="1" createdVersion="6" indent="0" outline="1" outlineData="1" multipleFieldFilters="0" rowHeaderCaption="NATUREZA">`
-      + `<location ref="C${n0}:F${nT}" firstHeaderRow="0" firstDataRow="1" firstDataCol="1"/><pivotFields count="${NC}">${pf.join('')}</pivotFields>`
+      + `<location ref="D${n0}:G${nT}" firstHeaderRow="0" firstDataRow="1" firstDataCol="1"/><pivotFields count="${NC}">${pf.join('')}</pivotFields>`
       + `<rowFields count="2"><field x="${iNat}"/><field x="${iRaz}"/></rowFields><rowItems count="${vis.length + 1}">${vis.map(o => (o.pos ? `<i><x v="${o.pos}"/></i>` : '<i><x/></i>')).join('')}<i t="grand"><x/></i></rowItems>`
       + `<colFields count="1"><field x="-2"/></colFields><colItems count="3"><i><x/></i><i i="1"><x v="1"/></i><i i="2"><x v="2"/></i></colItems>`
       + `<dataFields count="3"><dataField name="VALOR A PAGAR" fld="${iVal}" baseField="0" baseItem="0" numFmtId="43"/><dataField name="PERCENTUAL" fld="${iVal}" showDataAs="percentOfTotal" baseField="${iNat}" baseItem="0" numFmtId="10"/><dataField name="TÍTULOS" fld="${iTit}" subtotal="count" baseField="0" baseItem="0"/></dataFields>`
@@ -13066,17 +13067,16 @@ const XB = (() => {
       + `<tableStyleInfo name="TableStyleLight8" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>`;
     const sstXml = `${XMLH}<sst ${ns} count="${refs}" uniqueCount="${sst.length}">${sst.map(s => `<si><t${/^\s|\s$|\n/.test(s) ? ' xml:space="preserve"' : ''}>${x(s)}</t></si>`).join('')}</sst>`;
     const lgEmp = xbLogoEmp(), lgH = 669286, lgW = lgEmp && !lgEmp.csd ? Math.round(Math.min(lgH * (lgEmp.w / lgEmp.h), 1478280 * 1.25)) : 0;   // v98: logo de outra empresa, na proporção dele
-    const ancLogoCsd = `<xdr:twoCellAnchor editAs="absolute"><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>`
-      + `<xdr:to><xdr:col>2</xdr:col><xdr:colOff>78105</xdr:colOff><xdr:row>3</xdr:row><xdr:rowOff>130171</xdr:rowOff></xdr:to>`
+    const ancLogoCsd = `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="1478280" cy="669286"/>`      // v200
       + `<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo CSD"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>`
       + `<xdr:blipFill><a:blip ${nsr} r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>`
-      + `<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1478280" cy="669286"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`;
+      + `<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1478280" cy="669286"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`;
     const ancLogo = lgW ? `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="${lgW}" cy="${lgH}"/>`
       + `<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo da empresa"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>`
       + `<xdr:blipFill><a:blip ${nsr} r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>`
       + `<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${lgW}" cy="${lgH}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>` : ancLogoCsd;
-    const ancGraf = `<xdr:twoCellAnchor><xdr:from><xdr:col>8</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${n0 - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>`
-      + `<xdr:to><xdr:col>12</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${n0 - 1 + gLin}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>`
+    const ancGraf = `<xdr:twoCellAnchor><xdr:from><xdr:col>9</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${n0 - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>`
+      + `<xdr:to><xdr:col>13</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${n0 - 1 + gLin}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>`
       + `<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="3" name="Gráfico Forma de Pagamento"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr>`
       + `<xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart">`
       + `<c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" ${nsr} r:id="rId2"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`;
