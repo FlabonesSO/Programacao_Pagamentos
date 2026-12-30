@@ -11325,7 +11325,7 @@ function cpLinhasHtml() {
 
 function cpOpcoes(sel, extra = '') {
   const o = v => `<option${v === sel ? ' selected' : ''}>${v}</option>`;
-  return `<option value=""${sel ? '' : ' selected'}>—</option><optgroup label="Lançado no banco">${Core.TIPOS_LANCADO.map(o).join('')}</optgroup>`
+  return `<option value=""${sel ? '' : ' selected'}>—</option><optgroup label="Lançado no banco">${Core.TIPOS_LANCADO.filter(v => v !== Core.LANC_PORTADOR || sel === v).map(o).join('')}</optgroup>`      // v202: LANÇADO NO BANCO só aparece no título que já está com ele (Porta-dor)
     + `<optgroup label="Fora do banco">${o(Core.NAO_PAGAR)}<option value="${Core.AGUARDANDO}"${sel === Core.AGUARDANDO ? ' selected' : ''}>Aguardando retorno</option><option value="${Core.PREST_AD}">Mover para Prestação de Contas</option></optgroup>` + extra;
 }
 function celFornecedor(a, sel, rm) {
