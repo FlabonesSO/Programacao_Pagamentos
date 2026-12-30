@@ -7001,7 +7001,7 @@ const Core = (() => {
   function folhaNivel(t, sx) {
     const tipo = norm((sx && sx.tipo) || t.forma || t.tipoPgto || '');
     if (/FOLHA/.test(tipo)) return 2;
-    if (/\b(TED|PIX|BOLETO|GUIA|DOC|TRANSFERENCIA|CHEQUE|DEBITO)\b/.test(tipo)) return 0;      // v199: forma de banco escolhida → vem no arquivo do banco
+    if (/\b(TED|PIX|BOLETO|GUIA|DOC|TRANSFERENCIA|CHEQUE|DEBITO|CREDITO)\b/.test(tipo)) return 0;      // v199: forma de banco escolhida → vem no arquivo do banco
     const txt = [t.nat, t.hist, t.razao].map(norm).join(' | ');
     return FOLHA_RE.test(txt) && !FOLHA_NAO.test(txt) ? 1 : 0;
   }
@@ -7338,10 +7338,11 @@ const Core = (() => {
   const LANC_PORTADOR = 'LANÇADO NO BANCO';   // FINR150: coluna Porta-dor (W) preenchida = já lançado no banco
   const LANC_FOLHA = 'FOLHA';  // folha de pagamento (salário, férias, rescisão) lançada no banco · v88: antes "LANÇAMENTO DE FOLHA"
   // v65: o Tipo pgto mostra só a forma de pagamento (o grupo "Lançado no banco" já diz que foi lançado)
-  const TIPOS_LANCADO = [LANC_PORTADOR, 'BOLETO', 'TED', 'PIX', 'GUIA', LANC_FOLHA];
+  const LANC_CREDITO = 'CRÉDITO EM CONTA';      // v201
+  const TIPOS_LANCADO = [LANC_PORTADOR, 'BOLETO', 'TED', 'PIX', LANC_CREDITO, 'GUIA', LANC_FOLHA];
   const TIPO_ANTIGO = { 'BOLETO LANÇADO': 'BOLETO', 'TED LANÇADO': 'TED', 'PIX LANÇADO': 'PIX', 'GUIA LANÇADA': 'GUIA',
     'BOLETO LANCADO': 'BOLETO', 'TED LANCADO': 'TED', 'PIX LANCADO': 'PIX', 'GUIA LANCADA': 'GUIA',
-    'LANÇAMENTO DE FOLHA': LANC_FOLHA, 'LANCAMENTO DE FOLHA': LANC_FOLHA };   // v88
+    'LANÇAMENTO DE FOLHA': LANC_FOLHA, 'LANCAMENTO DE FOLHA': LANC_FOLHA, 'CREDITO EM CONTA': LANC_CREDITO };   // v88 · v201
   const tipoCanon = v => { const x = String(v ?? '').trim().toUpperCase(); return TIPO_ANTIGO[x] || v; };
   const PREST_AD = 'PRESTAÇÃO DE CONTAS AD', NAO_PAGAR = 'NÃO PAGAR', AGUARDANDO = 'AGUARDANDO RETORNO';
   const TIPOS_PGTO = TIPOS_LANCADO.concat([PREST_AD, NAO_PAGAR, AGUARDANDO]);
@@ -7358,6 +7359,7 @@ const Core = (() => {
     if (/PREST/.test(n)) return PREST_AD;
     if (/^LANCADO NO BANCO$|PORTADOR/.test(n)) return LANC_PORTADOR;
     if (/FOLHA|SALARIO|PROVENTO|RESCIS/.test(n)) return LANC_FOLHA;
+    if (/\bCREDITO (EM )?(CONTA|C ?C)\b/.test(n)) return LANC_CREDITO;      // v201
     if (/PIX/.test(n)) return 'PIX';
     if (/TED|DOC|TRANSF/.test(n)) return 'TED';
     if (/GUIA|TRIBUTO|DARF|GPS|FGTS|IMPOSTO/.test(n)) return 'GUIA';
@@ -7368,6 +7370,7 @@ const Core = (() => {
   function tipoPgtoDoBanco(tipo) {
     const n = norm(tipo);
     if (/FOLHA|SALARIO|PROVENTO|RESCIS/.test(n)) return LANC_FOLHA;
+    if (/\bCREDITO (EM )?(CONTA|C ?C)\b/.test(n)) return LANC_CREDITO;      // v201
     if (/PIX/.test(n)) return 'PIX';
     if (/TED|DOC|TRANSF/.test(n)) return 'TED';
     if (/TRIBUTO|DARF|GPS|FGTS|GUIA|IMPOSTO|CONVENIO|CONCESSION/.test(n)) return 'GUIA';
@@ -7730,7 +7733,7 @@ const Core = (() => {
   return { valorLivre, CAMPOS_IMP, OBRIG_IMP, palpiteColunas, perfilColunas, linhaCabecalho, tipoProvavel, casarLayout, lerMapeado, agContaAcima, hnorm,      // v195
     parseExtratoRows, categoriaExtrato, CAT_EXTRATO, CATS_EXTRATO, baseHistorico, pagChave, subconjuntos, parseBancoRows, parseBancoItems, parseProtheusRows, folhaNivel, parseCadastroRows, parseParametrosRows, tipoPlanilha, conferir, juntarPags, juntaChave, analisarInativos,
     lacunasSequencia, docInfo, classeBanco, norm, fmt, money, sim, isoData, fmtData, normHist,
-    EXPRESSOES_PADRAO, EXTRAS_PADRAO, LANC_PORTADOR, LANC_FOLHA, TIPOS_LANCADO, TIPO_ANTIGO, tipoCanon, TIPOS_PGTO, PREST_AD, NAO_PAGAR, AGUARDANDO, normTipoPgto, tipoPgtoDoBanco, analisarContasPagar, resumoContasPagar,
+    EXPRESSOES_PADRAO, EXTRAS_PADRAO, LANC_PORTADOR, LANC_FOLHA, LANC_CREDITO, TIPOS_LANCADO, TIPO_ANTIGO, tipoCanon, TIPOS_PGTO, PREST_AD, NAO_PAGAR, AGUARDANDO, normTipoPgto, tipoPgtoDoBanco, analisarContasPagar, resumoContasPagar,
     JANELAS, DIAS, diaSemana, somaDias, vencimentoPagamento,
     MODOS_BUSCA, CAMPOS_BUSCA, prepTexto, separarCriterios, compilarRegra, testarRegra, buscarTitulos, regrasPadrao, regrasDe, rotuloRegra, simPalavra, projetarSaldo, diaUtilAntes, arredCima };
 })();
@@ -11542,8 +11545,8 @@ function cpLinha(a) {
 }
 
 // ---------- Em análise · por fornecedor: separa o grupo de títulos de um fornecedor, confere e lança com a forma de pagamento ----------
-// Marca "ana" no título (continua "a lançar"; sai da tabela de cima). Ao lançar, recebe o Tipo pgto (Boleto, TED, PIX, Guia ou Lançamento de Folha).
-const ANA_FORMAS = [['BOLETO', 'Boleto'], ['TED', 'TED'], ['PIX', 'PIX'], ['GUIA', 'Guia'], [Core.LANC_FOLHA, 'Folha']].filter(([v]) => Core.TIPOS_LANCADO.includes(v));
+// Marca "ana" no título (continua "a lançar"; sai da tabela de cima). Ao lançar, recebe o Tipo pgto (Boleto, TED, PIX, Crédito em conta, Guia ou Folha).
+const ANA_FORMAS = [['BOLETO', 'Boleto'], ['TED', 'TED'], ['PIX', 'PIX'], [Core.LANC_CREDITO, 'Crédito em conta'], ['GUIA', 'Guia'], [Core.LANC_FOLHA, 'Folha']].filter(([v]) => Core.TIPOS_LANCADO.includes(v));
 const ANA_ROT = Object.fromEntries(ANA_FORMAS);
 const anaMarcado = k => !!(CP.marcas[k] && CP.marcas[k].ana);
 const emAnalise = a => a.situacao === 'livre' && anaMarcado(a.t.key);
@@ -14084,7 +14087,7 @@ function fxStatus() {
   s.anexos = ag.n ? { b: `${ag.n} aguardando`, c: 'info', t: `${plural(ag.n, 'título')} aguardando retorno (${fmt(ag.v)}).` } : { t: 'Nenhum título aguardando retorno.' };
   if (ag.n) s.solanexos = s.anexos;
   const tp = x => RS.porTipo[x] || { n: 0, v: 0 };
-  const porT = [['BOLETO', 'Boleto'], ['PIX', 'Pix'], ['TED', 'TED'], ['GUIA', 'Guia'], [Core.LANC_FOLHA, 'Folha'], [Core.LANC_PORTADOR, 'Porta-dor']].map(([x, r]) => [r, tp(x)]).filter(x => x[1].n).map(([r, x]) => `${r} ${x.n}`).join(' · ');
+  const porT = [['BOLETO', 'Boleto'], ['PIX', 'Pix'], ['TED', 'TED'], [Core.LANC_CREDITO, 'Crédito em conta'], ['GUIA', 'Guia'], [Core.LANC_FOLHA, 'Folha'], [Core.LANC_PORTADOR, 'Porta-dor']].map(([x, r]) => [r, tp(x)]).filter(x => x[1].n).map(([r, x]) => `${r} ${x.n}`).join(' · ');
   s.tipo = RS.livre.n ? { b: `${RS.livre.n} a lançar`, c: 'warn', t: `${plural(RS.lancado.n, 'lançado', 'lançados')}${porT ? ' (' + porT + ')' : ''} · ${RS.livre.n} a lançar (${fmt(RS.livre.v)}).` }
     : RS.lancado.n ? { b: '✓ lançados', c: 'ok', t: `Todos os ${plural(RS.lancado.n, 'título')} da programação foram lançados${porT ? ' (' + porT + ')' : ''}.` } : { t: 'Nenhum título na programação.' };
   [['boleto', 'BOLETO'], ['pix', 'PIX'], ['ted', 'TED']].forEach(([id, x]) => { const y = tp(x); if (y.n) s[id] = { b: plural(y.n, 'lançado', 'lançados'), c: 'ok', t: `${plural(y.n, 'título lançado', 'títulos lançados')} como ${x} (${fmt(y.v)}).` }; });
